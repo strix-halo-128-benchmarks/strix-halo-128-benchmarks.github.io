@@ -1,6 +1,4 @@
 # Retired local models — restore recipes
-> Part of [Local LLM benchmarks on AMD Strix Halo](index.html). Every deletion here is reversible: each entry carries file sizes, sha256s, the upstream repo and the flags that worked.
-
 
 Kept so a deletion is reversible without re-researching URLs, hashes and flags.
 
@@ -371,6 +369,109 @@ deployed driver on every axis.
 - build: `~/llama-local/krafton-llama.cpp` (cloned, Vulkan-built, 15,976-byte llama-server)
 - serve: `~/llama-local/run-raon-1-mini.sh` (port 8181, alias `raon-1-mini`)
 - bench: `~/llama-local/bench-raon.sh`; logs `t20-raon-core.log`, `he-raon.log`, `mmlu-raon.log`
+
+## raon-1-mini (KRAFTON, final 2026-11-24 release, 28.8B/4.3B MoE) — tested and retired 2026-11-26
+
+The final mini, not the preview. Measured in full because the upstream support situation changed
+overnight; it loses to the resident roster on code by 10+ pp and decodes slower than the driver.
+
+### What it is
+- 28.8B total, 4.3B active: 128 routed experts (6 + 1 shared), 25 blocks (18 linear-attention +
+  7 full), hidden 2560, ctx 262144, Apache-2.0, trained from scratch by KRAFTON AI.
+- Ships a DFlash2 drafter `dflash-raon-1-mini-Q8_0.gguf` (0.68 GB) and steering-vector reasoning
+  effort levels (`none`…`max`, default `high`).
+
+### The load trap — upstream support is for the PREVIEW layout, not this file
+- ggml-org PR #32176 (`LLM_ARCH_RAON1_MINI`, arch string `raon1`) merged 2026-11-25 18:38 into
+  master, so a pull HAD been enough for the preview. The final weights carry 736 tensors where that
+  mapping creates 731, so bolt @9c003a97 and KRAFTON's own preview binary both die with
+  `done_getting_tensors: wrong number of tensors; expected 736, got 731`.
+- The file needs KRAFTON's `raon-1-mini` branch (tip `2d38b1d`, 2026-11-25 19:35, "server: steer
+  Raon-1 thinking off with alpha 0.1"). A single-branch clone of that repo will NOT see it —
+  `git branch -r` shows only `raon-1-mini-preview`; fetch it explicitly with
+  `git fetch origin raon-1-mini:raon-1-mini`. Build = Vulkan Release, `llama-server --version`
+  reports `0.7.0-dev (build 28, commit 2d38b1d)`.
+- Read the tensor count from the file before believing a model card's "use our branch": 736 vs 731
+  is the only difference between load and a 20-minute dead end.
+
+### Measured (krafton `raon-1-mini` branch, ctx 32768, q8_0 KV, -ngl 99, flash-attn on, -np 1)
+- perf: **pp 820 t/s · tg 45.0 t/s · ttft 1325 ms** @1087-token prompt. Measured with gemma :8100
+  and ornith :8094 resident, so treat tg as a floor; the preview managed 46.9 alone.
+- preflight **3/3 PASS**; needle 2k PASS, 8k PASS (**riddles 14/14**, up from the preview's 8/14).
+- HumanEval **0.8354 (137/164)**, cap 4096, **3.9 s/item**, wall 639 s — reasoning is short enough
+  that code items cost seconds, not minutes. That score is **50th of 73 HumanEval rows** on this box
+  (n>=100); the leader is 0.9695, driver-class gemma4-26b-uncen 0.9573.
+- MMLU-Pro **not run on purpose** — the deciding axis was HumanEval against air-26b (0.9695), and it
+  lost by 13.4 pp, so the remaining heavy axes would only price a dominated model.
+
+### Verdict
+Dominated: -13.4 pp HumanEval vs air-26b-a4b, -12.2 pp vs the resident gemma driver, and 45 vs ~65
+t/s. Riddles 14/14 is the one genuine improvement over the preview. No seat; weights deleted
+2026-11-26 (re-fetch ~5 min at 55 MB/s).
+
+### Restore recipe
+- `raon-1-mini-Q4_K_M.gguf` — 19,686,485,760 B (18.33 GiB), sha256
+  `38e9910ce20dc2a48b88f017b2348d76a093775550f267ef60f12a8e56e704c8`
+  from `KRAFTON/Raon-1-mini-gguf` (IQ4_XS 15.10, Q5_K_M 20.66, Q6_K 24.06, Q8_0 28.59 GiB)
+- drafter `dflash-raon-1-mini-Q8_0.gguf` — 732,539,232 B
+- serve: `~/llama-local/run-raon-1-mini-final.sh` (port 8192, alias `raon-1-mini`, krafton tree)
+- rows: `~/runs/20261126-004833-raon1mini-final.jsonl` (core+perf), HumanEval per-item in
+  `~/bench/runs/humaneval-20261126-010239.jsonl`, log `~/llama-local/he-raon-final.log`
+
+## Ling-3.2-air (inclusionAI, 129B MoE / 8 experts, bailingmoe3) — tested and retired 2026-11-26
+
+Fetched 2026-11-25 as the only major-lab base release in that week's scan; measured core + MMLU-Pro
+then, HumanEval only on 2026-11-26 (it was left blank and was the deciding axis). IQ3_XXS, 53 GB on
+disk as two shards plus a vision mmproj (text axes only).
+
+### Measured (fork build 19b458b5a, IQ3_XXS 3.06 bpw, ctx 32768, q8_0 KV, -ngl 99, flash-attn on)
+- perf: pp 850-921 t/s · **tg 37.4-37.7 t/s** · ttft ~2.0 s @1811-token prompt.
+- preflight PASS-ish (3/3), needle 2k PASS, 8k PASS, **riddles 14/14**.
+- MMLU-Pro **0.7500 (90/120) @4096**, 19.7 s/item — 8.3 pp behind the resident driver.
+- HumanEval **0.9024 (148/164) @4096**, 4.4 s/item, wall 714 s — **32nd of 73** HE rows on this box.
+
+### Verdict
+Dominated on both quality axes (HE -5.5 pp vs gemma4-26b-uncen 0.9573, -6.7 pp vs air-26b-a4b
+0.9695; MMLU -8.3 pp) and slower than the driver (37 vs 49-65 t/s). Riddles parity only.
+Weights deleted 2026-11-26; the ~55 GB is back.
+
+### Restore recipe
+- `Ling-3.2-air-IQ3_XXS-00001-of-00002.gguf` (37 GB) + `-00002-of-00002.gguf` (16 GB) + `mmproj-Ling-3.2-air-f16.gguf` (835 MB)
+  from `bartowski/Ling-3.2-air-GGUF`; arch header `bailingmoe3`, registered in fork 19b458b5a, bolt 307e3f15 and master.
+- serve: `~/llama-local/bench-ling32-air-run.sh` (port 8190, alias ling32-air)
+- rows: `~/runs/20261125-052013-ling32-air-iq3xxs-core.jsonl`, `~/runs/20261125-053344-ling32-air-iq3xxs-mmlu.jsonl`,
+  HumanEval per-item `~/bench/runs/humaneval-20261126-011625.jsonl`, log `~/llama-local/he-ling32-air.log`
+
+## Inkling-2-Mini (unsloth et al., 26.07B / 128 experts / 8 active, arch `inkling2`) — tested and retired 2026-11-26
+
+The last unmeasured artifact on the box: 44 GB of weights (two Q8 copies) fetched 2026-11-21 that had no
+row in `~/runs`, `~/bench/runs`, the catalogue or any log. It was blocked, not overlooked — the arch is
+absent from the fork and only exists in master, which was not pulled until tonight.
+
+### What it is
+- arch `inkling2`, 48 blocks, 128 experts with 8 active, hidden 2304, 24 heads / 8 kv, ctx 1048576.
+- Two files on disk, and only one works: `Inkling-2-Mini-UD-Q8_K_XL.gguf` (unsloth dynamic quant) dies on
+  master with `check_tensor_dims: tensor 'blk.24.attn_q.weight' not found` because UD drops attn_q on the
+  linear-attention layers. `inkling2-q8kxl-mainline.gguf` (22 GiB, requant) loads clean in ~2 s.
+
+### Build/flag notes that cost time
+- bolt `1.1.0-dev (build 1073, commit 9c003a97)` rejects the fork's CLI: `--spec-type`, `--reasoning` and
+  the long form `--ngl` are invalid there. Use `-ngl 99 -fa on -ctk q8_0 -ctv q8_0 -np 1 --metrics`.
+- Reported ftype is BF16 with n_params 26.07B, i.e. the mainline file is not a 8-bit quant of the UD.
+
+### Measured (bolt 9c003a97, ctx 32768, q8_0 KV, -ngl 99, fa on; drivers resident so tg is a floor)
+- perf: **pp 418 t/s · tg 24.7 t/s · ttft 5165 ms** @2159-token prompt — roughly half the driver's decode.
+- preflight ran, needle 2k PASS, 8k PASS, **riddles 12/14** (failed footprints and the zebra/fish puzzle).
+- HumanEval **not run**: riddles and decode already lose to the roster (14/14 at 49-65 t/s) and a 164-item
+  pass at 24 t/s costs 40-50 minutes, so it can only price a model that has no seat.
+
+### Verdict
+Dominated on protocol and speed; no quality axis could rescue it. Weights deleted 2026-11-26 (44 GB back).
+
+### Restore recipe
+- `inkling2-q8kxl-mainline.gguf` 22 GiB (works) / `Inkling-2-Mini-UD-Q8_K_XL.gguf` 22 GiB (does NOT load on master)
+  + `mmproj-BF16.gguf` 613 MB; serve on :8193 with the bolt tree.
+- rows: `~/runs/20261126-084700-inkling2mini-q8-r2.jsonl` (core), log `~/llama-local/t20-inkling2mini.log`
 
 ## spark-x26-4b (XHToken, 4B dense, 1M ctx) — tested and retired 2026-10-26
 
@@ -1342,6 +1443,89 @@ Restore:
 Only re-download this for a reason: PR #32517 merging does not improve the numbers, it only makes the build
 ordinary. The number that would change the verdict is a sub-3 bpw artefact with a different scheme, and none
 existed when this was retired.
+
+## GigaChat4-37B-A4B (ai-sage / Sber, gigachat4) — fetched, measured, retired 2026-11-28
+
+### What it is
+
+`ai-sage/GigaChat4-37B-A4B-GGUF`, official Sber GGUF published 2026-11-22 (33.4k downloads, 127 likes).
+Header, not card: arch **`gigachat4`**, 38.26B params, 33 blocks (32 + 1 nextn MTP), 192 routed experts
+top-8 + 1 shared, `expert_feed_forward_length` 768, hidden 2560, `attention.key_length` 576 (MLA 192,
+kv_lora_rank 512), ctx **1,048,576**, ftype 15 = Q4_K_M. 24 GatedDeltaNet + 8 DeepSeek-sparse-attention
+layers in a 3:1 interleave. Card claims instant and reasoning modes on one checkpoint, ru/en, MTP +
+DFlash2 drafters. Licence `noncommercial-license-for-individuals-1.0`.
+
+Weight: `models/gigachat4-37b-a4b/GigaChat4-37B-A4B-Q4_K_M.gguf` — 23,253,070,016 B (23.25 GB),
+sha256 `336fd6c4e50494aa24f38efb50bee76a08052e664b691df67bc068eecbf6c80a` = repo `lfs.oid`, verified by
+`fetch-hf-curl.sh` (VERIFIED line). Ladder from the same repo: Q6_K 31.48 GB, Q8_0 40.74 GB, bf16 76.58 GB.
+
+### Build: PR #32767, and the UI-asset wall moved
+
+`gigachat4` is in neither serving tree (fork 19b458b5a, upstream-master-bolt 9c003a97); both carry only the
+older `gigachat` TOKENIZER pre. Support is open **PR #32767** (`ajpqs:gigachat4`, head **0541e50e2f**, opened
+11-21, 45 files, +5629/−1753), built by `~/llama-local/build-gigachat4-pr.sh` into its own tree
+`~/llama-local/gigachat4-pr-llama.cpp` (Gate 0b). `llama-server --version` = `1.0.0 (build 1, commit 0541e50)`,
+`/props build_info` = `b1-0541e50`.
+
+- **The UI obstacle is NOT the hy4 one.** This tree's master moved the web UI to `tools/ui` +
+  `scripts/ui-assets.cmake`, which tries to download a prebuilt `dist.tar.gz` from
+  `huggingface.co/buckets/${HF_BUCKET}/…`; `HF_BUCKET` defaults to EMPTY, so the download fails
+  (`UI: download dist.tar.gz.sha256 from b1 failed`) and the build dies in `ui_validate_assets` because the
+  checked-in dist has no `bundle[hash].js/.css`/`workbox[hash].js`. `-DLLAMA_BUILD_UI=OFF` does not help —
+  `tools/server/CMakeLists.txt` still hard-links `llama-ui-assets`.
+- **Working fix:** create empty `bundle.stub.js`, `bundle.stub.css`, `workbox.stub.js` in
+  **`build/tools/ui/dist/`** (the validator regexes accept `bundle.*`/`workbox.*` and needs `index.html` to
+  be present, which the checked-in assets already provide). Stubs in `build/ui/apps/chat/dist` — the path the
+  older hy4 tree used — do nothing here.
+- `-DLLAMA_BUILD_IS_DEV=OFF` keeps the version string clean; the Vulkan flags are the standard
+  `~/.local/include` + `/usr/lib/libvulkan.so` pair.
+
+### Measured (fork-scale box: driver :8100 + boot Ornith :8094 resident throughout, no channel downtime)
+
+Served :8103, `-ngl 99 -c 32768 --flash-attn on --cache-type-k/v q8_0 --spec-type none -np 1`, build
+`gigachat4-pr b1-0541e50`. Load **3 s**, GTT **55.58 GiB of 100** (baseline 32.26 + 23.3), released back to
+32.3 on SIGKILL. Launcher `~/llama-local/run-gigachat4-37b.sh` (`GC4_REASONING=auto` for the reasoning arm).
+The file's `blk.32.nextn.*` block logs as unused tensors under `--spec-type none` — that is the MTP head
+being ignored, not a conversion defect.
+
+| axis | arm | value | note |
+| --- | --- | --- | --- |
+| perf | instant | pp **836.4** / tg **53.8** / ttft 2154 ms @1802 prompt | prefill is half the driver's 1623; decode mid-pack |
+| preflight · needles | instant | 3/3 · 2k + 8k PASS | |
+| riddles | instant | **14/14** | |
+| tool call | instant | `finish_reason: tool_calls`, `{"city":"Bern"}` | native, no template patching |
+| HumanEval 164 @4096 | instant | **0.8537 (140/164)**, 421 s, 2.6 s/item | **0 at cap**, median 91 tok, max 410 — clean row; 24 fails = 18 AssertionError + 2 NameError + 4 shape errors |
+| MMLU-Pro 120 @4096 | instant | **0.4000 (48/120)**, 173 s, 1.4 s/item | median completion **2 tokens** = bare letters; no deliberation at all |
+| MMLU-Pro 30 @4096 | reasoning | **0.6333 (19/30)**, 1178 s, **39.3 s/item** | 4 of the first 21 items EMPTY at cap (non-termination on multi-choice) |
+| HumanEval 40 @4096 | reasoning | **0.9250 (37/40)**, 722 s, **18.0 s/item** | 40-item subset ⇒ ~5 pp optimistic, so ~0.87-0.91 true |
+
+### Verdict: rejected, dominated on both quality axes; weights deleted
+
+Against the resident driver (gemma4-26b-uncen, **15.63 GB**: HE **0.9573** 157/164, MMLU **0.850**,
+tg ~59-77 / MTP) the instant arm is **10.4 pp behind on code and 45 pp behind on knowledge**; the reasoning
+arm buys knowledge to 0.63 (still ~22 pp down) and code to ~0.87-0.93 at **7x the wall clock** (18 s/item vs
+2.6 s), with 20 % of MMLU items non-terminating at 4096. Within its own footprint class it also does not win:
+`qwen38-35b` (22.6 GB) reads 0.8720 / 0.6417 at 74.8 t/s and `air-26b-a4b` 0.9695 / 0.8333 at 48 t/s — the
+same or better on both axes, from trees that already load.
+
+The hybrid architecture itself is sound (clean load, 14/14 riddles, exact tool calls, 2k/8k needles) — this is
+a weights-quality verdict at 4.6 bpw, not a graph defect. What would change it: a 708B-class quant that fits
+(it does not — 710B, size-dead here), or a later checkpoint whose instant arm actually deliberates on
+multiple-choice.
+
+Kept: `run-gigachat4-37b.sh`, `build-gigachat4-pr.sh` and `~/llama-local/gigachat4-pr-llama.cpp`, because PR
+#32767 is still open and that tree is what would serve a re-download. Rows: `~/runs/20261128-175159.jsonl`
+(core), `~/bench/runs/humaneval-20261128-180030.jsonl` (HE instant), `~/bench/runs/mmlupro-20261128-180515.jsonl`
+(MMLU instant), `~/bench/runs/mmlupro-20261128-183733.jsonl` (MMLU reasoning), `~/bench/runs/humaneval-20261128-184941.jsonl`
+(HE reasoning, 40 items).
+
+Restore:
+
+    mkdir -p $HOME/llama-local/models/gigachat4-37b-a4b && cd $HOME/llama-local/models/gigachat4-37b-a4b
+    $HOME/llama-local/fetch-hf-curl.sh ai-sage/GigaChat4-37B-A4B-GGUF \
+        GigaChat4-37B-A4B-Q4_K_M/GigaChat4-37B-A4B-Q4_K_M.gguf .
+    # expect 23,253,070,016 B and sha256 336fd6c4e50494aa…; then $HOME/llama-local/run-gigachat4-37b.sh
+    # the loader needs the gigachat4-pr tree: `gigachat4` is in neither the serving fork nor the Bolt tree
 
 ---
 
