@@ -243,5 +243,74 @@
    }
   ],
   "verified": true
+ },
+ "qwen4-35b-a3b": {
+  "repository": "ggml-org/Qwen4-35B-A3B-GGUF",
+  "license": "apache-2.0",
+  "files": [
+   {
+    "file": "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+    "bytes": 10948032,
+    "sha256": "3541f3a49fa532033534566924d059f408365636fb0bb7e43743e3a1868e972c",
+    "verified": true
+   },
+   {
+    "file": "Qwen4-35B-A3B-Q4_K_M-00002-of-00003.gguf",
+    "bytes": 27989660224,
+    "sha256": "5adee87dac6970b651dae0221d822f8ffbe99f3dbd49b9f654c750ae091a0634",
+    "verified": true
+   },
+   {
+    "file": "Qwen4-35B-A3B-Q4_K_M-00003-of-00003.gguf",
+    "bytes": 4897230240,
+    "sha256": "70d8ede707bb6c36bdd91c3d728b76378e61a991177cdcc7b65bee70dde5f5e7",
+    "verified": true
+   },
+   {
+    "file": "mmproj-Qwen4-35B-A3B-Q8_0.gguf",
+    "bytes": 614194208,
+    "sha256": "a9a7a9f782a7865bf7df063814d0c7914d4c726979c397f9bcad7bd8a79cc491",
+    "verified": true
+   },
+   {
+    "file": "mtp-Qwen4-35B-A3B-Q4_0.gguf",
+    "bytes": 1087188640,
+    "sha256": "65db70f620a446b38b027c5e74ae6414b4a082b0fb357fc2d92cdd245f1256e5",
+    "verified": true
+   }
+  ],
+  "verified": true
+ },
+ "inkling2-mini": {
+  "repository": "unsloth/Inkling-2-Mini-GGUF",
+  "license": "apache-2.0",
+  "files": [
+   {
+    "file": "Inkling-2-Mini-UD-Q4_K_XL.gguf",
+    "bytes": 17629760736,
+    "sha256": "e64276656f072e9b2197a61723667cbdb71da66a716ffd966e572c21088f3cd3",
+    "verified": true
+   },
+   {
+    "file": "mmproj-F16.gguf",
+    "bytes": 639348160,
+    "sha256": "3bff75ffeb2d6e0371ba7bd42e30d26a7d98aea681fa44b03b5a20891cfa2c5f",
+    "verified": true
+   }
+  ],
+  "verified": true
+ },
+ "Laguna-XS-2.1": {
+  "repository": "poolside/Laguna-XS-2.1-GGUF",
+  "license": "openmdw-1.1",
+  "files": [
+   {
+    "file": "Laguna-XS-2.1-Q4_K_M.gguf",
+    "bytes": 20274300032,
+    "sha256": "1ac7079101fca5a6df8c5a7523a3c30ea7d1c0e4b1258090e7d6d4039287f6cb",
+    "verified": true
+   }
+  ],
+  "verified": true
  }
 }

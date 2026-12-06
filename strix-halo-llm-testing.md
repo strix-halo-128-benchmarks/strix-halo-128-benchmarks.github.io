@@ -4,12 +4,12 @@
 
 **Why this rig exists, how it is measured, what the numbers mean, and which model to pick for what**
 
-- **Document version:** **1.33** · 24th November 2026 · gpt-oss-20b-mxfp4's 4096-cap re-run re-bands its row out of the 512 floor, the disk roster is recounted, and one stale code-leader claim is corrected
+- **Document version:** **1.34** · 6th December 2026 · Inkling-2-Mini and Qwen4-35B-A3B join the matrix with full 164/120 runs, the roster and provenance tables are recounted from the disk, and the provenance matcher is tightened to LFS-object proof
 - **Host:** Minisforum **MS-S1 MAX** (product_family `MINISFORUM`, board `SHWSA`, BIOS 1.06, EC 0.15)
   · OS: CachyOS Linux · GPU: Radeon 8060S (Strix Halo, gfx1151)
 - **Runtime:** llama.cpp on Vulkan · **Harness:** `~/bench` (`t20`)
-- **Archive:** `~/runs/catalogue.json` · **Measurements:** 2026-10-07 → 2026-11-24
-- **Roster:** 65 `.gguf` files on disk, 987.0 GiB including projectors, drafters and shards, checked 2026-11-24 · 34 of Table 4's rows sit on files still present
+- **Archive:** `~/runs/catalogue.json` · **Measurements:** 2026-10-07 → 2026-12-06
+- **Roster:** 70 `.gguf` files on disk, 1,034.2 GiB including projectors, drafters and shards, checked 2026-12-06 · 36 of Table 4's rows sit on files still present
   · **Change log:** §21
 
 **About this document**
@@ -1014,7 +1014,7 @@ model quality in comparisons of this kind.
 *Ranked per axis instead? [Leaderboards by axis](leaderboards.html) — same rows, one axis per table, each
 carrying its cap and build.*
 
-One row per model that completed the full suite and reached a verdict — 53 of the 97 model aliases that have
+One row per model that completed the full suite and reached a verdict — 55 of the 106 model aliases that have
 at least one measurement in the archive. `HE` is `score (items@cap)`; caps differ, so read
 section 7.3 before ranking. Prefill/decode are single-tenant measurements. Every row also has a build
 identity — the flavour and commit that produced it — tabulated in §4.1, and recorded per run from
@@ -1050,10 +1050,12 @@ deleted rows are why the recommendations below have reasons.
 | gptoss-abliterated | 116.8B | MXFP4 | 0.9268 (164@2048) | 0.7500 (120@2048) | 10/14 | 1052 | 50.5 | 2026-10-13 | fork pre-identity | ✓ |
 | qwen35 | 122.1B | Q4_K_M | 0.9242 (66) | 0.5417 (48) | 12/14 | 622 | 22.9 | 2026-10-11 | fork pre-identity | ✗ |
 | ornith-mtp-21g | 35.5B | IQ4_XS | 0.9207 (164@4096) | 0.7750 (120@2048) | 11/14 | 1610 | 65.2 | 2026-10-17 | fork pre-identity | ✓ |
+| Inkling-2-Mini (Q4_K_XL) | 26.1B | Q4_K_XL (UD; ftype Q8_0) | 0.9207 (164@4096) | 0.7917 (120@4096) | 13/14 | 604 | 34.0 | 2026-12-06 | upstream b1461-8ebee8b1 | ✓ |
 | Hy4-flash (IQ2_S/IQ2_XXS) | 218.9B | IQ2_S | 0.9207 (164@512) | 0.6167 (120@512) | 14/14 | 276 | 18.9 | 2026-11-19 | hy4flash-pr b1-f8d4cc4 | ✗ 11-20 |
 | flint (i1-Q4_K_M) | 40.0B | Q4_K_M | 0.9167 (60@4096) | — | 10/14 | — | 71.1 | 2026-10-25 | flint pre-identity | ✗ 10-30 |
 | Swift-1.5-FN-Heretic | 176.9B | IQ3_S | 0.9167 (60@2048) | 0.8000 (40@2048) | 11/14 | 512 | 25.6 | 2026-11-05 | fork b3-1a33095 | ✓ |
 | qwen3next-q4 | 79.7B | Q4_K_M | 0.9146 (164@2048) | 0.7417 (120@2048) | 14/14 | 1219 | 58.1 | 2026-10-31 | fork b3-1a33095 | ✓ |
+| Qwen4-35B-A3B | 55.5B | Q4_K_M | 0.9146 (164@2048) | 0.6917 (120@2048) | 14/14 | 1189 | 69.6 | 2026-12-05 | upstream b1461-8ebee8b1 | ✓ |
 | Ornith-1.5-35B | 35.5B | Q4_K_M | 0.9024 (164@4096) | 0.4250 (120@4096) | 14/14 | 1507 | 80.5 | 2026-11-18 | fork b11581-19b458b | ✓ |
 | Groot-65B-A6B | 116.5B | Q4_K_M | 0.9000 (60@2048) | 0.7500 (40@2048) | 9/14 | 597 | 27.6 | 2026-11-05 | bolt b1-a30fb49 | ✗ 11-05 |
 | gemma-4-12B-QAT | 11.9B | Q4_0 | 0.8963 (164@512) | 0.5750 (120@512) | 14/14 | 911 | 27.8 | 2026-11-10 | fork b3-1a33095 | ✓ |
@@ -1690,6 +1692,7 @@ leaderboard with the failures removed is how the same 60 GiB gets downloaded twi
 | 14/14 | gemma4-26b-uncen | ✓ driver |
 | 14/14 | gemma4-26b-a4b | ✗ 10-30 |
 | 14/14 | gemma4-26b-qat-q4 | ✓ |
+| 14/14 | Qwen4-35B-A3B | ✓ |
 | 14/14 | Clover-35B-A3B-Preview (IQ2_M, AR mode) | ✓ |
 | 14/14 | Axion-1.0-35B (IQ3_XXS) | ✓ |
 | 14/14 | qwen3next-q6 | ✓ |
@@ -2925,8 +2928,8 @@ curl -s localhost:8082/props | jq -r .build_info          # -> b3-1a33095
 ### 20.5 Where each file came from
 
 The manifest this report was missing: for every servable artefact, the upstream repository, the licence
-its card declares, and whether the bytes on disk are provably the bytes upstream publishes. **Thirteen of
-seventeen are verified by sha256 against the repository's own LFS object id** — the same check the fetch
+its card declares, and whether the bytes on disk are provably the bytes upstream publishes. **Sixteen of
+twenty are verified by sha256 against the repository's own LFS object id** — the same check the fetch
 script performs, re-run against the files as they sit on disk now.
 
 | artefact | file | size | upstream | licence (repo card) | provenance |
@@ -2949,6 +2952,8 @@ script performs, re-run against the files as they sit on disk now.
 | qwen38fn-abl | 2 shards | 78.10 GiB | **not recorded** | — | unverified |
 | Ornith-1.5-35B | `Ornith-1.5-35B-Q4_K_M.gguf` | 20.22 GiB | [ornith-ai/Ornith-1.5-35B-A3B-GGUF](https://huggingface.co/ornith-ai/Ornith-1.5-35B-A3B-GGUF) | mit | ✓ sha256 |
 | ornith35b (uncensored) | `Ornith-1.5-35B-Uncensored-YMQ-M.gguf` | 15.07 GiB | [zerodigest/Ornith-1.5-35B-Uncensored-YMQ-MTP-GGUF](https://huggingface.co/zerodigest/Ornith-1.5-35B-Uncensored-YMQ-MTP-GGUF) | apache-2.0 | ✓ sha256 |
+| Qwen4-35B-A3B | 3 shards + projector + MTP head | 32.19 GiB | [ggml-org/Qwen4-35B-A3B-GGUF](https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF) | apache-2.0 | ✓ sha256 |
+| Inkling-2-Mini | `Inkling-2-Mini-UD-Q4_K_XL.gguf` + `mmproj-F16.gguf` | 17.01 GiB | [unsloth/Inkling-2-Mini-GGUF](https://huggingface.co/unsloth/Inkling-2-Mini-GGUF) | apache-2.0 | ✓ sha256 |
 
 Four rows are *unverified* because no fetch record survived for them: the MiniCPM-V-4.7 Q6_K file, the
 `gpt-oss-120b-MXFP4` base file, `Qwen3.8-35B-A3B-Distill-Q4_K_M`, and the two
@@ -2972,6 +2977,17 @@ was wrong is not a correction.
 The ten most recent entries, in brief — the full history, and what each edition got wrong, is on the
 [change log](changelog.html) page:
 
+- **v1.34** — **two new MoE rows, and a provenance rule that stops naming the wrong repo.** Inkling-2-Mini
+  (Q4_K_XL, 26.1B, 16.42 GiB of weights) measured 2026-12-06 on upstream `b1461-8ebee8b1`: **0.9207 code
+  (151/164@4096), 0.7917 knowledge (95/120@4096), 13/14 riddles, 604 t/s prefill, 34.0 t/s decode** — a tie
+  on code with `ornith-mtp-21g`, 10 pp more knowledge than either non-thinking 26B arm, at half their decode
+  rate. Qwen4-35B-A3B (Q4_K_M, 55.5B) measured 2026-12-05 on the same build: **0.9146 code (150/164@2048),
+  0.6917 knowledge (83/120@2048), 14/14 riddles, 1,189 / 69.6 t/s**; its thinking arm reads 0.94 / 0.85 at
+  4096 but closed code at n=100, so the non-thinking row is the one tabulated. Table 4 goes 53 → 55 rows, the
+  riddles roster gains Qwen4, the header roster is recounted to **70 files / 1,034.2 GiB checked 2026-12-06**
+  with **36 of Table 4's rows on files still present**, and §20.5 now records a repo only when its LFS object
+  id equals the file's sha256 — the previous filename-only rule had stamped gemma's projector as coming from
+  `unsloth/Qwen3.8-Flash-Next-GGUF`. Sixteen of twenty rows are verified that way.
 - **v1.31** — **Mellum2.1-12B re-measured at 8192 and back on disk: better code, weaker knowledge, no long
   context.** The Q4_K_M file retired on 2026-11-05 was restored for a second arm, run 2026-11-20 on fork
   b11581-1a33095: **0.9451 code (155/164@8192), 12/14 riddles, 114.0 t/s decode** — code up 5 items, riddles

@@ -9,6 +9,45 @@ Versions before 1.3 are summarised compactly: they predate the build register (�
 
 ---
 
+### Version 1.34 (2026-12-06)
+
+**Two new MoE rows — Inkling-2-Mini and Qwen4-35B-A3B — and a provenance rule rebuilt so it can no longer name
+the wrong repository.**
+
+Inkling-2-Mini (Q4_K_XL, 26.1B params, 16.42 GiB of weights plus a 0.60 GiB projector) closed its matrix on
+6th December, run `20261205-233913-inkling2-base-full`, upstream build `b1461-8ebee8b1`: **code 0.9207
+(151/164 at cap 4096), knowledge 0.7917 (95/120 at 4096), riddles 13/14, IFEval 0.8333 strict-prompt /
+0.7778 strict-instruction at n=30, 603.6 t/s prefill, 34.0 t/s decode, ttft 3.58 s**. That ties
+`ornith-mtp-21g` on code at the same cap, beats both non-thinking 26B arms by 10 pp on knowledge, and does it
+at half their decode rate — 48 s per HumanEval item, which is why the full run took 4 h 10 min against a
+5,400 s budget. It is a seat for offline code work, not a driver.
+
+Qwen4-35B-A3B (Q4_K_M, 55.5B) closed on 5th December, run `20261205-111825-qwen4-35b-a3b-q4km-full`, same
+build: **0.9146 code (150/164@2048), 0.6917 knowledge (83/120@2048), 14/14 riddles, 1,189 t/s prefill, 69.6
+t/s decode**. Its thinking arm (`20261205-113915-…-think`) reads **0.94 code (94/100@4096) and 0.85 knowledge
+(102/120@4096)** — better on both axes, but code closed at n=100 rather than 164, so it is recorded in the
+notes and the non-thinking 164/120 row is what Table 4 carries. Against `gemma4-26b-qat-q4`'s off arm the two
+tie on code and knowledge; the thinking arms also tie, at 908 s per 120 knowledge items against gemma's 368 s.
+
+Counts recounted from the disk rather than from the previous edition's arithmetic. The header roster moves
+from 65 `.gguf` files / 987.0 GiB checked 24th November to **70 files / 1,034.2 GiB including projectors,
+drafters and shards, checked 6th December**, and **36 of Table 4's rows sit on files still present** (34
+before, both new rows are on disk). Table 4 goes from 53 to 55 rows; the riddles roster gains Qwen4's 14/14;
+the §20.5 provenance table goes from eighteen rows to twenty with both new artefacts verified.
+
+One rule replaced. §20.5 had accepted a repository when its file tree merely listed the same filename, which
+is not proof: `mmproj-F16.gguf` exists in a dozen repositories with different bytes, and the old rule had
+recorded the gemma projector as coming from `unsloth/Qwen3.8-Flash-Next-GGUF`. A repo is now recorded only
+when its LFS object id equals the file's sha256, which is the same check the fetch scripts perform. Re-run
+against the whole roster it resolves **sixteen of twenty** rows by object id and leaves four honestly
+unverified — the MiniCPM-V-4.7 Q6_K file, the `gpt-oss-120b-MXFP4` base file, `Qwen3.8-35B-A3B-Distill-Q4_K_M`,
+and the two `Qwen3.8-Flash-Next` abliterated shards.
+
+The Inkling arm was named as excluded in v1.33 while it was still measuring; it has now closed, so that
+sentence is history rather than a standing caveat.
+
+---
+
 ### Version 1.33 (2026-11-24)
 
 **gpt-oss-20b-mxfp4 leaves the 512 floor: its 4096-cap re-run sat in the archive and in no row. Plus two
