@@ -1,4 +1,6 @@
 # Leaderboards, by axis
+> **Cut from the main report v1.34** on 2026-12-06. This page has no version of its own: every row below is a projection of that report's Table 4, regenerated on each build by `scripts/leaderboards.py`, so a correction appears here in the same build it appears there.
+
 
 Every number here comes from the same matrix as the report, with the same rules. Ranked on one axis at a
 time, because there is no composite score and this project does not publish one — a model that wins code

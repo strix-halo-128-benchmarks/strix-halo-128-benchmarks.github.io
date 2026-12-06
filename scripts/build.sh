@@ -100,6 +100,25 @@ leakcheck "$REPO/changelog.md"
 
 echo "== 3c. leaderboards by axis (from the published matrix, so the two cannot disagree)"
 python3 "$REPO/scripts/leaderboards.py" "$REPO/strix-halo-llm-testing.md" "$REPO/leaderboards.md"
+# The leaderboards hold no independent numbers — every row is a projection of the report's Table 4 — so they
+# get no version of their own. They do state which edition they were cut from, written here from the report's
+# own version line so the two cannot drift.
+python3 - "$REPO/leaderboards.md" <<'PY'
+import re, sys, datetime
+p = sys.argv[1]
+txt = open(p, encoding="utf-8").read()
+rep = open(p.replace("leaderboards.md", "strix-halo-llm-testing.md"), encoding="utf-8").read()
+m = re.search(r"\*\*Document version:\*\*\s*\*\*(\d+\.\d+)\*\*", rep)
+ver = m.group(1) if m else "unknown"
+line = (f"\n> **Cut from the main report v{ver}** on {datetime.date.today().isoformat()}. This page has no "
+        f"version of its own: every row below is a projection of that report's Table 4, regenerated on each "
+        f"build by `scripts/leaderboards.py`, so a correction appears here in the same build it appears there.\n")
+txt = re.sub(r"\n> \*\*Cut from the main report v[\d.]+.*?\n", "\n", txt)   # idempotent
+i = txt.find("\n", txt.find("# "))
+txt = txt[:i] + line + txt[i:]
+open(p, "w", encoding="utf-8").write(txt)
+print(f"   provenance line: cut from report v{ver}")
+PY
 leakcheck "$REPO/leaderboards.md"
 
 echo "== 3d. 16 GiB VRAM page (its own document: the class is defined by the card, not by this box)"
