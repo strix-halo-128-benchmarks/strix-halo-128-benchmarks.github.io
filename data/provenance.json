@@ -312,5 +312,24 @@
    }
   ],
   "verified": true
+ },
+ "minicpm5-15b-a2b": {
+  "repository": "openbmb/MiniCPM5-15B-A2.5B-GGUF",
+  "license": "apache-2.0",
+  "files": [
+   {
+    "file": "MiniCPM5-15B-A2.5B-Q4_K_M.gguf",
+    "bytes": 9115883936,
+    "sha256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+    "verified": true
+   },
+   {
+    "file": "MiniCPM5-15B-A2.5B-DSpark.gguf",
+    "bytes": 862445472,
+    "sha256": "13841d58795d722acfe260b30f8ef2bcd7dfa83709309287d399bb7ecd46df9e",
+    "verified": true
+   }
+  ],
+  "verified": true
  }
 }
