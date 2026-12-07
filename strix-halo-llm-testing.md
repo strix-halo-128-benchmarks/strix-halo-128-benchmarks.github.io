@@ -4,12 +4,12 @@
 
 **Why this rig exists, how it is measured, what the numbers mean, and which model to pick for what**
 
-- **Document version:** **1.34** · 6th December 2026 · Inkling-2-Mini and Qwen4-35B-A3B join the matrix with full 164/120 runs, the roster and provenance tables are recounted from the disk, and the provenance matcher is tightened to LFS-object proof
+- **Document version:** **1.35** · 7th December 2026 · MiniCPM5-15B-A2.5B joins the matrix — the smallest file on disk that passes a 126k-token needle
 - **Host:** Minisforum **MS-S1 MAX** (product_family `MINISFORUM`, board `SHWSA`, BIOS 1.06, EC 0.15)
   · OS: CachyOS Linux · GPU: Radeon 8060S (Strix Halo, gfx1151)
 - **Runtime:** llama.cpp on Vulkan · **Harness:** `~/bench` (`t20`)
-- **Archive:** `~/runs/catalogue.json` · **Measurements:** 2026-10-07 → 2026-12-06
-- **Roster:** 70 `.gguf` files on disk, 1,034.2 GiB including projectors, drafters and shards, checked 2026-12-06 · 36 of Table 4's rows sit on files still present
+- **Archive:** `~/runs/catalogue.json` · **Measurements:** 2026-10-07 → 2026-12-07
+- **Roster:** 72 `.gguf` files on disk, 1,043.5 GiB including projectors, drafters and shards, checked 2026-12-07 · 37 of Table 4's rows sit on files still present
   · **Change log:** §21
 
 **About this document**
@@ -155,7 +155,7 @@ that is ±2.3 pp at p=0.9, at n=120 it is ±2.7 pp (§8 has the full table).
 
 ### 0.3 What exists as a result
 
-A roster of **33 servable models** with measured profiles; a deployed daily driver — the uncensored QAT Q4_K_M
+A roster of **34 servable models** with measured profiles; a deployed daily driver — the uncensored QAT Q4_K_M
 build of gemma4-26b-a4b on port 8100, which since 2026-10-28 is what answers WhatsApp, with
 Ornith-1.5-35B-Uncensored on :8094 as the system boot model; a documented set of models that were measured,
 failed or lost their slot and were deleted, with hashes and restore recipes; and a measured comparison against
@@ -1014,7 +1014,7 @@ model quality in comparisons of this kind.
 *Ranked per axis instead? [Leaderboards by axis](leaderboards.html) — same rows, one axis per table, each
 carrying its cap and build.*
 
-One row per model that completed the full suite and reached a verdict — 55 of the 106 model aliases that have
+One row per model that completed the full suite and reached a verdict — 56 of the 108 model aliases that have
 at least one measurement in the archive. `HE` is `score (items@cap)`; caps differ, so read
 section 7.3 before ranking. Prefill/decode are single-tenant measurements. Every row also has a build
 identity — the flavour and commit that produced it — tabulated in §4.1, and recorded per run from
@@ -1060,6 +1060,7 @@ deleted rows are why the recommendations below have reasons.
 | Groot-65B-A6B | 116.5B | Q4_K_M | 0.9000 (60@2048) | 0.7500 (40@2048) | 9/14 | 597 | 27.6 | 2026-11-05 | bolt b1-a30fb49 | ✗ 11-05 |
 | gemma-4-12B-QAT | 11.9B | Q4_0 | 0.8963 (164@512) | 0.5750 (120@512) | 14/14 | 911 | 27.8 | 2026-11-10 | fork b3-1a33095 | ✓ |
 | lfm25-24b-a2b-htc (thinking) | 24.0B | Q4_0 | 0.8902 (164@4096) | 0.6167 (120@4096) | 14/14 | 3331 | 109.6 | 2026-11-16 | fork b11581-1a33095 | ✓ |
+| minicpm5-15b-a2b | 15.0B | Q4_K_M | 0.8902 (164@4096) | 0.5417 (120@4096) | 14/14 | 2162 | 106.0 | 2026-12-07 | upstream b1461-8ebee8b1 | ✓ |
 | mellum | 12.1B | Q6_K | 0.8780 (164@4096) | 0.7000 (120@4096) | 11/14 | 2442 | 91.8 | 2026-10-12 | fork pre-identity | ✗ 10-29 |
 | qwen38-35b | 35.5B | Q4_K_M | 0.8720 (164@4096) | 0.6417 (120@4096) | 14/14 | 1550 | 74.8 | 2026-11-01 | fork b3-1a33095 | ✓ |
 | Laguna-XS-2.1 | 33.4B | Q4_K_M | 0.8667 (60@4096) | 0.7000 (40@8192) | 10/14 | 1321 | 87.7 | 2026-11-06 | fork b3-1a33095 | ✓ |
@@ -1693,6 +1694,7 @@ leaderboard with the failures removed is how the same 60 GiB gets downloaded twi
 | 14/14 | gemma4-26b-a4b | ✗ 10-30 |
 | 14/14 | gemma4-26b-qat-q4 | ✓ |
 | 14/14 | Qwen4-35B-A3B | ✓ |
+| 14/14 | minicpm5-15b-a2b | ✓ |
 | 14/14 | Clover-35B-A3B-Preview (IQ2_M, AR mode) | ✓ |
 | 14/14 | Axion-1.0-35B (IQ3_XXS) | ✓ |
 | 14/14 | qwen3next-q6 | ✓ |
@@ -1714,7 +1716,8 @@ driver is top-three on code, **the best knowledge score among the full 120-item 
 clears all fourteen reasoning traps — at 15.6 GiB. Everything else on disk is a specialist that wins exactly
 one axis: minicpm on vision, ornith-122b on generous-cap code, gptoss on 120B breadth, qwen3next-q6 on
 instruction adherence, `lfm25-24b-a2b (thinking)` on code, `clover-35b-a3b-iq2` on knowledge at a 3.05 bpw
-quant. Two rows this paragraph used to name — mellum21-fork on throughput and Kimi on a million-token window —
+quant. `minicpm5-15b-a2b` is the newest: 8.49 GiB of weights that holds a 126,499-token needle at 60% depth,
+which before it only Qwen4 did here at four times the footprint. Two rows this paragraph used to name — mellum21-fork on throughput and Kimi on a million-token window —
 were retired on 2026-11-05 and keep their rows in Table 4, because the losers are the point. Mellum has
 since come back: restored to disk on 2026-11-20 and re-measured, it holds the decode cell again at 114.0 t/s
 and moves up four places on code.
@@ -1760,7 +1763,7 @@ Figure 11 — Routing a job to the axis that governs it, then to a model.
 | 120B-class breadth at speed | capacity + decode | **gptoss / gptoss-abliterated** | 116.8B at 59 GiB and ~50 t/s; the abliterated build matches it on code at the same speed |
 | Unrestricted / uncensored work | capacity + compliance | **gemma4-26b-uncen** (small/fast) or **gptoss-abliterated** (120B breadth) | the gemma is the uncensored build already in the channel slot at 56.9 t/s; the gpt-oss twin matches its base on code and its knowledge row is cap-confounded, not superior (§16.2) |
 | Largest model, cost no object | parameters | **nemotron-super-120b** | 123.6B; weakest instruction adherence of the big models, so use it for single-shot work |
-| Fast long-context utility | context + speed | **lfm25-24b-a2b (1M ctx)**, now that Spark is retired | 106.6 t/s with a million-token window |
+| Fast long-context utility | context + speed | **lfm25-24b-a2b (1M ctx)**, now that Spark is retired | 106.6 t/s with a million-token window · if 9 GiB is the whole budget, **minicpm5-15b-a2b** holds a 126,499-token needle at 60% depth at 106.0 t/s in 8.49 GiB |
 
 Three anti-patterns this matrix is designed to prevent:
 
@@ -2585,9 +2588,9 @@ change results.
 
 ### 18.3 What this method cost, and what it bought
 
-**The one cost that is measured:** 233 runs, of which the 206 that record a wall time total **104.2 hours of
-benchmark execution**, recorded run by run in `catalogue.json`, over 2026-10-07 → 2026-11-24. Of the 97 model
-aliases with at least one measurement, 53 carry a row in Table 4 and 34 of those are on files still on disk;
+**The one cost that is measured:** 251 runs, of which the 224 that record a wall time total **112.5 hours of
+benchmark execution**, recorded run by run in `catalogue.json`, over 2026-10-07 → 2026-12-07. Of the 108 model
+aliases with at least one measurement, 56 carry a row in Table 4 and 37 of those are on files still on disk;
 every deletion is recorded in the ledger, and the two largest deletion passes alone released 61.6 GiB and
 245.1 GiB.
 
@@ -2928,8 +2931,8 @@ curl -s localhost:8082/props | jq -r .build_info          # -> b3-1a33095
 ### 20.5 Where each file came from
 
 The manifest this report was missing: for every servable artefact, the upstream repository, the licence
-its card declares, and whether the bytes on disk are provably the bytes upstream publishes. **Sixteen of
-twenty are verified by sha256 against the repository's own LFS object id** — the same check the fetch
+its card declares, and whether the bytes on disk are provably the bytes upstream publishes. **Seventeen of
+twenty-one are verified by sha256 against the repository's own LFS object id** — the same check the fetch
 script performs, re-run against the files as they sit on disk now.
 
 | artefact | file | size | upstream | licence (repo card) | provenance |
@@ -2954,6 +2957,7 @@ script performs, re-run against the files as they sit on disk now.
 | ornith35b (uncensored) | `Ornith-1.5-35B-Uncensored-YMQ-M.gguf` | 15.07 GiB | [zerodigest/Ornith-1.5-35B-Uncensored-YMQ-MTP-GGUF](https://huggingface.co/zerodigest/Ornith-1.5-35B-Uncensored-YMQ-MTP-GGUF) | apache-2.0 | ✓ sha256 |
 | Qwen4-35B-A3B | 3 shards + projector + MTP head | 32.19 GiB | [ggml-org/Qwen4-35B-A3B-GGUF](https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF) | apache-2.0 | ✓ sha256 |
 | Inkling-2-Mini | `Inkling-2-Mini-UD-Q4_K_XL.gguf` + `mmproj-F16.gguf` | 17.01 GiB | [unsloth/Inkling-2-Mini-GGUF](https://huggingface.co/unsloth/Inkling-2-Mini-GGUF) | apache-2.0 | ✓ sha256 |
+| minicpm5-15b-a2b | `MiniCPM5-15B-A2.5B-Q4_K_M.gguf` + `MiniCPM5-15B-A2.5B-DSpark.gguf` | 9.29 GiB | [openbmb/MiniCPM5-15B-A2.5B-GGUF](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF) + [DSpark head](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-DSpark-GGUF) | apache-2.0 | ✓ sha256 |
 
 Four rows are *unverified* because no fetch record survived for them: the MiniCPM-V-4.7 Q6_K file, the
 `gpt-oss-120b-MXFP4` base file, `Qwen3.8-35B-A3B-Distill-Q4_K_M`, and the two
@@ -2974,8 +2978,31 @@ The full version history lives on its own page: **[change log](changelog.html)**
 numbers that forced it, and what the report said before. It is long by design; a correction that hides what
 was wrong is not a correction.
 
-The ten most recent entries, in brief — the full history, and what each edition got wrong, is on the
+The eleven most recent entries, in brief — the full history, and what each edition got wrong, is on the
 [change log](changelog.html) page:
+
+- **v1.35** — **MiniCPM5-15B-A2.5B joins the matrix: the smallest file on disk that clears a 126k needle.**
+  openbmb's 15.0B / 2.5B-active MoE (160 experts top-16 + 1 shared, 28 blocks, 524k ctx trained, Apache-2.0)
+  at Q4_K_M, 8.49 GiB, run `20261207-090104-minicpm5-15b-a2b-full` on upstream `b1461-8ebee8b1`:
+  **0.8902 code (146/164@4096) with zero items at the cap, 0.5417 knowledge (65/120@4096), 14/14 riddles,
+  IFEval 0.9000 strict-prompt / 0.9333 strict-instruction at n=30, 2,162 t/s prefill and 106.0 t/s decode
+  at ttft 833 ms.** It beats `lfm25-24b-a2b` on both capability axes in 63% of the file and clears a
+  **126,499-token needle at 60% depth at 447 t/s prefill**, which before this edition only Qwen4-35B-A3B did
+  on this machine, at 32.19 GiB. **One property worth stating before the cells are quoted:** the model does
+  not reproduce at greedy. Three identical IFEval runs read 25, 26 and 27 of 30 prompt-strict, and two MMLU
+  runs 62 and 65 of 120 — a 3-item drift roughly the size of the standard error — so its cells are quoted
+  from the newest full run and should not be argued over at single-item resolution. Its thinking arm reads
+  0.7333 knowledge (44/60, 6 pinned letterless) and 0.9000 code (54/60, 3 pinned) at 8-13 s per item, and is
+  deliberately not tabulated: the row is the non-thinking arm, like every other row here. A 0.86 GiB DSpark
+  drafter ships for this architecture and was measured as a **net loss** — 105.6 t/s at 92% acceptance against
+  113.5 t/s without it — so the recipe serves without spec decode. On the agent probe it scores 2/3: it
+  reads the test and the source at step 2, then re-reads the source instead of the file holding the failing
+  assertion. **Recounts:** the header roster moves 70 → **72 files / 1,043.5 GiB checked 7th December** and
+  36 → **37 rows on files still present**; Table 4 goes 55 → 56 rows; the riddles roster gains one; §20.5 goes
+  twenty → twenty-one rows, seventeen of them verified by object id; §0.3's servable count 33 → 34; and §18.3
+  is recounted from the catalogue (251 runs, 224 with a wall time, 112.5 h, 108 aliases, 56 matrix rows, 37 on
+  disk). **One stale denominator corrected:** Table 4's preamble read "106 model aliases" where the archive
+  held 107 before this row and 108 after it — the hand-count had fallen one behind, and it now states 108.
 
 - **v1.34** — **two new MoE rows, and a provenance rule that stops naming the wrong repo.** Inkling-2-Mini
   (Q4_K_XL, 26.1B, 16.42 GiB of weights) measured 2026-12-06 on upstream `b1461-8ebee8b1`: **0.9207 code
@@ -3099,12 +3126,6 @@ The ten most recent entries, in brief — the full history, and what each editio
   rewritten** around what caps the GPU's working set — VRAM, Apple's wired limit, GTT — with the disk-to-GPU
   path, per-token bandwidth arithmetic, software gap and failure modes for each; and it corrects v1.22's
   "13.4 GiB per token", which was the file size, not the per-token read (§13.2 now states 134-190 GB/s).
-
-- **v1.22** — **Laguna-XS-2.1** (poolside, 33B/A3B agentic-coding MoE, OpenMDW-1.1) joins at Q4_K_M: **87.7 t/s
-  decode and 1321 t/s prefill, the fastest row on the box**, with **0.8667 code (60@4096) and 0.7000 knowledge
-  (40@8192)** — 16.7 pp and 10 pp above the same model at cap 2048, where 35 of 308 generations pinned; its
-  knowledge curve 0.6000 → 0.6750 → 0.7000 across 2048/4096/8192 has flattened. Its BF16 ran 11.6 t/s (no
-  coopmat2 path in either tree) and was deleted.
 
 ## 22. Credits and tooling
 

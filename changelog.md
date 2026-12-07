@@ -9,6 +9,67 @@ Versions before 1.3 are summarised compactly: they predate the build register (�
 
 ---
 
+### Version 1.35 (2026-12-07)
+
+**MiniCPM5-15B-A2.5B joins the matrix — the smallest file on this disk that clears a 126k-token needle, and
+a model that does not reproduce at greedy.**
+
+openbmb's MiniCPM5-15B-A2.5B is a 15.0B-parameter MoE with 2.5B active (160 experts, top-16 plus one shared,
+28 blocks with a leading dense FFN, 524,288-token training window, Apache-2.0). It is the first new
+architecture to land here since the arch gate started being recorded, and it needed nothing but upstream:
+`minicpm5_moe` went in with llama.cpp PR #32644 on 29th November and is compiled into `b1461-8ebee8b1`, so no
+fork, no patch, no lazy-loading trick. At Q4_K_M the file is **8.49 GiB** — 9.12 GB on disk including the
+drafter — and run `20261207-090104-minicpm5-15b-a2b-full` closed every axis in 706 s:
+
+  code 0.8902 (146/164 at cap 4096, zero items at the cap, median 136 tokens)
+  knowledge 0.5417 (65/120 at 4096) · riddles 14/14 · IFEval 0.9000 prompt-strict / 0.9333 instruction-strict (n=30)
+  2,162 t/s prefill · 106.0 t/s decode · ttft 833 ms
+
+Read against the class it is in, that is a better row than it looks: `lfm25-24b-a2b` reads 0.8537 / 0.6917 in
+12.65 GiB at 106.6 t/s, so this beats it on code by 6 items and loses 18 on knowledge in 63% of the file at
+the same decode rate — a trade, not a walkover. Its real distinction is context: a **126,499-token needle at
+60% depth answered correctly at 447 t/s prefill** (and an 89,170-token run at 588 t/s), which before this
+edition only Qwen4-35B-A3B did here, at 32.19 GiB. For a 100k document on a card-sized budget it is now the
+obvious first try.
+
+**Three arms were measured and deliberately kept out of the table.**
+
+The thinking arm is a different model in practice: knowledge 0.7333 (44/60 at 4096, six items returning no
+letter while pinned at the cap) and code 0.9000 (54/60, three pinned), at 8-13 s per item against 1.5 s.
+Table 4 tabulates non-thinking arms for every row, so its row is the non-thinking arm, and the thinking
+numbers live here. Cold, the same model answers multiple-choice in a bare two-token letter and scores
+0.5167; the 88 of 120 items that did that scored 0.386 while the 32 that reasoned scored 0.875, so the cold
+cell is an engagement floor, not a knowledge ceiling.
+
+The DSpark speculative-decoding head (0.86 GiB, shipped by openbmb for exactly this architecture) is a
+**net loss** on this box. It loads cleanly and accepts well — 0.9218 acceptance, mean draft length 2.83 — and
+still decodes at **105.6 t/s against 113.5 t/s without it**, measured three times each on one prompt at
+temperature 0. The block-7 verify cost eats the 1.6 accepted tokens per step. The recipe serves without
+spec decode and the head stays on disk as a sidecar only.
+
+The agent probe reads **2/3**: it advances the loop and reads the test and the source file at step 2, then
+re-reads the source instead of the file holding the failing assertion. Correct tool-call envelopes, weak
+multi-file diagnosis.
+
+**One property to state plainly, because it changes how the cells should be read:** this model does not
+reproduce at greedy. Three identical IFEval runs read **25, 26 and 27 of 30** prompt-strict (0.8333 / 0.8667 /
+0.9000), and two MMLU runs over the same 120 items read **62 and 65** (0.5167 / 0.5417). Three items is about
+the standard error at n=120, so the published cells are the newest full run and the model should not be
+argued over at single-item resolution — a difference of two items between it and a neighbour is not a result.
+
+Counts recounted rather than carried: the header roster moves from 70 files / 1,034.2 GiB checked 6th December
+to **72 files / 1,043.5 GiB checked 7th December**, with **37 of Table 4's rows on files still present** (36
+before); Table 4 goes from 55 to 56 rows; the riddles roster gains its 14/14; §20.5 goes from twenty rows to
+twenty-one, seventeen verified by LFS object id; §0.3's servable count goes 33 → 34. §18.3 is re-derived from
+the catalogue for the first time since v1.31: **251 runs, 224 with a recorded wall time, 112.5 hours, 108
+aliases, 56 matrix rows, 37 on disk**, over 2026-10-07 → 2026-12-07.
+
+One denominator was stale and is corrected: Table 4's preamble claimed "55 of the 106 model aliases", but the
+archive held 107 distinct aliases before this run and 108 after it. The hand-count had fallen one behind and
+is now stated as **56 of 108**. §12 gains the model in its long-context row, and §11's specialists paragraph
+names it for what it wins — context per GiB — rather than for IFEval, where `qwen3next-q6` still leads at a
+larger sample.
+
 ### Version 1.34 (2026-12-06)
 
 **Two new MoE rows — Inkling-2-Mini and Qwen4-35B-A3B — and a provenance rule rebuilt so it can no longer name
