@@ -4,12 +4,12 @@
 
 **Why this rig exists, how it is measured, what the numbers mean, and which model to pick for what**
 
-- **Document version:** **1.35** · 7th December 2026 · MiniCPM5-15B-A2.5B joins the matrix — the smallest file on disk that passes a 126k-token needle
+- **Document version:** **1.36** · 9th December 2026 · Kolibri-1.1 (Bienenelfe 1.1) joins — the first German-capable row, and the second model here to hold a 128k needle
 - **Host:** Minisforum **MS-S1 MAX** (product_family `MINISFORUM`, board `SHWSA`, BIOS 1.06, EC 0.15)
   · OS: CachyOS Linux · GPU: Radeon 8060S (Strix Halo, gfx1151)
 - **Runtime:** llama.cpp on Vulkan · **Harness:** `~/bench` (`t20`)
 - **Archive:** `~/runs/catalogue.json` · **Measurements:** 2026-10-07 → 2026-12-07
-- **Roster:** 72 `.gguf` files on disk, 1,043.5 GiB including projectors, drafters and shards, checked 2026-12-07 · 37 of Table 4's rows sit on files still present
+- **Roster:** 73 `.gguf` files on disk, 1,085.8 GiB including projectors, drafters and shards, checked 2026-12-09 · 38 of Table 4's rows sit on files still present
   · **Change log:** §21
 
 **About this document**
@@ -1038,6 +1038,7 @@ deleted rows are why the recommendations below have reasons.
 | minicpm-v47-35b | 34.7B | Q6_K | 0.9573 (164@4096) | 0.7750 (120@4096) | 10/14 | 1600 | 64.6 | 2026-10-18 | bolt pre-identity | ✓ |
 | gemma4-26b-a4b | 25.2B | Q8_0 | 0.9573 (164@2048) | 0.8667 (120@2048) | 14/14 | — | 49.4 | 2026-10-30 | fork b3-1a33095 | ✗ 10-30 |
 | gemma4-26b-qat-q4 | 25.2B | Q4_0 | 0.9512 (164@2048) | 0.8417 (120@2048) | 14/14 | 1900 | 59.5 | 2026-10-21 | fork pre-identity | ✓ |
+| Kolibri-1.1 (Bienenelfe 1.1) | 75.1B | Q4_K_M | 0.9512 (164@4096) | 0.8000 (120@4096) | 11/14 | 1280 | 45.0 | 2026-12-09 | PR #32891 b1-37cd00f7 | ✓ |
 | ornith-122b | 124.6B | Q4_K_M | 0.9512 (164@4096) | 0.7917 (120@4096) | 12/14 | 605 | 23.3 | 2026-10-20 | fork pre-identity | ✓ |
 | nemotron-super-120b | 123.6B | Q3_K_M | 0.9512 (164@4096) | 0.7667 (120@4096) | 11/14 | 411 | 27.1 | 2026-10-18 | bolt pre-identity | ✗ 11-05 |
 | Nemotron-Bolt-74B-A9B | 74.0B | IQ2_XXS | 0.9451 (164@2048) | 0.3667 (120@2048) | 13/14 | 577 | 72.8 | 2026-10-16 | bolt pre-identity | ✗ 10-30 |
@@ -2958,6 +2959,7 @@ script performs, re-run against the files as they sit on disk now.
 | Qwen4-35B-A3B | 3 shards + projector + MTP head | 32.19 GiB | [ggml-org/Qwen4-35B-A3B-GGUF](https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF) | apache-2.0 | ✓ sha256 |
 | Inkling-2-Mini | `Inkling-2-Mini-UD-Q4_K_XL.gguf` + `mmproj-F16.gguf` | 17.01 GiB | [unsloth/Inkling-2-Mini-GGUF](https://huggingface.co/unsloth/Inkling-2-Mini-GGUF) | apache-2.0 | ✓ sha256 |
 | minicpm5-15b-a2b | `MiniCPM5-15B-A2.5B-Q4_K_M.gguf` + `MiniCPM5-15B-A2.5B-DSpark.gguf` | 9.29 GiB | [openbmb/MiniCPM5-15B-A2.5B-GGUF](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF) + [DSpark head](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-DSpark-GGUF) | apache-2.0 | ✓ sha256 |
+| Kolibri-1.1 (Bienenelfe 1.1) | `Kolibri-1.1-Q4_K_M.gguf` | 42.36 GiB | [Xylolabs/Kolibri-1.1-GGUF](https://huggingface.co/Xylolabs/Kolibri-1.1-GGUF) (official: [Aleph-Alpha/Bienenelfe-1.1-GGUF](https://huggingface.co/Aleph-Alpha/Bienenelfe-1.1-GGUF)) | apache-2.0 | ✓ sha256 (LFS oid) |
 
 Four rows are *unverified* because no fetch record survived for them: the MiniCPM-V-4.7 Q6_K file, the
 `gpt-oss-120b-MXFP4` base file, `Qwen3.8-35B-A3B-Distill-Q4_K_M`, and the two
@@ -2978,9 +2980,16 @@ The full version history lives on its own page: **[change log](changelog.html)**
 numbers that forced it, and what the report said before. It is long by design; a correction that hides what
 was wrong is not a correction.
 
-The eleven most recent entries, in brief — the full history, and what each edition got wrong, is on the
+The twelve most recent entries, in brief — the full history, and what each edition got wrong, is on the
 [change log](changelog.html) page:
 
+- **v1.36** — **Kolibri-1.1 (Bienenelfe 1.1) joins: the first German-capable row, and the second model to hold a 128k needle.**
+  75.1B / 3.44B-active, 384 experts top-6, hybrid sliding-window 513 plus a sparse lightning-indexer path,
+  Apache-2.0. It runs on no tree this box had — the `kolibri1` code is the 1.0 graph — so the row is the open
+  PR #32891 head `37cd00f7`, Q4_K_M 42.36 GiB: **0.9512 code (156/164@4096), 0.8000 knowledge (96/120@4096,
+  card sampling), 1,280 t/s prefill, 45.0 t/s decode**; needles pass at 32k, 64k and **128k**, where
+  Kolibri-1 stopped at 8k. Riddles 11/14 real: the printed 14/14 included three truncated-deliberation
+  substring passes. German 6/6.
 - **v1.35** — **MiniCPM5-15B-A2.5B joins the matrix: the smallest file on disk that clears a 126k needle.**
   openbmb's 15.0B / 2.5B-active MoE (160 experts top-16 + 1 shared, 28 blocks, 524k ctx trained, Apache-2.0)
   at Q4_K_M, 8.49 GiB, run `20261207-090104-minicpm5-15b-a2b-full` on upstream `b1461-8ebee8b1`:

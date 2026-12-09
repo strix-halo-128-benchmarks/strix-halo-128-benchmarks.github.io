@@ -8904,5 +8904,40 @@
    "preflight",
    "riddles"
   ]
+ },
+ {
+  "run_id": "20261209-101633-kolibri11-off",
+  "when": "2026-12-09 10:16:33",
+  "model": "kolibri-1.1",
+  "n_params": 75112665344,
+  "ftype": "Q4_K - Medium",
+  "build": "fork",
+  "tree": "kolibri",
+  "build_info": "b1-37cd00f7",
+  "kernel": "7.3.8-1-cachyos",
+  "pp": 1279.8738788047176,
+  "tg": 45.043301392471434,
+  "ttft_ms": 1436.079,
+  "preflight": "3/3",
+  "needle": "PP",
+  "riddles": "14/14",
+  "humaneval": null,
+  "humaneval_n": null,
+  "cap_he": null,
+  "mmlu": null,
+  "mmlu_n": null,
+  "cap_mmlu": null,
+  "mmlu_method": null,
+  "ifeval_p": null,
+  "ifeval_i": null,
+  "ifeval_n": null,
+  "wall_s": 237.3741419315338,
+  "axes": [
+   "identity",
+   "needle",
+   "perf",
+   "preflight",
+   "riddles"
+  ]
  }
 ]

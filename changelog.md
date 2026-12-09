@@ -9,6 +9,65 @@ Versions before 1.3 are summarised compactly: they predate the build register (�
 
 ---
 
+### Version 1.36 (2026-12-09)
+
+**Kolibri-1.1 (Bienenelfe 1.1) joins the matrix — the first German-capable row, and the second model on this
+machine to hold a 128,000-token needle.**
+
+Aleph Alpha's successor to Kolibri-1: 75,128,393,984 total parameters with 3,439,874,304 active (384 routed
+experts, top-6 plus one shared, two dense lead layers), hybrid attention that keeps a 513-token sliding
+window on four layers of five and adds a sparse "lightning indexer" path on the fifth, a 262,144-token
+native context, German and English, Apache-2.0. The repository has since been renamed: the model is
+`Aleph-Alpha/Bienenelfe-1.1` and the official quants are in `Aleph-Alpha/Bienenelfe-1.1-GGUF`.
+
+**It does not run on any llama.cpp tree this box had.** The `kolibri1` implementation in the fork, in
+upstream and in the bolt tree is identical to upstream master and is the **1.0** graph: it reads the
+sliding-window and expert keys and ignores `attention.indexer.*` and `kv_source_map`, so it loads a 1.1
+file and silently computes full attention over the layers that are meant to be sparse. The official GGUF
+card says the same in one sentence — llama.cpp cannot load Bienenelfe 1.1 until ggml-org/llama.cpp#32891
+merges — and that PR is still open. The row was therefore measured on the PR's head `37cd00f7`
+(`b1-37cd00f7`, Vulkan/RADV), which carries the indexer graph as CPU ops plus CUDA/Metal kernels and **no
+Vulkan kernel**, so on this APU the indexer op runs host-side. That is a cost, not a correctness question:
+the loader validates the indexer/KV-source layout and throws on a bad one, and it accepted this file.
+
+The file is `Xylolabs/Kolibri-1.1-GGUF` Q4_K_M, **42.36 GiB** (45,482,271,392 bytes, sha256 equal to the
+repo's LFS object id). The official Q4_K_M is the same 875 tensors at 45.51 GB, so this is not the
+looped-arch layout trap — the sparse path is computed from the existing projections, not from extra
+weights. Run `20261209-101633-kolibri11-off` closed the core axes in 237 s, and the standalone axes
+followed the same day:
+
+- **HumanEval 0.9512 (156/164 at cap 4096)**, 24.5 s per item. Five of the eight failures are pinned at
+  exactly 4096 tokens with a `NameError` — the model wrote a variant name and ran out of room — so the
+  cell is a floor.
+- **MMLU-Pro 0.8000 (96/120 at cap 4096)** at the card's sampling (temperature 1.0, top_p 0.99, top_k 128),
+  non-thinking arm, 25.5 s per item. 17 rows are pinned at 4096 and 16 of those fail, so this is a floor
+  too. Kolibri-1 scored **0.4000** on the same arm: **+40 points is the headline of this edition.**
+- **IFEval 0.9000 prompt-strict / 0.8444 instruction-strict** at cap 4096, n=30.
+- **1,280 t/s prefill, 45.0 t/s decode, ttft 1.44 s** at 1.8k. Not comparable to Kolibri-1's 60.5 t/s:
+  that came from the `kolibri-halo` tree with the Hob-forge Vulkan patches, which cannot run 1.1. Say
+  "same prefill, lower decode, different build", never "1.1 is slower".
+- **German 6/6**: both translation directions, the idiom, `dem Kollegen` as Dativ, 240 km in 1.5 h as
+  160 km/h, and three German cities with the umlauts intact.
+- The agentic probe is **2/3** — it searches, reads the test file, then re-reads the source instead of
+  answering with the fact the tool returned. Same failure as MiniCPM5: the protocol is fine, the loop
+  discipline is not.
+- Riddles printed 14/14 but **three of those are the known substring false positives** on truncated
+  deliberation ("We need answer solve…" cut at the 512-token cap), so Table 4 carries **11/14 real**.
+
+**The context curve is why this row exists.** Needles pass at 2,000, 8,000, 32,000, 64,000 and **128,000**
+tokens (112,903 actually read), at 1,125 / 1,227 / 850 / 590 / **377 t/s** prefill and 45.2 / 43.1 / 32.8 /
+27.4 / **19.3 t/s** decode. Kolibri-1 held a needle only to 8k. Prefill at 128k is slower than
+Qwen4-35B-A3B's 657 t/s, for the reason above.
+
+Where it lands: second on code behind the dense gemma-4-31B, inside the 0.80-0.85 knowledge band that
+gemma-4-26B and Qwen4 only reach with thinking on — and it does that on the non-thinking arm, at half their
+wall clock — the best instruction-following row after LFM2.5's cap-4096 figure, and the only model here
+that is both German-capable and 128k-retrievable. It is not a driver replacement yet: 45 t/s, a 2/3 agentic
+loop, and an open PR as its build.
+
+Roster: **73 `.gguf` files, 1,085.8 GiB**; the weights are archived to the cold vault as
+`aleph-alpha/kolibri-1.1/q4_k_m` with the manifest's sha256 equal to the source.
+
 ### Version 1.35 (2026-12-07)
 
 **MiniCPM5-15B-A2.5B joins the matrix — the smallest file on this disk that clears a 126k-token needle, and
