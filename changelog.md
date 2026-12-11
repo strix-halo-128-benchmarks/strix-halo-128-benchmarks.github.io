@@ -9,6 +9,62 @@ Versions before 1.3 are summarised compactly: they predate the build register (�
 
 ---
 
+### Version 1.37 (2026-12-11)
+
+**Xing4.0-29B-A4B joins Table 4 as a measured rejection — the row existed because the file had been sitting on
+disk for three weeks with a decode figure and no verdict on whether it was any good.**
+
+XingChen-AGI's Xing4.0-29B-A4B is a 31,215,031,088-parameter MoE — 4B active per token (64 routed experts,
+top-4, plus a shared expert), 41 blocks, hidden 3584, 262,144-token native context, Apache-2.0. The architecture
+is `xing4_0`, and the gate that decides whether a file can be measured here had a clean answer: upstream
+`b1461-8ebee8b1` registers it, the bolt tree registers it, and **the serving fork does not** — so the file was
+servable from a tree already on the box, and the 2026-11-16 run that produced its 44 t/s decode row left the
+capability axes empty simply because nobody had run them. This edition runs them at no download cost and no port
+cost, on a transient server beside the resident driver.
+
+That run: `20261211-132901-xingchen-29b-a4b-off-full`, IQ3_XXS (3.06 bpw) 14,433,573,824 bytes on disk,
+`-c 32768`, q8_0 KV, flash attention on, non-thinking arm. **It needed the thinking switch thrown.** The model
+card's chat template defaults `enable_thinking` to true, so a 64-token probe returns `finish_reason: length`, an
+empty `content` and a filled `reasoning_content` — the model is not broken, it is deliberating into a cap that
+was set for an answer. The arm was served with `--chat-template-kwargs '{"enable_thinking": false}'`, which is
+the same convention every other row here follows.
+
+- **HumanEval 0.7378 (121/164 at cap 4096)**, 3.6 s per item, wall 592 s.
+- **MMLU-Pro 0.7750 (93/120 at cap 4096)** chat 0-shot, 8.1 s per item, wall 976 s.
+- **IFEval 0.7000 prompt-strict / 0.7778 instruction-strict** at n=30.
+- **Riddles 12/14** — the core arm read 13/14 forty minutes earlier on the same server, which is run-to-run
+  noise on the two multi-step puzzles, not a cap effect.
+- **709 t/s prefill, 44.4 t/s decode, ttft 2.53 s** at 1.8k.
+- **No item in either capability axis finished pinned at the cap** (HumanEval median 78 tokens, MMLU-Pro largest
+  313). These cells are measurements, not floors, and that is why the verdict below is allowed to rest on them.
+
+**Where it ranks, and why it is not kept.** 59th of 69 on code, 19th of 67 on knowledge, 39th of 52 on IFEval. The
+dominance is footprint-matched rather than absolute, which makes it the cleanest rejection in the archive: the
+driver `gemma-4-26B-A4B` QAT Q4_0 is 14.44 GB — one GiB more — and reads 0.9390 / 0.8417 / 0.800 at 77 t/s, so it
+wins all three axes at the same size and 1.75x the decode. The nearest small rival, MiniCPM5-15B-A2.5B at 9.29
+GiB, wins code and IFEval by 15 and 17 points and loses only knowledge. Its knowledge cell, the one that might
+have looked useful, is 6.7 points under the driver at the same footprint.
+
+The thinking arm is deliberately **not** run and not tabulated. On this box a reasoning pass has bought 10-16
+points of knowledge at 2-6x the wall clock (Qwen4-35B-A3B went 0.6917 → 0.85 knowledge while its code closed at
+n=100), and Xing4.0 would need **20 points of code** to reach the driver's row. The other open question —
+whether Q4_K_M at 20.06 GiB lifts the code cell — is answerable from §5.2's measured ladder without a download:
+a 3.06 → 4.8 bpw move has moved 1-3 items here, not 20.
+
+**Provenance.** The file's sha256 is `2a2414d2…76614c` and it equals the LFS object id of
+`bartowski/XingChen-AGI_Xing4.0-29B-A4B-GGUF`, so §20.5 records the repository and marks it verified — the
+twenty-second artefact in that table and the eighteenth verified by object id.
+
+**Recounts, all re-derived rather than decremented:** Table 4 goes 56 → **57 rows**; the alias denominator 108 →
+**109**; rows sitting on files still on disk 38 → **39** in the header and 37 → **38** in §18.3's narrower count;
+§0.3's servable count 34 → **35**; §18.3's cost line to **254 runs, 227 with a wall time, 113.1 hours**, window
+to 2026-12-11; §21's brief list to thirteen entries. The roster itself is unchanged — 73 `.gguf` files,
+1,085.8 GiB — and was recounted on disk today rather than trusted from the previous edition. Figures 15, 16 and
+21 re-captioned to the counts their regenerated artwork plots. §10.2's family table is untouched: this is a
+single-member family, and the table lists families with two or more rows. The **16 GiB page keeps its version**:
+its roster is a hand-maintained class matrix, and this arm was measured for the main matrix and is dominated by
+two rows that page already carries.
+
 ### Version 1.36 (2026-12-09)
 
 **Kolibri-1.1 (Bienenelfe 1.1) joins the matrix — the first German-capable row, and the second model on this

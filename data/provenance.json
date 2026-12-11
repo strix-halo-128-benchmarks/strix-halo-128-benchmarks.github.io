@@ -331,5 +331,18 @@
    }
   ],
   "verified": true
+ },
+ "Xing4.0-29B-A4B": {
+  "repository": "bartowski/XingChen-AGI_Xing4.0-29B-A4B-GGUF",
+  "license": "apache-2.0",
+  "files": [
+   {
+    "file": "XingChen-AGI_Xing4.0-29B-A4B-IQ3_XXS.gguf",
+    "bytes": 14433573824,
+    "sha256": "2a2414d294a0c510e632a103c8916a05d24416a413fc313ade6d0be45f76614c",
+    "verified": true
+   }
+  ],
+  "verified": true
  }
 }

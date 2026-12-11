@@ -4,12 +4,12 @@
 
 **Why this rig exists, how it is measured, what the numbers mean, and which model to pick for what**
 
-- **Document version:** **1.36** · 9th December 2026 · Kolibri-1.1 (Bienenelfe 1.1) joins — the first German-capable row, and the second model here to hold a 128k needle
+- **Document version:** **1.37** · 11th December 2026 · Xing4.0-29B-A4B measured and rejected — 0.7378 code is 59th of 69, and the driver beats it on all three axes in one GiB more
 - **Host:** Minisforum **MS-S1 MAX** (product_family `MINISFORUM`, board `SHWSA`, BIOS 1.06, EC 0.15)
   · OS: CachyOS Linux · GPU: Radeon 8060S (Strix Halo, gfx1151)
 - **Runtime:** llama.cpp on Vulkan · **Harness:** `~/bench` (`t20`)
-- **Archive:** `~/runs/catalogue.json` · **Measurements:** 2026-10-07 → 2026-12-07
-- **Roster:** 73 `.gguf` files on disk, 1,085.8 GiB including projectors, drafters and shards, checked 2026-12-09 · 38 of Table 4's rows sit on files still present
+- **Archive:** `~/runs/catalogue.json` · **Measurements:** 2026-10-07 → 2026-12-11
+- **Roster:** 73 `.gguf` files on disk, 1,085.8 GiB including projectors, drafters and shards, checked 2026-12-11 · 39 of Table 4's rows sit on files still present
   · **Change log:** §21
 
 **About this document**
@@ -155,7 +155,7 @@ that is ±2.3 pp at p=0.9, at n=120 it is ±2.7 pp (§8 has the full table).
 
 ### 0.3 What exists as a result
 
-A roster of **34 servable models** with measured profiles; a deployed daily driver — the uncensored QAT Q4_K_M
+A roster of **35 servable models** with measured profiles; a deployed daily driver — the uncensored QAT Q4_K_M
 build of gemma4-26b-a4b on port 8100, which since 2026-10-28 is what answers WhatsApp, with
 Ornith-1.5-35B-Uncensored on :8094 as the system boot model; a documented set of models that were measured,
 failed or lost their slot and were deleted, with hashes and restore recipes; and a measured comparison against
@@ -1014,7 +1014,7 @@ model quality in comparisons of this kind.
 *Ranked per axis instead? [Leaderboards by axis](leaderboards.html) — same rows, one axis per table, each
 carrying its cap and build.*
 
-One row per model that completed the full suite and reached a verdict — 56 of the 108 model aliases that have
+One row per model that completed the full suite and reached a verdict — 57 of the 109 model aliases that have
 at least one measurement in the archive. `HE` is `score (items@cap)`; caps differ, so read
 section 7.3 before ranking. Prefill/decode are single-tenant measurements. Every row also has a build
 identity — the flavour and commit that produced it — tabulated in §4.1, and recorded per run from
@@ -1081,6 +1081,7 @@ deleted rows are why the recommendations below have reasons.
 | hy-memory-30b-a3b | 30.1B | Q4_K_M | 0.7805 (164@2048) | 0.7250 (120@2048) | 12/14 | 1515 | 74.7 | 2026-10-17 | fork pre-identity | ✗ 10-29 |
 | graft-50b-a3b | 50.7B | Q4_K_M | 0.7805 (164@2048) | 0.6583 (120@2048) | 14/14 | 1368 | 54.3 | 2026-10-19 | fork pre-identity | ✗ |
 | hy-memory-30b-a3b-q8 | 30.1B | Q8_0 | 0.7683 (164@2048) | 0.7500 (120@2048) | 11/14 | 1459 | 52.3 | 2026-10-17 | fork pre-identity | ✗ 10-29 |
+| Xing4.0-29B-A4B (IQ3_XXS) | 31.2B | IQ3_XXS | 0.7378 (164@4096) | 0.7750 (120@4096) | 12/14 | 709 | 44.4 | 2026-12-11 | upstream b1461-8ebee8b1 | ✓ |
 | lfm25-24b-a2b-htc | 24.0B | Q4_0 | 0.6890 (164@4096) | 0.2667 (120@4096) | 12/14 | 3225 | 106.0 | 2026-11-16 | fork b11581-1a33095 | ✓ |
 | ornith35b (uncensored) | 35.5B | IQ3_XXS | 0.5671 (164@4096) | 0.6333 (120@4096) | 12/14 | 1762 | 69.9 | 2026-10-31 | fork b3-1a33095 | ✓ boot |
 | nemotron-bolt (broken load) | 74.0B | IQ2_XXS | 0.1786 (56@512) | 0.4146 (41@512) | 8/14 | 586 | 22.7 | 2026-10-21 | fork pre-identity | ✗ 10-30 |
@@ -1498,6 +1499,21 @@ stays because the negative is the measurement, not despite it. The weights thems
 shards and the projector were hashed against `AtomicChat/Hy4-flash-GGUF`'s LFS oids first (all three matched, so the
 file is restorable to the byte from `~/llama-local/RETIRED-models.md`), then deleted, freeing 79 GiB. The launcher
 and the `hy4flash-pr` tree stay on port 8101 for the day #32517 merges.
+
+**Xing4.0-29B-A4B — measured because it was on disk with a decode row and no verdict, and rejected on the three
+axes it lacked.** XingChen-AGI's 29B-A4B is 31.2B total with 4B active (64 experts top-4, 41 blocks, a shared
+expert, 262,144-token native context), and its `xing4_0` graph is registered by upstream `b1461-8ebee8b1` and by
+the bolt tree but **not** by the serving fork — which is why the file had a 44 t/s decode row from 2026-11-16 and
+nothing else, and why closing it cost no download and no port. At IQ3_XXS (13.44 GiB, 3.06 bpw) run
+`20261211-132901` reads **0.7378 code (121/164@4096), 0.7750 knowledge (93/120@4096), IFEval 0.7000 prompt-strict
+/ 0.7778 instruction-strict at n=30, riddles 12/14, 709 t/s prefill, 44.4 t/s decode**, and no item in either
+capability axis finished pinned at the cap, so these are measurements and not floors. The ranks are what settle
+it: **59th of 69 on code**, 19th of 67 on knowledge, 39th of 52 on IFEval. **Verdict: no slot and no unit.** The
+driver is 1.0 GiB larger and reads 0.9390 / 0.8417 / 0.800 at 77 t/s, so it wins all three axes at the same
+footprint; MiniCPM5-15B-A2.5B at 9.29 GiB beats it on code and instruction-following and loses only knowledge. The
+thinking arm was not run and is not tabulated: a reasoning pass cannot recover 20 items of HumanEval at 13.44 GiB.
+The one open question is quantisation, and the ladder answers it without a measurement — Q4_K_M is 20.06 GiB, and
+the best case for a 3.06 → 4.8 bpw move on this box has been 1-3 items, not 20.
 
 ---
 
@@ -2589,9 +2605,9 @@ change results.
 
 ### 18.3 What this method cost, and what it bought
 
-**The one cost that is measured:** 251 runs, of which the 224 that record a wall time total **112.5 hours of
-benchmark execution**, recorded run by run in `catalogue.json`, over 2026-10-07 → 2026-12-07. Of the 108 model
-aliases with at least one measurement, 56 carry a row in Table 4 and 37 of those are on files still on disk;
+**The one cost that is measured:** 254 runs, of which the 227 that record a wall time total **113.1 hours of
+benchmark execution**, recorded run by run in `catalogue.json`, over 2026-10-07 → 2026-12-11. Of the 109 model
+aliases with at least one measurement, 57 carry a row in Table 4 and 38 of those are on files still on disk;
 every deletion is recorded in the ledger, and the two largest deletion passes alone released 61.6 GiB and
 245.1 GiB.
 
@@ -2674,7 +2690,7 @@ Figure 15 plots HumanEval against decode for every row that carries both axes.
 
 {{svg charts/f15-quality-speed.svg}}
 
-Figure 15 — HumanEval pass@1 against decode throughput, 58 measured models that carry both axes.
+Figure 15 — HumanEval pass@1 against decode throughput, 64 measured models that carry both axes.
 
 ### 19.2 Knowledge against decode speed
 
@@ -2689,7 +2705,7 @@ Figure 16 is the same plot against MMLU-Pro.
 
 {{svg charts/f16-knowledge-speed.svg}}
 
-Figure 16 — MMLU-Pro against decode throughput, 56 measured models that carry both axes.
+Figure 16 — MMLU-Pro against decode throughput, 63 measured models that carry both axes.
 
 ### 19.3 The cap is a variable, not a detail
 
@@ -2707,7 +2723,7 @@ Figure 17 plots HumanEval against the generation cap for the ten models measured
 
 {{svg charts/f17-cap-sensitivity.svg}}
 
-Figure 17 — HumanEval against generation cap for the eleven models measured twice at n ≥ 100.
+Figure 17 — HumanEval against generation cap for the twelve models measured twice at n ≥ 100.
 
 ### 19.4 The league tables, as bars
 
@@ -2767,7 +2783,7 @@ Figure 21 is one six-axis profile per model.
 
 {{svg charts/f21-profiles.svg}}
 
-Figure 21 — Six-axis profile of the eight best-scoring models with every axis measured (of 45).
+Figure 21 — Six-axis profile of the eight best-scoring models with every axis measured (of 50).
 
 ### 19.8 Hosted routes, measured
 
@@ -2932,8 +2948,8 @@ curl -s localhost:8082/props | jq -r .build_info          # -> b3-1a33095
 ### 20.5 Where each file came from
 
 The manifest this report was missing: for every servable artefact, the upstream repository, the licence
-its card declares, and whether the bytes on disk are provably the bytes upstream publishes. **Seventeen of
-twenty-one are verified by sha256 against the repository's own LFS object id** — the same check the fetch
+its card declares, and whether the bytes on disk are provably the bytes upstream publishes. **Eighteen of
+twenty-two are verified by sha256 against the repository's own LFS object id** — the same check the fetch
 script performs, re-run against the files as they sit on disk now.
 
 | artefact | file | size | upstream | licence (repo card) | provenance |
@@ -2960,6 +2976,7 @@ script performs, re-run against the files as they sit on disk now.
 | Inkling-2-Mini | `Inkling-2-Mini-UD-Q4_K_XL.gguf` + `mmproj-F16.gguf` | 17.01 GiB | [unsloth/Inkling-2-Mini-GGUF](https://huggingface.co/unsloth/Inkling-2-Mini-GGUF) | apache-2.0 | ✓ sha256 |
 | minicpm5-15b-a2b | `MiniCPM5-15B-A2.5B-Q4_K_M.gguf` + `MiniCPM5-15B-A2.5B-DSpark.gguf` | 9.29 GiB | [openbmb/MiniCPM5-15B-A2.5B-GGUF](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF) + [DSpark head](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-DSpark-GGUF) | apache-2.0 | ✓ sha256 |
 | Kolibri-1.1 (Bienenelfe 1.1) | `Kolibri-1.1-Q4_K_M.gguf` | 42.36 GiB | [Xylolabs/Kolibri-1.1-GGUF](https://huggingface.co/Xylolabs/Kolibri-1.1-GGUF) (official: [Aleph-Alpha/Bienenelfe-1.1-GGUF](https://huggingface.co/Aleph-Alpha/Bienenelfe-1.1-GGUF)) | apache-2.0 | ✓ sha256 (LFS oid) |
+| Xing4.0-29B-A4B | `XingChen-AGI_Xing4.0-29B-A4B-IQ3_XXS.gguf` | 13.44 GiB | [bartowski/XingChen-AGI_Xing4.0-29B-A4B-GGUF](https://huggingface.co/bartowski/XingChen-AGI_Xing4.0-29B-A4B-GGUF) | apache-2.0 | ✓ sha256 (LFS oid) |
 
 Four rows are *unverified* because no fetch record survived for them: the MiniCPM-V-4.7 Q6_K file, the
 `gpt-oss-120b-MXFP4` base file, `Qwen3.8-35B-A3B-Distill-Q4_K_M`, and the two
@@ -2980,8 +2997,30 @@ The full version history lives on its own page: **[change log](changelog.html)**
 numbers that forced it, and what the report said before. It is long by design; a correction that hides what
 was wrong is not a correction.
 
-The twelve most recent entries, in brief — the full history, and what each edition got wrong, is on the
+The thirteen most recent entries, in brief — the full history, and what each edition got wrong, is on the
 [change log](changelog.html) page:
+
+- **v1.37** — **Xing4.0-29B-A4B measured and rejected: a row that existed only because the file sat on disk with
+  no verdict, and a footprint-matched dominance with no margin to argue about.** XingChen's 29B-A4B — 31.2B
+  total, 4B active, 64 experts top-4, 41 blocks, 262,144-token native context — had a decode row since 16th
+  November and nothing else, because `xing4_0` is registered in upstream `b1461-8ebee8b1` and the bolt tree but
+  not in the serving fork. IQ3_XXS, 13.44 GiB, run `20261211-132901`: **0.7378 code (121/164@4096), 0.7750
+  knowledge (93/120@4096), IFEval 0.7000/0.7778 (30), riddles 12/14, 709 t/s prefill, 44.4 t/s decode**, with no
+  item pinned at the cap on either capability axis. That is **59th of 69 on code** and 19th of 67 on knowledge.
+  **Verdict: no slot** — the driver reads 0.9390 / 0.8417 / 0.800 at 77 t/s for one GiB more of weights, and
+  MiniCPM5-15B-A2.5B at 9.29 GiB beats it on code and IFEval. The card's template defaults thinking **on**, so a
+  short probe returns an empty `content` and fills `reasoning_content`; the arm was run with the switch off.
+  **Recounts:** Table 4 56 → 57 rows, the alias denominator 108 → 109, rows on files present 38 → 39 (37 → 38
+  in §18.3's narrower count), §0.3's servable count 34 → 35, §20.5 twenty-one → twenty-two rows with eighteen
+  verified against upstream object ids, §18.3's cost line 254 runs / 227 with a wall time / 113.1 h, and Figures
+  **four figure captions re-derived from their own artwork's footers** — Figure 15's 58 → **64**, Figure 16's
+  56 → **63**, Figure 17's eleven → **twelve** models measured twice, Figure 21's "of 45" → "of **50**". All
+  four were stale before this edition (by six, seven, one and five rows): the captions had not been compared
+  with the generated `n =` footers since the roster last moved, and this round compared them because the skill's
+  figure-caption rule says the artwork is the authority and the prose is the copy. The roster is unchanged at 73 files /
+  1,085.8 GiB, recounted today. The **16 GiB page records the same arm without moving a cell** (v1.38 → 1.39):
+  its row for this file stays perf-only, because its columns are defined by `g16`-tagged class arms and its
+  IFEval column is 50 prompts where this run returned 30.
 
 - **v1.36** — **Kolibri-1.1 (Bienenelfe 1.1) joins: the first German-capable row, and the second model to hold a 128k needle.**
   75.1B / 3.44B-active, 384 experts top-6, hybrid sliding-window 513 plus a sparse lightning-indexer path,
