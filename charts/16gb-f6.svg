@@ -502,6 +502,11 @@ z
      <use xlink:href="#mbd4876be8c" x="657.103306" y="178.502054" style="fill: #d55e00; stroke: var(--code); stroke-width: 0.8"/>
     </g>
    </g>
+   <g id="PathCollection_20">
+    <g clip-path="url(#pf0544e9507)">
+     <use xlink:href="#mbd4876be8c" x="517.171303" y="122.195277" style="fill: #d55e00; stroke: var(--code); stroke-width: 0.8"/>
+    </g>
+   </g>
    <g id="patch_10">
     <path d="M 430.263387 19.982184 
 Q 460.08484 21.626815 489.906294 23.271445 
@@ -538,7 +543,7 @@ Q 114.637457 133.901519 118.747132 124.777534
    <g id="text_28">
     <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--fg)" x="418.484931" y="55.900293" transform="rotate(-0 418.484931 55.900293)">gpt-oss-20b-mxfp4</text>
    </g>
-   <g id="PathCollection_20">
+   <g id="PathCollection_21">
     <path d="M 497.89363 30.957629 
 C 499.815209 30.957629 501.658344 30.194178 503.017106 28.835416 
 C 504.375867 27.476655 505.139319 25.63352 505.139319 23.711941 
@@ -552,7 +557,7 @@ L 497.89363 30.957629
 z
 " clip-path="url(#pf0544e9507)" style="fill: none; stroke: #009e73; stroke-width: 1.6"/>
    </g>
-   <g id="PathCollection_21">
+   <g id="PathCollection_22">
     <path d="M 216.107053 86.978947 
 C 218.028632 86.978947 219.871767 86.215496 221.230529 84.856734 
 C 222.58929 83.497973 223.352742 81.654838 223.352742 79.733259 
@@ -566,7 +571,7 @@ L 216.107053 86.978947
 z
 " clip-path="url(#pf0544e9507)" style="fill: none; stroke: #009e73; stroke-width: 1.6"/>
    </g>
-   <g id="PathCollection_22">
+   <g id="PathCollection_23">
     <path d="M 122.031782 124.730893 
 C 123.953361 124.730893 125.796496 123.967441 127.155258 122.60868 
 C 128.514019 121.249918 129.277471 119.406784 129.277471 117.485205 
@@ -805,6 +810,22 @@ z
 " style="fill: var(--code); opacity: 0.85"/>
     </g>
     <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--fg)" x="724.653103" y="200.802366" transform="rotate(-0 724.653103 200.802366)">mistral-24b-q4</text>
+   </g>
+   <g id="patch_33">
+    <path d="M 678.954809 214.211523 
+Q 599.802199 169.192558 520.649589 124.173593 
+" style="fill: none; stroke: var(--dim); stroke-width: 0.5; stroke-linecap: round"/>
+   </g>
+   <g id="text_43">
+    <g id="patch_34">
+     <path d="M 651.504197 224.15978 
+L 725.633103 224.15978 
+L 725.633103 215.199233 
+L 651.504197 215.199233 
+z
+" style="fill: var(--code); opacity: 0.85"/>
+    </g>
+    <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--fg)" x="724.653103" y="221.49814" transform="rotate(-0 724.653103 221.49814)">xing4-29b-a4b-iq3xs</text>
    </g>
   </g>
  </g>

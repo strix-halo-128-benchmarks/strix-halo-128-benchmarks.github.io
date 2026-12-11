@@ -9,6 +9,49 @@ Versions before 1.3 are summarised compactly: they predate the build register (�
 
 ---
 
+### Version 1.38 (2026-12-11)
+
+**No number in this report changes: the same file was measured a second time with the class page's tag, and the
+only edits are the two documents' accounts of each other.**
+
+v1.37 gave `Xing4.0-29B-A4B` its three capability cells and wrote that the 16 GiB page's perf-only row for the
+same file would keep its shape, because that page's columns are defined by `g16`-tagged arms and its IFEval
+column is 50 prompts. That left a class page whose footnote called a fully measured model "not measured here",
+which is a true sentence about that page's join and a misleading one about the model. The cheaper repair was to
+close the gap at the source: run the same axes with the tag the page joins on.
+
+Run `20261211-230514-g16-xing4-29b-a4b-iq3xs`, served exactly as v1.37 served it — upstream
+`b1461-8ebee8b1`, `-c 32768`, q8_0 KV, flash attention on, `--chat-template-kwargs
+'{"enable_thinking": false}'` — with IFEval widened from 30 prompts to the page's 50. It reproduced the earlier
+arm **item for item**:
+
+- HumanEval **0.7378 (121/164 at cap 4096)**, wall 594 s — identical to the main-suite run.
+- MMLU-Pro **0.7750 (93/120 at cap 4096)**, wall 979 s — identical.
+- IFEval **0.7000 prompt-strict / 0.7632 instruction-strict at n=50** (the 30-prompt arm read 0.7000 / 0.7778,
+  so the wider sample moved the instruction-level cell by 1.5 points and left the prompt-level one alone).
+- Riddles **12/14** at a 4096 riddle cap; needles 2k and 8k pass; preflight 3/3.
+- **711.9 t/s prefill, 44.1 t/s decode, ttft 2.52 s** at 1.8k.
+
+That reproducibility is the useful part of the entry: two independent runs of a 3.06 bpw IQ3 file on the same
+build agree to the item on both capability axes, which is the strongest statement this archive can make about a
+single row's stability — and the one row where the sample size changed (IFEval, 30 → 50) is the one cell that
+moved.
+
+**What moved, and it is all in the other document.** The 16 GiB page's v1.40 now carries the three cells, a mean
+of **0.738** and **0.049** quality per GiB; its riddle tally moves this arm from the 13/14 group to 12/14, its
+§8 map names seventeen other quality rows with **eight** below the 0.78 line, its Figures 1 and 6 denominators go
+to **twenty** quality rows (seventeen inside the frame), and §2's mean row drops the "measured in the main suite"
+caveat. `matrix.json` records `reasoning: off` for the arm — its flag said `auto`, but every axis was served with
+thinking disabled, and leaving it as `auto` would have made the class page count a tenth reasoning arm that does
+not exist. **Table 4 of this report is unchanged**, and so are its ranks, figures and counts; the header line's
+window (2026-10-07 → 2026-12-11) and the roster were already recounted in v1.37.
+
+**One gate was extended rather than appeased.** The class page's checker anchored its §8 paragraph on the literal
+string "Of the other sixteen quality rows" and its Figure 6 caption on a word table that stopped at nineteen, so
+both failed the moment the roster grew; they now derive the number they name (`spell(len(means))`) and the §8
+slice anchors on the phrase's stem. A checker that only passes at the size it was written for is a checker that
+has to be edited to lie.
+
 ### Version 1.37 (2026-12-11)
 
 **Xing4.0-29B-A4B joins Table 4 as a measured rejection — the row existed because the file had been sitting on

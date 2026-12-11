@@ -1,5 +1,5 @@
 # Leaderboards, by axis
-> **Cut from the main report v1.37** on 2026-12-11. This page has no version of its own: every row below is a projection of that report's Table 4, regenerated on each build by `scripts/leaderboards.py`, so a correction appears here in the same build it appears there.
+> **Cut from the main report v1.38** on 2026-12-11. This page has no version of its own: every row below is a projection of that report's Table 4, regenerated on each build by `scripts/leaderboards.py`, so a correction appears here in the same build it appears there.
 
 
 Every number here comes from the same matrix as the report, with the same rules. Ranked on one axis at a

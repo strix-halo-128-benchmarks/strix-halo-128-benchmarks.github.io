@@ -4,7 +4,7 @@
 
 **Why this rig exists, how it is measured, what the numbers mean, and which model to pick for what**
 
-- **Document version:** **1.37** · 11th December 2026 · Xing4.0-29B-A4B measured and rejected — 0.7378 code is 59th of 69, and the driver beats it on all three axes in one GiB more
+- **Document version:** **1.38** · 11th December 2026 · the `g16` re-run of Xing4.0-29B-A4B reproduced Table 4's row item for item, and the 16 GiB page now carries those cells as its own (v1.40) — no number in this report moved
 - **Host:** Minisforum **MS-S1 MAX** (product_family `MINISFORUM`, board `SHWSA`, BIOS 1.06, EC 0.15)
   · OS: CachyOS Linux · GPU: Radeon 8060S (Strix Halo, gfx1151)
 - **Runtime:** llama.cpp on Vulkan · **Harness:** `~/bench` (`t20`)
@@ -2997,8 +2997,21 @@ The full version history lives on its own page: **[change log](changelog.html)**
 numbers that forced it, and what the report said before. It is long by design; a correction that hides what
 was wrong is not a correction.
 
-The thirteen most recent entries, in brief — the full history, and what each edition got wrong, is on the
+The fourteen most recent entries, in brief — the full history, and what each edition got wrong, is on the
 [change log](changelog.html) page:
+
+- **v1.38** — **A class-tagged repeat, and a page that no longer contradicts this one.** The 16 GiB page has
+  carried `xing4-29b-a4b-iq3xs` as a perf-only row since its v1.25; v1.37 of this report gave the file three
+  capability cells, which left that page's footnote false in the same commit. The fix is a `g16` arm on the same
+  file, build and context — `20261211-230514-g16-xing4-29b-a4b-iq3xs`, IFEval widened to the class page's 50
+  prompts — and it reproduced this report's cells item for item: **0.7378 code (121/164@4096), 0.7750 knowledge
+  (93/120@4096), 0.7000 IFEval at n=50, 12/14 riddles, 712 / 44.1 t/s**. Nothing in Table 4 moves; what moves is
+  the other document, whose row now carries the three cells, a mean of 0.738 and 0.049 quality per GiB, and
+  whose derived counts (twenty quality rows, seventeen inside the frame, eight below its 0.78 line) follow from
+  that one row. Also `matrix.json` now records `reasoning: off` for the arm, which is how it was served and what
+  keeps that page's reasoning-arm count at nine. **The gate on that page was extended, not worked around:** its
+  §8 check anchored on the literal phrase "Of the other sixteen quality rows" and its Figure 6 check carried a
+  hand-written word table that stopped at nineteen, so both now derive the count they name.
 
 - **v1.37** — **Xing4.0-29B-A4B measured and rejected: a row that existed only because the file sat on disk with
   no verdict, and a footprint-matched dominance with no margin to argue about.** XingChen's 29B-A4B — 31.2B
@@ -3018,9 +3031,8 @@ The thirteen most recent entries, in brief — the full history, and what each e
   four were stale before this edition (by six, seven, one and five rows): the captions had not been compared
   with the generated `n =` footers since the roster last moved, and this round compared them because the skill's
   figure-caption rule says the artwork is the authority and the prose is the copy. The roster is unchanged at 73 files /
-  1,085.8 GiB, recounted today. The **16 GiB page records the same arm without moving a cell** (v1.38 → 1.39):
-  its row for this file stays perf-only, because its columns are defined by `g16`-tagged class arms and its
-  IFEval column is 50 prompts where this run returned 30.
+  1,085.8 GiB, recounted today. The **16 GiB page now carries these three cells as its own row** — v1.40 of that
+  document, from a `g16`-tagged repeat that reproduced this Table 4 row item for item; v1.38 below records it.
 
 - **v1.36** — **Kolibri-1.1 (Bienenelfe 1.1) joins: the first German-capable row, and the second model to hold a 128k needle.**
   75.1B / 3.44B-active, 384 experts top-6, hybrid sliding-window 513 plus a sparse lightning-indexer path,

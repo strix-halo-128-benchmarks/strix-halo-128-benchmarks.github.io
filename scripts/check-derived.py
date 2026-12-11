@@ -22,6 +22,18 @@ from decimal import Decimal, ROUND_HALF_UP
 import re
 import sys
 
+def spell(n: int) -> str:
+    """The page writes small counts as words; derive the word instead of hard-coding a table."""
+    words = {0: "zero", 1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six",
+             7: "seven", 8: "eight", 9: "nine", 10: "ten", 11: "eleven", 12: "twelve",
+             13: "thirteen", 14: "fourteen", 15: "fifteen", 16: "sixteen",
+             17: "seventeen", 18: "eighteen", 19: "nineteen", 20: "twenty",
+             21: "twenty-one", 22: "twenty-two", 23: "twenty-three", 24: "twenty-four"}
+    return words.get(n, str(n))
+
+
+ORD = {5: "fifth", 6: "sixth", 7: "seventh", 8: "eighth", 9: "ninth", 10: "tenth"}
+
 FAILS: list[str] = []
 PASSES = 0
 
@@ -304,12 +316,16 @@ def main() -> int:
         ok(f"band {axis} {a}/{b}", printed == want and f"±{printed}" in md,
            f"computed ±{printed}, page says ±{want}")
 
-    # ---- §8 names all sixteen other quality rows --------------------------
-    seg = md[md.find("Of the other sixteen quality rows"): md.find("Of the other sixteen quality rows") + 1600]
+    # ---- §8 names all the other quality rows ------------------------------
+    # Anchor on the phrase's stem, not a fixed count: the denominator moves with the roster, and a
+    # hard-coded "sixteen" silently produced an empty slice that then reported every row as missing.
+    seg_start = md.find("Of the other ")
+    seg = md[seg_start: seg_start + 2000] if seg_start >= 0 else ""
     picks = {"clover-35b-a3b-iq2", "g4-12b-qat", "g4-e4b-qat"}
     others = [mid for mid in means if mid not in picks]
     missing = [mid for mid in others if mid not in seg]
-    ok("§8 names every other quality row", not missing and "eleven of the nineteen" in seg and "nine clear the 0.78" in seg,
+    ok("§8 names every other quality row",
+       not missing and f"eleven of the {spell(len(means))}" in seg and "nine clear the 0.78" in seg,
        f"missing {missing}" if missing else "count phrase missing")
 
     # ---- §3's gaps, from the item counts -----------------------------------
@@ -361,18 +377,15 @@ def main() -> int:
     widest = round((max(mmcols) - min(mmcols)) * 100)
     ok("Table 4's scoped MMLU gap", f"that is {widest} points" in md, f"column range {widest} points")
     # the caption's denominator is the count of rows that carry a mean, not a typed number
-    NWORD19 = {6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten", 11: "eleven",
-               12: "twelve", 13: "thirteen", 14: "fourteen", 18: "eighteen", 19: "nineteen"}
-    ORD = {7: "seventh", 8: "eighth", 9: "ninth"}
     ok("Figure 6 caption counts the rows that carry a mean",
-       f"out of the **{NWORD19.get(len(means), len(means))}** rows that carry a mean" in md,
+       f"out of the **{spell(len(means))}** rows that carry a mean" in md,
        f"{len(means)} rows carry a mean")
 
     # §3's "ties groot for eighth of nineteen" — the placing, from the means
     ranked = sorted(means.values(), reverse=True)
     g26 = means["g4-26b-a4b-qat"]
     place = 1 + sum(1 for v in ranked if v > g26 + 1e-9)
-    ok("§3 the 26B's mean placing", f"ties `groot-19b-a3b` for {ORD.get(place, place)} of nineteen" in md,
+    ok("§3 the 26B's mean placing", f"ties `groot-19b-a3b` for {ORD.get(place, place)} of {spell(len(means))}" in md,
        f"0.799 sits at {place} of {len(means)}")
 
     # the Start-here paragraph: gpt-oss's own mean, its placing, and the fitting-row order it claims
