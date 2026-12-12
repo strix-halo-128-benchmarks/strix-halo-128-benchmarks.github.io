@@ -1,5 +1,5 @@
 # Leaderboards, by axis
-> **Cut from the main report v1.38** on 2026-12-11. This page has no version of its own: every row below is a projection of that report's Table 4, regenerated on each build by `scripts/leaderboards.py`, so a correction appears here in the same build it appears there.
+> **Cut from the main report v1.39** on 2026-12-12. This page has no version of its own: every row below is a projection of that report's Table 4, regenerated on each build by `scripts/leaderboards.py`, so a correction appears here in the same build it appears there.
 
 
 Every number here comes from the same matrix as the report, with the same rules. Ranked on one axis at a
@@ -16,7 +16,7 @@ and loses knowledge is not "0.7 of a model".
 3. **`build` is the llama.cpp that produced the row.** Decode rates move 10-20% between builds, so a
    throughput comparison across different builds is a comparison of builds as much as models.
 
-58 measured rows: **39 servable**, 19 retired but kept in place, because a
+58 measured rows: **38 servable**, 20 retired but kept in place, because a
 leaderboard with the failures deleted is how the same 60 GB gets downloaded twice.
 
 ---
@@ -65,7 +65,7 @@ leaderboard with the failures deleted is how the same 60 GB gets downloaded twic
 | 38 | hy-memory-30b-a3b | 0.7805 | 164 | 2048 | fork pre-identity | 2026-10-17 | ✗ retired |
 | 39 | graft-50b-a3b | 0.7805 | 164 | 2048 | fork pre-identity | 2026-10-19 | ✗ retired |
 | 40 | hy-memory-30b-a3b-q8 | 0.7683 | 164 | 2048 | fork pre-identity | 2026-10-17 | ✗ retired |
-| 41 | Xing4.0-29B-A4B (IQ3_XXS) | 0.7378 | 164 | 4096 | upstream b1461-8ebee8b1 | 2026-12-11 | ✓ |
+| 41 | Xing4.0-29B-A4B (IQ3_XXS) | 0.7378 | 164 | 4096 | upstream b1461-8ebee8b1 | 2026-12-11 | ✗ retired |
 | 42 | lfm25-24b-a2b-htc | 0.6890 | 164 | 4096 | fork b11581-1a33095 | 2026-11-16 | ✓ |
 | 43 | ornith35b (uncensored) | 0.5671 | 164 | 4096 | fork b3-1a33095 | 2026-10-31 | ✓ boot |
 
@@ -91,7 +91,7 @@ fidelity on this platform, not code.
 | 12 | ornith-122b | 0.7917 | 120 | 4096 | fork pre-identity | 2026-10-20 | ✓ |
 | 13 | Inkling-2-Mini (Q4_K_XL) | 0.7917 | 120 | 4096 | upstream b1461-8ebee8b1 | 2026-12-06 | ✓ |
 | 14 | minicpm-v47-35b | 0.7750 | 120 | 4096 | bolt pre-identity | 2026-10-18 | ✓ |
-| 15 | Xing4.0-29B-A4B (IQ3_XXS) | 0.7750 | 120 | 4096 | upstream b1461-8ebee8b1 | 2026-12-11 | ✓ |
+| 15 | Xing4.0-29B-A4B (IQ3_XXS) | 0.7750 | 120 | 4096 | upstream b1461-8ebee8b1 | 2026-12-11 | ✗ retired |
 | 16 | ornith-mtp-21g | 0.7750 | 120 | 2048 | fork pre-identity | 2026-10-17 | ✓ |
 | 17 | Axion-1.0-35B | 0.7750 | 40 | 2048 | fork b3-1a33095 | 2026-11-05 | ✓ |
 | 18 | nemotron-super-120b | 0.7667 | 120 | 4096 | bolt pre-identity | 2026-10-18 | ✗ retired |
@@ -165,7 +165,7 @@ justifies 60-70 GiB at 23-27 t/s on a box whose best model fits in a sixth of th
 | 35 | qwen36-35b | 12/14 | — | — | fork pre-identity | 2026-10-12 | ✗ retired |
 | 36 | mistral-small-3.1-24b | 12/14 | — | — | fork b3-1a33095 | 2026-11-10 | ✓ |
 | 37 | hy-memory-30b-a3b | 12/14 | — | — | fork pre-identity | 2026-10-17 | ✗ retired |
-| 38 | Xing4.0-29B-A4B (IQ3_XXS) | 12/14 | — | — | upstream b1461-8ebee8b1 | 2026-12-11 | ✓ |
+| 38 | Xing4.0-29B-A4B (IQ3_XXS) | 12/14 | — | — | upstream b1461-8ebee8b1 | 2026-12-11 | ✗ retired |
 | 39 | lfm25-24b-a2b-htc | 12/14 | — | — | fork b11581-1a33095 | 2026-11-16 | ✓ |
 | 40 | ornith35b (uncensored) | 12/14 | — | — | fork b3-1a33095 | 2026-10-31 | ✓ boot |
 | 41 | Kolibri-1.1 (Bienenelfe 1.1) | 11/14 | — | — | PR #32891 b1-37cd00f7 | 2026-12-09 | ✓ |
@@ -236,7 +236,7 @@ failure the code and knowledge axes do not show. `14/14` is the ceiling; several
 | 39 | air-26b-a4b | 48.0 t/s | — | — | fork b11581-19b458b | 2026-11-24 | ✓ |
 | 40 | qwen3next-q6 | 45.8 t/s | — | — | fork pre-identity | 2026-10-10 | ✓ |
 | 41 | Kolibri-1.1 (Bienenelfe 1.1) | 45.0 t/s | — | — | PR #32891 b1-37cd00f7 | 2026-12-09 | ✓ |
-| 42 | Xing4.0-29B-A4B (IQ3_XXS) | 44.4 t/s | — | — | upstream b1461-8ebee8b1 | 2026-12-11 | ✓ |
+| 42 | Xing4.0-29B-A4B (IQ3_XXS) | 44.4 t/s | — | — | upstream b1461-8ebee8b1 | 2026-12-11 | ✗ retired |
 | 43 | Ling-3.0-flash | 43.5 t/s | — | — | fork pre-identity | 2026-10-22 | ✗ retired |
 | 44 | qwen3-8b | 39.0 t/s | — | — | fork b3-1a33095 | 2026-11-10 | ✓ |
 | 45 | Lite-Beam-M2.7-229B | 34.1 t/s | — | — | fork b3-1a33095 | 2026-11-08 | ✓ |
@@ -301,7 +301,7 @@ parameters, not total parameters. The top of this table is two ~12-24B MoEs; the
 | 38 | gptoss | 1045 t/s | — | — | fork pre-identity | 2026-10-12 | ✓ |
 | 39 | gemma-4-12B-QAT | 911 t/s | — | — | fork b3-1a33095 | 2026-11-10 | ✓ |
 | 40 | qwen3-14b | 743 t/s | — | — | fork b3-1a33095 | 2026-11-10 | ✓ |
-| 41 | Xing4.0-29B-A4B (IQ3_XXS) | 709 t/s | — | — | upstream b1461-8ebee8b1 | 2026-12-11 | ✓ |
+| 41 | Xing4.0-29B-A4B (IQ3_XXS) | 709 t/s | — | — | upstream b1461-8ebee8b1 | 2026-12-11 | ✗ retired |
 | 42 | qwen35 | 622 t/s | — | — | fork pre-identity | 2026-10-11 | ✗ retired |
 | 43 | ornith-122b | 605 t/s | — | — | fork pre-identity | 2026-10-20 | ✓ |
 | 44 | Inkling-2-Mini (Q4_K_XL) | 604 t/s | — | — | upstream b1461-8ebee8b1 | 2026-12-06 | ✓ |

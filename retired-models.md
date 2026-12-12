@@ -1527,6 +1527,39 @@ Restore:
     # expect 23,253,070,016 B and sha256 336fd6c4e50494aa…; then $HOME/llama-local/run-gigachat4-37b.sh
     # the loader needs the gigachat4-pr tree: `gigachat4` is in neither the serving fork nor the Bolt tree
 
+## Xing4.0-29B-A4B (IQ3_XXS) — measured and rejected, deleted 2026-12-12
+
+XingChen-AGI's 29B-A4B: 31.2B total / 4B active, 64 experts top-4, 41 blocks, 262,144-token native context,
+`xing4_0`, apache-2.0. File `XingChen-AGI_Xing4.0-29B-A4B-IQ3_XXS.gguf`, 14,433,573,824 B (13.44 GiB),
+IQ3_XXS 3.06 bpw, sha256 `2a2414d294a0c510e632a103c8916a05d24416a413fc313ade6d0be45f76614c` — bartowski's LFS
+oid, so the copy is restorable to the byte.
+
+Two runs on upstream `b1461-8ebee8b1`, `-c 32768`, q8_0 KV, flash attention, thinking off
+(`--chat-template-kwargs '{"enable_thinking": false}'`), and they agree item for item:
+
+- `~/runs/20261211-132901-xingchen-29b-a4b-off-full.jsonl` — HE 0.7378 (121/164@4096), MMLU 0.7750
+  (93/120@4096), IFEval 0.7000/0.7778 at n=30, riddles 13/14, 709 / 44.4 t/s.
+- `~/runs/20261211-230514-g16-xing4-29b-a4b-iq3xs.jsonl` — same cells at n=50 IFEval (0.7000/0.7632),
+  riddles 12/14, 712 / 44.1 t/s.
+
+Ranks: 59 of 69 code, 19 of 67 knowledge, 39 of 52 IFEval. Rejected on footprint-matched dominance, not on
+absolute weakness: gemma-4-26B-A4B QAT Q4_0 is 14.44 GB (1.0 GB larger) and reads 0.9390 / 0.8417 / 0.800 at
+77 t/s; MiniCPM5-15B-A2.5B at 9.29 GiB beats it on code (0.8902) and IFEval (0.9009). Its only distinctive
+property, 262k native context, is served by rows with measured 128k needles that also outscore it. The thinking
+arm was deliberately not run: 10-16 pp of knowledge for 2-6x the wall clock cannot recover 20 items of HumanEval.
+
+Not deleted for convenience: all three axes closed, the second run reproduced them, no keeper depends on the
+file, it was never the daily driver, nothing favoured. 13.44 GiB released.
+
+Restore:
+
+    mkdir -p $HOME/llama-local/models && cd $HOME/llama-local/models
+    $HOME/llama-local/fetch-hf-curl.sh bartowski/XingChen-AGI_Xing4.0-29B-A4B-GGUF \
+        XingChen-AGI_Xing4.0-29B-A4B-IQ3_XXS.gguf .
+    # expect 14,433,573,824 B and sha256 2a2414d294a0c510…76614c
+    # serve from upstream-llama.cpp (b1461-8ebee8b1 or later): xing4_0 is NOT in the serving fork;
+    # --chat-template-kwargs '{"enable_thinking": false}' or the 64-token probe returns empty content
+
 ---
 
 *Source: [github.com/strix-halo-128-benchmarks/strix-halo-128-benchmarks.github.io](https://github.com/strix-halo-128-benchmarks/strix-halo-128-benchmarks.github.io). Entries written after 2026-10-30 record the sha256 before deleting; earlier ones say when a hash was never captured.*

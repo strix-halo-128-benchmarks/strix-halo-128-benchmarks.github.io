@@ -4,12 +4,12 @@
 
 **Why this rig exists, how it is measured, what the numbers mean, and which model to pick for what**
 
-- **Document version:** **1.38** · 11th December 2026 · the `g16` re-run of Xing4.0-29B-A4B reproduced Table 4's row item for item, and the 16 GiB page now carries those cells as its own (v1.40) — no number in this report moved
+- **Document version:** **1.39** · 12th December 2026 · Xing4.0-29B-A4B's weights deleted after two agreeing runs — the row stays in Table 4 with `✗`, the roster drops to 72 files / 1,072.4 GiB and 34 servable models
 - **Host:** Minisforum **MS-S1 MAX** (product_family `MINISFORUM`, board `SHWSA`, BIOS 1.06, EC 0.15)
   · OS: CachyOS Linux · GPU: Radeon 8060S (Strix Halo, gfx1151)
 - **Runtime:** llama.cpp on Vulkan · **Harness:** `~/bench` (`t20`)
 - **Archive:** `~/runs/catalogue.json` · **Measurements:** 2026-10-07 → 2026-12-11
-- **Roster:** 73 `.gguf` files on disk, 1,085.8 GiB including projectors, drafters and shards, checked 2026-12-11 · 39 of Table 4's rows sit on files still present
+- **Roster:** 72 `.gguf` files on disk, 1,072.4 GiB including projectors, drafters and shards, checked 2026-12-12 · 38 of Table 4's rows sit on files still present
   · **Change log:** §21
 
 **About this document**
@@ -155,7 +155,7 @@ that is ±2.3 pp at p=0.9, at n=120 it is ±2.7 pp (§8 has the full table).
 
 ### 0.3 What exists as a result
 
-A roster of **35 servable models** with measured profiles; a deployed daily driver — the uncensored QAT Q4_K_M
+A roster of **34 servable models** with measured profiles; a deployed daily driver — the uncensored QAT Q4_K_M
 build of gemma4-26b-a4b on port 8100, which since 2026-10-28 is what answers WhatsApp, with
 Ornith-1.5-35B-Uncensored on :8094 as the system boot model; a documented set of models that were measured,
 failed or lost their slot and were deleted, with hashes and restore recipes; and a measured comparison against
@@ -1081,7 +1081,7 @@ deleted rows are why the recommendations below have reasons.
 | hy-memory-30b-a3b | 30.1B | Q4_K_M | 0.7805 (164@2048) | 0.7250 (120@2048) | 12/14 | 1515 | 74.7 | 2026-10-17 | fork pre-identity | ✗ 10-29 |
 | graft-50b-a3b | 50.7B | Q4_K_M | 0.7805 (164@2048) | 0.6583 (120@2048) | 14/14 | 1368 | 54.3 | 2026-10-19 | fork pre-identity | ✗ |
 | hy-memory-30b-a3b-q8 | 30.1B | Q8_0 | 0.7683 (164@2048) | 0.7500 (120@2048) | 11/14 | 1459 | 52.3 | 2026-10-17 | fork pre-identity | ✗ 10-29 |
-| Xing4.0-29B-A4B (IQ3_XXS) | 31.2B | IQ3_XXS | 0.7378 (164@4096) | 0.7750 (120@4096) | 12/14 | 709 | 44.4 | 2026-12-11 | upstream b1461-8ebee8b1 | ✓ |
+| Xing4.0-29B-A4B (IQ3_XXS) | 31.2B | IQ3_XXS | 0.7378 (164@4096) | 0.7750 (120@4096) | 12/14 | 709 | 44.4 | 2026-12-11 | upstream b1461-8ebee8b1 | ✗ |
 | lfm25-24b-a2b-htc | 24.0B | Q4_0 | 0.6890 (164@4096) | 0.2667 (120@4096) | 12/14 | 3225 | 106.0 | 2026-11-16 | fork b11581-1a33095 | ✓ |
 | ornith35b (uncensored) | 35.5B | IQ3_XXS | 0.5671 (164@4096) | 0.6333 (120@4096) | 12/14 | 1762 | 69.9 | 2026-10-31 | fork b3-1a33095 | ✓ boot |
 | nemotron-bolt (broken load) | 74.0B | IQ2_XXS | 0.1786 (56@512) | 0.4146 (41@512) | 8/14 | 586 | 22.7 | 2026-10-21 | fork pre-identity | ✗ 10-30 |
@@ -1513,7 +1513,7 @@ driver is 1.0 GiB larger and reads 0.9390 / 0.8417 / 0.800 at 77 t/s, so it wins
 footprint; MiniCPM5-15B-A2.5B at 9.29 GiB beats it on code and instruction-following and loses only knowledge. The
 thinking arm was not run and is not tabulated: a reasoning pass cannot recover 20 items of HumanEval at 13.44 GiB.
 The one open question is quantisation, and the ladder answers it without a measurement — Q4_K_M is 20.06 GiB, and
-the best case for a 3.06 → 4.8 bpw move on this box has been 1-3 items, not 20.
+**Deleted on 12 December**, after this verdict and after a second, class-tagged run of the same file reproduced every cell item for item (0.7378 / 0.7750 / 0.7000 at n=50 / 12/14, 712 / 44.1 t/s) — the file's 13.44 GiB and its sha256 are recorded in §20.5 and the recipe in `~/llama-local/RETIRED-models.md`; the row stays in Table 4 with `✗`.
 
 ---
 
@@ -2607,7 +2607,7 @@ change results.
 
 **The one cost that is measured:** 254 runs, of which the 227 that record a wall time total **113.1 hours of
 benchmark execution**, recorded run by run in `catalogue.json`, over 2026-10-07 → 2026-12-11. Of the 109 model
-aliases with at least one measurement, 57 carry a row in Table 4 and 38 of those are on files still on disk;
+aliases with at least one measurement, 57 carry a row in Table 4 and 37 of those are on files still on disk;
 every deletion is recorded in the ledger, and the two largest deletion passes alone released 61.6 GiB and
 245.1 GiB.
 
@@ -2976,7 +2976,7 @@ script performs, re-run against the files as they sit on disk now.
 | Inkling-2-Mini | `Inkling-2-Mini-UD-Q4_K_XL.gguf` + `mmproj-F16.gguf` | 17.01 GiB | [unsloth/Inkling-2-Mini-GGUF](https://huggingface.co/unsloth/Inkling-2-Mini-GGUF) | apache-2.0 | ✓ sha256 |
 | minicpm5-15b-a2b | `MiniCPM5-15B-A2.5B-Q4_K_M.gguf` + `MiniCPM5-15B-A2.5B-DSpark.gguf` | 9.29 GiB | [openbmb/MiniCPM5-15B-A2.5B-GGUF](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF) + [DSpark head](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-DSpark-GGUF) | apache-2.0 | ✓ sha256 |
 | Kolibri-1.1 (Bienenelfe 1.1) | `Kolibri-1.1-Q4_K_M.gguf` | 42.36 GiB | [Xylolabs/Kolibri-1.1-GGUF](https://huggingface.co/Xylolabs/Kolibri-1.1-GGUF) (official: [Aleph-Alpha/Bienenelfe-1.1-GGUF](https://huggingface.co/Aleph-Alpha/Bienenelfe-1.1-GGUF)) | apache-2.0 | ✓ sha256 (LFS oid) |
-| Xing4.0-29B-A4B | `XingChen-AGI_Xing4.0-29B-A4B-IQ3_XXS.gguf` | 13.44 GiB | [bartowski/XingChen-AGI_Xing4.0-29B-A4B-GGUF](https://huggingface.co/bartowski/XingChen-AGI_Xing4.0-29B-A4B-GGUF) | apache-2.0 | ✓ sha256 (LFS oid) |
+| Xing4.0-29B-A4B | `XingChen-AGI_Xing4.0-29B-A4B-IQ3_XXS.gguf` | 13.44 GiB | [bartowski/XingChen-AGI_Xing4.0-29B-A4B-GGUF](https://huggingface.co/bartowski/XingChen-AGI_Xing4.0-29B-A4B-GGUF) | apache-2.0 | ✓ sha256 (LFS oid) · file deleted 2026-12-12 |
 
 Four rows are *unverified* because no fetch record survived for them: the MiniCPM-V-4.7 Q6_K file, the
 `gpt-oss-120b-MXFP4` base file, `Qwen3.8-35B-A3B-Distill-Q4_K_M`, and the two
@@ -2997,8 +2997,19 @@ The full version history lives on its own page: **[change log](changelog.html)**
 numbers that forced it, and what the report said before. It is long by design; a correction that hides what
 was wrong is not a correction.
 
-The fourteen most recent entries, in brief — the full history, and what each edition got wrong, is on the
+The fifteen most recent entries, in brief — the full history, and what each edition got wrong, is on the
 [change log](changelog.html) page:
+
+- **v1.39** — **Xing4.0-29B-A4B's weights go; the row stays.** The verdict was already on the record in v1.37 and
+  the second run in v1.38 closed the only thing that could have changed it, so the 13.44 GiB file was deleted on
+  12 December. This edition is the recount that a deletion forces: the header roster 73 → **72 files**, 1,085.8 →
+  **1,072.4 GiB**, rows on files still present 39 → **38**; §18.3's narrower count 38 → **37**; §0.3's servable
+  count 35 → **34**; Table 4's `disk` cell for the row `✓` → **`✗`**; §20.5's row keeps the verified sha256 and
+  records the deletion date; §9.1 gains the paragraph that says what was released and why the numbers stay.
+  Nobody should read this as a correction of v1.38 — every score in Table 4 is untouched, and the row is still
+  the reference for the file if it is ever re-fetched (bartowski's IQ3_XXS, sha256 `2a2414d2…76614c`, both
+  run rows kept). The 16 GiB page is unaffected: its roster is defined by what was measured, not by what is on
+  disk, so it stays at v1.40 with all three cells.
 
 - **v1.38** — **A class-tagged repeat, and a page that no longer contradicts this one.** The 16 GiB page has
   carried `xing4-29b-a4b-iq3xs` as a perf-only row since its v1.25; v1.37 of this report gave the file three

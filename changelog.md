@@ -9,6 +9,37 @@ Versions before 1.3 are summarised compactly: they predate the build register (�
 
 ---
 
+### Version 1.39 (2026-12-12)
+
+**The file goes, the row stays. A deletion is not a correction: nothing in Table 4 moves, and everything that
+counts what is on disk does.**
+
+`XingChen-AGI_Xing4.0-29B-A4B-IQ3_XXS.gguf` — 14,433,573,824 bytes, sha256
+`2a2414d294a0c510e632a103c8916a05d24416a413fc313ade6d0be45f76614c`, matching bartowski's LFS object id — was
+deleted on 12 December. The delete rule was satisfied on every clause before the `rm`: it was never the daily
+driver, it is on no favoured list, no kept model depends on its files, and its results were on the record twice.
+The second run is what made it easy: v1.38's class-tagged repeat reproduced every cell item for item, so the
+13.44 GiB was buying nothing that the archive does not already hold.
+
+**The verdict it earned**, for the record: 31.2B total / 4B active, 64 experts top-4, 262,144-token native
+context, IQ3_XXS at 3.06 bpw. **0.7378 code (121/164@4096), 0.7750 knowledge (93/120@4096), 0.7000 IFEval
+prompt-strict at n=50, 12/14 riddles, 709-712 t/s prefill, 44.1-44.4 t/s decode.** Ranks: 59th of 69 on code, 19th
+of 67 on knowledge, 39th of 52 on IFEval. The driver is 1.0 GiB larger and reads 0.9390 / 0.8417 / 0.800 at
+77 t/s, so it wins every axis at the same footprint; MiniCPM5-15B-A2.5B at 9.29 GiB beats it on code and IFEval.
+No slot, no unit, no niche: its only distinctive property — native 262k context — is served by rows with measured
+128k needles that also outscore it.
+
+**What moves:** the header roster 73 → **72 `.gguf` files** and 1,085.8 → **1,072.4 GiB**, with the check dated
+2026-12-12; rows on files still present 39 → **38**; §18.3's narrower count 38 → **37**; §0.3's servable roster
+35 → **34**; Table 4's `disk` cell `✓` → **`✗`**; §20.5's row keeps its verified sha256 and gains the deletion
+date; §9.1 gains the paragraph that records what was released. The recipe and the restore source are in
+`~/llama-local/RETIRED-models.md`, so the file is one `huggingface-cli` call from returning at the byte.
+
+**Deliberately unchanged:** every score, rank, figure and caption in Table 4; the 16 GiB page, whose roster is
+defined by what was *measured* rather than what is on disk and therefore keeps all three Xing4 cells at its
+v1.40; and the two run rows in `~/runs` and `~/bench/runs`, which are now the only record that the file was ever
+here.
+
 ### Version 1.38 (2026-12-11)
 
 **No number in this report changes: the same file was measured a second time with the class page's tag, and the
