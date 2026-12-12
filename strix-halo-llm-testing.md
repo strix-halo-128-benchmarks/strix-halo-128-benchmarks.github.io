@@ -4,12 +4,12 @@
 
 **Why this rig exists, how it is measured, what the numbers mean, and which model to pick for what**
 
-- **Document version:** **1.39** · 12th December 2026 · Xing4.0-29B-A4B's weights deleted after two agreeing runs — the row stays in Table 4 with `✗`, the roster drops to 72 files / 1,072.4 GiB and 34 servable models
+- **Document version:** **1.40** · 12th December 2026 · Qwen3-Coder-Next measured and deleted — 0.9146 code ties its own resident pretrain at twice the generation budget, so the post-train bought nothing
 - **Host:** Minisforum **MS-S1 MAX** (product_family `MINISFORUM`, board `SHWSA`, BIOS 1.06, EC 0.15)
   · OS: CachyOS Linux · GPU: Radeon 8060S (Strix Halo, gfx1151)
 - **Runtime:** llama.cpp on Vulkan · **Harness:** `~/bench` (`t20`)
-- **Archive:** `~/runs/catalogue.json` · **Measurements:** 2026-10-07 → 2026-12-11
-- **Roster:** 72 `.gguf` files on disk, 1,072.4 GiB including projectors, drafters and shards, checked 2026-12-12 · 38 of Table 4's rows sit on files still present
+- **Archive:** `~/runs/catalogue.json` · **Measurements:** 2026-10-07 → 2026-12-12
+- **Roster:** 73 `.gguf` files on disk, 1,089.5 GiB including projectors, drafters and shards, checked 2026-12-12 · 38 of Table 4's rows sit on files still present
   · **Change log:** §21
 
 **About this document**
@@ -1057,6 +1057,7 @@ deleted rows are why the recommendations below have reasons.
 | Swift-1.5-FN-Heretic | 176.9B | IQ3_S | 0.9167 (60@2048) | 0.8000 (40@2048) | 11/14 | 512 | 25.6 | 2026-11-05 | fork b3-1a33095 | ✓ |
 | qwen3next-q4 | 79.7B | Q4_K_M | 0.9146 (164@2048) | 0.7417 (120@2048) | 14/14 | 1219 | 58.1 | 2026-10-31 | fork b3-1a33095 | ✓ |
 | Qwen4-35B-A3B | 55.5B | Q4_K_M | 0.9146 (164@2048) | 0.6917 (120@2048) | 14/14 | 1189 | 69.6 | 2026-12-05 | upstream b1461-8ebee8b1 | ✓ |
+| Qwen3-Coder-Next (UD-Q3_K_XL) | 79.7B | UD-Q3_K_XL | 0.9146 (164@4096) | 0.7167 (120@4096, 3 at cap) | 14/14 | 1130 | 51.9 | 2026-12-12 | fork b11581-19b458b | ✗ 12-12 |
 | Ornith-1.5-35B | 35.5B | Q4_K_M | 0.9024 (164@4096) | 0.4250 (120@4096) | 14/14 | 1507 | 80.5 | 2026-11-18 | fork b11581-19b458b | ✓ |
 | Groot-65B-A6B | 116.5B | Q4_K_M | 0.9000 (60@2048) | 0.7500 (40@2048) | 9/14 | 597 | 27.6 | 2026-11-05 | bolt b1-a30fb49 | ✗ 11-05 |
 | gemma-4-12B-QAT | 11.9B | Q4_0 | 0.8963 (164@512) | 0.5750 (120@512) | 14/14 | 911 | 27.8 | 2026-11-10 | fork b3-1a33095 | ✓ |
@@ -1514,6 +1515,24 @@ footprint; MiniCPM5-15B-A2.5B at 9.29 GiB beats it on code and instruction-follo
 thinking arm was not run and is not tabulated: a reasoning pass cannot recover 20 items of HumanEval at 13.44 GiB.
 The one open question is quantisation, and the ladder answers it without a measurement — Q4_K_M is 20.06 GiB, and
 **Deleted on 12 December**, after this verdict and after a second, class-tagged run of the same file reproduced every cell item for item (0.7378 / 0.7750 / 0.7000 at n=50 / 12/14, 712 / 44.1 t/s) — the file's 13.44 GiB and its sha256 are recorded in §20.5 and the recipe in `~/llama-local/RETIRED-models.md`; the row stays in Table 4 with `✗`.
+
+**Qwen3-Coder-Next — measured because a coder-specialised 80B-A3B was the one shape this roster lacked, and rejected because its own pretrain already matches it.** 79.7B total with 2.5B active, 512 experts top-10, 48
+blocks, 262,144-token context, `qwen3next` in all three trees — so no build, no port and no PR. At Unsloth's
+UD-Q3_K_XL (33.79 GiB, 36,282,685,440 bytes, sha256 verified against the repo's LFS oid) run `20261212-033328`
+reads **0.9146 code (150/164@4096, max completion 2,274 tokens, nothing pinned), 0.7167 knowledge
+(86/120@4096 with three items pinned at the cap, so that cell is a floor rather than a measurement), IFEval
+0.840 prompt-strict / 0.8947 instruction-strict at n=50, riddles 14/14, 1130 t/s prefill, 51.9 t/s decode.** It
+clears the two traps Xing4.0 missed — the CAT→XZG decode and the 0.05 arithmetic — and it is the only 80B-class
+row here that scored 14/14.
+
+The comparison that settles it is its own base, already resident: `qwen3next-q4` at 42.90 GiB reads **the same
+0.9146 at a 2048 cap**, better knowledge (0.7417@2048), the same 14/14 riddles and 58.1 t/s at 1,219 t/s prefill.
+So the coder post-train bought **zero HumanEval over its own pretrain with twice the generation budget**, cost
+2.5 points of knowledge and 11% of decode speed, and saved 9 GiB of disk. Against the driver
+(0.9390 / 0.8417 / 0.800 at 77 t/s for 14.4 GiB) it loses code, knowledge, speed and footprint; the one axis it
+wins is IFEval, 0.840 against 0.800. **Verdict: no slot, deleted 12 December, row kept with `✗`.** The general
+lesson goes in §10: on a supported architecture a coder finetune can land exactly on its base's code score, so
+the base's row predicts the finetune's — and the 33.8 GiB download bought that confirmation, not a candidate.
 
 ---
 
@@ -2605,9 +2624,9 @@ change results.
 
 ### 18.3 What this method cost, and what it bought
 
-**The one cost that is measured:** 254 runs, of which the 227 that record a wall time total **113.1 hours of
-benchmark execution**, recorded run by run in `catalogue.json`, over 2026-10-07 → 2026-12-11. Of the 109 model
-aliases with at least one measurement, 57 carry a row in Table 4 and 37 of those are on files still on disk;
+**The one cost that is measured:** 256 runs, of which the 229 that record a wall time total **114.0 hours of
+benchmark execution**, recorded run by run in `catalogue.json`, over 2026-10-07 → 2026-12-12. Of the 110 model
+aliases with at least one measurement, 58 carry a row in Table 4 and 37 of those are on files still on disk;
 every deletion is recorded in the ledger, and the two largest deletion passes alone released 61.6 GiB and
 245.1 GiB.
 
@@ -2997,8 +3016,21 @@ The full version history lives on its own page: **[change log](changelog.html)**
 numbers that forced it, and what the report said before. It is long by design; a correction that hides what
 was wrong is not a correction.
 
-The fifteen most recent entries, in brief — the full history, and what each edition got wrong, is on the
+The sixteen most recent entries, in brief — the full history, and what each edition got wrong, is on the
 [change log](changelog.html) page:
+
+- **v1.40** — **Qwen3-Coder-Next: an 80B coder that ties its own pretrain, and nothing else.** Surfaced by the
+  12 December sweep — which found no new lab base in 36 hours, only fresh quants of older ones — and measured
+  because a coder-specialised 80B-A3B was the one shape missing here. `qwen3next`, 512 experts top-10, 2.5B
+  active, 262k context, Unsloth UD-Q3_K_XL at 33.79 GiB, served from the fork at 32k: **HE 0.9146 (150/164@4096,
+  nothing pinned), MMLU 0.7167 (86/120@4096, three at cap so a floor), IFEval 0.840/0.8947 at n=50, riddles
+  14/14, 1130 / 51.9 t/s**, tabulated as a 58th row. The resident `qwen3next-q4` reads the same 0.9146 at a 2048
+  cap with 0.7417 knowledge and 58.1 t/s, so the coder post-train gained nothing on code at twice the budget,
+  lost 2.5 points of knowledge and 11% of speed, and saved 9 GiB. Deleted the same day; `✗` in Table 4.
+  **Recounts:** roster 72 → **73 files** and 1,072.4 → **1,089.5 GiB** (the 33.79 GiB left, a 17.05 GiB GLM test
+  arrived); Table 4 57 → **58 rows**; alias denominator 109 → **110**; runs 254 → **256**, wall time 113.1 →
+  **114.0 h**; `~/.hermes/cache/scratch` run rows kept. The 16 GiB page is untouched — an 80B model is not in its
+  class.
 
 - **v1.39** — **Xing4.0-29B-A4B's weights go; the row stays.** The verdict was already on the record in v1.37 and
   the second run in v1.38 closed the only thing that could have changed it, so the 13.44 GiB file was deleted on

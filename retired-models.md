@@ -1560,6 +1560,32 @@ Restore:
     # serve from upstream-llama.cpp (b1461-8ebee8b1 or later): xing4_0 is NOT in the serving fork;
     # --chat-template-kwargs '{"enable_thinking": false}' or the 64-token probe returns empty content
 
+## Qwen3-Coder-Next (UD-Q3_K_XL) — measured and rejected, deleted 2026-12-12
+
+Qwen3-Coder-Next: 79,674,391,296 params, 512 experts top-10, 2.5B active, 48 blocks, 262,144-token native
+context, arch `qwen3next` (supported by the fork, the bolt tree and upstream — no build needed), apache-2.0.
+File `Qwen3-Coder-Next-UD-Q3_K_XL.gguf`, 36,282,685,440 B (33.79 GiB), sha256
+`91b928f28a2f4b76a0d9147f148311bfe8716ac8e495acc33eb7aace0ad76135` (matches unsloth's LFS oid), standard
+ggml types only.
+
+Runs on the fork b11581-19b458b at `-c 32768`, q8_0 KV, flash attention on:
+
+- `~/runs/20261212-032835-codernext-80b-a3b-core.jsonl` — pp 1033.7 / tg 52.3, needles 2k+8k, riddles 14/14.
+- `~/runs/20261212-033328-codernext-80b-a3b-full.jsonl` — HE 0.9146 (150/164@4096, nothing pinned),
+  MMLU 0.7167 (86/120@4096, 3 at cap → floor), IFEval 0.840/0.8947 at n=50, riddles 14/14, pp 1130 / tg 51.9.
+
+Rejected because its own pretrain is resident and equal: `qwen3next-q4` (42.90 GiB, :8082) reads the same
+0.9146 at a 2048 cap, 0.7417 knowledge, 14/14 riddles, 58.1 t/s. The coder post-train gained no HumanEval at
+twice the generation budget, lost 2.5 points of knowledge and 11% of decode speed; 9 GiB smaller is not a slot.
+Against the driver (0.9390 / 0.8417 / 0.800 at 77 t/s in 14.4 GiB) it loses every axis but IFEval.
+
+Restore (the same file, still published by unsloth):
+
+    mkdir -p $HOME/llama-local/models/codernext && cd $HOME/llama-local/models/codernext
+    $HOME/llama-local/fetch-hf-curl.sh unsloth/Qwen3-Coder-Next-GGUF \
+        Qwen3-Coder-Next-UD-Q3_K_XL.gguf .
+    # expect 36,282,685,440 B; serve from any tree, arch qwen3next is in all three
+
 ---
 
 *Source: [github.com/strix-halo-128-benchmarks/strix-halo-128-benchmarks.github.io](https://github.com/strix-halo-128-benchmarks/strix-halo-128-benchmarks.github.io). Entries written after 2026-10-30 record the sha256 before deleting; earlier ones say when a hash was never captured.*

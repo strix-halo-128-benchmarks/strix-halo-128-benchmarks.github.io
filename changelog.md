@@ -9,6 +9,46 @@ Versions before 1.3 are summarised compactly: they predate the build register (�
 
 ---
 
+### Version 1.40 (2026-12-12)
+
+**An 80B coder arrived from the sweep, scored a clean 0.9146, and tied its own pretrain — which is already
+resident. Measured, tabulated, deleted the same day.**
+
+The 12 December sweep found no new lab base in a 36-hour window (607 new GGUF repos, every major org feed
+silent); what it found was fresh quants of older bases nobody here had measured. Two were worth a download.
+This entry is the first: `unsloth/Qwen3-Coder-Next-GGUF`, Unsloth UD-Q3_K_XL, 36,282,685,440 bytes (33.79 GiB),
+sha256 `91b928f28a2f4b76…` verified against the repo's LFS object id. Header: `qwen3next`, 48 blocks, 512
+experts top-10, 2.5B active, 79,674,391,296 parameters, 262,144-token context, standard ggml types only — no
+unknown tensor ids, and the architecture is in all three local trees, so this needed no build, no PR and no port.
+
+Two arms on the fork at 32k with q8_0 KV and flash attention on (`20261212-032835` core, `20261212-033328` full):
+
+- **HumanEval 0.9146 (150/164 at cap 4096)**, wall 793 s, longest completion 2,274 tokens — nothing pinned, a
+  clean measurement.
+- **MMLU-Pro 0.7167 (86/120 at cap 4096)**, wall 1,352 s, **three items pinned at the cap** — a floor.
+- **IFEval 0.840 prompt-strict / 0.8947 instruction-strict at n=50.**
+- Riddles **14/14** — it clears the CAT→XZG decode and the 0.05 arithmetic that Xing4.0 missed.
+- **1130 t/s prefill, 51.9 t/s decode, ttft 1.59 s**; load 9.6 s; GTT 84.7 GiB with both residents up.
+
+**Why it lost.** Its own pretrain is on this box: `qwen3next-q4`, 42.90 GiB, measured 2026-10-31, reads **the same
+0.9146 at a 2048 cap**, **0.7417 knowledge**, 14/14 riddles and **58.1 t/s**. So the coder post-train gained
+nothing on code with twice the generation budget, lost 2.5 points of knowledge, and decodes 11% slower; it is
+9 GiB smaller, which is not a slot. Against the driver (gemma4-26b-a4b QAT: 0.9390 / 0.8417 / 0.800 at 77 t/s for
+14.4 GiB) it loses on code, knowledge, speed and footprint, and wins only IFEval (0.840 vs 0.800). **Verdict: no
+slot.** The weights were deleted on 12 December; the row stays in Table 4 with `✗` and the recipe and hashes are
+in `~/llama-local/RETIRED-models.md`.
+
+**Recounts:** Table 4 gains a 58th row (57 → 58), the alias denominator goes 109 → **110**, the roster is
+**73 files / 1,089.5 GiB** (the 33.79 GiB left; a 17.05 GiB GLM-4.7-Flash test file arrived for the next entry),
+runs 254 → **256** with **229** carrying a wall time and **114.0 h** of benchmark execution in total. Rows on
+files still present stay 38 and §18.3's narrower count stays 37, because this row is `✗` from the day it was
+added. The 16 GiB page is untouched: an 80B model is not in its class.
+
+**The lesson, for §10.** A coder finetune on a supported architecture can land exactly on its base's code score.
+That is not a coincidence of two models — it is the same 150 of 164 problems passed. It means the base's row
+predicts the finetune's within the noise of one suite, and that "coder-specialised" is not by itself a reason to
+download 33 GiB. The thing that would have predicted this row was already in the table under another name.
+
 ### Version 1.39 (2026-12-12)
 
 **The file goes, the row stays. A deletion is not a correction: nothing in Table 4 moves, and everything that
