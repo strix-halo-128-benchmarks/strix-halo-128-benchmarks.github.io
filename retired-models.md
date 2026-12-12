@@ -1586,6 +1586,35 @@ Restore (the same file, still published by unsloth):
         Qwen3-Coder-Next-UD-Q3_K_XL.gguf .
     # expect 36,282,685,440 B; serve from any tree, arch qwen3next is in all three
 
+## GLM-4.7-Flash (Q4_K_M) — measured and rejected, deleted 2026-12-12
+
+29,943,393,920 params, 64 experts top-4 + 1 shared, 47 layers, 202,752-token native context, ftype Q4_K_M,
+apache-2.0. Header `architecture = deepseek2` (Glm4MoeLite served through the DeepSeek2 MLA path) — every local
+tree loads it, no build needed. File `GLM-4.7-Flash-Q4_K_M.gguf`, 18,312,339,808 B (17.05 GiB), sha256
+`29837ed2c0fc5f51981adf8ac8083fcf80743c598381f13e9f06cbad0498b174` (unsloth LFS oid).
+
+**Thinking mode never converged.** Served with reasoning on, riddle cap 8192: one riddle generated 8,090 tokens,
+t20 re-raised the budget, and the retry passed 21,777 tokens still generating at 42 t/s when the arm was killed
+at 13 min (`~/runs/20261212-112239-glm47flash-30b-a3b-think-core.jsonl`, partial: perf 940 / 60.2, preflight
+3/3, needles ok). `--reasoning-budget 0` does NOT stop it. Only
+`--chat-template-kwargs '{"enable_thinking": false}'` does.
+
+Measured in the usable mode (thinking off, 4096 cap):
+
+- `~/runs/20261212-114203-glm47flash-30b-a3b-off-core.jsonl` — pp 960.4 / tg 58.4, riddles 11/14, 130 s.
+- `~/runs/20261212-114745-glm47flash-30b-a3b-off-full.jsonl` — HE 0.7012 (115/164@4096, 2 pinned → floor;
+  ceiling 0.7134), MMLU 0.6917 (83/120@4096, 3 pinned → floor; ceiling 0.7167), IFEval 0.860/0.8947 at n=50.
+
+Rejected: floors four points under the deleted Xing4.0 on code, nine under on knowledge, 23 under the driver;
+11/14 riddles misses the arithmetic, the DOG decode and a logic puzzle. IFEval 0.860 is competitive (ties
+qwen3-30b-a3b-q3 and lfm25-24b-a2b) but gemma-4-12B-QAT leads at 0.9333 on 11.9 GiB.
+
+Restore:
+
+    mkdir -p $HOME/llama-local/models/glm47flash && cd $HOME/llama-local/models/glm47flash
+    $HOME/llama-local/fetch-hf-curl.sh unsloth/GLM-4.7-Flash-GGUF GLM-4.7-Flash-Q4_K_M.gguf .
+    # expect 18,312,339,808 B; serve with --chat-template-kwargs '{"enable_thinking": false}'
+
 ---
 
 *Source: [github.com/strix-halo-128-benchmarks/strix-halo-128-benchmarks.github.io](https://github.com/strix-halo-128-benchmarks/strix-halo-128-benchmarks.github.io). Entries written after 2026-10-30 record the sha256 before deleting; earlier ones say when a hash was never captured.*

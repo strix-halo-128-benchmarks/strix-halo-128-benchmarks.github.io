@@ -690,6 +690,17 @@ a.sref:hover { color:var(--acc); border-bottom-color:var(--acc); }
 <p>Rejected because its own pretrain is resident and equal: <code>qwen3next-q4</code> (42.90 GiB, :8082) reads the same 0.9146 at a 2048 cap, 0.7417 knowledge, 14/14 riddles, 58.1 t/s. The coder post-train gained no HumanEval at twice the generation budget, lost 2.5 points of knowledge and 11% of decode speed; 9 GiB smaller is not a slot. Against the driver (0.9390 / 0.8417 / 0.800 at 77 t/s in 14.4 GiB) it loses every axis but IFEval.</p>
 <p>Restore (the same file, still published by unsloth):</p>
 <p>mkdir -p $HOME/llama-local/models/codernext &amp;&amp; cd $HOME/llama-local/models/codernext $HOME/llama-local/fetch-hf-curl.sh unsloth/Qwen3-Coder-Next-GGUF \ Qwen3-Coder-Next-UD-Q3_K_XL.gguf . # expect 36,282,685,440 B; serve from any tree, arch qwen3next is in all three</p>
+<h2>GLM-4.7-Flash (Q4_K_M) — measured and rejected, deleted 2026-12-12</h2>
+<p>29,943,393,920 params, 64 experts top-4 + 1 shared, 47 layers, 202,752-token native context, ftype Q4_K_M, apache-2.0. Header <code>architecture = deepseek2</code> (Glm4MoeLite served through the DeepSeek2 MLA path) — every local tree loads it, no build needed. File <code>GLM-4.7-Flash-Q4_K_M.gguf</code>, 18,312,339,808 B (17.05 GiB), sha256 <code>29837ed2c0fc5f51981adf8ac8083fcf80743c598381f13e9f06cbad0498b174</code> (unsloth LFS oid).</p>
+<p><strong>Thinking mode never converged.</strong> Served with reasoning on, riddle cap 8192: one riddle generated 8,090 tokens, t20 re-raised the budget, and the retry passed 21,777 tokens still generating at 42 t/s when the arm was killed at 13 min (<code>~/runs/20261212-112239-glm47flash-30b-a3b-think-core.jsonl</code>, partial: perf 940 / 60.2, preflight 3/3, needles ok). <code>--reasoning-budget 0</code> does NOT stop it. Only <code>--chat-template-kwargs '{"enable_thinking": false}'</code> does.</p>
+<p>Measured in the usable mode (thinking off, 4096 cap):</p>
+<ul>
+<li><code>~/runs/20261212-114203-glm47flash-30b-a3b-off-core.jsonl</code> — pp 960.4 / tg 58.4, riddles 11/14, 130 s.</li>
+<li><code>~/runs/20261212-114745-glm47flash-30b-a3b-off-full.jsonl</code> — HE 0.7012 (115/164@4096, 2 pinned → floor; ceiling 0.7134), MMLU 0.6917 (83/120@4096, 3 pinned → floor; ceiling 0.7167), IFEval 0.860/0.8947 at n=50.</li>
+</ul>
+<p>Rejected: floors four points under the deleted Xing4.0 on code, nine under on knowledge, 23 under the driver; 11/14 riddles misses the arithmetic, the DOG decode and a logic puzzle. IFEval 0.860 is competitive (ties qwen3-30b-a3b-q3 and lfm25-24b-a2b) but gemma-4-12B-QAT leads at 0.9333 on 11.9 GiB.</p>
+<p>Restore:</p>
+<p>mkdir -p $HOME/llama-local/models/glm47flash &amp;&amp; cd $HOME/llama-local/models/glm47flash $HOME/llama-local/fetch-hf-curl.sh unsloth/GLM-4.7-Flash-GGUF GLM-4.7-Flash-Q4_K_M.gguf . # expect 18,312,339,808 B; serve with --chat-template-kwargs '{"enable_thinking": false}'</p>
 <hr>
 <p><em>Source: <a href="https://github.com/strix-halo-128-benchmarks/strix-halo-128-benchmarks.github.io">github.com/strix-halo-128-benchmarks/strix-halo-128-benchmarks.github.io</a>. Entries written after 2026-10-30 record the sha256 before deleting; earlier ones say when a hash was never captured.</em></p>
 </main>

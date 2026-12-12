@@ -4,12 +4,12 @@
 
 **Why this rig exists, how it is measured, what the numbers mean, and which model to pick for what**
 
-- **Document version:** **1.40** · 12th December 2026 · Qwen3-Coder-Next measured and deleted — 0.9146 code ties its own resident pretrain at twice the generation budget, so the post-train bought nothing
+- **Document version:** **1.41** · 12th December 2026 · GLM-4.7-Flash measured and deleted — 0.7012 code and 11/14 riddles in its usable mode, and a thinking mode that spent 21,777 tokens on one riddle without converging
 - **Host:** Minisforum **MS-S1 MAX** (product_family `MINISFORUM`, board `SHWSA`, BIOS 1.06, EC 0.15)
   · OS: CachyOS Linux · GPU: Radeon 8060S (Strix Halo, gfx1151)
 - **Runtime:** llama.cpp on Vulkan · **Harness:** `~/bench` (`t20`)
 - **Archive:** `~/runs/catalogue.json` · **Measurements:** 2026-10-07 → 2026-12-12
-- **Roster:** 73 `.gguf` files on disk, 1,089.5 GiB including projectors, drafters and shards, checked 2026-12-12 · 38 of Table 4's rows sit on files still present
+- **Roster:** 72 `.gguf` files on disk, 1,072.4 GiB including projectors, drafters and shards, checked 2026-12-12 · 38 of Table 4's rows sit on files still present
   · **Change log:** §21
 
 **About this document**
@@ -1083,6 +1083,7 @@ deleted rows are why the recommendations below have reasons.
 | graft-50b-a3b | 50.7B | Q4_K_M | 0.7805 (164@2048) | 0.6583 (120@2048) | 14/14 | 1368 | 54.3 | 2026-10-19 | fork pre-identity | ✗ |
 | hy-memory-30b-a3b-q8 | 30.1B | Q8_0 | 0.7683 (164@2048) | 0.7500 (120@2048) | 11/14 | 1459 | 52.3 | 2026-10-17 | fork pre-identity | ✗ 10-29 |
 | Xing4.0-29B-A4B (IQ3_XXS) | 31.2B | IQ3_XXS | 0.7378 (164@4096) | 0.7750 (120@4096) | 12/14 | 709 | 44.4 | 2026-12-11 | upstream b1461-8ebee8b1 | ✗ |
+| GLM-4.7-Flash (Q4_K_M, thinking off) | 29.9B | Q4_K_M | 0.7012 (164@4096, 2 at cap) | 0.6917 (120@4096, 3 at cap) | 11/14 | 960 | 58.4 | 2026-12-12 | fork b11581-19b458b | ✗ 12-12 |
 | lfm25-24b-a2b-htc | 24.0B | Q4_0 | 0.6890 (164@4096) | 0.2667 (120@4096) | 12/14 | 3225 | 106.0 | 2026-11-16 | fork b11581-1a33095 | ✓ |
 | ornith35b (uncensored) | 35.5B | IQ3_XXS | 0.5671 (164@4096) | 0.6333 (120@4096) | 12/14 | 1762 | 69.9 | 2026-10-31 | fork b3-1a33095 | ✓ boot |
 | nemotron-bolt (broken load) | 74.0B | IQ2_XXS | 0.1786 (56@512) | 0.4146 (41@512) | 8/14 | 586 | 22.7 | 2026-10-21 | fork pre-identity | ✗ 10-30 |
@@ -1533,6 +1534,33 @@ So the coder post-train bought **zero HumanEval over its own pretrain with twice
 wins is IFEval, 0.840 against 0.800. **Verdict: no slot, deleted 12 December, row kept with `✗`.** The general
 lesson goes in §10: on a supported architecture a coder finetune can land exactly on its base's code score, so
 the base's row predicts the finetune's — and the 33.8 GiB download bought that confirmation, not a candidate.
+
+**GLM-4.7-Flash — measured because 30B/2.6B active with a 202k window at 17 GiB is the cheapest long-context
+MoE on the table, and rejected because it is slower to be right than it is to be wrong.** 29.9B total (29,943,393,920
+parameters), 64 experts top-4 with one shared, 47 layers, 202,752-token native context, and — the reason this file
+needs no build — `architecture` reads **`deepseek2`**: Glm4MoeLite is served through the DeepSeek2 MLA path, which
+every local tree has. Unsloth Q4_K_M, 18,312,339,808 bytes (17.05 GiB), sha256
+`29837ed2c0fc5f51981adf8ac8083fcf80743c598381f13e9f06cbad0498b174` (unsloth's LFS oid).
+
+**Its thinking mode does not converge.** Served as the card intends — reasoning on, riddle cap 8192 — one riddle
+generated 8,090 tokens, `t20` re-raised the budget per its cap-retry rule, and the retry passed 21,777 tokens and
+was still generating at 42 t/s when the arm was killed at 13 minutes. `--reasoning-budget 0` did not stop it; only
+`--chat-template-kwargs '{"enable_thinking": false}'` does. That is the same trap as Xing4.0's template switch,
+one layer deeper: the model will happily spend a whole minute of GPU deliberating a riddle it then gets wrong.
+
+**The usable configuration measures as follows** (thinking off, 4096 cap, run `20261212-114745`): **0.7012 code
+(115/164, two items pinned at the cap), 0.6917 knowledge (83/120, three pinned), IFEval 0.860 prompt-strict /
+0.8947 instruction-strict at n=50, riddles 11/14, 960 t/s prefill, 58.4 t/s decode, ttft 1.87 s.** Because of the
+pins both capability cells are **floors**, and the ceiling if every pinned item were answered correctly is
+117/164 = 0.7134 and 86/120 = 0.7167 — still four points under the deleted Xing4.0 on code and nine under it on
+knowledge, with the driver 23 points clear. The 11/14 is the more telling number: it misses the arithmetic
+(0.10 for 0.05), the DOG decode and one logic puzzle, which are the three that separate a model that reasons from
+one that writes plausible working.
+
+**Verdict: no slot, deleted 12 December.** Its one good axis is IFEval at 0.860, which is top of the pack but
+not unique — `qwen3-30b-a3b-q3` and `lfm25-24b-a2b` sit at 0.860 as well, and `gemma-4-12B-QAT` leads at 0.9333 on
+11.9B. A 202k window at 17 GiB would have been worth something if the model could use it; at 58 t/s with a
+non-converging thinking mode it cannot.
 
 ---
 
@@ -2624,9 +2652,9 @@ change results.
 
 ### 18.3 What this method cost, and what it bought
 
-**The one cost that is measured:** 256 runs, of which the 229 that record a wall time total **114.0 hours of
-benchmark execution**, recorded run by run in `catalogue.json`, over 2026-10-07 → 2026-12-12. Of the 110 model
-aliases with at least one measurement, 58 carry a row in Table 4 and 37 of those are on files still on disk;
+**The one cost that is measured:** 260 runs, of which the 233 that record a wall time total **115.1 hours of
+benchmark execution**, recorded run by run in `catalogue.json`, over 2026-10-07 → 2026-12-12. Of the 111 model
+aliases with at least one measurement, 59 carry a row in Table 4 and 37 of those are on files still on disk;
 every deletion is recorded in the ledger, and the two largest deletion passes alone released 61.6 GiB and
 245.1 GiB.
 
@@ -3016,8 +3044,24 @@ The full version history lives on its own page: **[change log](changelog.html)**
 numbers that forced it, and what the report said before. It is long by design; a correction that hides what
 was wrong is not a correction.
 
-The sixteen most recent entries, in brief — the full history, and what each edition got wrong, is on the
+The seventeen most recent entries, in brief — the full history, and what each edition got wrong, is on the
 [change log](changelog.html) page:
+
+- **v1.41** — **GLM-4.7-Flash: a 202k window on a model that cannot converge.** The second candidate from the
+  12 December sweep — 29.9B / 2.6B active, 64 experts, 202,752-token native context, 17.05 GiB at Q4_K_M, and an
+  `architecture` that reads `deepseek2` because Glm4MoeLite is served through the DeepSeek2 MLA path, so no build.
+  Measured twice because the first configuration failed to terminate: **with thinking on**, one riddle ran to
+  8,090 tokens, was re-raised by the harness, and passed 21,777 tokens without converging before the arm was
+  killed. **With thinking off** (`--chat-template-kwargs '{"enable_thinking": false}'`; `--reasoning-budget 0`
+  does not stop it) it measures **0.7012 code (115/164@4096, two pinned), 0.6917 knowledge (83/120@4096, three
+  pinned), IFEval 0.860/0.8947 at n=50, riddles 11/14, 960 / 58.4 t/s** — both capability cells are floors, and
+  the ceiling (0.7134 / 0.7167) is still under the deleted Xing4.0. IFEval 0.860 is genuinely good and ties
+  `qwen3-30b-a3b-q3` and `lfm25-24b-a2b`; it is not a slot. Deleted; row 59 in Table 4 with `✗`.
+  **Recounts:** Table 4 58 → **59 rows**, aliases 110 → **111**, roster 73 → **72 files** and 1,089.5 →
+  **1,072.4 GiB**. The run counters are now taken from a regenerated `catalogue.json` — **260 runs, 233 with a
+  wall time, 115.1 h** — and v1.40's hand-added increment was one run short of the catalogue's own arithmetic,
+  which is what regenerating it rather than adding two to the old number prevents. Rows on files present stay 38
+  and §18.3's narrower count stays 37: both new rows are `✗` from the day they were added.
 
 - **v1.40** — **Qwen3-Coder-Next: an 80B coder that ties its own pretrain, and nothing else.** Surfaced by the
   12 December sweep — which found no new lab base in 36 hours, only fresh quants of older ones — and measured

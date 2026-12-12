@@ -9,6 +9,47 @@ Versions before 1.3 are summarised compactly: they predate the build register (�
 
 ---
 
+### Version 1.41 (2026-12-12)
+
+**A 202k-context MoE at 17 GiB was worth the download. It measured 0.7012 code with floors on both capability
+axes, scored 11/14 on the riddles, and would not stop thinking on the ones it could not solve.**
+
+`unsloth/GLM-4.7-Flash-GGUF`, Q4_K_M, 18,312,339,808 bytes (17.05 GiB), sha256
+`29837ed2c0fc5f51981adf8ac8083fcf80743c598381f13e9f06cbad0498b174`, matching unsloth's LFS object id. Header:
+29,943,393,920 parameters, 64 experts top-4 plus one shared, 47 layers, 202,752-token native context, ftype
+Q4_K_M — and `architecture = deepseek2`, because Glm4MoeLite is served through the DeepSeek2 MLA path, which is
+why this needed no build and loaded in 1.9 s.
+
+**Two configurations, because the first one would not terminate.** As the card intends, with reasoning on and a
+8192 riddle cap: one riddle generated 8,090 tokens, `t20` re-raised the budget per its cap-retry rule, and the
+retry passed **21,777 tokens still generating at 42 t/s** when the arm was killed after 13 minutes. Preflight was
+3/3 and both needles passed, so this is not a broken file — it is a model deliberating in circles.
+`--reasoning-budget 0` did not stop it; only `--chat-template-kwargs '{"enable_thinking": false}'` does.
+
+**The usable mode** (thinking off, 4096 cap, runs `20261212-114203` core and `20261212-114745` full):
+
+- **HumanEval 0.7012 (115/164@4096) with two items pinned** — a floor; the ceiling is 117/164 = 0.7134.
+- **MMLU-Pro 0.6917 (83/120@4096) with three pinned** — a floor; the ceiling is 86/120 = 0.7167.
+- **IFEval 0.860 prompt-strict / 0.8947 instruction-strict at n=50** — good, and the one axis it wins.
+- **Riddles 11/14**: misses the arithmetic (0.10 for 0.05), the DOG decode and one logic puzzle.
+- **960 t/s prefill, 58.4 t/s decode, ttft 1.87 s**; core arm 130 s end to end.
+
+**Verdict: no slot, deleted 12 December.** Even the optimistic ceilings are four points under the deleted
+Xing4.0 on code and nine under it on knowledge, and 23 points under the driver, which does it in 14.4 GiB and
+77 t/s. IFEval 0.860 is genuinely competitive — it ties `qwen3-30b-a3b-q3` and `lfm25-24b-a2b` — but
+`gemma-4-12B-QAT` leads that axis at 0.9333 on 11.9 GiB, so it is not a reason to keep 17 GiB either.
+
+**Recounts:** Table 4 gains row 59 (58 → 59), the alias denominator 110 → **111**, the roster 73 → **72 files**
+and 1,089.5 → **1,072.4 GiB**. The run counters are taken from a regenerated `catalogue.json` this time —
+**260 runs, 233 with a wall time, 115.1 hours** — and that regeneration showed v1.40's hand-added increment to be
+one run short of the catalogue's own count. Rows on files present stay 38 and §18.3's narrower count stays 37,
+because both December rows are `✗` from the day they were added.
+
+**What the window came to.** Two candidates, two downloads (50.8 GiB), two rejections, 51 minutes of benchmark
+wall time, and nothing added to the roster. The honest summary of a 36-hour sweep in which no lab shipped a new
+base: the thing to test is not what is new, it is what is unmeasured — and both unmeasured things here turned out
+to be answerable from rows already in the table.
+
 ### Version 1.40 (2026-12-12)
 
 **An 80B coder arrived from the sweep, scored a clean 0.9146, and tied its own pretrain — which is already
