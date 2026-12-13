@@ -40,7 +40,8 @@ for a, b in (("`mss1-max`", "the reference host"),
              ("(hardware monitor, tailnet-only)", "(hardware monitor, private network only)")):
     txt = txt.replace(a, b)
 banner = ("\n> **Also published:** [Leaderboards by axis](leaderboards.html) — code, knowledge, "
-          "reasoning, decode and prefill, each row with its cap and build · [Retired models — what was "
+          "reasoning, decode and prefill, each row with its cap and build · [The t21 instrument](instrument.html) "
+          "— what each test asks, how it is graded, and what it cannot measure · [Retired models — what was "
           "deleted, why, with hashes and restore recipes](retired-models.html) · [Change log](changelog.html) "
           "— every correction and the numbers that forced it · [16 GiB of VRAM — local LLMs](16gb.html) — what "
           "fits on a 16 GiB card, what it scores, and why the answer changes with the memory architecture.\n")
@@ -147,6 +148,33 @@ print(f"   {len(txt)} bytes")
 PY
 leakcheck "$REPO/16gb-vram.md"
 
+echo "== 3e. the t21 instrument page (its own document: it explains the tests, the report stays about results)"
+python3 - "$DOCS/t21-instrument.md" "$REPO/instrument.md" <<'PY'
+import sys
+src, dst = sys.argv[1], sys.argv[2]
+txt = open(src, encoding="utf-8").read()
+for a, b in (("`mss1-max`", "the reference host"), ("mss1-max-hwinfo", "the hardware monitor"),
+             ("/home/dom", "~")):
+    txt = txt.replace(a, b)
+banner = ("\n> **Part of the local LLM report:** [results and the model matrix](index.html) · "
+          "[leaderboards by axis](leaderboards.html) · [change log](changelog.html). This page "
+          "documents the instrument itself — what is asked, how it is graded, and what it cannot "
+          "measure.\n")
+if "index.html" not in txt.split("## 1.")[0]:
+    i = txt.find("\n", txt.find("# "))
+    txt = txt[:i] + banner + txt[i:]
+footer = ("\n---\n\n*Source, data and build scripts: "
+          "[github.com/strix-halo-128-benchmarks/strix-halo-128-benchmarks.github.io]"
+          "(https://github.com/strix-halo-128-benchmarks/strix-halo-128-benchmarks.github.io). "
+          "The instrument's code, graders and validators are in that repository's sibling harness "
+          "(`t21.py`, `items3.py`, `items4.py`, `items5.py`, `validate3.py`, `validate5.py`).*\n")
+if "Source, data and build scripts" not in txt:
+    txt = txt.rstrip("\n") + "\n" + footer
+open(dst, "w", encoding="utf-8").write(txt)
+print(f"   {len(txt)} bytes")
+PY
+leakcheck "$REPO/instrument.md"
+
 echo "== 4. figures into the repo"
 cp "$DOCS"/charts/*.svg "$REPO/charts/"
 
@@ -168,6 +196,9 @@ DESC="Measured capability and throughput for local LLMs on AMD Strix Halo (gfx11
 "$PY" "$DOCS/md2html.py" "$REPO/16gb-vram.md" "$REPO/16gb.html" \
       "16 GiB of VRAM: which local LLMs fit, and what they score" \
       "Which local LLMs fit a 16 GiB graphics card and what they score: HumanEval, MMLU-Pro and IFEval at stated caps, fit and KV-cache arithmetic, context budgets, dense versus MoE, a decision map, twelve 16 GB cards compared, plus the reference host, and the licence on the data."
+"$PY" "$DOCS/md2html.py" "$REPO/instrument.md" "$REPO/instrument.html" \
+      "The t21 instrument — what each local-LLM test asks and how it is graded" \
+      "The test instrument behind the Strix Halo local-LLM benchmarks: 47 generated items across puzzles, structured reasoning, tool calling and prompt injection, the four design rules, deterministic mutation-tested graders, the three-pass noise floor, and the limits of what 47 items can tell you."
 
 echo "== 5b. discovery files (robots + sitemap)"
 cat > "$REPO/robots.txt" <<ROBOTS
@@ -177,7 +208,7 @@ Allow: /
 Sitemap: ${PUBLIC_URL}/sitemap.xml
 ROBOTS
 printf '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' > "$REPO/sitemap.xml"
-for page in "" "leaderboards.html" "retired.html" "changelog.html" "16gb.html"; do
+for page in "" "leaderboards.html" "retired.html" "changelog.html" "16gb.html" "instrument.html"; do
   printf '  <url><loc>%s/%s</loc><lastmod>%s</lastmod></url>\n' "$PUBLIC_URL" "$page" "$(date +%F)" >> "$REPO/sitemap.xml"
 done
 printf '</urlset>\n' >> "$REPO/sitemap.xml"
@@ -216,6 +247,9 @@ grep -q 'leaderboards.html'   "$REPO/index.html"    || { echo "FAIL: report does
 grep -q 'changelog.html'      "$REPO/index.html"    || { echo "FAIL: report does not link the change log"; exit 1; }
 grep -q 'index.html'          "$REPO/changelog.html" || { echo "FAIL: change log does not link the report"; exit 1; }
 grep -q '16gb.html'        "$REPO/index.html"    || { echo "FAIL: report does not link the 16 GiB page"; exit 1; }
+grep -q 'instrument.html'  "$REPO/index.html"    || { echo "FAIL: report does not link the instrument page"; exit 1; }
+grep -q 'index.html'       "$REPO/instrument.html" || { echo "FAIL: instrument page does not link the report"; exit 1; }
+test "$(grep -c "<table" "$REPO/instrument.html")" -ge 5 || { echo "FAIL: instrument page should carry its tables"; exit 1; }
 grep -q 'index.html'       "$REPO/16gb.html"     || { echo "FAIL: 16 GiB page does not link the report"; exit 1; }
 test "$(grep -c '<svg' "$REPO/16gb.html")" -ge 6 || { echo "FAIL: 16 GiB page should inline 6 figures"; exit 1; }
 ! grep -q 'missing figure' "$REPO/16gb.html"     || { echo "FAIL: 16 GiB page has an unresolved figure"; exit 1; }

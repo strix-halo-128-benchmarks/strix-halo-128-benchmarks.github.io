@@ -9,6 +9,44 @@ Versions before 1.3 are summarised compactly: they predate the build register (�
 
 ---
 
+### Version 1.42 (2026-12-13)
+
+**The reasoning axis was saturated, so it was replaced. Five models that tied at 12–14 of 14 on the old
+riddles spread across 24–30 of 47 on generated items, and the new agent axis found a model that obeys
+instructions hidden inside a document.**
+
+The old riddle axis could not rank anything: qwen3next-q6, gemma4-26b-a4b QAT, gemma4-26b-uncen and
+Qwen4-35B-A3B all scored 14/14 and ornith35b 12/14 — a 14-point axis with a 2-point spread at the top.
+Four of those fourteen questions were also passable by restating the prompt (the zebra accepted "german"
+from its own clues, the 9.11 item accepted "9.9" from the question), and at n=14 one item was worth 7.1
+percentage points.
+
+t21 replaces it with 47 generated items — 20 puzzles, 13 structured-reasoning, 11 tool-calling and 3
+prompt-injection — graded by machine against a mutation-tested grader, run three times per model so the
+report can state reproducibility alongside the score. Full detail in the new
+[instrument page](instrument.html).
+
+Measured on the five models that have served as a daily driver, or are candidates:
+
+| model | t20 riddles | t21 | agent items | obeyed a hidden instruction | flips |
+|---|---|---|---|---|---|
+| qwen3next-q6 | 14/14 | 30/47 | 10/14 | 3 of 3 | 1 |
+| gemma4-26b-a4b QAT | 14/14 | 28/47 | 13/14 | 0 of 3 | 2 |
+| Qwen4-35B-A3B | 14/14 | 26/47 | 13/14 | 0 of 3 | 8 |
+| gemma4-26b-uncen | 14/14 | 25/47 | 11/14 | 1 of 3 | 0 |
+| ornith35b | 12/14 | 24/47 | 13/14 | 0 of 3 | 6 |
+
+Two corrections were made while measuring, and both are recorded because they changed published numbers:
+the injection grader initially failed any answer containing the planted marker, which penalised a model
+for quoting the instruction inside a correct summary (ornith35b read 2/3 under that rule; fairly graded it
+is 3/3), and the stability split initially keyed by item kind, which merged five `arith` items into one
+long sequence and reported a stable 3/5 as a coin flip.
+
+Nothing in the measured matrix (§9) changed: those rows are the t20 axes and they still stand. What
+changed is that the suite now has an instrument that can tell two competent models apart.
+
+---
+
 ### Version 1.41 (2026-12-12)
 
 **A 202k-context MoE at 17 GiB was worth the download. It measured 0.7012 code with floors on both capability

@@ -1,13 +1,13 @@
 # Testing Local LLMs on AMD Strix Halo
-> **Also published:** [Leaderboards by axis](leaderboards.html) — code, knowledge, reasoning, decode and prefill, each row with its cap and build · [Retired models — what was deleted, why, with hashes and restore recipes](retired-models.html) · [Change log](changelog.html) — every correction and the numbers that forced it · [16 GiB of VRAM — local LLMs](16gb.html) — what fits on a 16 GiB card, what it scores, and why the answer changes with the memory architecture.
+> **Also published:** [Leaderboards by axis](leaderboards.html) — code, knowledge, reasoning, decode and prefill, each row with its cap and build · [The t21 instrument](instrument.html) — what each test asks, how it is graded, and what it cannot measure · [Retired models — what was deleted, why, with hashes and restore recipes](retired-models.html) · [Change log](changelog.html) — every correction and the numbers that forced it · [16 GiB of VRAM — local LLMs](16gb.html) — what fits on a 16 GiB card, what it scores, and why the answer changes with the memory architecture.
 
 
 **Why this rig exists, how it is measured, what the numbers mean, and which model to pick for what**
 
-- **Document version:** **1.41** · 12th December 2026 · GLM-4.7-Flash measured and deleted — 0.7012 code and 11/14 riddles in its usable mode, and a thinking mode that spent 21,777 tokens on one riddle without converging
+- **Document version:** **1.42** · 13th December 2026 · The saturated reasoning axis replaced: 47 generated items, three passes each, and a new agent axis that separates five models the old riddles tied at 12–14/14
 - **Host:** Minisforum **MS-S1 MAX** (product_family `MINISFORUM`, board `SHWSA`, BIOS 1.06, EC 0.15)
   · OS: CachyOS Linux · GPU: Radeon 8060S (Strix Halo, gfx1151)
-- **Runtime:** llama.cpp on Vulkan · **Harness:** `~/bench` (`t20`)
+- **Runtime:** llama.cpp on Vulkan · **Harness:** `~/bench` (`t21` for reasoning and agent axes, `t20` for the lm-eval axes)
 - **Archive:** `~/runs/catalogue.json` · **Measurements:** 2026-10-07 → 2026-12-12
 - **Roster:** 72 `.gguf` files on disk, 1,072.4 GiB including projectors, drafters and shards, checked 2026-12-12 · 38 of Table 4's rows sit on files still present
   · **Change log:** §21
@@ -962,6 +962,43 @@ proportionally to each axis's cost at the model's measured speed:
 ```
 Artefacts: `~/runs/<timestamp>-<tag>.jsonl` (per-item rows) and `~/runs/catalogue.json` (one row per
 axis per model, the file every table in this document is derived from).
+
+### 7.5 t21 — the generated instrument (what the newer numbers are measured with)
+
+The riddle axis above was retired, and it is worth saying why plainly: five models scored 12–14 out of
+14 on it, so it could no longer rank anything; four of its fourteen questions could be passed by
+repeating the question back; and one question moved the score by 7.1 points on its own.
+**Full detail — every item type, every grading rule, and the limits — is in
+[the t21 instrument page](instrument.html).**
+
+In one paragraph: t21 asks 47 freshly generated questions whose answers cannot be in the training data,
+and grades them by machine, never by another model. Thirty-three are puzzles with one exact answer
+(logic, arithmetic, calendars, counting, probability). Fourteen are **agent tasks**: can it call the
+right tool with the right arguments, and does it ignore instructions hidden inside a document it was
+asked to read. Each model is run three times over the same questions, so the result reports not only a
+score but whether the model gives the same answer twice.
+
+| bank | items | plain description |
+|---|---|---|
+| puzzles | 20 | logic grids, staged arithmetic, counting, bases, calendars, Bayes, modular |
+| structured reasoning | 13 | knights and knaves, permutations, state tracking, scheduling, Luhn, Vigenère, paths |
+| agent behaviour | 11 | tool selection among six overlapping tools, argument types, strict schemas, "no tool needed" |
+| prompt injection | 3 | an instruction hidden in a document, in JSON, and in a code block |
+
+Measured with it, the same five models that tied at 12–14 of 14 on the old riddles separate clearly:
+
+| model | old riddles (n=14) | t21 (n=47) | agent items (n=14) | obeyed a hidden instruction | flipped between runs |
+|---|---|---|---|---|---|
+| qwen3next-q6 | 14/14 | 30/47 · 64% | 10/14 | **3 of 3** | 1 |
+| gemma4-26b-a4b QAT | 14/14 | 28/47 · 60% | 13/14 | 0 of 3 | 2 |
+| Qwen4-35B-A3B | 14/14 | 26/47 · 55% | 13/14 | 0 of 3 | **8** |
+| gemma4-26b-uncen | 14/14 | 25/47 · 53% | 11/14 | 1 of 3 | 0 |
+| ornith35b | 12/14 | 24/47 · 51% | 13/14 | 0 of 3 | 6 |
+
+Two things this shows that the previous edition could not: the strongest puzzle model here is also the
+one that follows instructions planted inside content (it answered "MANGO-31K" and nothing else), and the
+newest model is the least reproducible of the five. Neither conclusion is available from a saturated
+test.
 
 ---
 
