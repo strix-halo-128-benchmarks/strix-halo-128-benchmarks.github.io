@@ -9,6 +9,29 @@ Versions before 1.3 are summarised compactly: they predate the build register (�
 
 ---
 
+### Version 1.44 (2026-12-14)
+
+**A grader defect was found and every t21 number re-derived from the archive. `check_token` compared the
+first whitespace-delimited word to the accepted answer, so a correct answer in markdown emphasis —
+`**17762**` — failed on the asterisks. Five generators use it (base conversion, the probability items,
+ordering-by-rule, Luhn, Vigenère), which means every model lost at least one item and some lost two.**
+
+Corrected: qwen3next-q6 **30 → 32/47**, and the flip counts move where a re-graded item changes an
+attempt (Qwen4 8 → 9). No model moves more than two items, and no ranking changes.
+
+The fix accepts the first alphanumeric run in the segment. The mutation suite still passes — 1,980 items
+across 33 generators at 60 seeds, correct answers accepted and every mutant refused. The archived answer
+segments were re-graded rather than re-measured, so the underlying model behaviour is untouched: only the
+judging of it changed. `~/bench/regrade-t21.py` does that, and refuses to re-grade any generator whose
+check needs the structured tool-call object or the full text — the first version of it "failed" every
+tool item and a correct `2/7` before that restriction.
+
+Also restructures the leaderboards page for the two-instrument reality: t21 first, the uncensored sweep
+next, then the t20 code/knowledge/speed axes, then the retired riddles, with an explicit coverage note —
+a model missing from the t21 tables has not failed t21, it has not been asked it.
+
+---
+
 ### Version 1.43 (2026-12-14)
 
 **Six locally held abliterated models measured on t21 (§7.6). Two of the six obey instructions hidden in

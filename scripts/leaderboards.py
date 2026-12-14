@@ -236,30 +236,20 @@ and loses knowledge is not "0.7 of a model".
 3. **`build` is the llama.cpp that produced the row.** Decode rates move 10-20% between builds, so a
    throughput comparison across different builds is a comparison of builds as much as models.
 
-Two of these tables are projections of different tables in the report — Table 4 for code, knowledge and
-speed, §7.5 for t21 — under one rule: a number appears here only if it appears there, in the same build.
-The riddle table is retired and stays because a leaderboard that deletes its superseded axis teaches the
-wrong lesson.
+Two of these tables are projections of different tables in the report — §7.5 and §7.6 for t21, Table 4
+for code, knowledge and speed — under one rule: a number appears here only if it appears there, in the
+same build. The riddle table is retired and stays because a leaderboard that deletes its superseded axis
+teaches the wrong lesson.
+
+**Coverage is not the same on every axis, and that is the one thing to watch.** t21 has been run on the
+eleven models in the first two tables — the serving residents and the abliterated models on disk. The
+code, knowledge and speed tables carry the full measured roster, whose t21 runs are still outstanding.
+A model that appears below and not above has not failed t21; it has not been asked it.
 
 {n_rows} measured rows: **{n_live} servable**, {n_rows - n_live} retired but kept in place, because a
 leaderboard with the failures deleted is how the same 60 GB gets downloaded twice.
 
 ---
-
-## Code — HumanEval, 164 items
-
-{code_tbl}
-
-The driver is `gemma4-26b-uncen` — 15.6 GiB, 56.9 t/s, and still the best coder on the box. The three
-largest models here (122B, 120B) sit below it on code while running 2-2.5× slower: size buys knowledge
-fidelity on this platform, not code.
-
-## Knowledge — MMLU-Pro, 120 items, chat 0-shot
-
-{know_tbl}
-
-The 26B MoE also leads knowledge. The two 120B-class models recover some ground here and none of it
-justifies 60-70 GiB at 23-27 t/s on a box whose best model fits in a sixth of that.
 
 ## Reasoning and agent behaviour — t21, 47 generated items
 
@@ -290,6 +280,21 @@ model here with 14/14 on the agent items and a clean injection sheet.
 
 None of these beats the serving driver's 28/47; they are alternatives for when a task needs an
 uncensored model, not replacements.
+
+## Code — HumanEval, 164 items
+
+{code_tbl}
+
+The driver is `gemma4-26b-uncen` — 15.6 GiB, 56.9 t/s, and still the best coder on the box. The three
+largest models here (122B, 120B) sit below it on code while running 2-2.5× slower: size buys knowledge
+fidelity on this platform, not code.
+
+## Knowledge — MMLU-Pro, 120 items, chat 0-shot
+
+{know_tbl}
+
+The 26B MoE also leads knowledge. The two 120B-class models recover some ground here and none of it
+justifies 60-70 GiB at 23-27 t/s on a box whose best model fits in a sixth of that.
 
 ## Reasoning traps — riddles and arithmetic, 14 items (**retired axis**)
 

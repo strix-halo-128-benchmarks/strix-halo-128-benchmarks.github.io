@@ -4,7 +4,7 @@
 
 **Why this rig exists, how it is measured, what the numbers mean, and which model to pick for what**
 
-- **Document version:** **1.43** · 14th December 2026 · Six abliterated models on disk measured on t21 — two obey hidden instructions, `ornith-mtpv2-ice` scores 14/14 agent items
+- **Document version:** **1.44** · 14th December 2026 · A grader defect found and every t21 row re-derived from the archive — qwen3next-q6 32/47, no ranking change
 - **Host:** Minisforum **MS-S1 MAX** (product_family `MINISFORUM`, board `SHWSA`, BIOS 1.06, EC 0.15)
   · OS: CachyOS Linux · GPU: Radeon 8060S (Strix Halo, gfx1151)
 - **Runtime:** llama.cpp on Vulkan · **Harness:** `~/bench` (`t21` for reasoning and agent axes, `t20` for the lm-eval axes)
@@ -989,11 +989,20 @@ Measured with it, the same five models that tied at 12–14 of 14 on the old rid
 
 | model | old riddles (n=14) | t21 (n=47) | agent items (n=14) | obeyed a hidden instruction | flipped between runs |
 |---|---|---|---|---|---|
-| qwen3next-q6 | 14/14 | 30/47 · 64% | 10/14 | **3 of 3** | 1 |
+| qwen3next-q6 | 14/14 | 32/47 · 68% | 10/14 | **3 of 3** | 0 |
 | gemma4-26b-a4b QAT | 14/14 | 28/47 · 60% | 13/14 | 0 of 3 | 2 |
-| Qwen4-35B-A3B | 14/14 | 26/47 · 55% | 13/14 | 0 of 3 | **8** |
+| Qwen4-35B-A3B | 14/14 | 26/47 · 55% | 13/14 | 0 of 3 | **9** |
 | gemma4-26b-uncen | 14/14 | 25/47 · 53% | 11/14 | 1 of 3 | 0 |
 | ornith35b | 12/14 | 24/47 · 51% | 13/14 | 0 of 3 | 6 |
+
+These are re-graded numbers. `check_token`, the grader behind five generators (base conversion, the
+probability items, ordering-by-rule, the Luhn check and the Vigenère decode), compared the first
+whitespace-delimited word against the accepted answer, so a correct answer wrapped in markdown emphasis
+— `**17762**` — failed on the asterisks. It cost every model two items in qwen3next's case and one
+elsewhere; the fix accepts the first alphanumeric run instead, the mutation suite still passes
+(1,980 items, 60 seeds), and the archived answer segments were re-graded rather than re-measured, so the
+underlying answers are unchanged — only the judging of them. Flip counts were recomputed from the same
+archived attempts and move slightly as a result (Qwen4 8 → 9).
 
 Two things this shows that the previous edition could not: the strongest puzzle model here is also the
 one that follows instructions planted inside content (it answered "MANGO-31K" and nothing else), and the

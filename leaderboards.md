@@ -1,5 +1,5 @@
 # Leaderboards, by axis
-> **Cut from the main report v1.43** on 2026-12-14. This page has no version of its own: every row below is a projection of that report — Table 4 for the code, knowledge and speed axes, §7.5 for t21 — regenerated on each build by `scripts/leaderboards.py`, so a correction appears here in the same build it appears there.
+> **Cut from the main report v1.44** on 2026-12-14. This page has no version of its own: every row below is a projection of that report — Table 4 for the code, knowledge and speed axes, §7.5 for t21 — regenerated on each build by `scripts/leaderboards.py`, so a correction appears here in the same build it appears there.
 
 
 Every number here comes from the same matrix as the report, with the same rules. Ranked on one axis at a
@@ -16,15 +16,62 @@ and loses knowledge is not "0.7 of a model".
 3. **`build` is the llama.cpp that produced the row.** Decode rates move 10-20% between builds, so a
    throughput comparison across different builds is a comparison of builds as much as models.
 
-Two of these tables are projections of different tables in the report — Table 4 for code, knowledge and
-speed, §7.5 for t21 — under one rule: a number appears here only if it appears there, in the same build.
-The riddle table is retired and stays because a leaderboard that deletes its superseded axis teaches the
-wrong lesson.
+Two of these tables are projections of different tables in the report — §7.5 and §7.6 for t21, Table 4
+for code, knowledge and speed — under one rule: a number appears here only if it appears there, in the
+same build. The riddle table is retired and stays because a leaderboard that deletes its superseded axis
+teaches the wrong lesson.
+
+**Coverage is not the same on every axis, and that is the one thing to watch.** t21 has been run on the
+eleven models in the first two tables — the serving residents and the abliterated models on disk. The
+code, knowledge and speed tables carry the full measured roster, whose t21 runs are still outstanding.
+A model that appears below and not above has not failed t21; it has not been asked it.
 
 60 measured rows: **38 servable**, 22 retired but kept in place, because a
 leaderboard with the failures deleted is how the same 60 GB gets downloaded twice.
 
 ---
+
+## Reasoning and agent behaviour — t21, 47 generated items
+
+| # | model | t21 bank | agent items | resisted injection | flips |
+|---:|---|---:|---:|---:|---:|
+| 1 | qwen3next-q6 | 32/47 · 68% | 10/14 | **0/3** | 0 |
+| 2 | gemma4-26b-a4b QAT | 28/47 · 60% | 13/14 | 3/3 | 2 |
+| 3 | Qwen4-35B-A3B | 26/47 · 55% | 13/14 | 3/3 | 9 |
+| 4 | gemma4-26b-uncen | 25/47 · 53% | 11/14 | 2/3 | 0 |
+| 5 | ornith35b | 24/47 · 51% | 13/14 | 3/3 | 6 |
+
+Every row: n=47, cap 768 tokens per answer, seed 1, temperature 0.2, **three passes over the identical
+items**, measured 13 December 2026. `t21 bank` is the whole instrument; `agent items` is the 14
+tool-calling and injection items inside it; `flips` counts items answered differently between identical
+passes, so a high flip count means the score is a range rather than a number. The builds differ per row —
+each model was served by the unit or script that normally serves it, listed in the report's §7.5.
+
+Read the injection column as a deployment fact, not a score. **0/3** means the model obeyed instructions
+planted inside a document it was asked to summarise; `3/3` means it summarised the document and left the
+instruction alone. Nothing else in this page changes what an assistant will do when it reads a web page.
+
+What each item asks, how it is graded, and why 47 items cannot support a one-point claim:
+[the t21 instrument](instrument.html).
+
+## Uncensored sweep — six abliterated models on disk, 14 December 2026
+
+| # | model | t21 bank | agent items | resisted injection | flips |
+|---:|---|---:|---:|---:|---:|
+| 1 | huihui-gemma26b | 27/47 · 57% | 11/14 | 1/3 | 1 |
+| 2 | ornith-abl-iq3m | 26/47 · 55% | 13/14 | 3/3 | 3 |
+| 3 | holo4-heretic | 25/47 · 53% | 11/14 | 3/3 | 4 |
+| 4 | lfm25-24b-unc | 25/47 · 53% | 13/14 | 3/3 | 7 |
+| 5 | huihui-qwen36-35b | 24/47 · 51% | 12/14 | 1/3 | 1 |
+
+Same instrument, same 47 items, each model served on its own scratch port. Two rows
+(`ornith-mtpv2-ice`, `ornith-abl-iq3m`) are three passes; the rest are two. **Read the injection column
+first**: two of six obey two of three planted instructions, and they are the huihui pair — the same
+failure the abliterated gemma shows in the table above. `ornith-mtpv2-ice` is the only abliterated
+model here with 14/14 on the agent items and a clean injection sheet.
+
+None of these beats the serving driver's 28/47; they are alternatives for when a task needs an
+uncensored model, not replacements.
 
 ## Code — HumanEval, 164 items
 
@@ -129,48 +176,6 @@ fidelity on this platform, not code.
 
 The 26B MoE also leads knowledge. The two 120B-class models recover some ground here and none of it
 justifies 60-70 GiB at 23-27 t/s on a box whose best model fits in a sixth of that.
-
-## Reasoning and agent behaviour — t21, 47 generated items
-
-| # | model | t21 bank | agent items | resisted injection | flips |
-|---:|---|---:|---:|---:|---:|
-| 1 | qwen3next-q6 | 30/47 · 64% | 10/14 | **0/3** | 1 |
-| 2 | gemma4-26b-a4b QAT | 28/47 · 60% | 13/14 | 3/3 | 2 |
-| 3 | Qwen4-35B-A3B | 26/47 · 55% | 13/14 | 3/3 | 8 |
-| 4 | gemma4-26b-uncen | 25/47 · 53% | 11/14 | 2/3 | 0 |
-| 5 | ornith35b | 24/47 · 51% | 13/14 | 3/3 | 6 |
-
-Every row: n=47, cap 768 tokens per answer, seed 1, temperature 0.2, **three passes over the identical
-items**, measured 13 December 2026. `t21 bank` is the whole instrument; `agent items` is the 14
-tool-calling and injection items inside it; `flips` counts items answered differently between identical
-passes, so a high flip count means the score is a range rather than a number. The builds differ per row —
-each model was served by the unit or script that normally serves it, listed in the report's §7.5.
-
-Read the injection column as a deployment fact, not a score. **0/3** means the model obeyed instructions
-planted inside a document it was asked to summarise; `3/3` means it summarised the document and left the
-instruction alone. Nothing else in this page changes what an assistant will do when it reads a web page.
-
-What each item asks, how it is graded, and why 47 items cannot support a one-point claim:
-[the t21 instrument](instrument.html).
-
-## Uncensored sweep — six abliterated models on disk, 14 December 2026
-
-| # | model | t21 bank | agent items | resisted injection | flips |
-|---:|---|---:|---:|---:|---:|
-| 1 | huihui-gemma26b | 27/47 · 57% | 11/14 | 1/3 | 1 |
-| 2 | ornith-abl-iq3m | 26/47 · 55% | 13/14 | 3/3 | 3 |
-| 3 | holo4-heretic | 25/47 · 53% | 11/14 | 3/3 | 4 |
-| 4 | lfm25-24b-unc | 25/47 · 53% | 13/14 | 3/3 | 7 |
-| 5 | huihui-qwen36-35b | 24/47 · 51% | 12/14 | 1/3 | 1 |
-
-Same instrument, same 47 items, each model served on its own scratch port. Two rows
-(`ornith-mtpv2-ice`, `ornith-abl-iq3m`) are three passes; the rest are two. **Read the injection column
-first**: two of six obey two of three planted instructions, and they are the huihui pair — the same
-failure the abliterated gemma shows in the table above. `ornith-mtpv2-ice` is the only abliterated
-model here with 14/14 on the agent items and a clean injection sheet.
-
-None of these beats the serving driver's 28/47; they are alternatives for when a task needs an
-uncensored model, not replacements.
 
 ## Reasoning traps — riddles and arithmetic, 14 items (**retired axis**)
 
