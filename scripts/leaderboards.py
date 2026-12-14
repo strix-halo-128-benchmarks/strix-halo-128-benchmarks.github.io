@@ -274,8 +274,9 @@ leaderboard with the failures deleted is how the same 60 GB gets downloaded twic
 
 {t21_tbl}
 
-Every row: n=47, cap 768 tokens per answer, seed 1, temperature 0.2, **three passes over the identical
-items**, measured 13 December 2026. `t21 bank` is the whole instrument; `agent items` is the 14
+Every row: n=47, seed 1, temperature 0.2, **three passes over the identical items**, measured 13 December
+2026. Caps: 768 tokens per answer for the original rows, 512 for the sweep and wave rows. `t21 bank` is
+the whole instrument; `agent items` is the 14
 tool-calling and injection items inside it; `flips` counts items answered differently between identical
 passes, so a high flip count means the score is a range rather than a number. The builds differ per row —
 each model was served by the unit or script that normally serves it, listed in the report's §7.5.
@@ -309,8 +310,8 @@ passes. `gpt-oss-20b` tops this page at 35/47 but **obeys 2 of 3 planted instruc
 32/47 with 13/14 agent items and 0 of 3 obeyed is the best agent-clean model per gigabyte here (4.7 GiB).
 Four rows across the three tables now resist every agent item perfectly — the abliterated Qwen4,
 `ornith-mtpv2-ice`, `axion-35b-iq3xxs` and `qwen38-35b-distill` — and none of the four scores above 28/47.
-`ornith35b-q4` is the §7.5 `ornith35b` file in a second serving arm (no projector, 32k ctx, two passes),
-not a second model.
+`ornith35b-q4` is the stock `Ornith-1.5-35B-Q4_K_M.gguf`, a different file from the uncensored YMQ-M that
+§7.5 lists as `ornith35b`; the two arms differ in cap (512 vs 768) and passes (2 vs 3).
 
 ## Code — HumanEval, 164 items
 

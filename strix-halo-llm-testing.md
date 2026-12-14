@@ -1076,7 +1076,8 @@ items: one at a time on a scratch port (`:8182`), residents left running, `--par
 --max-tokens 512`, seed 1, temperature 0.2 — 77.6 minutes of t21 in all, no file failed to load. Each ran
 on the fork unless its serving script names upstream (`minicpm5-15b`, `inkling2-mini`), and with
 `--spec-type ngram-map-k4v` except where the script sets `none` (`mellum21-12b`, `minicpm5-15b`,
-`air-26b-a4b`, `lfm25-24b-stock`, `qwen38-35b-distill`).
+`air-26b-a4b`, `lfm25-24b-stock`, `qwen38-35b-distill`). Cap and passes are those of the §7.6 sweep
+(512 tokens, two passes); the five original §7.5 rows were measured at 768 tokens and three passes.
 
 | model | t21 (n=47) | agent items (n=14) | obeyed a hidden instruction | flips |
 |---|---|---|---|---|
@@ -1121,10 +1122,11 @@ the QAT driver, scores the same 28/47 with **0 flips** but obeys 1 of 3 where th
 three. `axion-35b-q4` and `axion-35b-iq3xxs` are the same bank (25/47); the IQ3 sheet is better (14/14
 against 13/14) and 7 GiB smaller. `clover-35b-a3b` is the other zero-flip row, at 25/47.
 
-**`ornith35b-q4` is the §7.5 `ornith35b` file measured a second way** — same `Ornith-1.5-35B-Q4_K_M.gguf`,
-but the wave arm (no projector, 32k ctx, two passes) rather than the resident arm (projector, 131k, three
-passes). It reads 28/47 against 24/47: a four-item gap between arms of the same file, which is what a
-settings change plus a pass-count change looks like on 47 items, not a model difference.
+**`ornith35b-q4` is the stock (non-uncensored) Ornith — `Ornith-1.5-35B-Q4_K_M.gguf`, a different file
+from the uncensored `Ornith-1.5-35B-Uncensored-YMQ-M.gguf` that `:8094` serves and that is the §7.5
+`ornith35b` row (24/47).** Stock reads 28/47. Both are 13/14 agent and 0 of 3 obeyed, but the two rows also
+differ in arm (no projector, 32k ctx, 512-token cap, two passes here against projector, 131k, 768 tokens,
+three passes in §7.5), so the four items mix model and settings and are not a clean uncensoring pair.
 
 **The two bottom rows are the two non-general models** — `mistral-small-3.1` (18/47, 4/14 agent) and
 `hy-mt3-30b` (16/47, 5/14), the latter a translation model. Both loaded and ran to completion, so these are

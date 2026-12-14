@@ -30,7 +30,9 @@ Readings carried in the section: `gpt-oss-20b` beats its 59 GiB 120B sibling by 
 2 of 3 planted instructions where the 120B resists all three; `qwen3-8b` (32/47, 13/14, 0 of 3, 3 flips,
 4.7 GiB) is the find of the wave; `axion-35b-iq3xxs` and `qwen38-35b-distill` bring the 14/14 agent rows
 to four; `air-26b-a4b` has 0 flips but obeys 1 of 3 where its QAT base resists all three; `ornith35b-q4`
-(28/47) is the §7.5 `ornith35b` file (24/47) in a second arm — projector dropped, 32k ctx, two passes.
+(28/47) is the stock `Ornith-1.5-35B-Q4_K_M.gguf`, a different file from the uncensored YMQ-M that `:8094`
+serves as §7.5's `ornith35b` (24/47) — and the arms differ in cap (512 vs 768) and passes (2 vs 3), so
+the gap is not a clean uncensoring pair. Cap and passes here are the §7.6 sweep's (512, two passes).
 The archive gained 20 catalogue rows (275 → 295 rows; t21 rows 15 → 35).
 
 ---
