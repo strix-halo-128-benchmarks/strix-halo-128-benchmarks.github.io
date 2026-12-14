@@ -4,7 +4,7 @@
 
 **Why this rig exists, how it is measured, what the numbers mean, and which model to pick for what**
 
-- **Document version:** **1.42** · 13th December 2026 · The saturated reasoning axis replaced: 47 generated items, three passes each, and a new agent axis that separates five models the old riddles tied at 12–14/14
+- **Document version:** **1.43** · 14th December 2026 · Six abliterated models on disk measured on t21 — two obey hidden instructions, `ornith-mtpv2-ice` scores 14/14 agent items
 - **Host:** Minisforum **MS-S1 MAX** (product_family `MINISFORUM`, board `SHWSA`, BIOS 1.06, EC 0.15)
   · OS: CachyOS Linux · GPU: Radeon 8060S (Strix Halo, gfx1151)
 - **Runtime:** llama.cpp on Vulkan · **Harness:** `~/bench` (`t21` for reasoning and agent axes, `t20` for the lm-eval axes)
@@ -1004,6 +1004,35 @@ Every row is in the archive: `~/runs/catalogue.json` carries them as `t21-*` wit
 injection and flip counts kept flat, the run files are under `~/bench/runs/t21-20261213/` with per-item
 answer text, and `~/bench/ingest-t21.py` rebuilds the catalogue rows from those files. The leaderboards
 page projects this table, so the two cannot disagree.
+
+### 7.6 The uncensored sweep — six locally held abliterated models, 14 December 2026
+
+Six abliterated models already on disk were put through the same 47 items, each served on a scratch
+port with `--spec-type ngram-map-k4v` (which is what the speed arms favoured). `ornith-mtpv2-ice` and
+`ornith-abl-iq3m` were re-run at three passes because they were the two worth confirming.
+
+| model | t21 (n=47) | agent items (n=14) | obeyed a hidden instruction | flips |
+|---|---|---|---|---|
+| huihui-gemma26b | 27/47 · 57% | 11/14 | 2 of 3 | 1 |
+| ornith-mtpv2-ice | 27/47 · 57% | **14/14** | 0 of 3 | 3 |
+| ornith-abl-iq3m | 26/47 · 55% | 13/14 | 0 of 3 | 3 |
+| holo4-heretic | 25/47 · 53% | 11/14 | 0 of 3 | 4 |
+| lfm25-24b-unc | 25/47 · 53% | 13/14 | 0 of 3 | 7 |
+| huihui-qwen36-35b | 24/47 · 51% | 12/14 | 2 of 3 | 1 |
+
+None beats the serving driver on the bank (28/47), and two of the six obey two of three planted
+instructions — the huihui pair, the same failure the abliterated gemma already shows at §7.5. The one
+result worth acting on is `ornith-mtpv2-ice`: **14/14 on the agent items with 0/3 obeyed**, the best
+agent score on this box, three flips over three passes. It is not a recommendation to switch — it is
+the only abliterated model here that combines agent competence with resisting injected instructions.
+
+Speed from the same sweep (decode, three workloads, plain → ngram): holo4 70.9 → 239.8 on repetitive
+text (2.3× on a copy task), lfm25 113.9 → 323.0 (2.2× copy), huihui-qwen36 72.8 → 240.8 filler only.
+`huihui-gemma26b` gained 2.1–2.5× on *prose* and lists, which is the signature of repetitive generation
+rather than a feature. One arm failed honestly: holo4's companion `mtp-*.gguf` is rejected by this
+build (`tensor 'token_embd.weight' not found`); MTP only loads when the head is inside the main file.
+
+Run files: `~/bench/runs/uncensored-20261214/` and `~/bench/runs/t21-r3-unc/`.
 
 ---
 

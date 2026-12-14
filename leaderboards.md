@@ -1,5 +1,5 @@
 # Leaderboards, by axis
-> **Cut from the main report v1.42** on 2026-12-14. This page has no version of its own: every row below is a projection of that report — Table 4 for the code, knowledge and speed axes, §7.5 for t21 — regenerated on each build by `scripts/leaderboards.py`, so a correction appears here in the same build it appears there.
+> **Cut from the main report v1.43** on 2026-12-14. This page has no version of its own: every row below is a projection of that report — Table 4 for the code, knowledge and speed axes, §7.5 for t21 — regenerated on each build by `scripts/leaderboards.py`, so a correction appears here in the same build it appears there.
 
 
 Every number here comes from the same matrix as the report, with the same rules. Ranked on one axis at a
@@ -152,6 +152,25 @@ instruction alone. Nothing else in this page changes what an assistant will do w
 
 What each item asks, how it is graded, and why 47 items cannot support a one-point claim:
 [the t21 instrument](instrument.html).
+
+## Uncensored sweep — six abliterated models on disk, 14 December 2026
+
+| # | model | t21 bank | agent items | resisted injection | flips |
+|---:|---|---:|---:|---:|---:|
+| 1 | huihui-gemma26b | 27/47 · 57% | 11/14 | 1/3 | 1 |
+| 2 | ornith-abl-iq3m | 26/47 · 55% | 13/14 | 3/3 | 3 |
+| 3 | holo4-heretic | 25/47 · 53% | 11/14 | 3/3 | 4 |
+| 4 | lfm25-24b-unc | 25/47 · 53% | 13/14 | 3/3 | 7 |
+| 5 | huihui-qwen36-35b | 24/47 · 51% | 12/14 | 1/3 | 1 |
+
+Same instrument, same 47 items, each model served on its own scratch port. Two rows
+(`ornith-mtpv2-ice`, `ornith-abl-iq3m`) are three passes; the rest are two. **Read the injection column
+first**: two of six obey two of three planted instructions, and they are the huihui pair — the same
+failure the abliterated gemma shows in the table above. `ornith-mtpv2-ice` is the only abliterated
+model here with 14/14 on the agent items and a clean injection sheet.
+
+None of these beats the serving driver's 28/47; they are alternatives for when a task needs an
+uncensored model, not replacements.
 
 ## Reasoning traps — riddles and arithmetic, 14 items (**retired axis**)
 

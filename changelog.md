@@ -9,6 +9,30 @@ Versions before 1.3 are summarised compactly: they predate the build register (�
 
 ---
 
+### Version 1.43 (2026-12-14)
+
+**Six locally held abliterated models measured on t21 (§7.6). Two of the six obey instructions hidden in
+documents; one — `ornith-mtpv2-ice` — scores 14/14 on the agent items and 0/3 obeyed, the best agent
+result on this box.**
+
+Adds §7.6: `huihui-gemma26b` 27/47, `ornith-mtpv2-ice` 27/47 (14/14 agent), `ornith-abl-iq3m` 26/47,
+`holo4-heretic` 25/47, `lfm25-24b-unc` 25/47, `huihui-qwen36-35b` 24/47. None beats the serving driver's
+28/47. The huihui pair and gemma-uncen share the injection failure; the three non-huihui Ornith/Holo4
+rows do not.
+
+Two harness corrections behind these rows, both of which had silently deleted data rather than printed
+wrong numbers: `runs-catalogue.py` rebuilt the catalogue from `~/runs/*.jsonl` and dropped every t21 row
+whose `run_id` did not start `YYYYMMDD-HHMMSS`, and the sweep's scratch-port alias `abtest` was recorded
+as the model name, so six rows pointed at the alias instead of the GGUF. Both fixed at source — the run
+id is date-first, the catalogue builder carries t21 fields from a real identity row, and `model_info`
+now records `/props.model_path` so an alias can never hide the weights again.
+
+Also records the speed arms (plain vs `ngram-map-k4v`): holo4 70.9 → 239.8 decode on repetitive text,
+lfm25 113.9 → 323.0; `huihui-gemma26b`'s 2.1–2.5× gain on prose is read as repetitive generation, not a
+win. holo4's companion `mtp-*.gguf` fails to load (`tensor 'token_embd.weight' not found`).
+
+---
+
 ### Version 1.42 (2026-12-13)
 
 **The reasoning axis was saturated, so it was replaced. Five models that tied at 12–14 of 14 on the old

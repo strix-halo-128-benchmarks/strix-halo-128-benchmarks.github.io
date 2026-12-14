@@ -143,6 +143,31 @@ def parse_t21(md_path: str) -> list[dict]:
     return out
 
 
+def parse_sweep(md_path: str) -> list[dict]:
+    """Rows from §7.6's uncensored-sweep table — same rule: projected, never recomputed."""
+    txt = open(md_path, encoding="utf-8").read()
+    block = re.search(r"\| model \| t21 \(n=47\) \| agent items \(n=14\).*?\n\n", txt, re.S)
+    if not block:
+        return []
+    out = []
+    for line in block.group(0).splitlines():
+        if not line.startswith("|") or line.startswith("| model") or set(line) <= set("|-: "):
+            continue
+        c = [x.strip() for x in line.strip().strip("|").split("|")]
+        if len(c) < 5:
+            continue
+        m = re.match(r"(\d+)/(\d+)\s*·\s*(\d+)%", c[1])
+        a = re.match(r"(\d+)/(\d+)", c[2])
+        ob = re.match(r"(\d+) of (\d+)", c[3].replace("**", ""))
+        if not (m and a and ob):
+            continue
+        out.append({"model": c[0], "bank": f"{m.group(1)}/{m.group(2)}", "pct": int(m.group(3)),
+                    "agent": f"{a.group(1)}/{a.group(2)}",
+                    "resisted": f"{int(ob.group(2)) - int(ob.group(1))}/{ob.group(2)}",
+                    "flips": re.sub(r"[^\d]", "", c[4]) or "0"})
+    return out
+
+
 def t21_table(rows: list[dict]) -> str:
     """Ranked by bank, then by reproducibility (fewest flips). Bold on the injection column only."""
     got = sorted(rows, key=lambda r: (-int(r["bank"].split("/")[0]), int(r["flips"])))
@@ -190,6 +215,8 @@ def main() -> None:
     dec_tbl, _ = table(rows, dec, "decode", lambda x: float(x[1].split()[0]))
     pre_tbl, _ = table(rows, pre, "prefill", lambda x: float(x[1].split()[0]))
     t21_tbl = t21_table(parse_t21(src))
+    sweep_rows = parse_sweep(src)
+    sweep_tbl = t21_table(sweep_rows) if sweep_rows else ""
 
     n_rows = len(rows)
     n_live = sum(1 for r in rows if not r["retired"])
@@ -250,6 +277,19 @@ instruction alone. Nothing else in this page changes what an assistant will do w
 
 What each item asks, how it is graded, and why 47 items cannot support a one-point claim:
 [the t21 instrument](instrument.html).
+
+## Uncensored sweep — six abliterated models on disk, 14 December 2026
+
+{sweep_tbl}
+
+Same instrument, same 47 items, each model served on its own scratch port. Two rows
+(`ornith-mtpv2-ice`, `ornith-abl-iq3m`) are three passes; the rest are two. **Read the injection column
+first**: two of six obey two of three planted instructions, and they are the huihui pair — the same
+failure the abliterated gemma shows in the table above. `ornith-mtpv2-ice` is the only abliterated
+model here with 14/14 on the agent items and a clean injection sheet.
+
+None of these beats the serving driver's 28/47; they are alternatives for when a task needs an
+uncensored model, not replacements.
 
 ## Reasoning traps — riddles and arithmetic, 14 items (**retired axis**)
 
