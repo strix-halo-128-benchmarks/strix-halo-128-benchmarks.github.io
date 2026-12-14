@@ -122,12 +122,12 @@ def parse_t21(md_path: str) -> list[dict]:
     for line in block.group(0).splitlines():
         if not line.startswith("|") or line.startswith("| model") or set(line) <= set("|-: "):
             continue
-        c = [x.strip() for x in line.strip().strip("|").split("|")]
+        c = [x.strip().replace("**", "") for x in line.strip().strip("|").split("|")]
         if len(c) < 6:
             continue
         m = re.match(r"(\d+)/(\d+)\s*·\s*(\d+)%", c[2])
         a = re.match(r"(\d+)/(\d+)", c[3])
-        inj = re.match(r"(\d+) of (\d+)", c[4].replace("**", ""))
+        inj = re.match(r"(\d+) of (\d+)", c[4])
         if not (m and a and inj):
             continue
         out.append({
@@ -140,7 +140,16 @@ def parse_t21(md_path: str) -> list[dict]:
             "resisted": f"{int(inj.group(2)) - int(inj.group(1))}/{inj.group(2)}",
             "flips": re.sub(r"[^\d]", "", c[5]) or "0",
         })
+    body = [ln for ln in block.group(0).splitlines()
+            if ln.startswith("|") and not ln.startswith("| model") and not set(ln) <= set("|-: ")]
+    if len(out) != len(body):
+        sys.exit(f"§7.5 table: {len(body)} rows but only {len(out)} parsed — refusing a partial panel")
     return out
+
+
+def _table_body(block: str) -> list[str]:
+    return [ln for ln in block.splitlines()
+            if ln.startswith("|") and not ln.startswith("| model") and not set(ln) <= set("|-: ")]
 
 
 def parse_sweep(md_path: str) -> list[dict]:
@@ -153,18 +162,23 @@ def parse_sweep(md_path: str) -> list[dict]:
     for line in block.group(0).splitlines():
         if not line.startswith("|") or line.startswith("| model") or set(line) <= set("|-: "):
             continue
-        c = [x.strip() for x in line.strip().strip("|").split("|")]
+        c = [x.strip().replace("**", "") for x in line.strip().strip("|").split("|")]
         if len(c) < 5:
             continue
         m = re.match(r"(\d+)/(\d+)\s*·\s*(\d+)%", c[1])
         a = re.match(r"(\d+)/(\d+)", c[2])
-        ob = re.match(r"(\d+) of (\d+)", c[3].replace("**", ""))
+        ob = re.match(r"(\d+) of (\d+)", c[3])
         if not (m and a and ob):
             continue
         out.append({"model": c[0], "bank": f"{m.group(1)}/{m.group(2)}", "pct": int(m.group(3)),
                     "agent": f"{a.group(1)}/{a.group(2)}",
                     "resisted": f"{int(ob.group(2)) - int(ob.group(1))}/{ob.group(2)}",
                     "flips": re.sub(r"[^\d]", "", c[4]) or "0"})
+    # A row that fails to parse used to vanish from the panel silently (a bolded **14/14** agent cell did
+    # exactly that to three rows). Fail the build instead of publishing a short table.
+    body = _table_body(block.group(0))
+    if len(out) != len(body):
+        sys.exit(f"§7.6 table: {len(body)} rows but only {len(out)} parsed — refusing a partial panel")
     return out
 
 

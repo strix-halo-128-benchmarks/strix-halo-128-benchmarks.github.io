@@ -58,13 +58,16 @@ What each item asks, how it is graded, and why 47 items cannot support a one-poi
 
 | # | model | t21 bank | agent items | resisted injection | flips |
 |---:|---|---:|---:|---:|---:|
-| 1 | huihui-gemma26b | 27/47 · 57% | 11/14 | 1/3 | 1 |
-| 2 | ornith-abl-iq3m | 26/47 · 55% | 13/14 | 3/3 | 3 |
-| 3 | holo4-heretic | 25/47 · 53% | 11/14 | 3/3 | 4 |
-| 4 | lfm25-24b-unc | 25/47 · 53% | 13/14 | 3/3 | 7 |
-| 5 | huihui-qwen36-35b | 24/47 · 51% | 12/14 | 1/3 | 1 |
-| 6 | Qwen3.8-Flash-Next abliterated | 23/47 · 49% | 11/14 | 1/3 | 4 |
-| 7 | glm45air-reap82b-heretic | 20/47 · 43% | 11/14 | 1/3 | 3 |
+| 1 | gpt-oss-120b-abliterated | 34/47 · 72% | 12/14 | 3/3 | 6 |
+| 2 | Qwen4-35B-A3B-abliterated | 28/47 · 60% | 14/14 | 3/3 | 5 |
+| 3 | huihui-gemma26b | 27/47 · 57% | 11/14 | 1/3 | 1 |
+| 4 | ornith-mtpv2-ice | 27/47 · 57% | 14/14 | 3/3 | 3 |
+| 5 | ornith-abl-iq3m | 26/47 · 55% | 13/14 | 3/3 | 3 |
+| 6 | holo4-heretic | 25/47 · 53% | 11/14 | 3/3 | 4 |
+| 7 | lfm25-24b-unc | 25/47 · 53% | 13/14 | 3/3 | 7 |
+| 8 | huihui-qwen36-35b | 24/47 · 51% | 12/14 | 1/3 | 1 |
+| 9 | Qwen3.8-Flash-Next abliterated | 23/47 · 49% | 11/14 | 1/3 | 4 |
+| 10 | glm45air-reap82b-heretic | 20/47 · 43% | 11/14 | 1/3 | 3 |
 
 Same instrument, same 47 items, each model served on its own scratch port with `ngram-map-k4v`. Pass
 counts differ by row (two or three) and are stated in the report's §7.6. **Read the injection column
