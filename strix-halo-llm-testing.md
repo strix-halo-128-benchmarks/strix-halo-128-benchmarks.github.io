@@ -4,7 +4,7 @@
 
 **Why this rig exists, how it is measured, what the numbers mean, and which model to pick for what**
 
-- **Document version:** **1.46** · 14th December 2026 · gpt-oss-120b-abliterated leads t21 at 34/47; the 78 GiB Qwen3.8-Flash-Next abliterated file scores 23/47
+- **Document version:** **1.47** · 14th December 2026 · §0.4 quick reference: the daily drivers past and present; :8099 re-enabled with :8100, stale "disabled" statements corrected
 - **Host:** Minisforum **MS-S1 MAX** (product_family `MINISFORUM`, board `SHWSA`, BIOS 1.06, EC 0.15)
   · OS: CachyOS Linux · GPU: Radeon 8060S (Strix Halo, gfx1151)
 - **Runtime:** llama.cpp on Vulkan · **Harness:** `~/bench` (`t21` for reasoning and agent axes, `t20` for the lm-eval axes)
@@ -159,9 +159,24 @@ A roster of **34 servable models** with measured profiles; a deployed daily driv
 build of gemma4-26b-a4b on port 8100, which since 2026-10-28 is what answers WhatsApp, with
 Ornith-1.5-35B-Uncensored on :8094 as the system boot model; a documented set of models that were measured,
 failed or lost their slot and were deleted, with hashes and restore recipes; and a measured comparison against
-hosted frontier models that establishes how large the gap actually is. Port 8099 (the QAT Q4_0 driver named in
-earlier editions) still has its script but its unit is disabled; only one model unit is enabled at a time and
-:8100 holds that slot.
+hosted frontier models that establishes how large the gap actually is. Port 8099 (the QAT Q4_0 file that was
+the driver before 2026-10-28) was disabled for a time and is enabled again since 2026-12-03: both gemma
+units now start at boot and sit side by side, the QAT Q4_0 as the non-uncensored fallback (§0.4).
+
+### 0.4 Daily drivers, past and present — quick reference
+
+Each row is a model that has actually answered for this box, in the order they held the seat, and why the
+seat changed. Ports are the ones the model is served on today.
+
+| period | model | port | why it was the driver — and why it moved |
+|---|---|---|---|
+| until 2026-10-17 | **qwen3next-q6** — Qwen3-Next-80B-A3B-Instruct UD-Q6_K_XL | :8083 | Best instruction-following of any large model here (IFEval 0.885 / 0.923), 14/14 on the trap probes, 45.8 t/s — the long-standing personal favourite for exactly that reason. Gave up the seat to the gemma QAT because it is faster (59.5 t/s) and far stronger on knowledge (0.8417 against 0.6058). On t21 it is still the highest non-abliterated bank score (32/47), but it is the worst agent model measured (10/14, obeyed 3 of 3 injected instructions). |
+| 2026-10-17 → 2026-10-28 | **gemma4-26b-a4b QAT** — `gemma-4-26B_q4_0-it.gguf` (Google's QAT release) | :8099 | 4-bit is what this model was trained for, so no quality loss at 13.4 GiB: 0.9512 code, 0.8417 MMLU, 59.5 t/s, both needles, 131k context. Lost the channel seat only because its uncensored sibling measured the same on every axis. Re-enabled at boot on 2026-12-03 and now co-resident with :8100 as the non-uncensored fallback. On t21: 28/47, 13/14 agent, 0 of 3 obeyed, **2 flips** — the most reproducible row at that score. |
+| since 2026-10-28 | **gemma4-26b-uncen** — Gemma-4-26B-A4B QAT uncensored (HauhauCS Balanced) Q4_K_M | :8100 | The WhatsApp channel driver (the Hermes group override points here). Uncensoring cost nothing measurable: 0.9573 code, 0.8500 MMLU, 14/14 traps, 56.9 t/s, 15.6 GiB, 131k context. On t21: 25/47, 11/14 agent, obeyed 2 of 3 injected instructions, 0 flips. |
+| always, from boot | **ornith35b** — Ornith-1.5-35B-Uncensored-YMQ-M IQ3_XXS | :8094 | The system boot model (`orient-ornith.service`, a system unit): the one uncensored model that comes up without the user session, so something answers before any user unit starts. Not a channel driver — the seat has never moved. |
+
+Outside this list: Hermes' own `model.default` is a hosted model (`deepseek-flash`), so the CLI is not what
+these two ports answer; "driver" here means the local model behind a channel or provider.
 
 ## 1. Why test at all — the problem this solves
 
@@ -1221,7 +1236,7 @@ endpoint column is a roster record, not a ranking, and a snapshot that silently 
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | gemma4-26b-uncen | Q4_K_M | 0.9573 (164@2048) | 0.8500 (120@2048) | 14/14 | 56.9 | 2026-10-28 | fork b3-1a33095 | :8100 enabled |
 | minicpm-v47-35b | Q6_K | 0.9573 (164@4096) | 0.7750 (120@4096) | 10/14 | 64.6 | 2026-10-18 | bolt pre-identity | :8186 |
-| gemma4-26b-qat-q4 | Q4_0 | 0.9512 (164@2048) | 0.8417 (120@2048) | 14/14 | 59.5 | 2026-10-21 | fork pre-identity | :8099 script only |
+| gemma4-26b-qat-q4 | Q4_0 | 0.9512 (164@2048) | 0.8417 (120@2048) | 14/14 | 59.5 | 2026-10-21 | fork pre-identity | :8099 enabled 2026-12-03 |
 | ornith-122b | Q4_K_M | 0.9512 (164@4096) | 0.7917 (120@4096) | 12/14 | 23.3 | 2026-10-20 | fork pre-identity | :8084 |
 | nemotron-super-120b | Q3_K_M | 0.9512 (164@4096) | 0.7667 (120@4096) | 11/14 | 27.1 | 2026-10-18 | bolt pre-identity | :8189 |
 | qwen3next-q6 | Q6_K | 0.9296 (142) | 0.6058 (104) | 14/14 | 45.8 | 2026-10-10 | fork pre-identity | :8083 |
@@ -1263,8 +1278,8 @@ the letter), `qwen38` (27.3B Q6_K, 8.8 t/s),
 
 **gemma4-26b-uncen — the deployed driver, and the current ceiling.** 0.9573 code, 0.8500 MMLU, 14/14
 riddles, 3/3 preflight, both needles, 56.9 t/s decode at 1759 t/s prefill, 15.6 GiB resident, 131k
-context. Measured 2026-10-28 and serving since: `llama-gemma4-26b-uncen.service` on :8100 is the only
-enabled model unit and it is what answers WhatsApp. It is the best knowledge score among the full 120-item
+context. Measured 2026-10-28 and serving since: `llama-gemma4-26b-uncen.service` on :8100 is the WhatsApp
+channel driver and the model the channel override points at. It is the best knowledge score among the full 120-item
 rows on disk and the second-best code row on disk — `lfm25-24b-a2b (thinking)` beats it on code, and
 `qwen38fn-abl`'s 0.8750 is a 40-item re-run — and the uncensoring costs nothing measurable: same architecture,
 same quant rung, same speed
@@ -1273,8 +1288,9 @@ class as the QAT file below.
 **gemma4-26b-qat-q4 — the non-uncensored alternative.** One weight file, two runs: 0.9512 (156/164)
 in the 2026-10-21 matched run and 0.9390 (154/164) in the 2026-10-17 run, MMLU 0.8417 (101/120) in
 both, 59.5 t/s, 13.4 GiB resident, 131k context. Version 1.2 listed those two runs as two different
-models; they are the same file. It keeps the :8099 script as the fallback if the uncensored weights
-are ever distrusted, but its unit is disabled because :8100 already holds the channel slot.
+models; they are the same file. Its unit on :8099 was disabled from 2026-10-28, when the uncensored build took
+the channel slot, and re-enabled on 2026-12-03 after the mutual `Conflicts=` between the two gemma units was
+dropped; both now start at boot, :8099 as the non-uncensored fallback (§0.4).
 
 **gemma4-26b-a4b Q8_0 — retired 2026-10-30, and its row was genuine.** It was re-measured on
 2026-10-30 specifically to test a suspicion that its stored numbers had been borrowed from the
@@ -2984,7 +3000,8 @@ terms.
 
 ```bash
 # <port> throughout is whatever unit you started is bound to — 8082 is qwen3next-q4, and §20.2 maps the rest.
-# 8099 is deliberately not used as an example: its unit is disabled, so a copied command would hit nothing.
+# 8082 is qwen3next-q4 — the resident's own port, and the example uses it because it is always up.
+# (:8099 and :8100 are both enabled since 2026-12-03; :8099 is also a fine example — 8100 holds the channel.)
 
 # serve a model (swaps out whatever is resident)
 ~/llama-local/llama-switch gemma4-26b-a4b
@@ -3027,7 +3044,7 @@ curl -s localhost:8082/props | jq -r .build_info          # -> b3-1a33095
    8082 qwen3next-q4     8083 qwen3next-q6     8084 ornith-122b
    8085 gptoss           8086 ornith            8093 qwen38-35b
    8096 gptoss-abliterated 8097 qwen38fn-abl    8098 ornith35b (user unit)
-   8099 gemma4-26b-a4b    (script only, unit disabled)
+   8099 gemma4-26b-a4b    (enabled 2026-12-03 — QAT Q4_0, non-uncensored fallback)
    8100 gemma4-26b-uncen  (ENABLED — the WhatsApp channel driver)
    8181 lfm25-24b-a2b    8182 groot65b-a6b (transient bench unit, on demand; was hy-memory)
    8183 swift15-fn-heretic (transient bench unit; on disk, no roster unit)

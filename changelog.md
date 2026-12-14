@@ -9,6 +9,25 @@ Versions before 1.3 are summarised compactly: they predate the build register (�
 
 ---
 
+### Version 1.47 (2026-12-14)
+
+**New §0.4: the daily drivers, past and present, as a quick-reference table.**
+
+    until 2026-10-17        qwen3next-q6 (:8083)         best instruction-following of any large model here
+    2026-10-17 → 10-28      gemma4-26b-a4b QAT (:8099)   QAT: 4-bit is what it was trained for
+    since 2026-10-28        gemma4-26b-uncen (:8100)     same scores uncensored; answers WhatsApp
+    from boot               ornith35b (:8094)            system boot model (orient-ornith)
+
+One line per seat with why it was chosen and why it moved, including the t21 reading of each.
+
+**Correction carried in the same edit.** §0.3, §9.1, Table 4's endpoint column, §20.1 and the §20.2 map all
+still said the gemma QAT unit on :8099 is disabled and that only one model unit is enabled. The mutual
+`Conflicts=` between the two gemma units was dropped on 2026-12-03 and both are enabled and running now
+(`systemctl is-enabled` reports `enabled` for both; `:8099`, `:8100` and `:8094` all answer 200). Those five
+places now say so, and the :8099 row is described as the non-uncensored fallback rather than script-only.
+
+---
+
 ### Version 1.46 (2026-12-14)
 
 **`gpt-oss-120b-abliterated` is the highest t21 bank score measured here — 34/47, two items above the

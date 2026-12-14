@@ -84,6 +84,12 @@ a.sref:hover { color:var(--acc); border-bottom-color:var(--acc); }
 <p>This document's history, kept separate from the report so the report can stay about the measurement. Each entry states what changed and the numbers that forced the change; a correction is only worth anything if it records what was wrong before it.</p>
 <p>Versions before 1.3 are summarised compactly: they predate the build register (§4.1), the cap discipline (§7.2) and the provenance manifest (§20.5), and their numbers should be read with those absences in mind.</p>
 <hr>
+<h3>Version 1.47 (2026-12-14)</h3>
+<p><strong>New §0.4: the daily drivers, past and present, as a quick-reference table.</strong></p>
+<p>until 2026-10-17        qwen3next-q6 (:8083)         best instruction-following of any large model here 2026-10-17 → 10-28      gemma4-26b-a4b QAT (:8099)   QAT: 4-bit is what it was trained for since 2026-10-28        gemma4-26b-uncen (:8100)     same scores uncensored; answers WhatsApp from boot               ornith35b (:8094)            system boot model (orient-ornith)</p>
+<p>One line per seat with why it was chosen and why it moved, including the t21 reading of each.</p>
+<p><strong>Correction carried in the same edit.</strong> §0.3, §9.1, Table 4's endpoint column, §20.1 and the §20.2 map all still said the gemma QAT unit on :8099 is disabled and that only one model unit is enabled. The mutual <code>Conflicts=</code> between the two gemma units was dropped on 2026-12-03 and both are enabled and running now (<code>systemctl is-enabled</code> reports <code>enabled</code> for both; <code>:8099</code>, <code>:8100</code> and <code>:8094</code> all answer 200). Those five places now say so, and the :8099 row is described as the non-uncensored fallback rather than script-only.</p>
+<hr>
 <h3>Version 1.46 (2026-12-14)</h3>
 <p><strong><code>gpt-oss-120b-abliterated</code> is the highest t21 bank score measured here — 34/47, two items above the serving driver — and the 78 GiB Qwen3.8-Flash-Next abliterated file is the weakest per gigabyte.</strong></p>
 <p>Measured with the three residents stopped so the box could hold them:</p>
