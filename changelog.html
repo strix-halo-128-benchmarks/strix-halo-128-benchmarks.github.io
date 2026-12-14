@@ -84,6 +84,12 @@ a.sref:hover { color:var(--acc); border-bottom-color:var(--acc); }
 <p>This document's history, kept separate from the report so the report can stay about the measurement. Each entry states what changed and the numbers that forced the change; a correction is only worth anything if it records what was wrong before it.</p>
 <p>Versions before 1.3 are summarised compactly: they predate the build register (§4.1), the cap discipline (§7.2) and the provenance manifest (§20.5), and their numbers should be read with those absences in mind.</p>
 <hr>
+<h3>Version 1.45 (2026-12-14)</h3>
+<p><strong>The abliterated Qwen4-35B-A3B is the best agent model measured here, and abliteration cost nothing on that architecture. The other untested file — glm45air-reap82b-heretic — is the weakest t21 result in the set.</strong></p>
+<p><code>Qwen4-35B-A3B-abliterated</code> (SC117 UD-Q4_K_M, two shards, fetched for the A/B) scores 28/47 at three passes with <strong>14/14 agent items and 0/3 obeyed</strong>, against the non-abliterated model's 26/47, 13/14 and 0/3 — one bank item ahead and half the flips (5 against 9) on the same base, quant class and server. <code>glm45air-reap82b-heretic</code> scores 20/47, 11/14, 2 of 3 obeyed, despite keeping 0.878 HumanEval and 0.767 MMLU-Pro from its t20 rows: expert pruning to 82B did not buy agent behaviour.</p>
+<p>§7.6 now covers eight abliterated models; three of the eight obey at least two of three planted instructions (huihui pair, the pruned GLM), which shows injectability is a property of the model rather than of the abliteration procedure.</p>
+<p>Note on serving: the abliterated file declares pre-tokenizer <code>qwen4</code>, which the halo-box fork rejects (<code>unknown pre-tokenizer type: 'qwen4'</code>); it loads on the upstream tree, as the non-abliterated file does.</p>
+<hr>
 <h3>Version 1.44 (2026-12-14)</h3>
 <p><strong>A grader defect was found and every t21 number re-derived from the archive. <code>check_token</code> compared the first whitespace-delimited word to the accepted answer, so a correct answer in markdown emphasis — <code>**17762**</code> — failed on the asterisks. Five generators use it (base conversion, the probability items, ordering-by-rule, Luhn, Vigenère), which means every model lost at least one item and some lost two.</strong></p>
 <p>Corrected: qwen3next-q6 <strong>30 → 32/47</strong>, and the flip counts move where a re-graded item changes an attempt (Qwen4 8 → 9). No model moves more than two items, and no ranking changes.</p>

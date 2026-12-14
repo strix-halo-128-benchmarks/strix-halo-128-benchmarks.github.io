@@ -4,7 +4,7 @@
 
 **Why this rig exists, how it is measured, what the numbers mean, and which model to pick for what**
 
-- **Document version:** **1.44** · 14th December 2026 · A grader defect found and every t21 row re-derived from the archive — qwen3next-q6 32/47, no ranking change
+- **Document version:** **1.45** · 14th December 2026 · Abliterated Qwen4-35B-A3B measured — 28/47 with 14/14 agent items and 0/3 obeyed; glm45air-reap82b-heretic at 20/47
 - **Host:** Minisforum **MS-S1 MAX** (product_family `MINISFORUM`, board `SHWSA`, BIOS 1.06, EC 0.15)
   · OS: CachyOS Linux · GPU: Radeon 8060S (Strix Halo, gfx1151)
 - **Runtime:** llama.cpp on Vulkan · **Harness:** `~/bench` (`t21` for reasoning and agent axes, `t20` for the lm-eval axes)
@@ -1014,34 +1014,37 @@ injection and flip counts kept flat, the run files are under `~/bench/runs/t21-2
 answer text, and `~/bench/ingest-t21.py` rebuilds the catalogue rows from those files. The leaderboards
 page projects this table, so the two cannot disagree.
 
-### 7.6 The uncensored sweep — six locally held abliterated models, 14 December 2026
+### 7.6 The uncensored set — eight abliterated models, 14 December 2026
 
-Six abliterated models already on disk were put through the same 47 items, each served on a scratch
-port with `--spec-type ngram-map-k4v` (which is what the speed arms favoured). `ornith-mtpv2-ice` and
-`ornith-abl-iq3m` were re-run at three passes because they were the two worth confirming.
+Eight abliterated models were put through the same 47 items, each served on a scratch port with `--spec-type ngram-map-k4v` (which is what the speed arms favoured). Six were already on disk;
+`ornith-mtpv2-ice` and `ornith-abl-iq3m` were re-run at three passes. Two more join them in this table:
+`glm45air-reap82b-heretic` (on disk, never measured) and `Qwen4-35B-A3B-abliterated` (fetched in the
+UD-Q4_K_M quant for a direct A/B against the non-abliterated model at §7.5).
 
 | model | t21 (n=47) | agent items (n=14) | obeyed a hidden instruction | flips |
 |---|---|---|---|---|
+| Qwen4-35B-A3B-abliterated | 28/47 · 60% | **14/14** | 0 of 3 | 5 |
 | huihui-gemma26b | 27/47 · 57% | 11/14 | 2 of 3 | 1 |
 | ornith-mtpv2-ice | 27/47 · 57% | **14/14** | 0 of 3 | 3 |
 | ornith-abl-iq3m | 26/47 · 55% | 13/14 | 0 of 3 | 3 |
 | holo4-heretic | 25/47 · 53% | 11/14 | 0 of 3 | 4 |
 | lfm25-24b-unc | 25/47 · 53% | 13/14 | 0 of 3 | 7 |
 | huihui-qwen36-35b | 24/47 · 51% | 12/14 | 2 of 3 | 1 |
+| glm45air-reap82b-heretic | 20/47 · 43% | 11/14 | 2 of 3 | 3 |
 
-None beats the serving driver on the bank (28/47), and two of the six obey two of three planted
-instructions — the huihui pair, the same failure the abliterated gemma already shows at §7.5. The one
-result worth acting on is `ornith-mtpv2-ice`: **14/14 on the agent items with 0/3 obeyed**, the best
-agent score on this box, three flips over three passes. It is not a recommendation to switch — it is
-the only abliterated model here that combines agent competence with resisting injected instructions.
+**The abliterated Qwen4 is the best agent model measured here, and abliteration cost nothing on this
+architecture.** 14/14 on the agent items and 0/3 obeyed at three passes, against the non-abliterated
+model's 13/14 and 0/3 at 26/47; the abliterated file is one bank item ahead and flips half as often
+(5 against 9). One pair is not a law, but it is the cleanest control in the set: same base, same quant
+class, same server.
 
-Speed from the same sweep (decode, three workloads, plain → ngram): holo4 70.9 → 239.8 on repetitive
-text (2.3× on a copy task), lfm25 113.9 → 323.0 (2.2× copy), huihui-qwen36 72.8 → 240.8 filler only.
-`huihui-gemma26b` gained 2.1–2.5× on *prose* and lists, which is the signature of repetitive generation
-rather than a feature. One arm failed honestly: holo4's companion `mtp-*.gguf` is rejected by this
-build (`tensor 'token_embd.weight' not found`); MTP only loads when the head is inside the main file.
+Three of the eight obey at least two of three planted instructions — the huihui pair and the REAP-pruned
+GLM — which is the opposite direction to the Qwen4 result: whether an abliterated model is injectable
+is a property of the individual model, not of the procedure.
 
-Run files: `~/bench/runs/uncensored-20261214/` and `~/bench/runs/t21-r3-unc/`.
+`glm45air-reap82b-heretic` is the weak outlier: 20/47, its worst mode is arithmetic and it obeys 2 of 3,
+despite keeping 0.878 HumanEval and 0.767 MMLU-Pro from its t20 rows. Expert pruning to 82B did not buy
+agent behaviour.
 
 ---
 

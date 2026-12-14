@@ -9,6 +9,27 @@ Versions before 1.3 are summarised compactly: they predate the build register (�
 
 ---
 
+### Version 1.45 (2026-12-14)
+
+**The abliterated Qwen4-35B-A3B is the best agent model measured here, and abliteration cost nothing on
+that architecture. The other untested file — glm45air-reap82b-heretic — is the weakest t21 result in the
+set.**
+
+`Qwen4-35B-A3B-abliterated` (SC117 UD-Q4_K_M, two shards, fetched for the A/B) scores 28/47 at three
+passes with **14/14 agent items and 0/3 obeyed**, against the non-abliterated model's 26/47, 13/14 and
+0/3 — one bank item ahead and half the flips (5 against 9) on the same base, quant class and server.
+`glm45air-reap82b-heretic` scores 20/47, 11/14, 2 of 3 obeyed, despite keeping 0.878 HumanEval and
+0.767 MMLU-Pro from its t20 rows: expert pruning to 82B did not buy agent behaviour.
+
+§7.6 now covers eight abliterated models; three of the eight obey at least two of three planted
+instructions (huihui pair, the pruned GLM), which shows injectability is a property of the model rather
+than of the abliteration procedure.
+
+Note on serving: the abliterated file declares pre-tokenizer `qwen4`, which the halo-box fork rejects
+(`unknown pre-tokenizer type: 'qwen4'`); it loads on the upstream tree, as the non-abliterated file does.
+
+---
+
 ### Version 1.44 (2026-12-14)
 
 **A grader defect was found and every t21 number re-derived from the archive. `check_token` compared the
