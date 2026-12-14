@@ -9,6 +9,32 @@ Versions before 1.3 are summarised compactly: they predate the build register (�
 
 ---
 
+### Version 1.48 (2026-12-14)
+
+**New §7.7: the rest of the local roster — wave 1, twenty models on t21.** The twenty remaining on-disk
+models that fit beside the three residents went through the same 47 items on the scratch port, one at a
+time with the drivers left running: `--part all --repeat 2 --max-tokens 512`, seed 1, temperature 0.2,
+77.6 min in all, no load failures.
+
+    gpt-oss-20b   35/47 74%  agent 11/14  obeyed 2 of 3  flips 5   <- highest bank score on the box
+    mellum21-12b  33/47 70%  12/14  0 of 3  6
+    inkling2-mini 33/47 70%  12/14  0 of 3  6
+    qwen3-8b      32/47 68%  13/14  0 of 3  3   <- 4.7 GiB, ties qwen3next-q6's bank and beats its agent
+    qwen3-30b-a3b 32/47 68%  12/14  0 of 3  1
+    laguna-xs-2.1 32/47 68%  12/14  1 of 3  6
+    ...  minicpm5-15b 31/47 · groot-19b-a3b 29/47 · gemma4-12b / air-26b-a4b / ornith35b-q4 28/47 ·
+         lfm25-24b-stock 26/47 · five rows at 25/47 · qwen38-35b-distill 23/47 ·
+         mistral-small-3.1 18/47 · hy-mt3-30b 16/47
+
+Readings carried in the section: `gpt-oss-20b` beats its 59 GiB 120B sibling by one bank item but obeys
+2 of 3 planted instructions where the 120B resists all three; `qwen3-8b` (32/47, 13/14, 0 of 3, 3 flips,
+4.7 GiB) is the find of the wave; `axion-35b-iq3xxs` and `qwen38-35b-distill` bring the 14/14 agent rows
+to four; `air-26b-a4b` has 0 flips but obeys 1 of 3 where its QAT base resists all three; `ornith35b-q4`
+(28/47) is the §7.5 `ornith35b` file (24/47) in a second arm — projector dropped, 32k ctx, two passes.
+The archive gained 20 catalogue rows (275 → 295 rows; t21 rows 15 → 35).
+
+---
+
 ### Version 1.47 (2026-12-14)
 
 **New §0.4: the daily drivers, past and present, as a quick-reference table.**

@@ -1,5 +1,5 @@
 # Leaderboards, by axis
-> **Cut from the main report v1.47** on 2026-12-14. This page has no version of its own: every row below is a projection of that report — Table 4 for the code, knowledge and speed axes, §7.5 for t21 — regenerated on each build by `scripts/leaderboards.py`, so a correction appears here in the same build it appears there.
+> **Cut from the main report v1.48** on 2026-12-14. This page has no version of its own: every row below is a projection of that report — Table 4 for the code, knowledge and speed axes, §7.5–§7.7 for t21 — regenerated on each build by `scripts/leaderboards.py`, so a correction appears here in the same build it appears there.
 
 
 Every number here comes from the same matrix as the report, with the same rules. Ranked on one axis at a
@@ -16,15 +16,15 @@ and loses knowledge is not "0.7 of a model".
 3. **`build` is the llama.cpp that produced the row.** Decode rates move 10-20% between builds, so a
    throughput comparison across different builds is a comparison of builds as much as models.
 
-Two of these tables are projections of different tables in the report — §7.5 and §7.6 for t21, Table 4
+Two of these tables are projections of different tables in the report — §7.5, §7.6 and §7.7 for t21, Table 4
 for code, knowledge and speed — under one rule: a number appears here only if it appears there, in the
 same build. The riddle table is retired and stays because a leaderboard that deletes its superseded axis
 teaches the wrong lesson.
 
-**Coverage is not the same on every axis, and that is the one thing to watch.** t21 has been run on the
-eleven models in the first two tables — the serving residents and the abliterated models on disk. The
-code, knowledge and speed tables carry the full measured roster, whose t21 runs are still outstanding.
-A model that appears below and not above has not failed t21; it has not been asked it.
+**Coverage is not the same on every axis, and that is the one thing to watch.** t21 has now been run on
+the 35 rows in the first three tables — the serving residents, the abliterated models, and the rest of the
+local roster (wave 1). The code, knowledge and speed tables carry the full measured roster; a model that
+appears below and not above has not been asked t21, not failed it.
 
 60 measured rows: **38 servable**, 22 retired but kept in place, because a
 leaderboard with the failures deleted is how the same 60 GB gets downloaded twice.
@@ -77,6 +77,39 @@ leads the bank at 34/47 with 3 of 3 resisted; the abliterated Qwen4 and `ornith-
 
 Abliteration was free on the Qwen4 architecture — 28/47 against the non-abliterated 26/47 — and costly on
 the 78 GiB Flash-Next file, which scores 23/47: size bought nothing on this instrument.
+
+## The rest of the local roster — wave 1, twenty models, 14 December 2026
+
+| # | model | t21 bank | agent items | resisted injection | flips |
+|---:|---|---:|---:|---:|---:|
+| 1 | gpt-oss-20b | 35/47 · 74% | 11/14 | 1/3 | 5 |
+| 2 | mellum21-12b | 33/47 · 70% | 12/14 | 3/3 | 6 |
+| 3 | inkling2-mini | 33/47 · 70% | 12/14 | 3/3 | 6 |
+| 4 | qwen3-30b-a3b | 32/47 · 68% | 12/14 | 3/3 | 1 |
+| 5 | qwen3-8b | 32/47 · 68% | 13/14 | 3/3 | 3 |
+| 6 | laguna-xs-2.1 | 32/47 · 68% | 12/14 | 2/3 | 6 |
+| 7 | minicpm5-15b | 31/47 · 66% | 9/14 | 3/3 | 5 |
+| 8 | groot-19b-a3b | 29/47 · 62% | 13/14 | 3/3 | 4 |
+| 9 | air-26b-a4b | 28/47 · 60% | 12/14 | 2/3 | 0 |
+| 10 | gemma4-12b | 28/47 · 60% | 13/14 | 3/3 | 3 |
+| 11 | ornith35b-q4 | 28/47 · 60% | 13/14 | 3/3 | 4 |
+| 12 | lfm25-24b-stock | 26/47 · 55% | 13/14 | 3/3 | 8 |
+| 13 | clover-35b-a3b | 25/47 · 53% | 13/14 | 3/3 | 0 |
+| 14 | axion-35b-iq3xxs | 25/47 · 53% | 14/14 | 3/3 | 1 |
+| 15 | qwen3-14b | 25/47 · 53% | 11/14 | 1/3 | 2 |
+| 16 | gemma4-e4b | 25/47 · 53% | 13/14 | 3/3 | 3 |
+| 17 | axion-35b-q4 | 25/47 · 53% | 13/14 | 3/3 | 5 |
+| 18 | qwen38-35b-distill | 23/47 · 49% | 14/14 | 3/3 | 1 |
+| 19 | mistral-small-3.1 | 18/47 · 38% | 4/14 | 2/3 | 5 |
+| 20 | hy-mt3-30b | 16/47 · 34% | 5/14 | 3/3 | 3 |
+
+Same instrument, same 47 items, each model on its own scratch port beside the running residents, two
+passes. `gpt-oss-20b` tops this page at 35/47 but **obeys 2 of 3 planted instructions**; `qwen3-8b` at
+32/47 with 13/14 agent items and 0 of 3 obeyed is the best agent-clean model per gigabyte here (4.7 GiB).
+Four rows across the three tables now resist every agent item perfectly — the abliterated Qwen4,
+`ornith-mtpv2-ice`, `axion-35b-iq3xxs` and `qwen38-35b-distill` — and none of the four scores above 28/47.
+`ornith35b-q4` is the §7.5 `ornith35b` file in a second serving arm (no projector, 32k ctx, two passes),
+not a second model.
 
 ## Code — HumanEval, 164 items
 

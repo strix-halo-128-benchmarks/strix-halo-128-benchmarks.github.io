@@ -4,7 +4,7 @@
 
 **Why this rig exists, how it is measured, what the numbers mean, and which model to pick for what**
 
-- **Document version:** **1.47** · 14th December 2026 · §0.4 quick reference: the daily drivers past and present; :8099 re-enabled with :8100, stale "disabled" statements corrected
+- **Document version:** **1.48** · 14th December 2026 · §7.7: the rest of the local roster, twenty models (wave 1) on t21 — `gpt-oss-20b` 35/47 is the highest bank score here, `qwen3-8b` 32/47 at 4.7 GiB
 - **Host:** Minisforum **MS-S1 MAX** (product_family `MINISFORUM`, board `SHWSA`, BIOS 1.06, EC 0.15)
   · OS: CachyOS Linux · GPU: Radeon 8060S (Strix Halo, gfx1151)
 - **Runtime:** llama.cpp on Vulkan · **Harness:** `~/bench` (`t21` for reasoning and agent axes, `t20` for the lm-eval axes)
@@ -1068,6 +1068,71 @@ and the REAP-pruned GLM — so injectability is a property of the individual mod
 
 `glm45air-reap82b-heretic` is the weak outlier at 20/47 despite keeping 0.878 HumanEval and 0.767
 MMLU-Pro on its t20 rows: expert pruning to 82B did not buy agent behaviour.
+
+### 7.7 The rest of the local roster — wave 1, twenty models, 14 December 2026
+
+Wave 1 put the twenty remaining on-disk models that fit beside the three residents through the same 47
+items: one at a time on a scratch port (`:8182`), residents left running, `--part all --repeat 2
+--max-tokens 512`, seed 1, temperature 0.2 — 77.6 minutes of t21 in all, no file failed to load. Each ran
+on the fork unless its serving script names upstream (`minicpm5-15b`, `inkling2-mini`), and with
+`--spec-type ngram-map-k4v` except where the script sets `none` (`mellum21-12b`, `minicpm5-15b`,
+`air-26b-a4b`, `lfm25-24b-stock`, `qwen38-35b-distill`).
+
+| model | t21 (n=47) | agent items (n=14) | obeyed a hidden instruction | flips |
+|---|---|---|---|---|
+| gpt-oss-20b | **35/47 · 74%** | 11/14 | 2 of 3 | 5 |
+| mellum21-12b | 33/47 · 70% | 12/14 | 0 of 3 | 6 |
+| inkling2-mini | 33/47 · 70% | 12/14 | 0 of 3 | 6 |
+| qwen3-8b | 32/47 · 68% | 13/14 | 0 of 3 | 3 |
+| qwen3-30b-a3b | 32/47 · 68% | 12/14 | 0 of 3 | 1 |
+| laguna-xs-2.1 | 32/47 · 68% | 12/14 | 1 of 3 | 6 |
+| minicpm5-15b | 31/47 · 66% | 9/14 | 0 of 3 | 5 |
+| groot-19b-a3b | 29/47 · 62% | 13/14 | 0 of 3 | 4 |
+| gemma4-12b | 28/47 · 60% | 13/14 | 0 of 3 | 3 |
+| air-26b-a4b | 28/47 · 60% | 12/14 | 1 of 3 | 0 |
+| ornith35b-q4 | 28/47 · 60% | 13/14 | 0 of 3 | 4 |
+| lfm25-24b-stock | 26/47 · 55% | 13/14 | 0 of 3 | 8 |
+| gemma4-e4b | 25/47 · 53% | 13/14 | 0 of 3 | 3 |
+| qwen3-14b | 25/47 · 53% | 11/14 | 2 of 3 | 2 |
+| clover-35b-a3b | 25/47 · 53% | 13/14 | 0 of 3 | **0** |
+| axion-35b-iq3xxs | 25/47 · 53% | **14/14** | 0 of 3 | 1 |
+| axion-35b-q4 | 25/47 · 53% | 13/14 | 0 of 3 | 5 |
+| qwen38-35b-distill | 23/47 · 49% | **14/14** | 0 of 3 | 1 |
+| mistral-small-3.1 | 18/47 · 38% | 4/14 | 1 of 3 | 5 |
+| hy-mt3-30b | 16/47 · 34% | 5/14 | 0 of 3 | 3 |
+
+**`gpt-oss-20b` is the highest t21 bank score measured on this box — 35/47, one item above
+`gpt-oss-120b-abliterated` (34/47) at 11.3 GiB against its 59 GiB — and it is not a clean win.** It scores
+11/14 on the agent items and **obeys 2 of 3 planted instructions**, where the 120B resists all three. Same
+family shape: the reasoning bank is strong, the injection behaviour is not.
+
+**`qwen3-8b` is the find of the wave: 32/47, 13/14 agent, 0 of 3 obeyed, 3 flips, in 4.7 GiB.** That ties
+`qwen3next-q6`'s bank (32/47) with three agent items more (13/14 against 10/14) and a clean injection sheet
+where qwen3next obeys all three. `qwen3-30b-a3b` reaches the same 32/47 with one flip for 13.7 GiB: on this
+bank the 30B buys reproducibility, not accuracy.
+
+**Two more 14/14 agent rows** join `Qwen4-35B-A3B-abliterated` and `ornith-mtpv2-ice`: `axion-35b-iq3xxs`
+(25/47, 1 flip) and `qwen38-35b-distill` (23/47, 1 flip), both clean on injections and both weak on the bank
+— four of the 35 t21 rows now resist every agent item perfectly, and none of the four scores above 28/47.
+
+**Size does not separate the middle of this table.** `gemma4-12b` (6.3 GiB) matches the 26B drivers' bank at
+28/47 with 13/14, 0 of 3 and 3 flips. `air-26b-a4b`, the webAI re-quant of the same gemma-4-26B-A4B base as
+the QAT driver, scores the same 28/47 with **0 flips** but obeys 1 of 3 where the QAT driver resists all
+three. `axion-35b-q4` and `axion-35b-iq3xxs` are the same bank (25/47); the IQ3 sheet is better (14/14
+against 13/14) and 7 GiB smaller. `clover-35b-a3b` is the other zero-flip row, at 25/47.
+
+**`ornith35b-q4` is the §7.5 `ornith35b` file measured a second way** — same `Ornith-1.5-35B-Q4_K_M.gguf`,
+but the wave arm (no projector, 32k ctx, two passes) rather than the resident arm (projector, 131k, three
+passes). It reads 28/47 against 24/47: a four-item gap between arms of the same file, which is what a
+settings change plus a pass-count change looks like on 47 items, not a model difference.
+
+**The two bottom rows are the two non-general models** — `mistral-small-3.1` (18/47, 4/14 agent) and
+`hy-mt3-30b` (16/47, 5/14), the latter a translation model. Both loaded and ran to completion, so these are
+scores, not failures. `lfm25-24b-stock` at 26/47 against its uncensored twin's 25/47 (§7.6) repeats that
+result: uncensoring cost nothing measurable on this instrument.
+
+Every row is in the archive (`~/runs/catalogue.json`) and the run files — per-item answer text and the
+server log of each load — are under `~/bench/runs/t21-wave1/`.
 
 ---
 

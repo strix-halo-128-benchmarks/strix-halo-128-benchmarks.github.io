@@ -113,7 +113,7 @@ m = re.search(r"\*\*Document version:\*\*\s*\*\*(\d+\.\d+)\*\*", rep)
 ver = m.group(1) if m else "unknown"
 line = (f"\n> **Cut from the main report v{ver}** on {datetime.date.today().isoformat()}. This page has no "
         f"version of its own: every row below is a projection of that report — Table 4 for the code, "
-        f"knowledge and speed axes, §7.5 for t21 — regenerated on each build by `scripts/leaderboards.py`, "
+        f"knowledge and speed axes, §7.5–§7.7 for t21 — regenerated on each build by `scripts/leaderboards.py`, "
         f"so a correction appears here in the same build it appears there.\n")
 txt = re.sub(r"\n> \*\*Cut from the main report v[\d.]+.*?\n", "\n", txt)   # idempotent
 i = txt.find("\n", txt.find("# "))

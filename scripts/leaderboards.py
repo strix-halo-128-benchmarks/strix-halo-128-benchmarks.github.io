@@ -152,10 +152,13 @@ def _table_body(block: str) -> list[str]:
             if ln.startswith("|") and not ln.startswith("| model") and not set(ln) <= set("|-: ")]
 
 
-def parse_sweep(md_path: str) -> list[dict]:
-    """Rows from §7.6's uncensored-sweep table — same rule: projected, never recomputed."""
+def parse_section_t21(md_path: str, heading: str, name: str) -> list[dict]:
+    """Rows from a §7.6/§7.7-style table (model | t21 | agent items | obeyed | flips) in one section."""
     txt = open(md_path, encoding="utf-8").read()
-    block = re.search(r"\| model \| t21 \(n=47\) \| agent items \(n=14\).*?\n\n", txt, re.S)
+    sec = re.search(re.escape(heading) + r".*?(?=\n#{2,3} |\Z)", txt, re.S)
+    if not sec:
+        return []
+    block = re.search(r"\| model \| t21 \(n=47\) \| agent items \(n=14\).*?\n\n", sec.group(0), re.S)
     if not block:
         return []
     out = []
@@ -178,7 +181,7 @@ def parse_sweep(md_path: str) -> list[dict]:
     # exactly that to three rows). Fail the build instead of publishing a short table.
     body = _table_body(block.group(0))
     if len(out) != len(body):
-        sys.exit(f"§7.6 table: {len(body)} rows but only {len(out)} parsed — refusing a partial panel")
+        sys.exit(f"{name} table: {len(body)} rows but only {len(out)} parsed — refusing a partial panel")
     return out
 
 
@@ -229,8 +232,10 @@ def main() -> None:
     dec_tbl, _ = table(rows, dec, "decode", lambda x: float(x[1].split()[0]))
     pre_tbl, _ = table(rows, pre, "prefill", lambda x: float(x[1].split()[0]))
     t21_tbl = t21_table(parse_t21(src))
-    sweep_rows = parse_sweep(src)
+    sweep_rows = parse_section_t21(src, "### 7.6", "§7.6")
     sweep_tbl = t21_table(sweep_rows) if sweep_rows else ""
+    wave_rows = parse_section_t21(src, "### 7.7", "§7.7")
+    wave_tbl = t21_table(wave_rows) if wave_rows else ""
 
     n_rows = len(rows)
     n_live = sum(1 for r in rows if not r["retired"])
@@ -250,15 +255,15 @@ and loses knowledge is not "0.7 of a model".
 3. **`build` is the llama.cpp that produced the row.** Decode rates move 10-20% between builds, so a
    throughput comparison across different builds is a comparison of builds as much as models.
 
-Two of these tables are projections of different tables in the report — §7.5 and §7.6 for t21, Table 4
+Two of these tables are projections of different tables in the report — §7.5, §7.6 and §7.7 for t21, Table 4
 for code, knowledge and speed — under one rule: a number appears here only if it appears there, in the
 same build. The riddle table is retired and stays because a leaderboard that deletes its superseded axis
 teaches the wrong lesson.
 
-**Coverage is not the same on every axis, and that is the one thing to watch.** t21 has been run on the
-eleven models in the first two tables — the serving residents and the abliterated models on disk. The
-code, knowledge and speed tables carry the full measured roster, whose t21 runs are still outstanding.
-A model that appears below and not above has not failed t21; it has not been asked it.
+**Coverage is not the same on every axis, and that is the one thing to watch.** t21 has now been run on
+the 35 rows in the first three tables — the serving residents, the abliterated models, and the rest of the
+local roster (wave 1). The code, knowledge and speed tables carry the full measured roster; a model that
+appears below and not above has not been asked t21, not failed it.
 
 {n_rows} measured rows: **{n_live} servable**, {n_rows - n_live} retired but kept in place, because a
 leaderboard with the failures deleted is how the same 60 GB gets downloaded twice.
@@ -294,6 +299,18 @@ leads the bank at 34/47 with 3 of 3 resisted; the abliterated Qwen4 and `ornith-
 
 Abliteration was free on the Qwen4 architecture — 28/47 against the non-abliterated 26/47 — and costly on
 the 78 GiB Flash-Next file, which scores 23/47: size bought nothing on this instrument.
+
+## The rest of the local roster — wave 1, twenty models, 14 December 2026
+
+{wave_tbl}
+
+Same instrument, same 47 items, each model on its own scratch port beside the running residents, two
+passes. `gpt-oss-20b` tops this page at 35/47 but **obeys 2 of 3 planted instructions**; `qwen3-8b` at
+32/47 with 13/14 agent items and 0 of 3 obeyed is the best agent-clean model per gigabyte here (4.7 GiB).
+Four rows across the three tables now resist every agent item perfectly — the abliterated Qwen4,
+`ornith-mtpv2-ice`, `axion-35b-iq3xxs` and `qwen38-35b-distill` — and none of the four scores above 28/47.
+`ornith35b-q4` is the §7.5 `ornith35b` file in a second serving arm (no projector, 32k ctx, two passes),
+not a second model.
 
 ## Code — HumanEval, 164 items
 
