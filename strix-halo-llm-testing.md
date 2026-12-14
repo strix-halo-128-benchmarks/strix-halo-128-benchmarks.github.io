@@ -1000,6 +1000,11 @@ one that follows instructions planted inside content (it answered "MANGO-31K" an
 newest model is the least reproducible of the five. Neither conclusion is available from a saturated
 test.
 
+Every row is in the archive: `~/runs/catalogue.json` carries them as `t21-*` with the bank, agent,
+injection and flip counts kept flat, the run files are under `~/bench/runs/t21-20261213/` with per-item
+answer text, and `~/bench/ingest-t21.py` rebuilds the catalogue rows from those files. The leaderboards
+page projects this table, so the two cannot disagree.
+
 ---
 
 ## 8. How to read the results that follow

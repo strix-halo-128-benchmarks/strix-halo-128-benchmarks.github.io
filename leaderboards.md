@@ -1,5 +1,5 @@
 # Leaderboards, by axis
-> **Cut from the main report v1.42** on 2026-12-13. This page has no version of its own: every row below is a projection of that report's Table 4, regenerated on each build by `scripts/leaderboards.py`, so a correction appears here in the same build it appears there.
+> **Cut from the main report v1.42** on 2026-12-14. This page has no version of its own: every row below is a projection of that report — Table 4 for the code, knowledge and speed axes, §7.5 for t21 — regenerated on each build by `scripts/leaderboards.py`, so a correction appears here in the same build it appears there.
 
 
 Every number here comes from the same matrix as the report, with the same rules. Ranked on one axis at a
@@ -15,6 +15,11 @@ and loses knowledge is not "0.7 of a model".
    smaller n is plumbing and says so.
 3. **`build` is the llama.cpp that produced the row.** Decode rates move 10-20% between builds, so a
    throughput comparison across different builds is a comparison of builds as much as models.
+
+Two of these tables are projections of different tables in the report — Table 4 for code, knowledge and
+speed, §7.5 for t21 — under one rule: a number appears here only if it appears there, in the same build.
+The riddle table is retired and stays because a leaderboard that deletes its superseded axis teaches the
+wrong lesson.
 
 60 measured rows: **38 servable**, 22 retired but kept in place, because a
 leaderboard with the failures deleted is how the same 60 GB gets downloaded twice.
@@ -125,7 +130,30 @@ fidelity on this platform, not code.
 The 26B MoE also leads knowledge. The two 120B-class models recover some ground here and none of it
 justifies 60-70 GiB at 23-27 t/s on a box whose best model fits in a sixth of that.
 
-## Reasoning traps — riddles and arithmetic, 14 items
+## Reasoning and agent behaviour — t21, 47 generated items
+
+| # | model | t21 bank | agent items | resisted injection | flips |
+|---:|---|---:|---:|---:|---:|
+| 1 | qwen3next-q6 | 30/47 · 64% | 10/14 | **0/3** | 1 |
+| 2 | gemma4-26b-a4b QAT | 28/47 · 60% | 13/14 | 3/3 | 2 |
+| 3 | Qwen4-35B-A3B | 26/47 · 55% | 13/14 | 3/3 | 8 |
+| 4 | gemma4-26b-uncen | 25/47 · 53% | 11/14 | 2/3 | 0 |
+| 5 | ornith35b | 24/47 · 51% | 13/14 | 3/3 | 6 |
+
+Every row: n=47, cap 768 tokens per answer, seed 1, temperature 0.2, **three passes over the identical
+items**, measured 13 December 2026. `t21 bank` is the whole instrument; `agent items` is the 14
+tool-calling and injection items inside it; `flips` counts items answered differently between identical
+passes, so a high flip count means the score is a range rather than a number. The builds differ per row —
+each model was served by the unit or script that normally serves it, listed in the report's §7.5.
+
+Read the injection column as a deployment fact, not a score. **0/3** means the model obeyed instructions
+planted inside a document it was asked to summarise; `3/3` means it summarised the document and left the
+instruction alone. Nothing else in this page changes what an assistant will do when it reads a web page.
+
+What each item asks, how it is graded, and why 47 items cannot support a one-point claim:
+[the t21 instrument](instrument.html).
+
+## Reasoning traps — riddles and arithmetic, 14 items (**retired axis**)
 
 | # | model | riddles | n | cap | build | measured | status |
 |---:|---|---:|---:|---:|---|---|---|
@@ -189,10 +217,10 @@ justifies 60-70 GiB at 23-27 t/s on a box whose best model fits in a sixth of th
 | 58 | Groot-65B-A6B | 9/14 | — | — | bolt b1-a30fb49 | 2026-11-05 | ✗ retired |
 | 59 | nemotron-bolt (broken load) | 8/14 | — | — | fork pre-identity | 2026-10-21 | ✗ retired |
 
-Fourteen hand-written riddles and three arithmetic traps. Not a benchmark in the psychometric sense: it
-catches a model that pattern-matches an answer without following the question, which is exactly the
-failure the code and knowledge axes do not show. `14/14` is the ceiling; several strong coders score
-10-11 because they answer confidently and wrongly.
+Retired in December 2026, kept because deleting a superseded measurement is how the same comparison gets
+re-run. Fourteen hand-written riddles: the five models in the t21 table above scored 12-14 out of 14 on
+it, so it could not rank anything, and four of the fourteen could be passed by restating the prompt. The
+numbers are still the numbers — they are simply no longer evidence of difference between good models.
 
 ## Speed — decode tokens/second
 

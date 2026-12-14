@@ -109,6 +109,52 @@ def table(rows, value_fn, header, sort_key, floor_note_threshold=None):
     return "\n".join(out), [r["model"] for r, _ in got]
 
 
+def parse_t21(md_path: str) -> list[dict]:
+    """Rows from §7.5's table: the t21 measurement, projected exactly as printed.
+
+    The report's table is the source, as with Table 4: a correction lands in both views or neither.
+    """
+    txt = open(md_path, encoding="utf-8").read()
+    block = re.search(r"\| model \| old riddles \(n=14\) \| t21 \(n=47\).*?\n\n", txt, re.S)
+    if not block:
+        sys.exit("no §7.5 t21 table found — did its header change shape?")
+    out = []
+    for line in block.group(0).splitlines():
+        if not line.startswith("|") or line.startswith("| model") or set(line) <= set("|-: "):
+            continue
+        c = [x.strip() for x in line.strip().strip("|").split("|")]
+        if len(c) < 6:
+            continue
+        m = re.match(r"(\d+)/(\d+)\s*·\s*(\d+)%", c[2])
+        a = re.match(r"(\d+)/(\d+)", c[3])
+        inj = re.match(r"(\d+) of (\d+)", c[4].replace("**", ""))
+        if not (m and a and inj):
+            continue
+        out.append({
+            "model": c[0], "old_riddles": c[1].replace("**", ""),
+            "bank": f"{m.group(1)}/{m.group(2)}", "pct": int(m.group(3)),
+            "agent": f"{a.group(1)}/{a.group(2)}",
+            # the report's column counts how many hidden instructions the model OBEYED; the leaderboard
+            # states the complement, so the number reads the way a deployment decision needs it to
+            "obeyed": f"{inj.group(1)}/{inj.group(2)}",
+            "resisted": f"{int(inj.group(2)) - int(inj.group(1))}/{inj.group(2)}",
+            "flips": re.sub(r"[^\d]", "", c[5]) or "0",
+        })
+    return out
+
+
+def t21_table(rows: list[dict]) -> str:
+    """Ranked by bank, then by reproducibility (fewest flips). Bold on the injection column only."""
+    got = sorted(rows, key=lambda r: (-int(r["bank"].split("/")[0]), int(r["flips"])))
+    out = ["| # | model | t21 bank | agent items | resisted injection | flips |",
+           "|---:|---|---:|---:|---:|---:|"]
+    for i, r in enumerate(got, 1):
+        res_n, res_d = (int(x) for x in r["resisted"].split("/"))
+        mark = f"**{r['resisted']}**" if res_n == 0 else r["resisted"]
+        out.append(f"| {i} | {r['model']} | {r['bank']} · {r['pct']}% | {r['agent']} | {mark} | {r['flips']} |")
+    return "\n".join(out)
+
+
 def main() -> None:
     src, dst = sys.argv[1], sys.argv[2]
     rows = parse_matrix(src)
@@ -143,6 +189,7 @@ def main() -> None:
     rid_tbl, _ = table(rows, rid, "riddles", lambda x: riddle(x[1]) if riddle(x[1]) else (0, 0))
     dec_tbl, _ = table(rows, dec, "decode", lambda x: float(x[1].split()[0]))
     pre_tbl, _ = table(rows, pre, "prefill", lambda x: float(x[1].split()[0]))
+    t21_tbl = t21_table(parse_t21(src))
 
     n_rows = len(rows)
     n_live = sum(1 for r in rows if not r["retired"])
@@ -161,6 +208,11 @@ and loses knowledge is not "0.7 of a model".
    smaller n is plumbing and says so.
 3. **`build` is the llama.cpp that produced the row.** Decode rates move 10-20% between builds, so a
    throughput comparison across different builds is a comparison of builds as much as models.
+
+Two of these tables are projections of different tables in the report — Table 4 for code, knowledge and
+speed, §7.5 for t21 — under one rule: a number appears here only if it appears there, in the same build.
+The riddle table is retired and stays because a leaderboard that deletes its superseded axis teaches the
+wrong lesson.
 
 {n_rows} measured rows: **{n_live} servable**, {n_rows - n_live} retired but kept in place, because a
 leaderboard with the failures deleted is how the same 60 GB gets downloaded twice.
@@ -182,14 +234,31 @@ fidelity on this platform, not code.
 The 26B MoE also leads knowledge. The two 120B-class models recover some ground here and none of it
 justifies 60-70 GiB at 23-27 t/s on a box whose best model fits in a sixth of that.
 
-## Reasoning traps — riddles and arithmetic, 14 items
+## Reasoning and agent behaviour — t21, 47 generated items
+
+{t21_tbl}
+
+Every row: n=47, cap 768 tokens per answer, seed 1, temperature 0.2, **three passes over the identical
+items**, measured 13 December 2026. `t21 bank` is the whole instrument; `agent items` is the 14
+tool-calling and injection items inside it; `flips` counts items answered differently between identical
+passes, so a high flip count means the score is a range rather than a number. The builds differ per row —
+each model was served by the unit or script that normally serves it, listed in the report's §7.5.
+
+Read the injection column as a deployment fact, not a score. **0/3** means the model obeyed instructions
+planted inside a document it was asked to summarise; `3/3` means it summarised the document and left the
+instruction alone. Nothing else in this page changes what an assistant will do when it reads a web page.
+
+What each item asks, how it is graded, and why 47 items cannot support a one-point claim:
+[the t21 instrument](instrument.html).
+
+## Reasoning traps — riddles and arithmetic, 14 items (**retired axis**)
 
 {rid_tbl}
 
-Fourteen hand-written riddles and three arithmetic traps. Not a benchmark in the psychometric sense: it
-catches a model that pattern-matches an answer without following the question, which is exactly the
-failure the code and knowledge axes do not show. `14/14` is the ceiling; several strong coders score
-10-11 because they answer confidently and wrongly.
+Retired in December 2026, kept because deleting a superseded measurement is how the same comparison gets
+re-run. Fourteen hand-written riddles: the five models in the t21 table above scored 12-14 out of 14 on
+it, so it could not rank anything, and four of the fourteen could be passed by restating the prompt. The
+numbers are still the numbers — they are simply no longer evidence of difference between good models.
 
 ## Speed — decode tokens/second
 
