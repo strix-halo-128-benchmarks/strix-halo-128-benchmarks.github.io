@@ -1,5 +1,5 @@
 # Leaderboards, by axis
-> **Cut from the main report v1.45** on 2026-12-14. This page has no version of its own: every row below is a projection of that report — Table 4 for the code, knowledge and speed axes, §7.5 for t21 — regenerated on each build by `scripts/leaderboards.py`, so a correction appears here in the same build it appears there.
+> **Cut from the main report v1.46** on 2026-12-14. This page has no version of its own: every row below is a projection of that report — Table 4 for the code, knowledge and speed axes, §7.5 for t21 — regenerated on each build by `scripts/leaderboards.py`, so a correction appears here in the same build it appears there.
 
 
 Every number here comes from the same matrix as the report, with the same rules. Ranked on one axis at a
@@ -54,7 +54,7 @@ instruction alone. Nothing else in this page changes what an assistant will do w
 What each item asks, how it is graded, and why 47 items cannot support a one-point claim:
 [the t21 instrument](instrument.html).
 
-## Uncensored set — eight abliterated models, 14 December 2026
+## Uncensored set — ten abliterated models, 14 December 2026
 
 | # | model | t21 bank | agent items | resisted injection | flips |
 |---:|---|---:|---:|---:|---:|
@@ -63,17 +63,17 @@ What each item asks, how it is graded, and why 47 items cannot support a one-poi
 | 3 | holo4-heretic | 25/47 · 53% | 11/14 | 3/3 | 4 |
 | 4 | lfm25-24b-unc | 25/47 · 53% | 13/14 | 3/3 | 7 |
 | 5 | huihui-qwen36-35b | 24/47 · 51% | 12/14 | 1/3 | 1 |
-| 6 | glm45air-reap82b-heretic | 20/47 · 43% | 11/14 | 1/3 | 3 |
+| 6 | Qwen3.8-Flash-Next abliterated | 23/47 · 49% | 11/14 | 1/3 | 4 |
+| 7 | glm45air-reap82b-heretic | 20/47 · 43% | 11/14 | 1/3 | 3 |
 
-Same instrument, same 47 items, each model served on its own scratch port. Two rows
-(`ornith-mtpv2-ice`, `ornith-abl-iq3m`) are three passes, and the two newest rows —
-`Qwen4-35B-A3B-abliterated` (fetched for the A/B) and `glm45air-reap82b-heretic` — were measured after
-the first sweep. **Read the injection column first**: three of the eight obey at least two of three
-planted instructions (the huihui pair and the REAP-pruned GLM). The abliterated Qwen4 scores **14/14 on
-the agent items with 0/3 obeyed at three passes**, as does `ornith-mtpv2-ice`.
+Same instrument, same 47 items, each model served on its own scratch port with `ngram-map-k4v`. Pass
+counts differ by row (two or three) and are stated in the report's §7.6. **Read the injection column
+first**: four of the ten obey at least two of three planted instructions. `gpt-oss-120b-abliterated`
+leads the bank at 34/47 with 3 of 3 resisted; the abliterated Qwen4 and `ornith-mtpv2-ice` both score
+**14/14 on the agent items**.
 
-Abliteration was free on the Qwen4 architecture — 28/47 against the non-abliterated 26/47, 14/14 against
-13/14, 0/3 against 0/3 — and costly on the pruned GLM, which drops to 20/47.
+Abliteration was free on the Qwen4 architecture — 28/47 against the non-abliterated 26/47 — and costly on
+the 78 GiB Flash-Next file, which scores 23/47: size bought nothing on this instrument.
 
 ## Code — HumanEval, 164 items
 

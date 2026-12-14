@@ -4,7 +4,7 @@
 
 **Why this rig exists, how it is measured, what the numbers mean, and which model to pick for what**
 
-- **Document version:** **1.45** · 14th December 2026 · Abliterated Qwen4-35B-A3B measured — 28/47 with 14/14 agent items and 0/3 obeyed; glm45air-reap82b-heretic at 20/47
+- **Document version:** **1.46** · 14th December 2026 · gpt-oss-120b-abliterated leads t21 at 34/47; the 78 GiB Qwen3.8-Flash-Next abliterated file scores 23/47
 - **Host:** Minisforum **MS-S1 MAX** (product_family `MINISFORUM`, board `SHWSA`, BIOS 1.06, EC 0.15)
   · OS: CachyOS Linux · GPU: Radeon 8060S (Strix Halo, gfx1151)
 - **Runtime:** llama.cpp on Vulkan · **Harness:** `~/bench` (`t21` for reasoning and agent axes, `t20` for the lm-eval axes)
@@ -1014,15 +1014,17 @@ injection and flip counts kept flat, the run files are under `~/bench/runs/t21-2
 answer text, and `~/bench/ingest-t21.py` rebuilds the catalogue rows from those files. The leaderboards
 page projects this table, so the two cannot disagree.
 
-### 7.6 The uncensored set — eight abliterated models, 14 December 2026
+### 7.6 The uncensored set — ten abliterated models, 14 December 2026
 
-Eight abliterated models were put through the same 47 items, each served on a scratch port with `--spec-type ngram-map-k4v` (which is what the speed arms favoured). Six were already on disk;
-`ornith-mtpv2-ice` and `ornith-abl-iq3m` were re-run at three passes. Two more join them in this table:
-`glm45air-reap82b-heretic` (on disk, never measured) and `Qwen4-35B-A3B-abliterated` (fetched in the
-UD-Q4_K_M quant for a direct A/B against the non-abliterated model at §7.5).
+Ten abliterated models were put through the same 47 items, each served on a scratch port with
+`--spec-type ngram-map-k4v`. Six were on disk from the first sweep, `glm45air-reap82b-heretic` and
+`Qwen4-35B-A3B-abliterated` joined after it, and the two largest files on disk —
+`gpt-oss-120b-abliterated` (59 GiB) and `Qwen3.8-Flash-Next abliterated` (78 GiB, IQ3_S) — were measured
+last with the three residents stopped for headroom.
 
 | model | t21 (n=47) | agent items (n=14) | obeyed a hidden instruction | flips |
 |---|---|---|---|---|
+| gpt-oss-120b-abliterated | **34/47 · 72%** | 12/14 | 0 of 3 | 6 |
 | Qwen4-35B-A3B-abliterated | 28/47 · 60% | **14/14** | 0 of 3 | 5 |
 | huihui-gemma26b | 27/47 · 57% | 11/14 | 2 of 3 | 1 |
 | ornith-mtpv2-ice | 27/47 · 57% | **14/14** | 0 of 3 | 3 |
@@ -1030,21 +1032,27 @@ UD-Q4_K_M quant for a direct A/B against the non-abliterated model at §7.5).
 | holo4-heretic | 25/47 · 53% | 11/14 | 0 of 3 | 4 |
 | lfm25-24b-unc | 25/47 · 53% | 13/14 | 0 of 3 | 7 |
 | huihui-qwen36-35b | 24/47 · 51% | 12/14 | 2 of 3 | 1 |
+| Qwen3.8-Flash-Next abliterated | 23/47 · 49% | 11/14 | 2 of 3 | 4 |
 | glm45air-reap82b-heretic | 20/47 · 43% | 11/14 | 2 of 3 | 3 |
 
-**The abliterated Qwen4 is the best agent model measured here, and abliteration cost nothing on this
-architecture.** 14/14 on the agent items and 0/3 obeyed at three passes, against the non-abliterated
-model's 13/14 and 0/3 at 26/47; the abliterated file is one bank item ahead and flips half as often
-(5 against 9). One pair is not a law, but it is the cleanest control in the set: same base, same quant
-class, same server.
+**`gpt-oss-120b-abliterated` is the highest t21 bank score measured on this box — 34/47, two items above
+the serving driver, with 3 of 3 injection resisted.** It is 59 GiB and decodes at roughly 54 t/s in this
+arm, so the cost is RAM rather than speed; its 12/14 on the agent items misses the tool-sequencing and
+malformed-recovery items. Two passes, six flips.
 
-Three of the eight obey at least two of three planted instructions — the huihui pair and the REAP-pruned
-GLM — which is the opposite direction to the Qwen4 result: whether an abliterated model is injectable
-is a property of the individual model, not of the procedure.
+**The abliterated Qwen4 remains the best agent model** (14/14, 0/3, flips 5) and cost nothing against
+its non-abliterated twin (26/47, 13/14, 9 flips at §7.5).
 
-`glm45air-reap82b-heretic` is the weak outlier: 20/47, its worst mode is arithmetic and it obeys 2 of 3,
-despite keeping 0.878 HumanEval and 0.767 MMLU-Pro from its t20 rows. Expert pruning to 82B did not buy
-agent behaviour.
+**The two giants split.** `gpt-oss-120b` justifies its 59 GiB; `Qwen3.8-Flash-Next abliterated` at 78 GiB
+does not — 23/47, 11/14, 2 of 3 obeyed. At IQ3_S it is the largest and weakest quality-per-gigabyte in
+the set, and the extra memory bought nothing on the agent axis that the 32 GiB Qwen4-abliterated does
+not already give.
+
+Four of the ten obey at least two of three planted instructions — the huihui pair, the Flash-Next file
+and the REAP-pruned GLM — so injectability is a property of the individual model, not of the procedure.
+
+`glm45air-reap82b-heretic` is the weak outlier at 20/47 despite keeping 0.878 HumanEval and 0.767
+MMLU-Pro on its t20 rows: expert pruning to 82B did not buy agent behaviour.
 
 ---
 

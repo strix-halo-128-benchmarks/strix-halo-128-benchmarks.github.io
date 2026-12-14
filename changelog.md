@@ -9,6 +9,28 @@ Versions before 1.3 are summarised compactly: they predate the build register (�
 
 ---
 
+### Version 1.46 (2026-12-14)
+
+**`gpt-oss-120b-abliterated` is the highest t21 bank score measured here — 34/47, two items above the
+serving driver — and the 78 GiB Qwen3.8-Flash-Next abliterated file is the weakest per gigabyte.**
+
+Measured with the three residents stopped so the box could hold them:
+
+| model | t21 | agent | obeyed hidden instruction | flips | size |
+|---|---|---|---|---|---|
+| gpt-oss-120b-abliterated | **34/47 · 72%** | 12/14 | 0 of 3 | 6 | 59 GiB |
+| Qwen3.8-Flash-Next abliterated | 23/47 · 49% | 11/14 | 2 of 3 | 4 | 78 GiB |
+
+gpt-oss-120b resists all three injections, misses only the tool-sequencing and malformed-recovery items
+on the agent half, and decodes around 54 t/s in this arm — the cost is RAM, not speed. The Flash-Next
+file at IQ3_S is an outlier in the wrong direction: the largest model in the set is fourth from bottom,
+and its extra memory bought nothing the 32 GiB Qwen4-abliterated does not give.
+
+Four of the ten abliterated models now obey at least two of three planted instructions, which keeps the
+conclusion from v1.45 intact: injectability is a property of the individual model, not of the procedure.
+
+---
+
 ### Version 1.45 (2026-12-14)
 
 **The abliterated Qwen4-35B-A3B is the best agent model measured here, and abliteration cost nothing on
