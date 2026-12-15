@@ -81,6 +81,7 @@ a.sref:hover { color:var(--acc); border-bottom-color:var(--acc); }
 <h1>The t21 instrument: what each test is, how it is graded, and what it cannot tell you</h1>
 <nav><strong>Contents</strong><ol><li><a href="#s1">1. Why the instrument changed</a></li><li><a href="#s2">2. The four design rules</a></li><li><a href="#s3">3. Bank one — puzzles, 20 items</a></li><li><a href="#s4">4. Bank two — structured reasoning, 13 items</a></li><li><a href="#s5">5. Bank three — agent behaviour, 14 items</a></li><li><a href="#s6">6. The grader is code under test</a></li><li><a href="#s7">7. The noise floor</a></li><li><a href="#s8">8. Results, and how they compare with the previous edition</a></li><li><a href="#s9">9. What this instrument cannot tell you</a></li><li><a href="#s10">10. Reproduce</a></li></ol></nav>
 
+<blockquote><strong>© 2026 Dom Ashworth (https://github.com/barmynon) · strix-halo-128-benchmarks.</strong> Text, figures and data: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> — reuse and quote with credit and a link to this page. Scripts: <a href="https://github.com/strix-halo-128-benchmarks/strix-halo-128-benchmarks.github.io/blob/main/LICENSE-MIT">MIT</a>. Model weights keep their own licences. <strong>Cite:</strong> Dom Ashworth, <em>Local LLM benchmarks on AMD Strix Halo (gfx1151), and the 16 GiB VRAM class</em> (2026), https://strix-halo-128-benchmarks.github.io/ — see <code>CITATION.cff</code>.</blockquote>
 <p><strong>Document version:</strong> 1.0 · <strong>Instrument:</strong> t21 (seed 1, temperature 0.2, three passes) · <strong>Items:</strong> 47</p>
 <p>This page is the detailed companion to the testing section of the <a href="index.html">main report</a>. The report says <em>what the models scored</em>. This says <em>what was actually asked, how an answer was judged right or wrong, and where the measurement stops being trustworthy</em>.</p>
 <hr>
@@ -159,6 +160,7 @@ python validate3.py --seeds 60        # mutation-test the puzzle graders</code><
 <p>Each run records the model id, context size, seed, temperature, token cap, per-item answer text, token counts and wall time, so any number above can be re-derived from the archive rather than trusted.</p>
 <hr>
 <p><em>Source, data and build scripts: <a href="https://github.com/strix-halo-128-benchmarks/strix-halo-128-benchmarks.github.io">github.com/strix-halo-128-benchmarks/strix-halo-128-benchmarks.github.io</a>.</em></p>
+<p><em>Licence and citation: © 2026 Dom Ashworth (github.com/barmynon), strix-halo-128-benchmarks. Text, figures and data are CC BY 4.0 — attribution required: credit Dom Ashworth and link this page. Scripts are MIT. Cite via <code>CITATION.cff</code> or: Dom Ashworth, Local LLM benchmarks on AMD Strix Halo (gfx1151), and the 16 GiB VRAM class (2026), https://strix-halo-128-benchmarks.github.io/.</em></p>
 </main>
 <script>
 document.querySelectorAll('table.sortable').forEach(function(t){

@@ -4,7 +4,7 @@
 
 **Why this rig exists, how it is measured, what the numbers mean, and which model to pick for what**
 
-- **Document version:** **1.51** · 15th December 2026 · patch: Table 4 caption corrected (gemma4-26b-a4b Q8_0 and gemma4-26b-qat-q4 are different files), §14.7 knowledge-gap wording aligned with §14.3, retired-ledger and 9.4 GiB size figures
+- **Document version:** **1.52** · 15th December 2026 · patch: licence and citation notice added to the top and footer of every page (CC BY 4.0 text, figures and data; MIT scripts; © 2026 Dom Ashworth)
 - **Host:** Minisforum **MS-S1 MAX** (product_family `MINISFORUM`, board `SHWSA`, BIOS 1.06, EC 0.15)
   · OS: CachyOS Linux · GPU: Radeon 8060S (Strix Halo, gfx1151)
 - **Runtime:** llama.cpp on Vulkan · **Harness:** `~/bench` (`t21` for reasoning and agent axes, `t20` for the lm-eval axes)
@@ -3752,3 +3752,5 @@ page; every correction is in [the change log](changelog.html).*
 ---
 
 *Source, data and build scripts: [github.com/strix-halo-128-benchmarks/strix-halo-128-benchmarks.github.io](https://github.com/strix-halo-128-benchmarks/strix-halo-128-benchmarks.github.io). Every row above is backed by a run id in [`data/catalogue.json`](data/catalogue.json); corrections are welcome as issues there.*
+
+*Licence and citation: © 2026 Dom Ashworth (github.com/barmynon), strix-halo-128-benchmarks. Text, figures and data are CC BY 4.0 — attribution required: credit Dom Ashworth and link this page. Scripts are MIT. Cite via `CITATION.cff` or: Dom Ashworth, Local LLM benchmarks on AMD Strix Halo (gfx1151), and the 16 GiB VRAM class (2026), https://strix-halo-128-benchmarks.github.io/.*

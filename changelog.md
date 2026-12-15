@@ -9,6 +9,15 @@ Versions before 1.3 are summarised compactly: they predate the build register (�
 
 ---
 
+### Version 1.52 (2026-12-15)
+
+**Patch: licence and citation made visible on every page.** All six published documents now carry a notice
+under the title — "© 2026 Dom Ashworth · strix-halo-128-benchmarks · Text, figures and data CC BY 4.0 · scripts
+MIT · Cite: …" — and a "Licence and citation" footer line, injected at build time from `build.sh`. No measured
+value or table changes.
+
+---
+
 ### Version 1.51 (2026-12-15)
 
 **Patch: three wrong statements introduced or left by the v1.50 review pass.** Table 4's caption said
@@ -1684,3 +1693,5 @@ axis](leaderboards.html).*
 ---
 
 *Source, data and build scripts: [github.com/strix-halo-128-benchmarks/strix-halo-128-benchmarks.github.io](https://github.com/strix-halo-128-benchmarks/strix-halo-128-benchmarks.github.io).*
+
+*Licence and citation: © 2026 Dom Ashworth (github.com/barmynon), strix-halo-128-benchmarks. Text, figures and data are CC BY 4.0 — attribution required: credit Dom Ashworth and link this page. Scripts are MIT. Cite via `CITATION.cff` or: Dom Ashworth, Local LLM benchmarks on AMD Strix Halo (gfx1151), and the 16 GiB VRAM class (2026), https://strix-halo-128-benchmarks.github.io/.*

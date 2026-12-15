@@ -179,6 +179,37 @@ leakcheck "$REPO/instrument.md"
 echo "== 4. figures into the repo"
 cp "$DOCS"/charts/*.svg "$REPO/charts/"
 
+echo "== 4b. licence notice and citation block on every document"
+python3 - "$REPO" <<'PY'
+import os, sys
+repo = sys.argv[1]
+top = ("\n> **© 2026 Dom Ashworth (https://github.com/barmynon) · strix-halo-128-benchmarks.** "
+       "Text, figures and data: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — reuse and "
+       "quote with credit and a link to this page. Scripts: [MIT]"
+       "(https://github.com/strix-halo-128-benchmarks/strix-halo-128-benchmarks.github.io/blob/main/LICENSE-MIT). "
+       "Model weights keep their own licences. **Cite:** Dom Ashworth, *Local LLM benchmarks on AMD "
+       "Strix Halo (gfx1151), and the 16 GiB VRAM class* (2026), "
+       "https://strix-halo-128-benchmarks.github.io/ — see `CITATION.cff`.\n")
+foot = ("\n\n*Licence and citation: © 2026 Dom Ashworth (github.com/barmynon), strix-halo-128-benchmarks. "
+        "Text, figures and data are CC BY 4.0 — attribution required: credit Dom Ashworth and link this "
+        "page. Scripts are MIT. Cite via `CITATION.cff` or: Dom Ashworth, Local LLM benchmarks on AMD "
+        "Strix Halo (gfx1151), and the 16 GiB VRAM class (2026), "
+        "https://strix-halo-128-benchmarks.github.io/.*\n")
+for name in ("strix-halo-llm-testing.md", "retired-models.md", "changelog.md",
+             "leaderboards.md", "16gb-vram.md", "instrument.md"):
+    p = os.path.join(repo, name)
+    if not os.path.exists(p):
+        continue
+    txt = open(p, encoding="utf-8").read()
+    if "© 2026 Dom Ashworth" not in txt:
+        i = txt.find("\n", txt.find("# "))
+        txt = txt[:i] + top + txt[i:]
+    if "Licence and citation:" not in txt:
+        txt = txt.rstrip("\n") + foot
+    open(p, "w", encoding="utf-8").write(txt)
+    print(f"   {name}: licence notice added")
+PY
+
 echo "== 5. render both pages"
 PUBLIC_URL="${PUBLIC_URL:-https://strix-halo-128-benchmarks.github.io}"
 export PUBLIC_URL
