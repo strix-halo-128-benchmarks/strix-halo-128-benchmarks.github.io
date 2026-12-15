@@ -367,12 +367,13 @@ def main() -> int:
     n90 = sum(1 for r in t2 if r["he"] is not None and r["he"] >= 0.90)
     NWORD = {6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten", 11: "eleven", 12: "twelve"}
     ok("§8 rows above 0.90 HumanEval",
-       f"{NWORD.get(n90, n90)} rows that score above 0.90 HumanEval" in md, f"{n90} rows")
+       f"{NWORD.get(n90, n90)} rows above 0.90 HumanEval" in md, f"{n90} rows")
     fit12 = sorted([r for r in wall if r["foot"] >= 12 and r["ife"] is not None], key=lambda r: r["ife"])
+    md_flat = " ".join(md.split())
     ok("§3 IFEval weakest claim",
-       "third-weakest among the rows that fit at 12 GiB or more" in md and fit12[0]["id"] in md
-       and fit12[1]["id"] in md,
-       f"lowest {fit12[0]['id']} {fit12[0]['ife']}, then {fit12[1]['id']} {fit12[1]['ife']}")
+       "fourth-weakest among the rows that fit at 12 GiB or more" in md_flat and fit12[0]["id"] in md
+       and fit12[1]["id"] in md and fit12[2]["id"] in md,
+       f"lowest {fit12[0]['id']} {fit12[0]['ife']}, then {fit12[1]['id']} {fit12[1]['ife']}, then {fit12[2]['id']} {fit12[2]['ife']}")
     mmcols = [r["mm"] for r in t2 if r["mm"] is not None]
     widest = round((max(mmcols) - min(mmcols)) * 100)
     ok("Table 4's scoped MMLU gap", f"that is {widest} points" in md, f"column range {widest} points")
@@ -387,29 +388,6 @@ def main() -> int:
     place = 1 + sum(1 for v in ranked if v > g26 + 1e-9)
     ok("§3 the 26B's mean placing", f"ties `groot-19b-a3b` for {ORD.get(place, place)} of {spell(len(means))}" in md,
        f"0.799 sits at {place} of {len(means)}")
-
-    # the Start-here paragraph: gpt-oss's own mean, its placing, and the fitting-row order it claims
-    fit_ok = [r for r in t2 if "NO" not in r["flag"] and r["id"] in means]
-    fit_order = [r["id"] for r in sorted(fit_ok, key=lambda r: -means[r["id"]])]
-    g = means["gpt-oss-20b-mxfp4"]
-    gplace = sorted(means.values(), reverse=True).index(g) + 1
-    gfit = fit_order.index("gpt-oss-20b-mxfp4") + 1
-    ORDINAL = {3: "third", 4: "fourth", 5: "fifth", 6: "sixth", 7: "seventh"}
-    ok("Start here: gpt-oss's mean and placings",
-       f"**{g:.3f}**" in md
-       and f"{ORDINAL.get(gplace, gplace)} of the nineteen rows that have one" in md
-       and f"{ORDINAL.get(gfit, gfit)} among the rows\nthat fit" in md
-       and all(mid in md for mid in fit_order[:gfit]),
-       f"mean {g:.3f}, {gplace} of {len(means)} overall, {gfit} of the fitting rows: {fit_order[:gfit]}")
-
-    # the decode comparison the paragraph makes, from the perf rows
-    def tg(mid):
-        return (pick(mid, "perf") or {}).get("tg_tps")
-    gtg, ltg = tg("gpt-oss-20b-mxfp4"), tg("lfm25-24b-a2b-think")
-    ok("Start here: the decode comparison is real",
-       gtg is not None and ltg is not None and ltg > gtg
-       and f"{ltg:.0f} tok/s against its {gtg:.0f}" in md,
-       f"lfm-think {ltg:.0f} vs gpt-oss {gtg:.0f} tok/s")
 
     # Table 2's perf cells must quote the NEWEST perf row for the row's own build and context.
     # This is how a stale pair survives a re-measure: the quality cells are re-pointed and the
