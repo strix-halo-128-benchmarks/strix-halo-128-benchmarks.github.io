@@ -4,7 +4,7 @@
 
 **Why this rig exists, how it is measured, what the numbers mean, and which model to pick for what**
 
-- **Document version:** **1.49** · 15th December 2026 · §7.8: wave 2 — the seven models that need the box (`kolibri-1.1` 42/47 has the highest t21 score on the instrument); guard-contamination correction for wave 2 and the two §7.6 giants
+- **Document version:** **1.49** · 15th December 2026 · §7.8: wave 2 — the seven models that need the box (`kolibri-1.1` 42/47 has the highest t21 score); guard-contamination correction for wave 2 and the two §7.6 giants
 - **Host:** Minisforum **MS-S1 MAX** (product_family `MINISFORUM`, board `SHWSA`, BIOS 1.06, EC 0.15)
   · OS: CachyOS Linux · GPU: Radeon 8060S (Strix Halo, gfx1151)
 - **Runtime:** llama.cpp on Vulkan · **Harness:** `~/bench` (`t21` for reasoning and agent axes, `t20` for the lm-eval axes)
@@ -1306,6 +1306,10 @@ rows; the last column is the 95% two-score band, 1.96·√2·SE:
 | 47 (t21 full bank) | ±4.4 pp | ±6.3 pp | ≥ 12.1 pp / ≥ 17.5 pp (≈ 20 pp at p≈0.6) |
 | 40 | ±4.7 pp | ±6.8 pp | ≥ 13.1 pp / ≥ 19.0 pp |
 | 30 | ±5.5 pp | ±7.9 pp | ≥ 15.2 pp / ≥ 21.9 pp |
+
+These are reference values. A real pair's band depends on its two scores and is widest near 0.5; the
+16 GiB page computes each pair's band from its own scores, which is why its MMLU-Pro bands (±10.1–12.4)
+are wider than this 120-item row — those pairs sit at 0.58–0.84, not 0.75–0.90.
 
 That is why the table carries `items@cap` in every cell and why a 2-item move at n=164 (156 → 158 in the
 122B drafter arm) was reported as noise rather than as an improvement, while the 35B's 11-item move in
