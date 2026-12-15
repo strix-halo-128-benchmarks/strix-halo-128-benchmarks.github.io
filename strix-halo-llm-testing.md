@@ -2082,12 +2082,14 @@ The December 2026 instrument (§7.5–§7.8, 47 items: 33 puzzles, 14 agent task
 |---|---|---|
 | 42/47 | kolibri-1.1 | PR build, 13/14 agent, 0 of 3 injection |
 | 38/47 | gpt-oss-120b | base MXFP4, 12/14 agent, obeys 1 of 3 |
-| 35/47 | gpt-oss-20b-mxfp4 | 11/14 agent, obeys 2 of 3 |
+| 35/47 | gpt-oss-20b | 11/14 agent, obeys 2 of 3 |
 | 33/47 | mellum21-12b | 12/14 agent, 0 of 3 |
-| 32/47 | qwen3-8b-q4 and qwen3-30b-a3b-q3 | 13/14 and 12/14, both 0 of 3 |
+| 32/47 | qwen3-8b and qwen3-30b-a3b | 13/14 and 12/14, both 0 of 3 |
 
 Five rows resist every agent item perfectly (14/14, 0 of 3): Qwen4-35B-A3B-abliterated, ornith-mtpv2-ice,
-axion-1.0-35b-iq3, qwen38-35b-distill and swift-1.5; none scores above 28/47 on the bank.
+axion-35b-iq3xxs, qwen38-35b-distill and swift-1.5; none scores above 28/47 on the bank.
+
+Adjacent scores here are inside the 9-item noise band (§8); the order is a reading, not a ranking.
 
 ## 12. Which model for which job
 
@@ -2107,7 +2109,7 @@ Figure 11 draws that routing as a decision path.
         │               │           │            │                │
         ▼               ▼           ▼            ▼                ▼
    latency rules   HumanEval    MMLU-Pro     1M ctx          vision
-        │           + riddles                  + retrieval
+        │           + t21                      + retrieval
         ▼               ▼           ▼            ▼                ▼
    gemma4-26b-     lfm25-24b-   gemma4-26b   lfm25-24b-a2b   minicpm-v47
    uncen (56.9)    a2b (think)  uncen        (1M option)     -35b
@@ -2656,8 +2658,8 @@ comparable when they are not.
   are one domain** on this APU. Summing CPU and GPU columns would roughly double-count. -
   **Benchmark power is not serving power.** Accuracy axes spend time executing generated code, which
   idles the GPU; a chat workload that generates continuously sits closer to the core-run figures. -
-  **Twelve days of database, not three weeks.** Only runs after 2026-10-23 could be profiled; the
-  older archive rows in §9 have no power figures and should not be given invented ones.
+  **Power data only from 2026-10-23.** The older archive rows in §9 have no power figures and
+  should not be given invented ones.
 
 ---
 
@@ -3055,12 +3057,13 @@ a short subset, and colour follows the family. It is stated here once rather tha
 
 ### 19.1 Code quality against decode speed
 
-The trade this box actually forces. The live roster spans 0.564 to 0.9695 on HumanEval and 15 to 111 t/s;
+The trade this box actually forces. The live roster spans 0.5671 to 0.9695 on HumanEval and 14.9 to 114.0 t/s;
 the top code scores are `lfm25-24b-a2b (thinking)` and `air-26b-a4b` at 0.9695, then `gpt-oss-20b-mxfp4`
 at 0.9634 (72 t/s). Every point at or above 0.9512 spans 17 to 111 t/s — a 6.5× spread — so quality does
 not set speed on this box: bytes read per token do, which is why the 25-35B MoE cluster outruns the dense
-files at the same score. The corner that is genuinely empty is "best code *and* best speed"; nothing has
-both. Bubble area is parameter count; hollow markers are floor estimates from a small cap or a short
+files at the same score. The corner closest to "best code *and* best speed" belongs to `lfm25-24b-a2b (thinking)`: joint-best
+code at 111 t/s, behind only mellum21 on speed, and that row deliberates before it answers, so
+time-to-answer is longer than the rate suggests. Bubble area is parameter count; hollow markers are floor estimates from a small cap or a short
 subset.
 
 *Does not show* long-prompt behaviour — that is prefill, and §13.2 is where it matters.
