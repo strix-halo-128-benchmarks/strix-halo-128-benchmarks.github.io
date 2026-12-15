@@ -1042,6 +1042,8 @@ proportionally to each axis's cost at the model's measured speed:
    t20 --port 8099 --core                      # quick pass: perf, preflight, needles, riddles
    t20 --port 8099 --max-gen-toks 4096         # + HumanEval 164, MMLU-Pro 120, IFEval 50
    t20 --port 8099 --budget 1800 --tag mysweep # cap total wall time
+   t21 --port 8182 --part all --repeat 2 --max-tokens 512   # the t21 instrument
+   python3 ingest-t21.py 'runs/t21-*/t21-*.json'           # t21 result files -> catalogue
 ```
 Artefacts: `~/runs/<timestamp>-<tag>.jsonl` (per-item rows) and `~/runs/catalogue.json` (one row per
 axis per model, the file every table in this document is derived from).
@@ -1360,7 +1362,8 @@ The `disk` column is the roster as of **2026-11-21**: `✓` present and servable
 `✗` retired (recipes in `~/llama-local/RETIRED-models.md`). Table 4 is all-time by design — the
 deleted rows are why the recommendations below have reasons.
 
-**Table 4 — The measured matrix, all-time: one row per model, best run, caps shown with item counts.** `gemma4-26b-a4b` and `gemma4-26b-qat-q4` are one weight file measured twice (156/164 and 154/164 at cap 2048, MMLU 101/120 in both): each row carries its own file's numbers.
+**Table 4 — The measured matrix, all-time: one row per model, best run, caps shown with item counts.** `gemma4-26b-a4b` and `gemma4-26b-qat-q4` are one weight file measured twice (156/164 and 154/164 at cap 2048, MMLU 101/120 in both): each row carries its own file's numbers. Sorted by HumanEval score across cap bands; cells in
+different cap bands are not directly comparable — read the cap in each cell.
 
 | Model | Params | Quant | HumanEval | MMLU-Pro | Riddles | prefill t/s | decode t/s | measured | build | disk |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1659,7 +1662,7 @@ disk plus a 4.89 GiB draft head, the largest file in this archive, and the first
 all-resident: pinned that way it held 71.0 GiB of GTT with about 1 GiB available, and a first attempt at
 four slots (32k context, vision projector loaded) was globally OOM-killed after seven minutes. With the
 fork's `--lazy-mode auto` it settles at 50.4 GiB and serves beside the driver and the boot model at no
-decode cost — 27.66 against 27.43 t/s over three greedy samples — which is why it is on disk at all.
+decode cost — 27.66 against 27.43 t/s over three greedy samples. It was kept on disk until retired on 2026-11-05.
 
 Code lands at **0.9000 (54/60 at cap 2048)** and knowledge at **0.7500 (30/40)**; both are subsets, ranked
 with their item counts shown, and comparable only to other subsample rows such as flint's 60-item figure.
@@ -1746,8 +1749,8 @@ output at all. Deleted 2026-11-03.
   **sage-a1.5** — 0.8659 code with thinking off; with thinking on, **20/20 code items failed** while
   burning the full 4096 cap at ~53 s each. Fixed by baking `enable_thinking:false` into the unit,
   but the model still did not take the driver slot.
-- **groot-19b-a3b** — 0.9333 on a 60-item subset
-  only (unranked), riddles 8/14.
+- **groot-19b-a3b — an earlier 60-item run** (0.9333, riddles 8/14), superseded by the full
+  164-item row in Table 4 (0.9390).
 - **REAP50 Ornith-122B (19.95 GiB)** — a genuinely pruned 122B (128
   experts vs 256) that was 1.6x faster and **failed preflight 1/3**: it repeated its JSON reply four
   times and argued with the one-word constraint. Its publisher reported 0.9390 code under
@@ -2390,7 +2393,8 @@ MMLU-Pro set, would settle it.
 **3. Two routes for one model disagree — and not in the same direction.** The pinned and unpinned
 DeepSeek V4.1 Flash routes are the same model family, and they split: the pinned snapshot is
 stronger on code (0.9512 vs 0.9207) while the unpinned route is stronger on knowledge (0.9167 vs
-0.8917) at a fifth of the input price and with 97.7% prompt caching. Nothing in the weights explains
+0.8917) and, despite its higher headline input price ($0.11 against $0.02), cheaper per call once its
+prompt cache is hit (§14.4). Nothing in the weights explains
 that; the routes differ in serving configuration. It is the cleanest illustration in this document
 that a hosted row describes a deployment.
 
@@ -2517,8 +2521,9 @@ also the axis this box is used for most. Three things would move that:
    third-party account are acceptable. For a WhatsApp channel that must answer while travelling, the
    local model's failure mode is "slow"; a hosted model's failure mode is "offline".
 3. **A cheaper
-   pinned snapshot with caching.** The DeepSeek route demonstrates that quality near the frontier is
-   available at $0.02/Mtok with 97% cache hits. If that combination persists, the economics of
+   pinned snapshot with caching.** The pinned DeepSeek snapshot shows quality near the frontier at $0.02/Mtok
+   (no caching); the unpinned route at $0.11/Mtok caches and comes out cheaper per call on prompt
+   reuse (§14.4). If that combination persists, the economics of
    keeping a 26B model resident for knowledge work rather than code needs revisiting.
 
 ---
@@ -2978,7 +2983,7 @@ change results.
 8. **Do not run a benchmark alongside anything else.** Shared bandwidth
    means contention halves decode speed; a "slow model" may just have been measured during another
    run.
-9. **One session per camera, one model per GPU — with one exception.** Resource exclusivity is
+9. **One model per GPU — with one exception.** Resource exclusivity is
    a design constraint here, not an inconvenience — it is why `Conflicts=` and the availability
    guard exist. Since 2026-12-03 the two gemma units (:8099, :8100) are co-resident by design
    (§6.1); every other pair still excludes.
