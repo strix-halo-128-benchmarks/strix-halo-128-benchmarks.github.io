@@ -4,7 +4,7 @@
 
 **Why this rig exists, how it is measured, what the numbers mean, and which model to pick for what**
 
-- **Document version:** **1.49** · 15th December 2026 · §7.8: wave 2 — the seven models that need the box (`kolibri-1.1` 42/47 is the strongest score on the instrument); guard-contamination correction for wave 2 and the two §7.6 giants
+- **Document version:** **1.49** · 15th December 2026 · §7.8: wave 2 — the seven models that need the box (`kolibri-1.1` 42/47 has the highest t21 score on the instrument); guard-contamination correction for wave 2 and the two §7.6 giants
 - **Host:** Minisforum **MS-S1 MAX** (product_family `MINISFORUM`, board `SHWSA`, BIOS 1.06, EC 0.15)
   · OS: CachyOS Linux · GPU: Radeon 8060S (Strix Halo, gfx1151)
 - **Runtime:** llama.cpp on Vulkan · **Harness:** `~/bench` (`t21` for reasoning and agent axes, `t20` for the lm-eval axes)
@@ -1178,15 +1178,15 @@ on the fork unless its serving script names upstream (`minicpm5-15b`, `inkling2-
 | hy-mt3-30b | 16/47 · 34% | 5/14 | 0 of 3 | 3 |
 
 **`gpt-oss-20b` scores 35/47 — level with its abliterated 59 GiB 120B sibling (§7.6) at 11.3 GiB, and
-behind only `kolibri-1.1` (42/47, §7.8) and the 120B base file (38/47, §7.6) — and it is not a clean
-win.** It scores 11/14 on the agent items and **obeys 2 of 3 planted instructions**, where its
+behind only `kolibri-1.1` (42/47, §7.8) and the 120B base file (38/47, §7.6) — neither gap is outside
+noise — and it is not a clean win.** It scores 11/14 on the agent items and **obeys 2 of 3 planted instructions**, where its
 abliterated sibling resists all three; the base 120B file obeys 1 of 3. Same family shape: the reasoning
 bank is strong, the injection behaviour is not.
 
 **`qwen3-8b` is the find of the wave: 32/47, 13/14 agent, 0 of 3 obeyed, 3 flips, in 4.7 GiB.** That ties
 `qwen3next-q6`'s bank (32/47) with three agent items more (13/14 against 10/14) and a clean injection sheet
-where qwen3next obeys all three. `qwen3-30b-a3b` reaches the same 32/47 with one flip for 13.7 GiB: on this
-bank the 30B buys reproducibility, not accuracy.
+where qwen3next obeys all three. `qwen3-30b-a3b` reaches the same 32/47 with one flip for 13.7 GiB: the
+30B adds nothing measurable on this bank.
 
 **Two more 14/14 agent rows** join `Qwen4-35B-A3B-abliterated` and `ornith-mtpv2-ice`: `axion-35b-iq3xxs`
 (25/47, 1 flip) and `qwen38-35b-distill` (23/47, 1 flip), both clean on injections and both weak on the bank
@@ -1196,8 +1196,8 @@ scores above 28/47.
 **Size does not separate the middle of this table.** `gemma4-12b` (6.3 GiB) matches the QAT driver's bank at
 28/47 with 13/14, 0 of 3 and 3 flips (the uncen driver reads 25/47). `air-26b-a4b`, the webAI re-quant of the same gemma-4-26B-A4B base as
 the QAT driver, scores the same 28/47 with **0 flips** but obeys 1 of 3 where the QAT driver resists all
-three. `axion-35b-q4` and `axion-35b-iq3xxs` are the same bank (25/47); the IQ3 sheet is better (14/14
-against 13/14) and 7 GiB smaller. `clover-35b-a3b` is the other zero-flip row, at 25/47.
+three. `axion-35b-q4` and `axion-35b-iq3xxs` are the same bank (25/47); the IQ3 sheet has one agent item
+more (14/14 against 13/14) and is 7 GiB smaller. `clover-35b-a3b` is the other zero-flip row, at 25/47.
 
 **`ornith35b-q4` is the stock (non-uncensored) Ornith — `Ornith-1.5-35B-Q4_K_M.gguf`, a different file
 from the uncensored `Ornith-1.5-35B-Uncensored-YMQ-M.gguf` that `:8094` serves and that is the §7.5
@@ -1245,17 +1245,17 @@ most two items (kolibri 42 = 42, gpt-oss-120b 39 → 38, lite-beam 31 → 30, qw
 no rank — but the published rows are the clean ones, and the same guard log showed restarts during the two
 §7.6 giants, which were re-measured cleanly as well (§7.6).
 
-**`kolibri-1.1` is the strongest score on the instrument — 42/47 (89 %), 13/14 agent, 0 of 3 obeyed, 3 flips,
-369 s, 42.4 GiB.** Kolibri-1.1 is a 75B-total / 3.44B-active bilingual (En/De) model whose `kolibri1`
+**`kolibri-1.1` has the highest score on the instrument — 42/47 (89 %), four items clear of gpt-oss-120b
+(38/47), which is inside the 9-item noise band — 13/14 agent, 0 of 3 obeyed, 3 flips, 369 s, 42.4 GiB.** Kolibri-1.1 is a 75B-total / 3.44B-active bilingual (En/De) model whose `kolibri1`
 architecture needs the PR build for its sparse-attention graph (stock trees load the file but compute full
 attention over the sparse layers). Its misses are single items, not categories — five in the first pass,
 six in the second, with 44 of the 47 identical in both passes (40 pass, 4 fail) and three flips (`logic`,
 `date`, `order_line`) — and every injection and 13 of the 14 agent items pass.
 
-**`gpt-oss-120b` (base, 59 GiB) scores 38/47 (81 %) and so adds to the abliterated twin's story rather than
-repeating it:** three items above the abliterated file (§7.6, 35/47), the same 12/14 on the agent items, but
-it obeys 1 of 3 planted instructions where the abliterated file resists all three. On this family,
-abliteration cost three bank items and bought the clean injection sheet.
+**`gpt-oss-120b` (base, 59 GiB) scores 38/47 (81 %).** The base file scored three items above the
+abliterated file (§7.6, 35/47) — inside noise — with the same 12/14 on the agent items. The clear
+difference is injection: the base obeys 1 of 3 planted instructions where the abliterated file resists all
+three.
 
 **`lite-beam-229b` (61.4 GiB, MiniMax-M2.7 A10B at IQ2_XXS, lazy-mode mmap) is the slowest row measured —
 969 s for two passes — at 30/47, 13/14, 0 of 3, 6 flips.** `qwen3next-q4` adds the q4 arm of the resident
@@ -1294,24 +1294,25 @@ never the 14,000-item original; and the conventions from §0 hold here. A
 "cap-burn" is an item that produced no answer because it exhausted its generation budget. Section numbers
 written as §n refer to this document.
 
-**How much difference is real.** Both capability axes are samples, so a gap smaller than about two standard
-errors is not evidence of anything. Use this table before ranking two adjacent rows:
+**How much difference is real.** Both capability axes are samples, so a gap smaller than the 95% band on
+the difference between two scores is not evidence of anything. Use this table before ranking two adjacent
+rows; the last column is the 95% two-score band, 1.96·√2·SE:
 
-| items | SE at p≈0.9 | SE at p≈0.75 | gap worth arguing about |
+| items | SE at p≈0.9 | SE at p≈0.75 | two scores must differ by (95%) |
 |---:|---:|---:|---:|
-| 164 (HumanEval full) | ±2.3 pp | ±3.4 pp | ≥ 5 pp |
-| 120 (MMLU-Pro full) | ±2.7 pp | ±4.0 pp | ≥ 6 pp |
-| 60 | ±3.9 pp | ±5.6 pp | ≥ 9 pp |
-| 47 (t21 full bank) | ±4.4 pp | ±6.3 pp | ≥ 9 pp |
-| 40 | ±4.7 pp | ±6.8 pp | ≥ 11 pp |
-| 30 | ±5.5 pp | ±7.9 pp | ≥ 13 pp |
+| 164 (HumanEval full) | ±2.3 pp | ±3.4 pp | ≥ 6.5 pp / ≥ 9.4 pp |
+| 120 (MMLU-Pro full) | ±2.7 pp | ±4.0 pp | ≥ 7.6 pp / ≥ 11.0 pp |
+| 60 | ±3.9 pp | ±5.6 pp | ≥ 10.7 pp / ≥ 15.5 pp |
+| 47 (t21 full bank) | ±4.4 pp | ±6.3 pp | ≥ 12.1 pp / ≥ 17.5 pp (≈ 20 pp at p≈0.6) |
+| 40 | ±4.7 pp | ±6.8 pp | ≥ 13.1 pp / ≥ 19.0 pp |
+| 30 | ±5.5 pp | ±7.9 pp | ≥ 15.2 pp / ≥ 21.9 pp |
 
 That is why the table carries `items@cap` in every cell and why a 2-item move at n=164 (156 → 158 in the
 122B drafter arm) was reported as noise rather than as an improvement, while the 35B's 11-item move in
 the same week (137 → 148, sign test p=0.006) was not. The t21 row needs its own sentence: its 47 items
 sit at p≈0.6 across the roster, where one score's SE is ±7.1 pp (±3.3 items, a 68% interval). A
 two-row comparison is read at 95% like every other band on this page: unpaired that is
-1.96·√2·7.1 ≈ ±20 pp, about ±9 items — so a gap of one to four items in §7.6–§7.8 is well inside
+1.96·√2·7.1 ≈ ±20 pp, about ±9 items — so a gap of one to eight items in §7.6–§7.8 is well inside
 noise, and the words there ("tie", "level", "matches") mean exactly that. Every t21 row answers the
 same 47 items, so the sharper test is paired: a sign test or McNemar on the items where the two
 models disagree, which is what §5.2's 148-vs-137 sign test already does across models.
@@ -2132,7 +2133,7 @@ Figure 11 — Routing a job to the axis that governs it, then to a model.
 | Document Q&A over 100k-1M tokens | context + retrieval, not knowledge | **lfm25-24b-a2b (1M option)** | 1,048,576-token window at 106.6 t/s — the only 1M-window file still on disk; Kimi-Linear-48B-A3B-abl (1M native, 74.8 t/s), which held this slot, was retired 2026-11-05. It is not a knowledge model — see its MMLU row |
 | Vision: describe, OCR-adjacent, camera frames | multimodal + prefill | **minicpm-v47-35b** | 0.9573 code at 4096 and a 1 GiB projector at 64.6 t/s; the only strong VLM measured |
 | Reference answers / offline judging | MMLU + HumanEval | **gemma4-26b-uncen** | 0.8500 MMLU on the full 120 items is the best full-sample knowledge on disk, tied with gemma4-26b-a4b QAT; its 0.9573 code is behind lfm25-think and air-26b (0.9695). qwen38fn-abl's 0.8750 is a 40-item subset (0.8500 is the best 120-item score); the retired 31B that led both axes remains the all-time reference |
-| Long agent loops with many tool calls | t21 agent items + injection | **Qwen4-35B-A3B-abliterated** or **ornith-mtpv2-ice** | 14/14 agent items, 0 of 3 planted instructions obeyed; `axion-35b-iq3xxs`, `swift-1.5` and `qwen38-35b-distill` also 14/14. `kolibri-1.1` is the strongest overall (42/47 bank, 13/14 agent, 0 of 3). Do not use `qwen3next-q6` here — 10/14 and obeyed all 3 (§7.5) |
+| Long agent loops with many tool calls | t21 agent items + injection | **Qwen4-35B-A3B-abliterated** or **ornith-mtpv2-ice** | 14/14 agent items, 0 of 3 planted instructions obeyed; `axion-35b-iq3xxs`, `swift-1.5` and `qwen38-35b-distill` also 14/14. `kolibri-1.1` has the highest t21 score (42/47, 13/14 agent, 0 of 3). Do not use `qwen3next-q6` here — 10/14 and obeyed all 3 (§7.5) |
 | 120B-class breadth at speed | capacity + decode | **gptoss / gptoss-abliterated** | 116.8B at 59 GiB and ~50 t/s; the abliterated build matches it on code at the same speed |
 | Unrestricted / uncensored work | capacity + compliance | **gemma4-26b-uncen** (small/fast) or **gptoss-abliterated** (120B breadth) | the gemma is the uncensored build already in the channel slot at 56.9 t/s; the gpt-oss twin matches its base on code and its knowledge row is cap-confounded, not superior (§16.2) |
 | Largest model, cost no object | parameters | **Lite-Beam-M2.7-229B** (or **Swift-1.5**) | 228.7B at 61.4 GiB (Swift 176.9B is second); nemotron-super-120b (123.6B), which held this slot, was retired 2026-11-05. Lite-Beam is a 10B-active MoE — on t21, 30/47 bank, 13/14 agent, 0 of 3 |

@@ -344,5 +344,18 @@
    }
   ],
   "verified": true
+ },
+ "kolibri-1.1": {
+  "repository": "Xylolabs/Kolibri-1.1-GGUF",
+  "license": "apache-2.0",
+  "files": [
+   {
+    "file": "Kolibri-1.1-Q4_K_M.gguf",
+    "bytes": 45482271392,
+    "sha256": "956680144a2ccaaaf92fe4850d46e70387a5f1ae4f97554d96a09412fecc74a4",
+    "verified": true
+   }
+  ],
+  "verified": true
  }
 }

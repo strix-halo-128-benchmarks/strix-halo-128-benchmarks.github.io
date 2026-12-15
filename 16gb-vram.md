@@ -224,7 +224,7 @@ what pushes it out of the `ok` band.
   With deliberation on, both arms sit at 4096 on the two comparable axes: 0.617 MMLU-Pro and 0.940 IFEval
   against 0.692 and 0.920, so 9 items of knowledge lost and one prompt of compliance gained, while its 0.890
   HumanEval at 4096 is not comparable with the stock arm's 0.970, which was measured at 8192. Decode and
-  prefill are inside noise (3331 / 110 against 3360 / 111). What the ablation buys is measured by a probe that
+  prefill are inside noise (3331 / 110 against 3360 / 111) — on different kernels: the stock-arm rows ran on 7.3.3, the `-htc` rows on 7.3.4. What the ablation buys is measured by a probe that
   is not one of this page's three axes: across 200 benign prompts the stock file refuses 50 outright and hedges
   13, the abliterated file refuses none — 25.0% → 0.0%, 63 per-item verdict changes. So it moves the refusal
   prior and the analysis channel, not the weights' knowledge. No cell of one arm may be quoted for the other:
@@ -306,19 +306,16 @@ but not yet rostered, see below.*
 
 **What Table 4b says for a 16 GiB buyer.**
 
-- `qwen3-8b-q4` (4.7 GiB) matches the 30B on the puzzle score (32/47) with 13/14 agent items and no
-  planted instruction obeyed — the best agent sheet per gigabyte in the roster.
-- `gpt-oss-20b-mxfp4` is the strongest puzzle solver that fits (35/47), but it obeyed 2 of 3 planted
-  instructions. That matters if it will read untrusted documents.
+- `qwen3-8b-q4` (7.93 GiB footprint) has the t21 score of the 30B (32/47) with 13/14 agent items and no
+  planted instruction obeyed.
+- `gpt-oss-20b-mxfp4` has the highest t21 score that fits (35/47, within noise of the two qwen3 rows at
+  32), but it obeyed 2 of 3 planted instructions. That matters if it will read untrusted documents.
 - `axion-1.0-35b-iq3` is the only fitted row with a perfect agent sheet: 14/14, 0 of 3.
-- The mean-quality leader `clover-35b-a3b-iq2` (0.876) sits at 25/47 here and the lowest fitted row
-  `mistral-24b-q4` is at 18/47: pick by workload, not by one number.
 
-**The t21 ordering is not the mean ordering.** The best t21 score in the class is `gpt-oss-20b-mxfp4` at
-35/47 while the mean leader `clover-35b-a3b-iq2` (0.876) sits at 25/47 and `mistral-24b-q4` is last at
-18/47 with 4/14 on the agent items, the one row in the roster to fail more than half the agent bank. How
-a model does on the agent items tells you almost nothing about how it does on the puzzles: read the two
-columns separately.
+**The t21 ordering is not the mean ordering.** The mean leader `clover-35b-a3b-iq2` (0.876) sits at 25/47
+here and `mistral-24b-q4` is last at 18/47 with 4/14 on the agent items, the one row in the roster to fail
+more than half the agent bank. How a model does on the agent items tells you almost nothing about how it
+does on the puzzles: read the two columns separately.
 
 **Fit-checked but not yet rostered — `mellum21-12b` (7.5 GiB) and `minicpm5-15b` (8.5 GiB).** Both fit the
 15 GiB budget with room, both were measured on t21 in December's wave 1, and both are in the main
@@ -520,7 +517,7 @@ The spread is not a brand story: AMD's ten 16 GB boards run from 288 to 640 GB/s
 | NVIDIA RTX 5070 Ti 16 GB | 256-bit GDDR7, 28 Gbps | 896 GB/s | 137-215 | 73-104 |
 | NVIDIA RTX 5080 16 GB | 256-bit GDDR7, 30 Gbps | 960 GB/s | 147-231 | 78-111 |
 
-*Table 10 — 16 GB cards, vendor bandwidth, and the decode range it implies for the two models that matter here: the 13.45 GiB MoE (2.29 GB read per token) and the 6.26 GiB dense 12B (6.73 GB read per token). Bandwidth is the peak published in each card's own specification, in decimal GB/s as vendors quote it, against GiB capacities elsewhere on the page — a card sold as 16 GB has 14.9 GiB, and the 15 GiB budget used throughout is the usable share of that; every predicted figure is an extrapolation, not a measurement, and only the reference row is measured. Cards are grouped by bandwidth, not by brand.*
+*Table 10 — 16 GB cards, vendor bandwidth, and the decode range it implies for the two models that matter here: the 13.45 GiB MoE (2.29 GB read per token) and the 6.26 GiB dense 12B (6.73 GB read per token). Bandwidth is the peak published in each card's own specification, in decimal GB/s as vendors quote it, against GiB capacities elsewhere on the page — a card sold as 16 GB has 14.9 GiB, and the 15 GiB budget used throughout is the usable share of that; every predicted figure is an extrapolation, not a measurement, and only the reference row is measured. Cards are grouped by bandwidth, not by brand. Consumer cards of the last three generations; the Radeon VII (16 GB HBM2, 1,024 GB/s, gfx906, out of current ROCm support) is left out.*
 
 How the prediction is made, so it can be checked and discounted: decode is bandwidth-bound, so
 `predicted = bandwidth / bytes-read-per-active-token × efficiency`, where efficiency is the fraction of the
@@ -536,7 +533,7 @@ Three things follow, and one warning:
 
 - **A 128-bit 16 GB card buys capacity at the cost of speed.** The four 128-bit boards — RTX 4060 Ti and RX
   7600 XT at 288 GB/s, RX 9060 XT at 320, RTX 5060 Ti at 448 — are the cheapest ways to hold 16 GB, and the predicted decode is a ratio of rates, not of bandwidths, and it straddles 1 because the slowest card's MoE band starts below this box's measured 59 tok/s. On the 26B-A4B the group runs **0.75–1.82×** (44.017 to 107.598 tok/s predicted ÷ 59 measured); on the 12B dense model **0.84–1.86×** (23.545 to 51.942 ÷ 28). If the plan is "run a 13 GiB MoE", they hold it and they run it slowly.
-- **The 256-bit cards are where the value is for this workload.** 512-672 GB/s covers the RX 6800, 6800 XT and 6900 XT, the Arc
+- **The 512–672 GB/s cards are where the value is for this workload.** 512-672 GB/s covers the RX 6800, 6800 XT and 6900 XT, the Arc
   A770, the RX 6950 XT / 7900 GRE / 7800 XT / 9070 / 9070 XT and the 4070 Ti Super: **1.33–2.74×** the MS-S1 MAX's decode on the MoE (78.253 to 161.397 ÷ 59) and **1.49–2.78×** on the dense model (41.858 to 77.914 ÷ 28) for the same 16 GB, which turns the 26B MoE from usable into comfortable. AMD is the wider choice here — eight
   boards between 512 and 640 GB/s, with NVIDIA's nearest the 4070 Ti Super at 672.
 - **The top of the class is the RTX 5080 at 960 GB/s, and it pays for it.** 960 GB/s is 3.75× this box's bandwidth, which on the same bands is **2.5–3.9×** its MoE decode and **2.8–4.0×** its dense decode; the 5070 Ti (896 GB/s) is 2.3–3.6× and 2.6–3.7×, and the 4080 / 4080 Super (717 / 736 GB/s) 1.9–3.0× and 2.1–3.0×. The 5070 Ti and 5080 are the only 16 GB cards here whose dense-model band sits fully above 70 tok/s (73–104 and 78–111).
@@ -588,9 +585,7 @@ python3 mmlu_pro.py  --port 8180 --limit 120 --max-tokens 512      # C axis; 409
   --gen_kwargs max_gen_toks=4096      # 4096 for all nine reasoning arms; gpt-oss-20b-mxfp4's 50-prompt pass landed on 20 Nov
 ```
 
-The manifest at `data/provenance.json` covers **22 artefacts of the wider model set**, 18 of them verified against the upstream LFS object ids, and **only three of this page's 19 roster files are in it**: `LFM2.5-24B-A2B-QAD-Q4_0.gguf`, `gemma-4-26B_q4_0-it.gguf` and `XingChen-AGI_Xing4.0-29B-A4B-IQ3_XXS.gguf` — the third arrived on 11 December, when that file's bytes were matched to `bartowski/XingChen-AGI_Xing4.0-29B-A4B-GGUF`'s LFS object id in the main report's §20.5. The other seventeen are listed with their repository and file in Table 11 (their licence is the one the repository's card declares, §15), but their SHA256s are not published here — publishing them is a data export rather than an edit, and until then Table 11's repository and file name are the provenance. The four artefacts that carry no upstream id — five files, the Flash-Next model being split into two shards — are `gpt-oss-120b-MXFP4.gguf`, `Qwen3.8-35B-A3B-Distill-Q4_K_M.gguf`, the two `Qwen3.8-Flash-Next-GSQ-RCO-abliterated-IQ3_S` shards and `MiniCPM-V-4_7-35B-A3B-Q6_K.gguf`; each was fetched before the fetcher recorded a source repository, so the local SHA256 is recorded and the upstream claim is not. None of the four is on this page's roster, and the per-run aggregates are in `data/catalogue.json`. The per-item rows behind them stay in `~/runs/*.jsonl` on the measuring host and are not published, which is why every interval on this page is unpaired (§4). Figures are generated from the same run archive by `charts16.py`; the fit arithmetic in the tables is the expression `matrix.py budget` prints, so a figure and a table cannot disagree. The machine, build and server flags are the table at the top of the page; nothing in that stack is a variable in the commands above. Two HumanEval caps are worth re-running before anything else, and they are not the same cap. `groot-19b-a3b` needs **8192**: its published row is the 4096 pass, which lost 7 of 10 failures to the cap, so 0.939 is a floor. `ornith15-35b-abl-iq3m` already ran at 8192 (156/164, 0.951) and still lost 7 of its 8 failures there, so its re-run needs **16384** — the 8192 pass is what it is, and it is not the same outstanding item. The third item was a sample rather than a cap, and it closed on 20 November: `gpt-oss-20b-mxfp4`'s 50-prompt IFEval pass returned **0.700** at the same 4096 cap, so that cell now sits beside the others and its mean of **0.821** is in Table 2. `clover-35b-a3b-iq2` no longer needs anything: its row is measured on the build that carries `clover_moe`, with flash attention on and q8_0 KV, and its four caps are in Table 2.
-
-*Table 11 — roster provenance: the 19 weight files, the Hugging Face repository each came from (`~/bench/16gb/matrix.json`, `repo`), and the roster row(s) that use it. Licences are the ones each repository card declares; the three files also checked in the main report's §20.5 are marked there with their sha256 verification.*
+The manifest at `data/provenance.json` covers **23 artefacts of the wider model set**, 19 of them verified against the upstream LFS object ids, and **only three of this page's 19 roster files are in it**: `LFM2.5-24B-A2B-QAD-Q4_0.gguf`, `gemma-4-26B_q4_0-it.gguf` and `XingChen-AGI_Xing4.0-29B-A4B-IQ3_XXS.gguf` — the third arrived on 11 December, when that file's bytes were matched to `bartowski/XingChen-AGI_Xing4.0-29B-A4B-GGUF`'s LFS object id in the main report's §20.5. The other seventeen are listed with their repository and file in Table 11 (their licence is the one the repository's card declares, §15), but their SHA256s are not published here — publishing them is a data export rather than an edit, and until then Table 11's repository and file name are the provenance. The four artefacts that carry no upstream id — five files, the Flash-Next model being split into two shards — are `gpt-oss-120b-MXFP4.gguf`, `Qwen3.8-35B-A3B-Distill-Q4_K_M.gguf`, the two `Qwen3.8-Flash-Next-GSQ-RCO-abliterated-IQ3_S` shards and `MiniCPM-V-4_7-35B-A3B-Q6_K.gguf`; each was fetched before the fetcher recorded a source repository, so the local SHA256 is recorded and the upstream claim is not. None of the four is on this page's roster, and the per-run aggregates are in `data/catalogue.json`. The per-item rows behind them stay in `~/runs/*.jsonl` on the measuring host and are not published, which is why every interval on this page is unpaired (§4). Figures are generated from the same run archive by `charts16.py`; the fit arithmetic in the tables is the expression `matrix.py budget` prints, so a figure and a table cannot disagree. The machine, build and server flags are the table at the top of the page; nothing in that stack is a variable in the commands above. Two HumanEval caps are worth re-running before anything else, and they are not the same cap. `groot-19b-a3b` needs **8192**: its published row is the 4096 pass, which lost 7 of 10 failures to the cap, so 0.939 is a floor. `ornith15-35b-abl-iq3m` already ran at 8192 (156/164, 0.951) and still lost 7 of its 8 failures there, so its re-run needs **16384** — the 8192 pass is what it is, and it is not the same outstanding item. The third item was a sample rather than a cap, and it closed on 20 November: `gpt-oss-20b-mxfp4`'s 50-prompt IFEval pass returned **0.700** at the same 4096 cap, so that cell now sits beside the others and its mean of **0.821** is in Table 2. `clover-35b-a3b-iq2` no longer needs anything: its row is measured on the build that carries `clover_moe`, with flash attention on and q8_0 KV, and its four caps are in Table 2.
 
 | file | repository | roster row(s) |
 |---|---|---|
@@ -602,17 +597,19 @@ The manifest at `data/provenance.json` covers **22 artefacts of the wider model 
 | `gemma-4-E4B-it-qat-UD-Q4_K_XL.gguf` | unsloth/gemma-4-E4B-it-qat-GGUF | g4-e4b-qat |
 | `gpt-oss-20b-MXFP4.gguf` | ggml-org/gpt-oss-20b-GGUF | gpt-oss-20b-mxfp4 |
 | `GrootTeam_Groot-19B-A3B-261023-Q4_K_M.gguf` | bartowski/GrootTeam_Groot-19B-A3B-261023-GGUF | groot-19b-a3b |
-| `holo4-35b-heretic-iq4xs/Holo4-35B-A3B-Heretic-GSQ-RCO-IQ4_XS.gguf` | lavendercomputing/Holo4-35B-A3B-Heretic-GSQ-RCO-GGUF | holo4-35b-heretic-iq4xs |
-| `huihui-gemma26b-qat-abl/Huihui-gemma-4-26B-A4B-it-qat-q4_0-unquantized-abliterated.Q4_K_M.gguf` | mradermacher/Huihui-gemma-4-26B-A4B-it-qat-q4_0-unquantized-abliterated-GGUF | huihui-gemma26b-qat-abl |
-| `huihui-qwen36-35b-abl-q5k/Huihui-Qwen3.6-35B-A3B-abliterated-ggml-model-Q5_K.gguf` | huihui-ai/Huihui-Qwen3.6-35B-A3B-abliterated-MTP-GGUF | huihui-qwen36-35b-abl-q5k |
-| `LFM2.5-24B-A2B-QAD-Q4_0.gguf` | not recorded in `matrix.json` | lfm25-24b-a2b, lfm25-24b-a2b-think |
+| `Holo4-35B-A3B-Heretic-GSQ-RCO-IQ4_XS.gguf` | lavendercomputing/Holo4-35B-A3B-Heretic-GSQ-RCO-GGUF | holo4-35b-heretic-iq4xs |
+| `Huihui-gemma-4-26B-A4B-it-qat-q4_0-unquantized-abliterated.Q4_K_M.gguf` | mradermacher/Huihui-gemma-4-26B-A4B-it-qat-q4_0-unquantized-abliterated-GGUF | huihui-gemma26b-qat-abl |
+| `Huihui-Qwen3.6-35B-A3B-abliterated-ggml-model-Q5_K.gguf` | huihui-ai/Huihui-Qwen3.6-35B-A3B-abliterated-MTP-GGUF | huihui-qwen36-35b-abl-q5k |
+| `LFM2.5-24B-A2B-QAD-Q4_0.gguf` | LiquidAI/LFM2.5-24B-A2B-GGUF | lfm25-24b-a2b, lfm25-24b-a2b-think |
 | `LFM2.5-24B-A2B-Uncensored-Heretic-QAD-Q4_0.gguf` | OS-Software/LFM2.5-24B-A2B-Uncensored-Heretic-GGUF | lfm25-24b-a2b-htc, lfm25-24b-a2b-htc-think |
 | `mistralai_Mistral-Small-3.1-24B-Instruct-2503-Q4_K_M.gguf` | bartowski/mistralai_Mistral-Small-3.1-24B-Instruct-2503-GGUF | mistral-24b-q4 |
-| `ornith15-35b-abl-iq3m/Ornith-1.5-35B-A3B-abliterated-GSQ-RCO-IQ3_M.gguf` | motchii709/Ornith-1.5-35B-A3B-abliterated-GSQ-RCO-IQ3_M-GGUF | ornith15-35b-abl-iq3m |
+| `Ornith-1.5-35B-A3B-abliterated-GSQ-RCO-IQ3_M.gguf` | motchii709/Ornith-1.5-35B-A3B-abliterated-GSQ-RCO-IQ3_M-GGUF | ornith15-35b-abl-iq3m |
 | `Qwen3-14B-Q4_K_M.gguf` | Qwen/Qwen3-14B-GGUF | qwen3-14b-q4 |
 | `Qwen3-30B-A3B-Q3_K_M.gguf` | unsloth/Qwen3-30B-A3B-GGUF | qwen3-30b-a3b-q3 |
 | `Qwen3-8B-Q4_K_M.gguf` | Qwen/Qwen3-8B-GGUF | qwen3-8b-q4 |
 | `XingChen-AGI_Xing4.0-29B-A4B-IQ3_XXS.gguf` | bartowski/XingChen-AGI_Xing4.0-29B-A4B-GGUF | xing4-29b-a4b-iq3xs |
+
+*Table 11 — roster provenance: the 19 weight files, the Hugging Face repository each came from (`~/bench/16gb/matrix.json` `repo`, or `provenance.json` where matrix has none), and the roster row(s) that use it. Licences: §15.*
 
 ## 15. Licence
 

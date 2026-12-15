@@ -198,6 +198,35 @@ def main() -> int:
     ok("§7.6 names the four g16-only rows beside the 16 GiB page",
        bool(seg) and "16 GiB page" in seg and not silent, f"not named in §7.6: {silent}")
 
+    # ---- 7. provenance counts: both pages quote the manifest, so they must equal it ---------------
+    prov_path = os.path.join(os.path.dirname(os.path.abspath(rep_path)), "data", "provenance.json")
+    if os.path.exists(prov_path):
+        prov = json.load(open(prov_path))
+        n_all = len(prov)
+        n_ver = sum(1 for v in prov.values() if v.get("verified"))
+
+        def w(n_: int) -> str:
+            ones = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+                    "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen",
+                    "eighteen", "nineteen"]
+            tens = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"]
+            if n_ < 20:
+                return ones[n_]
+            if n_ < 100:
+                return tens[n_ // 10] + ("-" + ones[n_ % 10] if n_ % 10 else "")
+            return str(n_)
+
+        flat_rep = " ".join(rep.split()).lower()
+        flat_g16 = " ".join(g16.split()).lower()
+        ok("main §20.5 provenance counts equal provenance.json",
+           f"{w(n_ver)} of the {w(n_all)} rows below are verified" in flat_rep,
+           f"json says {n_ver} of {n_all}")
+        ok("16 GiB §14 provenance counts equal provenance.json",
+           f"{n_all} artefacts of the wider model set**, {n_ver} of them verified" in flat_g16,
+           f"json says {n_all} artefacts, {n_ver} verified")
+    else:
+        ok("provenance manifest is shipped beside the report", False, prov_path)
+
     print(f"check-crosspage: {PASSES} checks passed, {len(FAILS)} failed")
     print(f"       note: {len(fit)} t21 rows fit a 16 GiB card; {len(mapped & fit)} mapped from the roster, "
           f"{len(set(PENDING) & fit)} pending ({', '.join(sorted(PENDING))})")
