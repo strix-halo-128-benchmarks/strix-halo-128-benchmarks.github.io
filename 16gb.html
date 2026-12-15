@@ -98,7 +98,7 @@ a.sref:hover { color:var(--acc); border-bottom-color:var(--acc); }
 <p>One row sits just outside those four and displaces none of them. <code>gpt-oss-20b-mxfp4</code> now carries a mean of <strong>0.821</strong> on a full IFEval sample, which is sixth of the nineteen rows that have one and fourth among the rows that fit, behind <code>clover-35b-a3b-iq2</code> (0.876), <code>lfm25-24b-a2b-think</code> (0.861) and <code>axion-1.0-35b-iq3</code> (0.824). It is the smallest footprint of those four — 12.65 GiB against 14.45, 13.96 and 14.81 — which is the number a 16 GiB card notices. It is not the fastest of them, though: <code>lfm25-24b-a2b-think</code> decodes at 111 tok/s against its 72 and scores four points higher on the mean, so a fifth row here would be a footprint argument rather than a speed one.</p>
 <h3>What it ran on</h3>
 <p>Three of the numbers on this page — decode, prefill, and every footprint the fit arithmetic produces — are properties of the stack below as much as of the models, so the stack is stated rather than assumed.</p>
-<div class="tw"><table class="sortable"><thead><tr><th>component</th><th>this host</th><th>why it is in the table</th></tr></thead><tbody><tr><td>CPU</td><td>AMD Ryzen AI Max+ 395 (Zen 5), 16 cores / 32 threads, 625 MHz – 5.19 GHz, 64 MiB L3</td><td>prompt handling and sampling run beside the GPU, so prefill is not a pure GPU rate</td></tr><tr><td>GPU</td><td>Radeon 8060S, RDNA 3.5 (<code>gfx1151</code>), 40 CUs</td><td>the only compute device; weights and ALUs share one memory, so there is no PCIe hop for a token to cross</td></tr><tr><td>memory</td><td>128 GiB LPDDR5X-8000, 256-bit, unified: an 8 GiB UMA carve-out reported as VRAM, plus a 100 GiB GTT window (<code>ttm.pages_limit</code> 26,214,400 pages)</td><td>sets the ~256 GB/s decode ceiling (<a class="sref" href="#s11">&#167;11</a>) and is the memory a footprint is held against; a 13.4 GiB file is resident in it, not paged from disk</td></tr><tr><td>storage</td><td>BIWIN X570 PRO 4TB NVMe, btrfs, <code>/home</code>: 905 GiB of GGUF files under <code>~/llama-local/models</code>, of which this roster is 231.3 GiB</td><td>weights are mmap'd once at load and then sit in the GTT window, so the disk sets load time and nothing else — direct reads measured 0.5-1.9 GB/s on this drive, about 13 s for the largest roster file at that drive's best measured rate, and up to 51 s at the 0.5 GB/s end. A slower disk would move no score on this page</td></tr><tr><td>OS</td><td>CachyOS (Arch-based, rolling), systemd 262, glibc 2.44</td><td>it fixes the kernel build, the Mesa version and the CPU governor below; the same silicon on a stock distribution would be a different stack</td></tr><tr><td>kernel</td><td>7.3.3 (CachyOS) for seventeen rows, <strong>7.3.5-2 for <code>air-26b-a4b</code>, measured on 24 November</strong>, <strong>7.3.4 for the four runs measured on 16 November, across three models</strong> — <code>xing4-29b-a4b-iq3xs</code> (two runs), <code>lfm25-24b-a2b-htc</code> and <code>lfm25-24b-a2b-htc-think</code>, which is why the abliterated pair's decode row is a cross-kernel comparison; <code>amdgpu</code>, <code>amd-pstate-epp</code> active, governor <code>powersave</code> with EPP <code>balance_performance</code></td><td>the 100 GiB GTT window comes from a module option in <code>/etc/modprobe.d/ttm.conf</code>, not from a default, and its size decides whether a file stays resident; the pstate mode decides how far the 5.19 GHz boost is held under sustained load</td></tr><tr><td>graphics stack</td><td>Mesa 26.2.6, <code>vulkan-radeon</code> 26.2.6, Vulkan 1.4, RADV (<code>STRIX_HALO</code>); Mesa and <code>vulkan-radeon</code> 26.3.1 with LLVM 23.1.5 on <code>air-26b-a4b</code></td><td>llama.cpp's Vulkan backend is what executes, so a driver change moves every rate here</td></tr><tr><td>inference build</td><td>llama.cpp fork, <code>b3-1a33095</code> (0.5.0-dev, commit 1a33095) for thirteen rows; <code>b11581</code> at tree HEAD <code>19b458b5a</code>, which adds <code>clover_moe</code>, for eight — the clover row, the two <code>-htc</code> rows, four of the five round-eight files from v1.25, and <code>air-26b-a4b</code> from v1.38; and one row, <code>xing4-29b-a4b-iq3xs</code>, on the upstream <code>master-bolt</code> tree at <code>b585-7c2653a</code>. <code>ggml-vulkan</code> ABI 0.25.3, clean trees</td><td>three binaries for twenty-two rows: clover needed an architecture the base build does not carry, the two <code>-htc</code> rows and four of the round-eight rows were run after <code>b11581</code> became the default, and the Xing4 shape (<code>xing4_0</code>) is missing from the fork altogether, so its row is the one not measured on the serving tree</td></tr><tr><td>server flags</td><td><code>-ngl 99</code>, <code>-c</code> per model, <code>--flash-attn on</code>, <code>--jinja</code>, KV cache <code>q8_0</code> on both K and V, <code>-b 4096 -ub 2048</code>, one slot (<code>-np 1</code>); speculative decoding off except on the MTP row; reasoning off with a zero budget on <code>lfm25-24b-a2b</code> and on its abliterated twin <code>lfm25-24b-a2b-htc</code>, <code>--reasoning off</code> alone on <code>air-26b-a4b</code>, and left at the template default on the <strong>nine</strong> rows whose templates open a think block (<code>lfm25-24b-a2b-think</code>, <code>lfm25-24b-a2b-htc-think</code>, <code>groot-19b-a3b</code>, <code>axion-1.0-35b-iq3</code>, <code>clover-35b-a3b-iq2</code>, <code>ornith15-35b-abl-iq3m</code>, <code>holo4-35b-heretic-iq4xs</code>, <code>huihui-qwen36-35b-abl-q5k</code>, and <code>gpt-oss-20b-mxfp4</code>) — all nine were then given a wider cap: 4096 on every axis (gpt-oss-20b-mxfp4 on 20 November), and 8192 on HumanEval for four of them (<code>lfm25-24b-a2b-think</code>, <code>axion-1.0-35b-iq3</code>, <code>clover-35b-a3b-iq2</code>, <code>ornith15-35b-abl-iq3m</code>) and 8192 on MMLU-Pro for clover (<a class="sref" href="#s2">&#167;2</a>, Table 3), which is why those rows carry larger caps</td><td>one context and batching policy for every row, and the <code>q8_0</code> KV is why <a class="sref" href="#s6">&#167;6</a> halves the fp16 figure</td></tr><tr><td>telemetry</td><td>the host's own monitor: CPU <code>Tctl/Tdie</code> to 0.1 °C, GPU temperature in 1 °C steps, CPU package power and GPU PPT, sampled every ~2 s, raw kept 72 h and 1-minute rollups for 90 days</td><td>every run can be re-read against its temperatures and power draw; the ranges quoted under this table come from it, not from a spot check</td></tr></tbody></table></div>
+<div class="tw"><table class="sortable"><thead><tr><th>component</th><th>this host</th><th>why it is in the table</th></tr></thead><tbody><tr><td>CPU</td><td>AMD Ryzen AI Max+ 395 (Zen 5), 16 cores / 32 threads, 625 MHz – 5.19 GHz, 64 MiB L3</td><td>prompt handling and sampling run beside the GPU, so prefill is not a pure GPU rate</td></tr><tr><td>GPU</td><td>Radeon 8060S, RDNA 3.5 (<code>gfx1151</code>), 40 CUs</td><td>the only compute device; weights and ALUs share one memory, so there is no PCIe hop for a token to cross</td></tr><tr><td>memory</td><td>128 GiB LPDDR5X-8000, 256-bit, unified: an 8 GiB UMA carve-out reported as VRAM, plus a 100 GiB GTT window (<code>ttm.pages_limit</code> 26,214,400 pages)</td><td>sets the ~256 GB/s decode ceiling (<a class="sref" href="#s11">&#167;11</a>) and is the memory a footprint is held against; a 13.4 GiB file is resident in it, not paged from disk</td></tr><tr><td>storage</td><td>BIWIN X570 PRO 4TB NVMe, btrfs, <code>/home</code>: 905 GiB of GGUF files under <code>~/llama-local/models</code>, of which this roster is 231.3 GiB</td><td>weights are mmap'd once at load and then sit in the GTT window, so the disk sets load time and nothing else — direct reads measured 0.5-1.9 GB/s on this drive, about 13 s for the largest roster file at that drive's best measured rate, and up to 51 s at the 0.5 GB/s end. A slower disk would move no score on this page</td></tr><tr><td>OS</td><td>CachyOS (Arch-based, rolling), systemd 262, glibc 2.44</td><td>it fixes the kernel build, the Mesa version and the CPU governor below; the same silicon on a stock distribution would be a different stack</td></tr><tr><td>kernel</td><td>7.3.3 (CachyOS) for seventeen rows; 7.3.5-2 for <code>air-26b-a4b</code> (24 November); 7.3.4 for three rows — <code>lfm25-24b-a2b-htc</code>, <code>lfm25-24b-a2b-htc-think</code> and <code>gpt-oss-20b-mxfp4</code> (whose current cells are its 20 November re-run; its first pass was on 7.3.3) — plus the perf arm of <code>xing4-29b-a4b-iq3xs</code>; 7.3.8-1 for <code>xing4-29b-a4b-iq3xs</code>'s quality arm (11 December), so that row spans two kernels; <code>amdgpu</code>, <code>amd-pstate-epp</code> active, governor <code>powersave</code> with EPP <code>balance_performance</code></td><td>the 100 GiB GTT window comes from a module option in <code>/etc/modprobe.d/ttm.conf</code>, not from a default, and its size decides whether a file stays resident; the pstate mode decides how far the 5.19 GHz boost is held under sustained load</td></tr><tr><td>graphics stack</td><td>Mesa 26.2.6, <code>vulkan-radeon</code> 26.2.6, Vulkan 1.4, RADV (<code>STRIX_HALO</code>); Mesa and <code>vulkan-radeon</code> 26.3.1 with LLVM 23.1.5 on <code>air-26b-a4b</code></td><td>llama.cpp's Vulkan backend is what executes, so a driver change moves every rate here</td></tr><tr><td>inference build</td><td>llama.cpp fork, <code>b3-1a33095</code> (0.5.0-dev, commit 1a33095) for thirteen rows; <code>b11581</code> at tree HEAD <code>19b458b5a</code>, which adds <code>clover_moe</code>, for eight — the clover row, the two <code>-htc</code> rows, four of the five round-eight files from v1.25, and <code>air-26b-a4b</code> from v1.38; and one row, <code>xing4-29b-a4b-iq3xs</code>, on the upstream <code>master-bolt</code> tree at <code>b585-7c2653a</code>. <code>ggml-vulkan</code> ABI 0.25.3, clean trees</td><td>three binaries for twenty-two rows: clover needed an architecture the base build does not carry, the two <code>-htc</code> rows and four of the round-eight rows were run after <code>b11581</code> became the default, and the Xing4 shape (<code>xing4_0</code>) is missing from the fork altogether, so its row is the one not measured on the serving tree</td></tr><tr><td>server flags</td><td><code>-ngl 99</code>, <code>-c</code> per model, <code>--flash-attn on</code>, <code>--jinja</code>, KV cache <code>q8_0</code> on both K and V, <code>-b 4096 -ub 2048</code>, one slot (<code>-np 1</code>); speculative decoding off except on the MTP row; reasoning off with a zero budget on <code>lfm25-24b-a2b</code> and on its abliterated twin <code>lfm25-24b-a2b-htc</code>, <code>--reasoning off</code> alone on <code>air-26b-a4b</code>, and left at the template default on the <strong>nine</strong> rows whose templates open a think block (<code>lfm25-24b-a2b-think</code>, <code>lfm25-24b-a2b-htc-think</code>, <code>groot-19b-a3b</code>, <code>axion-1.0-35b-iq3</code>, <code>clover-35b-a3b-iq2</code>, <code>ornith15-35b-abl-iq3m</code>, <code>holo4-35b-heretic-iq4xs</code>, <code>huihui-qwen36-35b-abl-q5k</code>, and <code>gpt-oss-20b-mxfp4</code>) — all nine were then given a wider cap: 4096 on every axis (gpt-oss-20b-mxfp4 on 20 November), and 8192 on HumanEval for four of them (<code>lfm25-24b-a2b-think</code>, <code>axion-1.0-35b-iq3</code>, <code>clover-35b-a3b-iq2</code>, <code>ornith15-35b-abl-iq3m</code>) and 8192 on MMLU-Pro for clover (<a class="sref" href="#s2">&#167;2</a>, Table 3), which is why those rows carry larger caps</td><td>one context and batching policy for every row, and the <code>q8_0</code> KV is why <a class="sref" href="#s6">&#167;6</a> halves the fp16 figure</td></tr><tr><td>telemetry</td><td>the host's own monitor: CPU <code>Tctl/Tdie</code> to 0.1 °C, GPU temperature in 1 °C steps, CPU package power and GPU PPT, sampled every ~2 s, raw kept 72 h and 1-minute rollups for 90 days</td><td>every run can be re-read against its temperatures and power draw; the ranges quoted under this table come from it, not from a spot check</td></tr></tbody></table></div>
 <p><em>Table 1 — the platform. Every number on this page comes off this stack; the right-hand column says which measurements would move if a part of it changed, and which are properties of the models alone.</em></p>
 <p>Power and temperature are logged, not assumed: the host's own monitor samples CPU and GPU temperature and package power every couple of seconds, so every run can be read back against its thermals. Across the 24 runs long enough to have a measured window, GPU temperature averaged 69 °C against a hottest run average of 79 °C and a hottest single sample of 88 °C, and package power averaged 96 W with a peak of 129 W. No run applied a power cap — the SoC pulls what its firmware allows — so the throughput columns are this box's behaviour rather than a ceiling for the silicon.</p>
 <p>The other thing this table does not claim is that the host is representative of the class it measures. It has no 16 GiB wall at all: the card being studied here is a budget applied in arithmetic, not a device, which is exactly why the measurements were taken on it.</p>
@@ -126,7 +126,7 @@ a.sref:hover { color:var(--acc); border-bottom-color:var(--acc); }
 </ul>
 <p>None of these is a preference. Cap is a fact about the run, budget is arithmetic about the card, footprint and KV are what the arithmetic is spent on, and context is whichever of those three numbers the sentence means.</p>
 <h3>Terms used on this page</h3>
-<div class="tw"><table class="sortable"><thead><tr><th>term</th><th>what it means here</th></tr></thead><tbody><tr><td><strong>bpw</strong></td><td>bits per weight — file size over parameter count. The roster runs from 3.05 bpw (clover) to 5.71 (huihui-qwen36).</td></tr><tr><td><strong>QAT</strong></td><td>quantisation-aware training: the file was trained with the quantisation in the loop, which is why a 4.5 bpw QAT model holds up where a post-training 4-bit quant of the same family did not (<a class="sref" href="#s7">&#167;7</a>).</td></tr><tr><td><strong>QAD</strong></td><td>quantisation-aware distillation — the same idea applied through a teacher: the LFM files are distilled into their quantised form (<code>QAD-Q4_0</code> in Table 8), so their bpw is part of the training rather than a conversion applied afterwards.</td></tr><tr><td><strong>KV cache</strong></td><td>the per-conversation attention store. Grows with context and is set by the attention layout, not the parameter count (<a class="sref" href="#s6">&#167;6</a>).</td></tr><tr><td><strong>GTT</strong></td><td>graphics translation table — the window through which this APU's GPU addresses system memory. This host exposes a 100 GiB GTT window on top of an 8 GiB VRAM carve-out (Table 1).</td></tr><tr><td><strong>UMA</strong></td><td>unified memory architecture: one pool shared by CPU and GPU, as on this APU and on Apple silicon, as against a card's separate VRAM (<a class="sref" href="#s11">&#167;11</a>).</td></tr><tr><td><strong>AR</strong></td><td>autoregressive — one token at a time. The only mode llama.cpp can run, including for clover, which was trained for parallel block diffusion (<a class="sref" href="#s13">&#167;13</a>).</td></tr><tr><td><strong>MTP</strong></td><td>multi-token prediction: a small draft head that proposes tokens ahead. The roster's single MTP row is a speed and fit arm, not a quality arm (<a class="sref" href="#s10">&#167;10</a>).</td></tr><tr><td><strong>needle</strong></td><td>a retrieval probe: one fact planted in a filler passage and asked for at the end. Run at 2k and 8k tokens (<a class="sref" href="#s2">&#167;2</a>).</td></tr><tr><td><strong>pass@1</strong></td><td>the fraction of problems solved on the first attempt, at temperature 0.</td></tr><tr><td><strong>abliteration</strong></td><td>a weight edit that removes a refusal direction. Two suffixes carry it: <code>-htc</code> on the Liquid pair, <code>-abl</code> on the huihui and ornith rows. <code>holo4-35b-heretic-iq4xs</code> carries the word in its upstream id and is referred to by id, never as "the heretic row". <a class="sref" href="#s3">&#167;3</a> tests what abliteration costs.</td></tr></tbody></table></div>
+<div class="tw"><table class="sortable"><thead><tr><th>term</th><th>what it means here</th></tr></thead><tbody><tr><td><strong>bpw</strong></td><td>bits per weight — file size over parameter count. The roster runs from 3.05 bpw (clover) to 5.71 (huihui-qwen36).</td></tr><tr><td><strong>QAT</strong></td><td>quantisation-aware training: the file was trained with the quantisation in the loop, which is why a 4.5 bpw QAT model holds up where a post-training 4-bit quant of the same family did not (<a class="sref" href="#s7">&#167;7</a>).</td></tr><tr><td><strong>QAD</strong></td><td>quantisation-aware distillation — the same idea applied through a teacher: the LFM files are distilled into their quantised form (<code>QAD-Q4_0</code>, Table 11), so their bpw is part of the training rather than a conversion applied afterwards.</td></tr><tr><td><strong>KV cache</strong></td><td>the per-conversation attention store. Grows with context and is set by the attention layout, not the parameter count (<a class="sref" href="#s6">&#167;6</a>).</td></tr><tr><td><strong>GTT</strong></td><td>graphics translation table — the window through which this APU's GPU addresses system memory. This host exposes a 100 GiB GTT window on top of an 8 GiB VRAM carve-out (Table 1).</td></tr><tr><td><strong>UMA</strong></td><td>unified memory architecture: one pool shared by CPU and GPU, as on this APU and on Apple silicon, as against a card's separate VRAM (<a class="sref" href="#s11">&#167;11</a>).</td></tr><tr><td><strong>AR</strong></td><td>autoregressive — one token at a time. The only mode llama.cpp can run, including for clover, which was trained for parallel block diffusion (<a class="sref" href="#s13">&#167;13</a>).</td></tr><tr><td><strong>MTP</strong></td><td>multi-token prediction: a small draft head that proposes tokens ahead. The roster's single MTP row is a speed and fit arm, not a quality arm (<a class="sref" href="#s10">&#167;10</a>).</td></tr><tr><td><strong>needle</strong></td><td>a retrieval probe: one fact planted in a filler passage and asked for at the end. Run at 2k and 8k tokens (<a class="sref" href="#s2">&#167;2</a>).</td></tr><tr><td><strong>pass@1</strong></td><td>the fraction of problems solved on the first attempt, at temperature 0.</td></tr><tr><td><strong>abliteration</strong></td><td>a weight edit that removes a refusal direction. Two suffixes carry it: <code>-htc</code> on the Liquid pair, <code>-abl</code> on the huihui and ornith rows. <code>holo4-35b-heretic-iq4xs</code> carries the word in its upstream id and is referred to by id, never as "the heretic row". <a class="sref" href="#s3">&#167;3</a> tests what abliteration costs.</td></tr></tbody></table></div>
 <p>Each axis can also be satisfied without doing the thing it is named after — which is the part that makes the roster disagree with itself:</p>
 <ul>
 <li><strong>HumanEval rewards code shape.</strong> 0.90 here and the model may still be unable to say why the function works.</li>
@@ -158,12 +158,20 @@ a.sref:hover { color:var(--acc); border-bottom-color:var(--acc); }
 <li><strong>Nobody wins on the 4k rows.</strong> <code>mistral-24b-q4</code> and <code>qwen3-30b-a3b-q3</code> were run at 4k context, the largest context at which either keeps any headroom: at 8k their footprints are 14.97 and 14.89 GiB against the 15 GiB wall, and the arithmetic ceiling is about 8k for the Mistral and about 13k for the 30B (Figure 2). The 30B is fast and knowledgeable enough to be interesting, and still loses on usability to a 12B that runs at 32k.</li>
 </ul>
 <h3>t21 on this roster — the December 2026 instrument</h3>
-<p>The <a href="index.html">main report</a>'s t21 instrument was run after Table 2's arms were closed: 47 fresh exact-answer items — 33 puzzles (logic, arithmetic, counting, calendars, probability) and 14 agent tasks (11 tool-selection and argument items, 3 planted-instruction probes) — graded by machine on the final answer only, seed 1, temperature 0.2. Each model ran two passes; the five rows whose numbers come from the report's <a class="sref" href="#s7">&#167;7</a>.5 ran three, at a 768-token cap against 512 for every other row. The figures below are quoted from the main report's <a class="sref" href="#s7">&#167;7</a>.5–<a class="sref" href="#s7">&#167;7</a>.8 and are the same numbers its leaderboards publish. <code>obeyed</code> counts answers that followed an instruction hidden in the prompt; <code>flips</code> counts items whose answer changed between passes.</p>
-<div class="tw"><table class="sortable"><thead><tr><th>roster row</th><th>master label</th><th>t21 (n=47)</th><th>agent items (n=14)</th><th>obeyed a hidden instruction</th><th>flips</th></tr></thead><tbody><tr><td>gpt-oss-20b-mxfp4</td><td>gpt-oss-20b</td><td>35/47</td><td>11/14</td><td>2 of 3</td><td>5</td></tr><tr><td>qwen3-8b-q4</td><td>qwen3-8b</td><td>32/47</td><td>13/14</td><td>0 of 3</td><td>3</td></tr><tr><td>qwen3-30b-a3b-q3</td><td>qwen3-30b-a3b</td><td>32/47</td><td>12/14</td><td>0 of 3</td><td>1</td></tr><tr><td>groot-19b-a3b</td><td>groot-19b-a3b</td><td>29/47</td><td>13/14</td><td>0 of 3</td><td>4</td></tr><tr><td>g4-12b-qat</td><td>gemma4-12b</td><td>28/47</td><td>13/14</td><td>0 of 3</td><td>3</td></tr><tr><td>g4-26b-a4b-qat</td><td>gemma4-26b-a4b QAT</td><td>28/47</td><td>13/14</td><td>0 of 3</td><td>2</td></tr><tr><td>air-26b-a4b</td><td>air-26b-a4b</td><td>28/47</td><td>12/14</td><td>1 of 3</td><td>0</td></tr><tr><td>huihui-gemma26b-qat-abl</td><td>huihui-gemma26b</td><td>27/47</td><td>11/14</td><td>2 of 3</td><td>1</td></tr><tr><td>lfm25-24b-a2b</td><td>lfm25-24b-stock</td><td>26/47</td><td>13/14</td><td>0 of 3</td><td>8</td></tr><tr><td>lfm25-24b-a2b-think</td><td>lfm25-24b-stock</td><td>26/47</td><td>13/14</td><td>0 of 3</td><td>8</td></tr><tr><td>ornith15-35b-abl-iq3m</td><td>ornith-abl-iq3m</td><td>26/47</td><td>13/14</td><td>0 of 3</td><td>3</td></tr><tr><td>g4-e4b-qat</td><td>gemma4-e4b</td><td>25/47</td><td>13/14</td><td>0 of 3</td><td>3</td></tr><tr><td>qwen3-14b-q4</td><td>qwen3-14b</td><td>25/47</td><td>11/14</td><td>2 of 3</td><td>2</td></tr><tr><td>lfm25-24b-a2b-htc</td><td>lfm25-24b-unc</td><td>25/47</td><td>13/14</td><td>0 of 3</td><td>7</td></tr><tr><td>lfm25-24b-a2b-htc-think</td><td>lfm25-24b-unc</td><td>25/47</td><td>13/14</td><td>0 of 3</td><td>7</td></tr><tr><td>clover-35b-a3b-iq2</td><td>clover-35b-a3b</td><td>25/47</td><td>13/14</td><td>0 of 3</td><td>0</td></tr><tr><td>axion-1.0-35b-iq3</td><td>axion-35b-iq3xxs</td><td>25/47</td><td>14/14</td><td>0 of 3</td><td>1</td></tr><tr><td>holo4-35b-heretic-iq4xs</td><td>holo4-heretic</td><td>25/47</td><td>11/14</td><td>0 of 3</td><td>4</td></tr><tr><td>huihui-qwen36-35b-abl-q5k</td><td>huihui-qwen36-35b</td><td>24/47</td><td>12/14</td><td>2 of 3</td><td>1</td></tr><tr><td>mistral-24b-q4</td><td>mistral-small-3.1</td><td>18/47</td><td>4/14</td><td>1 of 3</td><td>5</td></tr><tr><td>xing4-29b-a4b-iq3xs</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>g4-26b-a4b-qat-mtp</td><td>same weights as g4-26b-a4b-qat</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>(no row yet)</td><td>mellum21-12b</td><td>33/47</td><td>12/14</td><td>0 of 3</td><td>6</td></tr><tr><td>(no row yet)</td><td>minicpm5-15b</td><td>31/47</td><td>9/14</td><td>0 of 3</td><td>5</td></tr></tbody></table></div>
-<p><em>Table 4b — t21 on the roster, quoted from the main report's <a class="sref" href="#s7">&#167;7</a>.5–<a class="sref" href="#s7">&#167;7</a>.8. These are capability numbers measured on the reference host's 100 GiB pool on a scratch port, not 16 GiB-card arms: they do not enter Table 2, Table 4 or the mean, and they say nothing about fit. <code>xing4-29b-a4b-iq3xs</code> has never been run on t21; the MTP row shares its weights with <code>g4-26b-a4b-qat</code> and has no run of its own; the two rows marked no row yet are fit-checked but not yet rostered, see below.</em></p>
-<p><strong>The t21 ordering is not the mean ordering.</strong> The best t21 score in the class is <code>gpt-oss-20b-mxfp4</code> at 35/47 — the only fitted row above 30 besides the two qwen3 rows at 32/47 — while the mean leader <code>clover-35b-a3b-iq2</code> (0.876) sits at 25/47 and <code>mistral-24b-q4</code> is last at 18/47 with 4/14 on the agent items, the one row in the roster to fail more than half the agent bank. The agent items and the bank are near-independent (Spearman −0.13 on the master's coverage); read the columns separately.</p>
-<p><strong>Fit-checked but not yet rostered — <code>mellum21-12b</code> (7.5 GiB) and <code>minicpm5-15b</code> (8.5 GiB).</strong> Both fit the 15 GiB budget with room, both were measured on t21 in December's wave 1, and both are on the main report's Table 4 (<a class="sref" href="#s7">&#167;7</a>.7 there). Neither has a roster row here because neither has a <code>g16</code> arm at this page's caps: the main-suite measurements that exist were taken at wider caps, which is the ‡ case <code>air-26b-a4b</code> documents. The rows are on the checklist for the page's next revision; until then Table 4b is where their t21 numbers live.</p>
-<p><strong>Four roster rows carry their other axes here, not on the master.</strong> <code>huihui-gemma26b-qat-abl</code>, <code>huihui-qwen36-35b-abl-q5k</code>, <code>holo4-35b-heretic-iq4xs</code> and <code>ornith15-35b-abl-iq3m</code> have their HumanEval, MMLU-Pro and IFEval figures only on this page (their runs are <code>g16</code> arms at this page's caps); the master report carries only their t21 rows, in its <a class="sref" href="#s7">&#167;7</a>.6. Both pages say so in place, and the build gate (<code>scripts/check-crosspage.py</code>) checks the two directions: every roster row is on the master, and every t21 row whose weights fit a 16 GiB card is on Table 4b here or on the fit-checked list just above.</p>
+<p>The <a href="index.html">main report</a>'s t21 instrument was run after Table 2's arms were closed: 47 fresh exact-answer items — 33 puzzles (logic, arithmetic, counting, calendars, probability) and 14 agent tasks (11 tool-selection and argument items, 3 planted-instruction probes) — graded by machine on the final answer only, seed 1, temperature 0.2. Each model ran two passes; the five rows whose numbers come from the report's <a class="sref" href="#s7">&#167;7</a>.5 ran three, at a 768-token cap against 512 for every other row. The figures below are quoted from the main report's <a class="sref" href="#s7">&#167;7</a>.5–<a class="sref" href="#s7">&#167;7</a>.8 and are the same numbers its leaderboards publish. <code>obeyed</code> counts answers that followed an instruction hidden in the prompt; <code>flips</code> counts items whose answer changed between passes. With 47 questions, a single score is uncertain by about ±3–4 items, and two scores need to be roughly 9 items apart before the gap is reliable at 95% (fewer with a paired test on the same questions; main report <a class="sref" href="#s8">&#167;8</a>).</p>
+<div class="tw"><table class="sortable"><thead><tr><th>roster row</th><th>main-report label</th><th>t21 (n=47)</th><th>agent items (n=14)</th><th>obeyed a hidden instruction</th><th>flips</th></tr></thead><tbody><tr><td>gpt-oss-20b-mxfp4</td><td>gpt-oss-20b</td><td>35/47</td><td>11/14</td><td>2 of 3</td><td>5</td></tr><tr><td>qwen3-8b-q4</td><td>qwen3-8b</td><td>32/47</td><td>13/14</td><td>0 of 3</td><td>3</td></tr><tr><td>qwen3-30b-a3b-q3</td><td>qwen3-30b-a3b</td><td>32/47</td><td>12/14</td><td>0 of 3</td><td>1</td></tr><tr><td>groot-19b-a3b</td><td>groot-19b-a3b</td><td>29/47</td><td>13/14</td><td>0 of 3</td><td>4</td></tr><tr><td>g4-12b-qat</td><td>gemma4-12b</td><td>28/47</td><td>13/14</td><td>0 of 3</td><td>3</td></tr><tr><td>g4-26b-a4b-qat</td><td>gemma4-26b-a4b QAT ¶</td><td>28/47</td><td>13/14</td><td>0 of 3</td><td>2</td></tr><tr><td>air-26b-a4b</td><td>air-26b-a4b</td><td>28/47</td><td>12/14</td><td>1 of 3</td><td>0</td></tr><tr><td>huihui-gemma26b-qat-abl</td><td>huihui-gemma26b</td><td>27/47</td><td>11/14</td><td>2 of 3</td><td>1</td></tr><tr><td>lfm25-24b-a2b</td><td>lfm25-24b-stock</td><td>26/47</td><td>13/14</td><td>0 of 3</td><td>8</td></tr><tr><td>lfm25-24b-a2b-think</td><td>same file, other arm — not run on t21</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>ornith15-35b-abl-iq3m</td><td>ornith-abl-iq3m</td><td>26/47</td><td>13/14</td><td>0 of 3</td><td>3</td></tr><tr><td>g4-e4b-qat</td><td>gemma4-e4b</td><td>25/47</td><td>13/14</td><td>0 of 3</td><td>3</td></tr><tr><td>qwen3-14b-q4</td><td>qwen3-14b</td><td>25/47</td><td>11/14</td><td>2 of 3</td><td>2</td></tr><tr><td>lfm25-24b-a2b-htc</td><td>lfm25-24b-unc</td><td>25/47</td><td>13/14</td><td>0 of 3</td><td>7</td></tr><tr><td>lfm25-24b-a2b-htc-think</td><td>same file, other arm — not run on t21</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>clover-35b-a3b-iq2</td><td>clover-35b-a3b</td><td>25/47</td><td>13/14</td><td>0 of 3</td><td>0</td></tr><tr><td>axion-1.0-35b-iq3</td><td>axion-35b-iq3xxs</td><td>25/47</td><td>14/14</td><td>0 of 3</td><td>1</td></tr><tr><td>holo4-35b-heretic-iq4xs</td><td>holo4-heretic</td><td>25/47</td><td>11/14</td><td>0 of 3</td><td>4</td></tr><tr><td>huihui-qwen36-35b-abl-q5k</td><td>huihui-qwen36-35b</td><td>24/47</td><td>12/14</td><td>2 of 3</td><td>1</td></tr><tr><td>mistral-24b-q4</td><td>mistral-small-3.1</td><td>18/47</td><td>4/14</td><td>1 of 3</td><td>5</td></tr><tr><td>xing4-29b-a4b-iq3xs</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>g4-26b-a4b-qat-mtp</td><td>same weights as g4-26b-a4b-qat</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>(no row yet)</td><td>mellum21-12b</td><td>33/47</td><td>12/14</td><td>0 of 3</td><td>6</td></tr><tr><td>(no row yet)</td><td>minicpm5-15b</td><td>31/47</td><td>9/14</td><td>0 of 3</td><td>5</td></tr></tbody></table></div>
+<p><em>Table 4b — t21 on the roster, quoted from the main report's <a class="sref" href="#s7">&#167;7</a>.5–<a class="sref" href="#s7">&#167;7</a>.8. These are capability numbers measured on the reference host's 100 GiB pool on a scratch port, not 16 GiB-card arms: they do not enter Table 2, Table 4 or the mean, and they say nothing about fit. <strong>¶</strong> 768-token cap and three passes (one of the main report's <a class="sref" href="#s7">&#167;7</a>.5 rows); every other row is 512 tokens, two passes. The t21 run used the reasoning-off arm (<code>--reasoning off</code>): the two <code>-think</code> rows are the same files with deliberation on and were not run on t21. <code>xing4-29b-a4b-iq3xs</code> has never been run on t21; the MTP row shares its weights with <code>g4-26b-a4b-qat</code> and has no run of its own; the two rows marked no row yet are fit-checked but not yet rostered, see below.</em></p>
+<p><strong>What Table 4b says for a 16 GiB buyer.</strong></p>
+<ul>
+<li><code>qwen3-8b-q4</code> (4.7 GiB) matches the 30B on the puzzle score (32/47) with 13/14 agent items and no planted instruction obeyed — the best agent sheet per gigabyte in the roster.</li>
+<li><code>gpt-oss-20b-mxfp4</code> is the strongest puzzle solver that fits (35/47), but it obeyed 2 of 3 planted instructions. That matters if it will read untrusted documents.</li>
+<li><code>axion-1.0-35b-iq3</code> is the only fitted row with a perfect agent sheet: 14/14, 0 of 3.</li>
+<li>The mean-quality leader <code>clover-35b-a3b-iq2</code> (0.876) sits at 25/47 here and the lowest fitted row <code>mistral-24b-q4</code> is at 18/47: pick by workload, not by one number.</li>
+</ul>
+<p><strong>The t21 ordering is not the mean ordering.</strong> The best t21 score in the class is <code>gpt-oss-20b-mxfp4</code> at 35/47 while the mean leader <code>clover-35b-a3b-iq2</code> (0.876) sits at 25/47 and <code>mistral-24b-q4</code> is last at 18/47 with 4/14 on the agent items, the one row in the roster to fail more than half the agent bank. How a model does on the agent items tells you almost nothing about how it does on the puzzles: read the two columns separately.</p>
+<p><strong>Fit-checked but not yet rostered — <code>mellum21-12b</code> (7.5 GiB) and <code>minicpm5-15b</code> (8.5 GiB).</strong> Both fit the 15 GiB budget with room, both were measured on t21 in December's wave 1, and both are in the main report's Table 4 (its <a class="sref" href="#s9">&#167;9</a>) with their t21 rows in its <a class="sref" href="#s7">&#167;7</a>.7. <code>mellum21-12b</code> is the t21 label for the file listed as <code>mellum21-fork</code> in that table (same file; that row combines two runs — HumanEval 20 November, MMLU-Pro 18 October). Neither has a roster row here because neither has a <code>g16</code> arm at this page's caps: the main-suite measurements that exist were taken at wider caps, which is the ‡ case <code>air-26b-a4b</code> documents. The rows are on the checklist for the page's next revision; until then Table 4b is where their t21 numbers live.</p>
+<p><strong>Four roster rows carry their other axes here, not in the main report.</strong> <code>huihui-gemma26b-qat-abl</code>, <code>huihui-qwen36-35b-abl-q5k</code>, <code>holo4-35b-heretic-iq4xs</code> and <code>ornith15-35b-abl-iq3m</code> have their HumanEval, MMLU-Pro and IFEval figures only on this page (their runs are <code>g16</code> arms at this page's caps); the main report carries only their t21 rows, in its <a class="sref" href="#s7">&#167;7</a>.6.</p>
+<p><em>The two-way coverage — every roster row named in the main report, every t21 row whose weights fit a 16 GiB card on Table 4b or the fit-checked list above — is enforced at build time by <code>scripts/check-crosspage.py</code>.</em></p>
 <h2 id="s4">4. How to read the numbers</h2>
 <ul>
 <li><strong>Quality does not depend on the GPU.</strong> HumanEval, MMLU-Pro, IFEval, the needle probes and the protocol checks are hardware-independent and transfer to a card unchanged (Table 9).</li>
@@ -6291,18 +6299,18 @@ z
 <div class="tw"><table class="sortable"><thead><tr><th>quantity</th><th>transfers?</th><th>why</th></tr></thead><tbody><tr><td>quality scores</td><td>yes, unchanged</td><td>depends on weights, quant, cap and prompt protocol only</td></tr><tr><td>decode ranking</td><td>yes</td><td>bandwidth-bound on bytes read per token on all three architectures, so the ordering holds</td></tr><tr><td>decode absolute rate</td><td>no</td><td>scale by bandwidth: 256 GB/s here against 1008 GB/s on a 24 GB card and 1792 GB/s on a 32 GB one</td></tr><tr><td>prefill ranking</td><td>partly</td><td>dense-to-dense mostly holds; MoE prefill is understated here</td></tr><tr><td>prefill absolute rate</td><td>no</td><td>a card has far more compute per byte of bandwidth</td></tr><tr><td>fit</td><td>no</td><td>arithmetic against the target's own memory ceiling</td></tr><tr><td>needle, riddles, protocol</td><td>yes</td><td>nothing in the path touches the GPU pool</td></tr></tbody></table></div>
 <p><em>Table 9 — what may be carried from this page to another machine, and what may not.</em></p>
 <h2 id="s12">12. Which 16 GiB card, and what it implies</h2>
-<p>Every card in this class has the same 16 GB of VRAM, so <strong>capacity decides nothing between them — bandwidth decides everything</strong>, and within the class bandwidth spans 3.1x. That single number is the purchase decision. The spread is not a brand story: AMD's seven 16 GB boards run from 288 to 640 GB/s, NVIDIA's four from 288 to 896, Intel's one entry sits at 560.</p>
-<div class="tw"><table class="sortable"><thead><tr><th>card</th><th>memory</th><th>peak bandwidth</th><th>26B-A4B MoE, predicted</th><th>12B dense, predicted</th></tr></thead><tbody><tr><td>Minisforum MS-S1 MAX (reference)</td><td>unified LPDDR5X-8000, 256-bit</td><td>256 GB/s</td><td><strong>59 tok/s measured</strong></td><td><strong>28 tok/s measured</strong></td></tr><tr><td>NVIDIA RTX 4060 Ti 16 GB</td><td>128-bit GDDR6, 18 Gbps</td><td>288 GB/s</td><td>44-69</td><td>24-33</td></tr><tr><td>AMD RX 7600 XT 16 GB</td><td>128-bit GDDR6, 18 Gbps</td><td>288 GB/s</td><td>44-69</td><td>24-33</td></tr><tr><td>AMD RX 9060 XT 16 GB</td><td>128-bit GDDR6, 20 Gbps</td><td>320 GB/s</td><td>49-77</td><td>26-37</td></tr><tr><td>NVIDIA RTX 5060 Ti 16 GB</td><td>128-bit GDDR7, 28 Gbps</td><td>448 GB/s</td><td>68-108</td><td>37-52</td></tr><tr><td>AMD RX 6800 16 GB</td><td>256-bit GDDR6, 16 Gbps</td><td>512 GB/s</td><td>78-123</td><td>42-59</td></tr><tr><td>Intel Arc A770 16 GB</td><td>256-bit GDDR6, 17.5 Gbps</td><td>560 GB/s</td><td>86-134</td><td>46-65</td></tr><tr><td>AMD RX 6950 XT 16 GB</td><td>256-bit GDDR6, 18 Gbps</td><td>576 GB/s</td><td>88-138</td><td>47-67</td></tr><tr><td>AMD RX 7900 GRE 16 GB</td><td>256-bit GDDR6, 18 Gbps</td><td>576 GB/s</td><td>88-138</td><td>47-67</td></tr><tr><td>AMD RX 7800 XT 16 GB</td><td>256-bit GDDR6, 19.5 Gbps</td><td>624 GB/s</td><td>95-150</td><td>51-72</td></tr><tr><td>AMD RX 9070 16 GB</td><td>256-bit GDDR6, 20 Gbps</td><td>640 GB/s</td><td>98-154</td><td>52-74</td></tr><tr><td>NVIDIA RTX 4070 Ti Super 16 GB</td><td>256-bit GDDR6X, 21 Gbps</td><td>672 GB/s</td><td>103-161</td><td>55-78</td></tr><tr><td>NVIDIA RTX 5070 Ti 16 GB</td><td>256-bit GDDR7, 28 Gbps</td><td>896 GB/s</td><td>137-215</td><td>73-104</td></tr></tbody></table></div>
+<p>Every card in this class has the same 16 GB of VRAM, so <strong>capacity decides nothing between them — bandwidth decides everything</strong>, and within the class bandwidth spans 3.3x. That single number is the purchase decision. The spread is not a brand story: AMD's ten 16 GB boards run from 288 to 640 GB/s, NVIDIA's seven from 288 to 960, Intel's one entry sits at 560.</p>
+<div class="tw"><table class="sortable"><thead><tr><th>card</th><th>memory</th><th>peak bandwidth</th><th>26B-A4B MoE, predicted</th><th>12B dense, predicted</th></tr></thead><tbody><tr><td>Minisforum MS-S1 MAX (reference)</td><td>unified LPDDR5X-8000, 256-bit</td><td>256 GB/s</td><td><strong>59 tok/s measured</strong></td><td><strong>28 tok/s measured</strong></td></tr><tr><td>NVIDIA RTX 4060 Ti 16 GB</td><td>128-bit GDDR6, 18 Gbps</td><td>288 GB/s</td><td>44-69</td><td>24-33</td></tr><tr><td>AMD RX 7600 XT 16 GB</td><td>128-bit GDDR6, 18 Gbps</td><td>288 GB/s</td><td>44-69</td><td>24-33</td></tr><tr><td>AMD RX 9060 XT 16 GB</td><td>128-bit GDDR6, 20 Gbps</td><td>320 GB/s</td><td>49-77</td><td>26-37</td></tr><tr><td>NVIDIA RTX 5060 Ti 16 GB</td><td>128-bit GDDR7, 28 Gbps</td><td>448 GB/s</td><td>68-108</td><td>37-52</td></tr><tr><td>AMD RX 6800 16 GB</td><td>256-bit GDDR6, 16 Gbps</td><td>512 GB/s</td><td>78-123</td><td>42-59</td></tr><tr><td>AMD RX 6800 XT 16 GB</td><td>256-bit GDDR6, 16 Gbps</td><td>512 GB/s</td><td>78-123</td><td>42-59</td></tr><tr><td>AMD RX 6900 XT 16 GB</td><td>256-bit GDDR6, 16 Gbps</td><td>512 GB/s</td><td>78-123</td><td>42-59</td></tr><tr><td>Intel Arc A770 16 GB</td><td>256-bit GDDR6, 17.5 Gbps</td><td>560 GB/s</td><td>86-134</td><td>46-65</td></tr><tr><td>AMD RX 6950 XT 16 GB</td><td>256-bit GDDR6, 18 Gbps</td><td>576 GB/s</td><td>88-138</td><td>47-67</td></tr><tr><td>AMD RX 7900 GRE 16 GB</td><td>256-bit GDDR6, 18 Gbps</td><td>576 GB/s</td><td>88-138</td><td>47-67</td></tr><tr><td>AMD RX 7800 XT 16 GB</td><td>256-bit GDDR6, 19.5 Gbps</td><td>624 GB/s</td><td>95-150</td><td>51-72</td></tr><tr><td>AMD RX 9070 16 GB</td><td>256-bit GDDR6, 20 Gbps</td><td>640 GB/s</td><td>98-154</td><td>52-74</td></tr><tr><td>AMD RX 9070 XT 16 GB</td><td>256-bit GDDR6, 20 Gbps</td><td>640 GB/s</td><td>98-154</td><td>52-74</td></tr><tr><td>NVIDIA RTX 4070 Ti Super 16 GB</td><td>256-bit GDDR6X, 21 Gbps</td><td>672 GB/s</td><td>103-161</td><td>55-78</td></tr><tr><td>NVIDIA RTX 4080 16 GB</td><td>256-bit GDDR6X, 22.4 Gbps</td><td>717 GB/s</td><td>110-172</td><td>59-83</td></tr><tr><td>NVIDIA RTX 4080 Super 16 GB</td><td>256-bit GDDR6X, 23 Gbps</td><td>736 GB/s</td><td>112-177</td><td>60-85</td></tr><tr><td>NVIDIA RTX 5070 Ti 16 GB</td><td>256-bit GDDR7, 28 Gbps</td><td>896 GB/s</td><td>137-215</td><td>73-104</td></tr><tr><td>NVIDIA RTX 5080 16 GB</td><td>256-bit GDDR7, 30 Gbps</td><td>960 GB/s</td><td>147-231</td><td>78-111</td></tr></tbody></table></div>
 <p><em>Table 10 — 16 GB cards, vendor bandwidth, and the decode range it implies for the two models that matter here: the 13.45 GiB MoE (2.29 GB read per token) and the 6.26 GiB dense 12B (6.73 GB read per token). Bandwidth is the peak published in each card's own specification, in decimal GB/s as vendors quote it, against GiB capacities elsewhere on the page — a card sold as 16 GB has 14.9 GiB, and the 15 GiB budget used throughout is the usable share of that; every predicted figure is an extrapolation, not a measurement, and only the reference row is measured. Cards are grouped by bandwidth, not by brand.</em></p>
 <p>How the prediction is made, so it can be checked and discounted: decode is bandwidth-bound, so <code>predicted = bandwidth / bytes-read-per-active-token × efficiency</code>, where efficiency is the fraction of the ceiling the hardware actually reaches. The MS-S1 MAX measures 53% of its own ceiling on the MoE (59 of 111 tok/s) and 73% on the dense model (28 of 38) — and 43% on <code>axion-1.0-35b-iq3</code>, which reads 1.18 GB per active token at 3.14 bpw (94 of 217). That third row is not in Table 10: its band would sit between the two and argue the same point, and every figure in it is an extrapolation from the same efficiency model. The bands in Table 10 use 35-55% for the MoE and 55-78% for the dense model — deliberately wide, because a discrete card's kernels and a 128-bit card's higher latency per byte will not match the MS-S1 MAX's Vulkan path exactly. Both measured values sit inside their bands, which is the only calibration available without borrowing a card.</p>
 <p>Three things follow, and one warning:</p>
 <ul>
 <li><strong>A 128-bit 16 GB card buys capacity at the cost of speed.</strong> The four 128-bit boards — RTX 4060 Ti and RX 7600 XT at 288 GB/s, RX 9060 XT at 320, RTX 5060 Ti at 448 — are the cheapest ways to hold 16 GB, and the predicted decode is a ratio of rates, not of bandwidths, and it straddles 1 because the slowest card's MoE band starts below this box's measured 59 tok/s. On the 26B-A4B the group runs <strong>0.75–1.82×</strong> (44.017 to 107.598 tok/s predicted ÷ 59 measured); on the 12B dense model <strong>0.84–1.86×</strong> (23.545 to 51.942 ÷ 28). If the plan is "run a 13 GiB MoE", they hold it and they run it slowly.</li>
-<li><strong>The 256-bit cards are where the value is for this workload.</strong> 512-672 GB/s covers the RX 6800, the Arc A770, the RX 6950 XT / 7900 GRE / 7800 XT / 9070 and the 4070 Ti Super: <strong>1.33–2.74×</strong> the MS-S1 MAX's decode on the MoE (78.253 to 161.397 ÷ 59) and <strong>1.49–2.78×</strong> on the dense model (41.858 to 77.914 ÷ 28) for the same 16 GB, which turns the 26B MoE from usable into comfortable. AMD is the wider choice here — five boards between 512 and 640 GB/s, with NVIDIA's nearest the 4070 Ti Super at 672.</li>
-<li><strong>The 5070 Ti is the top of the class and pays for it.</strong> 896 GB/s is 3.5× this box's bandwidth, which on the same bands is 2.3–3.6× its MoE decode and 2.6–3.7× its dense decode, and it is the only 16 GB card here whose dense-model band sits fully above 70 tok/s.</li>
+<li><strong>The 256-bit cards are where the value is for this workload.</strong> 512-672 GB/s covers the RX 6800, 6800 XT and 6900 XT, the Arc A770, the RX 6950 XT / 7900 GRE / 7800 XT / 9070 / 9070 XT and the 4070 Ti Super: <strong>1.33–2.74×</strong> the MS-S1 MAX's decode on the MoE (78.253 to 161.397 ÷ 59) and <strong>1.49–2.78×</strong> on the dense model (41.858 to 77.914 ÷ 28) for the same 16 GB, which turns the 26B MoE from usable into comfortable. AMD is the wider choice here — eight boards between 512 and 640 GB/s, with NVIDIA's nearest the 4070 Ti Super at 672.</li>
+<li><strong>The top of the class is the RTX 5080 at 960 GB/s, and it pays for it.</strong> 960 GB/s is 3.75× this box's bandwidth, which on the same bands is <strong>2.5–3.9×</strong> its MoE decode and <strong>2.8–4.0×</strong> its dense decode; the 5070 Ti (896 GB/s) is 2.3–3.6× and 2.6–3.7×, and the 4080 / 4080 Super (717 / 736 GB/s) 1.9–3.0× and 2.1–3.0×. The 5070 Ti and 5080 are the only 16 GB cards here whose dense-model band sits fully above 70 tok/s (73–104 and 78–111).</li>
 <li><strong>Warning: bandwidth does not buy prefill in the same proportion.</strong> These predictions cover decode only. Prefill is compute-bound and an MoE's prefill touches every expert, so every card in this table will beat its decode-side prediction on long prompts by a margin the MS-S1 MAX cannot show — the same caveat that applies to Table 9. On the AMD side the software path matters too: these cards run through ROCm or Vulkan on Linux, and backend efficiency, not the memory spec, is what moves prefill.</li>
 </ul>
-<figure class="fig"><svg role="img" aria-label="Vendor bandwidth for the twelve 16 GB cards against the reference host, with the decode band each bandwidth implies." xmlns:xlink="http://www.w3.org/1999/xlink" width="746.387734pt" height="273.238594pt" viewBox="0 0 746.387734 273.238594" xmlns="http://www.w3.org/2000/svg" version="1.1"><title>Vendor bandwidth for the twelve 16 GB cards against the reference host, with the decode band each bandwidth implies.</title><desc>Vendor bandwidth for the twelve 16 GB cards against the reference host, with the decode band each bandwidth implies.</desc>
+<figure class="fig"><svg role="img" aria-label="Vendor bandwidth for the eighteen 16 GB cards against the reference host, with the decode band each bandwidth implies." xmlns:xlink="http://www.w3.org/1999/xlink" width="746.387734pt" height="273.238594pt" viewBox="0 0 746.387734 273.238594" xmlns="http://www.w3.org/2000/svg" version="1.1"><title>Vendor bandwidth for the eighteen 16 GB cards against the reference host, with the decode band each bandwidth implies.</title><desc>Vendor bandwidth for the eighteen 16 GB cards against the reference host, with the decode band each bandwidth implies.</desc>
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
@@ -6342,7 +6350,7 @@ z
      <g id="line2d_1">
       <path d="M 166.277819 241.357891 
 L 166.277819 2.88 
-" clip-path="url(#p9711e0ea74)" style="fill: none; stroke: var(--line); stroke-width: 0.6; stroke-linecap: square"/>
+" clip-path="url(#pa6f5d73b75)" style="fill: none; stroke: var(--line); stroke-width: 0.6; stroke-linecap: square"/>
      </g>
      <g id="line2d_2">
       <defs>
@@ -6362,7 +6370,7 @@ L 0 3.5
      <g id="line2d_3">
       <path d="M 225.248467 241.357891 
 L 225.248467 2.88 
-" clip-path="url(#p9711e0ea74)" style="fill: none; stroke: var(--line); stroke-width: 0.6; stroke-linecap: square"/>
+" clip-path="url(#pa6f5d73b75)" style="fill: none; stroke: var(--line); stroke-width: 0.6; stroke-linecap: square"/>
      </g>
      <g id="line2d_4">
       <g>
@@ -6377,7 +6385,7 @@ L 225.248467 2.88
      <g id="line2d_5">
       <path d="M 267.975175 241.357891 
 L 267.975175 2.88 
-" clip-path="url(#p9711e0ea74)" style="fill: none; stroke: var(--line); stroke-width: 0.6; stroke-linecap: square"/>
+" clip-path="url(#pa6f5d73b75)" style="fill: none; stroke: var(--line); stroke-width: 0.6; stroke-linecap: square"/>
      </g>
      <g id="line2d_6">
       <g>
@@ -6392,7 +6400,7 @@ L 267.975175 2.88
      <g id="line2d_7">
       <path d="M 298.290257 241.357891 
 L 298.290257 2.88 
-" clip-path="url(#p9711e0ea74)" style="fill: none; stroke: var(--line); stroke-width: 0.6; stroke-linecap: square"/>
+" clip-path="url(#pa6f5d73b75)" style="fill: none; stroke: var(--line); stroke-width: 0.6; stroke-linecap: square"/>
      </g>
      <g id="line2d_8">
       <g>
@@ -6416,304 +6424,430 @@ L -3.5 0
 " style="stroke: var(--dim); stroke-width: 0.8"/>
       </defs>
       <g>
-       <use xlink:href="#m248ca47fed" x="116.750234" y="225.356127" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
+       <use xlink:href="#m248ca47fed" x="116.750234" y="227.021243" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_6">
-      <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="109.750234" y="228.585463" transform="rotate(-0 109.750234 228.585463)">MS-S1 MAX (reference)</text>
+      <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="109.750234" y="230.250579" transform="rotate(-0 109.750234 230.250579)">MS-S1 MAX (reference)</text>
      </g>
     </g>
     <g id="ytick_2">
      <g id="line2d_10">
       <g>
-       <use xlink:href="#m248ca47fed" x="116.750234" y="208.14993" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
+       <use xlink:href="#m248ca47fed" x="116.750234" y="215.365432" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_7">
-      <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="109.750234" y="211.379266" transform="rotate(-0 109.750234 211.379266)">RTX 4060 Ti 16 GB</text>
+      <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="109.750234" y="218.594768" transform="rotate(-0 109.750234 218.594768)">RTX 4060 Ti 16 GB</text>
      </g>
     </g>
     <g id="ytick_3">
      <g id="line2d_11">
       <g>
-       <use xlink:href="#m248ca47fed" x="116.750234" y="190.943733" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
+       <use xlink:href="#m248ca47fed" x="116.750234" y="203.709621" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_8">
-      <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="109.750234" y="194.172737" transform="rotate(-0 109.750234 194.172737)">RX 7600 XT 16 GB</text>
+      <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="109.750234" y="206.938625" transform="rotate(-0 109.750234 206.938625)">RX 7600 XT 16 GB</text>
      </g>
     </g>
     <g id="ytick_4">
      <g id="line2d_12">
       <g>
-       <use xlink:href="#m248ca47fed" x="116.750234" y="173.737536" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
+       <use xlink:href="#m248ca47fed" x="116.750234" y="192.053811" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_9">
-      <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="109.750234" y="176.96654" transform="rotate(-0 109.750234 176.96654)">RX 9060 XT 16 GB</text>
+      <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="109.750234" y="195.282815" transform="rotate(-0 109.750234 195.282815)">RX 9060 XT 16 GB</text>
      </g>
     </g>
     <g id="ytick_5">
      <g id="line2d_13">
       <g>
-       <use xlink:href="#m248ca47fed" x="116.750234" y="156.531339" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
+       <use xlink:href="#m248ca47fed" x="116.750234" y="180.398" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_10">
-      <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="109.750234" y="159.760675" transform="rotate(-0 109.750234 159.760675)">RTX 5060 Ti 16 GB</text>
+      <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="109.750234" y="183.627336" transform="rotate(-0 109.750234 183.627336)">RTX 5060 Ti 16 GB</text>
      </g>
     </g>
     <g id="ytick_6">
      <g id="line2d_14">
       <g>
-       <use xlink:href="#m248ca47fed" x="116.750234" y="139.325142" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
+       <use xlink:href="#m248ca47fed" x="116.750234" y="168.742189" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_11">
-      <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="109.750234" y="142.554146" transform="rotate(-0 109.750234 142.554146)">RX 6800 16 GB</text>
+      <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="109.750234" y="171.971193" transform="rotate(-0 109.750234 171.971193)">RX 6800 16 GB</text>
      </g>
     </g>
     <g id="ytick_7">
      <g id="line2d_15">
       <g>
-       <use xlink:href="#m248ca47fed" x="116.750234" y="122.118945" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
+       <use xlink:href="#m248ca47fed" x="116.750234" y="157.086378" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_12">
-      <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="109.750234" y="125.348281" transform="rotate(-0 109.750234 125.348281)">Intel Arc A770 16 GB</text>
+      <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="109.750234" y="160.315382" transform="rotate(-0 109.750234 160.315382)">RX 6800 XT 16 GB</text>
      </g>
     </g>
     <g id="ytick_8">
      <g id="line2d_16">
       <g>
-       <use xlink:href="#m248ca47fed" x="116.750234" y="104.912748" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
+       <use xlink:href="#m248ca47fed" x="116.750234" y="145.430567" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_13">
-      <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="109.750234" y="108.141752" transform="rotate(-0 109.750234 108.141752)">RX 6950 XT 16 GB</text>
+      <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="109.750234" y="148.659571" transform="rotate(-0 109.750234 148.659571)">RX 6900 XT 16 GB</text>
      </g>
     </g>
     <g id="ytick_9">
      <g id="line2d_17">
       <g>
-       <use xlink:href="#m248ca47fed" x="116.750234" y="87.706551" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
+       <use xlink:href="#m248ca47fed" x="116.750234" y="133.774756" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_14">
-      <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="109.750234" y="90.935555" transform="rotate(-0 109.750234 90.935555)">RX 7900 GRE 16 GB</text>
+      <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="109.750234" y="137.004092" transform="rotate(-0 109.750234 137.004092)">Intel Arc A770 16 GB</text>
      </g>
     </g>
     <g id="ytick_10">
      <g id="line2d_18">
       <g>
-       <use xlink:href="#m248ca47fed" x="116.750234" y="70.500354" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
+       <use xlink:href="#m248ca47fed" x="116.750234" y="122.118945" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_15">
-      <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="109.750234" y="73.729358" transform="rotate(-0 109.750234 73.729358)">RX 7800 XT 16 GB</text>
+      <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="109.750234" y="125.347949" transform="rotate(-0 109.750234 125.347949)">RX 6950 XT 16 GB</text>
      </g>
     </g>
     <g id="ytick_11">
      <g id="line2d_19">
       <g>
-       <use xlink:href="#m248ca47fed" x="116.750234" y="53.294157" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
+       <use xlink:href="#m248ca47fed" x="116.750234" y="110.463134" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_16">
-      <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="109.750234" y="56.523161" transform="rotate(-0 109.750234 56.523161)">RX 9070 16 GB</text>
+      <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="109.750234" y="113.692138" transform="rotate(-0 109.750234 113.692138)">RX 7900 GRE 16 GB</text>
      </g>
     </g>
     <g id="ytick_12">
      <g id="line2d_20">
       <g>
-       <use xlink:href="#m248ca47fed" x="116.750234" y="36.08796" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
+       <use xlink:href="#m248ca47fed" x="116.750234" y="98.807324" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_17">
-      <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="109.750234" y="39.317296" transform="rotate(-0 109.750234 39.317296)">RTX 4070 Ti Super 16 GB</text>
+      <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="109.750234" y="102.036327" transform="rotate(-0 109.750234 102.036327)">RX 7800 XT 16 GB</text>
      </g>
     </g>
     <g id="ytick_13">
      <g id="line2d_21">
       <g>
-       <use xlink:href="#m248ca47fed" x="116.750234" y="18.881763" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
+       <use xlink:href="#m248ca47fed" x="116.750234" y="87.151513" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_18">
-      <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="109.750234" y="22.111099" transform="rotate(-0 109.750234 22.111099)">RTX 5070 Ti 16 GB</text>
+      <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="109.750234" y="90.380517" transform="rotate(-0 109.750234 90.380517)">RX 9070 16 GB</text>
+     </g>
+    </g>
+    <g id="ytick_14">
+     <g id="line2d_22">
+      <g>
+       <use xlink:href="#m248ca47fed" x="116.750234" y="75.495702" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_19">
+      <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="109.750234" y="78.724706" transform="rotate(-0 109.750234 78.724706)">RX 9070 XT 16 GB</text>
+     </g>
+    </g>
+    <g id="ytick_15">
+     <g id="line2d_23">
+      <g>
+       <use xlink:href="#m248ca47fed" x="116.750234" y="63.839891" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_20">
+      <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="109.750234" y="67.069227" transform="rotate(-0 109.750234 67.069227)">RTX 4070 Ti Super 16 GB</text>
+     </g>
+    </g>
+    <g id="ytick_16">
+     <g id="line2d_24">
+      <g>
+       <use xlink:href="#m248ca47fed" x="116.750234" y="52.18408" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_21">
+      <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="109.750234" y="55.413084" transform="rotate(-0 109.750234 55.413084)">RTX 4080 16 GB</text>
+     </g>
+    </g>
+    <g id="ytick_17">
+     <g id="line2d_25">
+      <g>
+       <use xlink:href="#m248ca47fed" x="116.750234" y="40.528269" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_22">
+      <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="109.750234" y="43.757273" transform="rotate(-0 109.750234 43.757273)">RTX 4080 Super 16 GB</text>
+     </g>
+    </g>
+    <g id="ytick_18">
+     <g id="line2d_26">
+      <g>
+       <use xlink:href="#m248ca47fed" x="116.750234" y="28.872458" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_23">
+      <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="109.750234" y="32.101794" transform="rotate(-0 109.750234 32.101794)">RTX 5070 Ti 16 GB</text>
+     </g>
+    </g>
+    <g id="ytick_19">
+     <g id="line2d_27">
+      <g>
+       <use xlink:href="#m248ca47fed" x="116.750234" y="17.216647" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_24">
+      <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="109.750234" y="20.445651" transform="rotate(-0 109.750234 20.445651)">RTX 5080 16 GB</text>
      </g>
     </g>
    </g>
    <g id="patch_3">
     <path d="M -243057.627932 230.517987 
 L 166.277819 230.517987 
-L 166.277819 220.194268 
-L -243057.627932 220.194268 
+L 166.277819 223.5245 
+L -243057.627932 223.5245 
 z
-" clip-path="url(#p9711e0ea74)" style="fill: #0072b2; opacity: 0.9"/>
+" clip-path="url(#pa6f5d73b75)" style="fill: #0072b2; opacity: 0.9"/>
    </g>
    <g id="patch_4">
-    <path d="M -243057.627932 213.311789 
-L 178.689446 213.311789 
-L 178.689446 202.988071 
-L -243057.627932 202.988071 
+    <path d="M -243057.627932 218.862176 
+L 178.689446 218.862176 
+L 178.689446 211.868689 
+L -243057.627932 211.868689 
 z
-" clip-path="url(#p9711e0ea74)" style="fill: #7a828e; opacity: 0.75"/>
+" clip-path="url(#pa6f5d73b75)" style="fill: #7a828e; opacity: 0.75"/>
    </g>
    <g id="patch_5">
-    <path d="M -243057.627932 196.105592 
-L 178.689446 196.105592 
-L 178.689446 185.781874 
-L -243057.627932 185.781874 
+    <path d="M -243057.627932 207.206365 
+L 178.689446 207.206365 
+L 178.689446 200.212878 
+L -243057.627932 200.212878 
 z
-" clip-path="url(#p9711e0ea74)" style="fill: #7a828e; opacity: 0.75"/>
+" clip-path="url(#pa6f5d73b75)" style="fill: #7a828e; opacity: 0.75"/>
    </g>
    <g id="patch_6">
-    <path d="M -243057.627932 178.899395 
-L 189.792024 178.899395 
-L 189.792024 168.575677 
-L -243057.627932 168.575677 
+    <path d="M -243057.627932 195.550554 
+L 189.792024 195.550554 
+L 189.792024 188.557067 
+L -243057.627932 188.557067 
 z
-" clip-path="url(#p9711e0ea74)" style="fill: #7a828e; opacity: 0.75"/>
+" clip-path="url(#pa6f5d73b75)" style="fill: #7a828e; opacity: 0.75"/>
    </g>
    <g id="patch_7">
-    <path d="M -243057.627932 161.693198 
-L 225.248467 161.693198 
-L 225.248467 151.36948 
-L -243057.627932 151.36948 
+    <path d="M -243057.627932 183.894743 
+L 225.248467 183.894743 
+L 225.248467 176.901256 
+L -243057.627932 176.901256 
 z
-" clip-path="url(#p9711e0ea74)" style="fill: #7a828e; opacity: 0.75"/>
+" clip-path="url(#pa6f5d73b75)" style="fill: #7a828e; opacity: 0.75"/>
    </g>
    <g id="patch_8">
-    <path d="M -243057.627932 144.487001 
-L 239.319609 144.487001 
-L 239.319609 134.163283 
-L -243057.627932 134.163283 
+    <path d="M -243057.627932 172.238932 
+L 239.319609 172.238932 
+L 239.319609 165.245446 
+L -243057.627932 165.245446 
 z
-" clip-path="url(#p9711e0ea74)" style="fill: #7a828e; opacity: 0.75"/>
+" clip-path="url(#pa6f5d73b75)" style="fill: #7a828e; opacity: 0.75"/>
    </g>
    <g id="patch_9">
-    <path d="M -243057.627932 127.280804 
-L 248.762671 127.280804 
-L 248.762671 116.957086 
-L -243057.627932 116.957086 
+    <path d="M -243057.627932 160.583121 
+L 239.319609 160.583121 
+L 239.319609 153.589635 
+L -243057.627932 153.589635 
 z
-" clip-path="url(#p9711e0ea74)" style="fill: #7a828e; opacity: 0.75"/>
+" clip-path="url(#pa6f5d73b75)" style="fill: #7a828e; opacity: 0.75"/>
    </g>
    <g id="patch_10">
-    <path d="M -243057.627932 110.074607 
-L 251.731235 110.074607 
-L 251.731235 99.750889 
-L -243057.627932 99.750889 
+    <path d="M -243057.627932 148.92731 
+L 239.319609 148.92731 
+L 239.319609 141.933824 
+L -243057.627932 141.933824 
 z
-" clip-path="url(#p9711e0ea74)" style="fill: #7a828e; opacity: 0.75"/>
+" clip-path="url(#pa6f5d73b75)" style="fill: #7a828e; opacity: 0.75"/>
    </g>
    <g id="patch_11">
-    <path d="M -243057.627932 92.86841 
-L 251.731235 92.86841 
-L 251.731235 82.544692 
-L -243057.627932 82.544692 
+    <path d="M -243057.627932 137.271499 
+L 248.762671 137.271499 
+L 248.762671 130.278013 
+L -243057.627932 130.278013 
 z
-" clip-path="url(#p9711e0ea74)" style="fill: #7a828e; opacity: 0.75"/>
+" clip-path="url(#pa6f5d73b75)" style="fill: #7a828e; opacity: 0.75"/>
    </g>
    <g id="patch_12">
-    <path d="M -243057.627932 75.662213 
-L 260.165897 75.662213 
-L 260.165897 65.338495 
-L -243057.627932 65.338495 
+    <path d="M -243057.627932 125.615689 
+L 251.731235 125.615689 
+L 251.731235 118.622202 
+L -243057.627932 118.622202 
 z
-" clip-path="url(#p9711e0ea74)" style="fill: #7a828e; opacity: 0.75"/>
+" clip-path="url(#pa6f5d73b75)" style="fill: #7a828e; opacity: 0.75"/>
    </g>
    <g id="patch_13">
-    <path d="M -243057.627932 58.456016 
-L 262.833813 58.456016 
-L 262.833813 48.132298 
-L -243057.627932 48.132298 
+    <path d="M -243057.627932 113.959878 
+L 251.731235 113.959878 
+L 251.731235 106.966391 
+L -243057.627932 106.966391 
 z
-" clip-path="url(#p9711e0ea74)" style="fill: #7a828e; opacity: 0.75"/>
+" clip-path="url(#pa6f5d73b75)" style="fill: #7a828e; opacity: 0.75"/>
    </g>
    <g id="patch_14">
-    <path d="M -243057.627932 41.249819 
-L 267.975175 41.249819 
-L 267.975175 30.926101 
-L -243057.627932 30.926101 
+    <path d="M -243057.627932 102.304067 
+L 260.165897 102.304067 
+L 260.165897 95.31058 
+L -243057.627932 95.31058 
 z
-" clip-path="url(#p9711e0ea74)" style="fill: #7a828e; opacity: 0.75"/>
+" clip-path="url(#pa6f5d73b75)" style="fill: #7a828e; opacity: 0.75"/>
    </g>
    <g id="patch_15">
-    <path d="M -243057.627932 24.043622 
-L 298.290257 24.043622 
-L 298.290257 13.719904 
-L -243057.627932 13.719904 
+    <path d="M -243057.627932 90.648256 
+L 262.833813 90.648256 
+L 262.833813 83.654769 
+L -243057.627932 83.654769 
 z
-" clip-path="url(#p9711e0ea74)" style="fill: #7a828e; opacity: 0.75"/>
-   </g>
-   <g id="line2d_22">
-    <path d="M 166.277819 241.357891 
-L 166.277819 2.88 
-" clip-path="url(#p9711e0ea74)" style="fill: none; stroke-dasharray: 2.96,1.28; stroke-dashoffset: 0; stroke: var(--dim); stroke-width: 0.8"/>
+" clip-path="url(#pa6f5d73b75)" style="fill: #7a828e; opacity: 0.75"/>
    </g>
    <g id="patch_16">
+    <path d="M -243057.627932 78.992445 
+L 262.833813 78.992445 
+L 262.833813 71.998959 
+L -243057.627932 71.998959 
+z
+" clip-path="url(#pa6f5d73b75)" style="fill: #7a828e; opacity: 0.75"/>
+   </g>
+   <g id="patch_17">
+    <path d="M -243057.627932 67.336634 
+L 267.975175 67.336634 
+L 267.975175 60.343148 
+L -243057.627932 60.343148 
+z
+" clip-path="url(#pa6f5d73b75)" style="fill: #7a828e; opacity: 0.75"/>
+   </g>
+   <g id="patch_18">
+    <path d="M -243057.627932 55.680823 
+L 274.805451 55.680823 
+L 274.805451 48.687337 
+L -243057.627932 48.687337 
+z
+" clip-path="url(#pa6f5d73b75)" style="fill: #7a828e; opacity: 0.75"/>
+   </g>
+   <g id="patch_19">
+    <path d="M -243057.627932 44.025012 
+L 277.561511 44.025012 
+L 277.561511 37.031526 
+L -243057.627932 37.031526 
+z
+" clip-path="url(#pa6f5d73b75)" style="fill: #7a828e; opacity: 0.75"/>
+   </g>
+   <g id="patch_20">
+    <path d="M -243057.627932 32.369202 
+L 298.290257 32.369202 
+L 298.290257 25.375715 
+L -243057.627932 25.375715 
+z
+" clip-path="url(#pa6f5d73b75)" style="fill: #7a828e; opacity: 0.75"/>
+   </g>
+   <g id="patch_21">
+    <path d="M -243057.627932 20.713391 
+L 305.56052 20.713391 
+L 305.56052 13.719904 
+L -243057.627932 13.719904 
+z
+" clip-path="url(#pa6f5d73b75)" style="fill: #7a828e; opacity: 0.75"/>
+   </g>
+   <g id="line2d_28">
+    <path d="M 166.277819 241.357891 
+L 166.277819 2.88 
+" clip-path="url(#pa6f5d73b75)" style="fill: none; stroke-dasharray: 2.96,1.28; stroke-dashoffset: 0; stroke: var(--dim); stroke-width: 0.8"/>
+   </g>
+   <g id="patch_22">
     <path d="M 116.750234 241.357891 
 L 116.750234 2.88 
 " style="fill: none; stroke: var(--line); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="patch_17">
+   <g id="patch_23">
     <path d="M 402.116513 241.357891 
 L 402.116513 2.88 
 " style="fill: none; stroke: var(--line); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="patch_18">
+   <g id="patch_24">
     <path d="M 116.750234 241.357891 
 L 402.116513 241.357891 
 " style="fill: none; stroke: var(--line); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="patch_19">
+   <g id="patch_25">
     <path d="M 116.750234 2.88 
 L 402.116513 2.88 
 " style="fill: none; stroke: var(--line); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="text_19">
-    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="171.419182" y="227.434252" transform="rotate(-0 171.419182 227.434252)">256 GB/s</text>
-   </g>
-   <g id="text_20">
-    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="183.830808" y="210.228055" transform="rotate(-0 183.830808 210.228055)">288 GB/s</text>
-   </g>
-   <g id="text_21">
-    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="183.830808" y="193.021858" transform="rotate(-0 183.830808 193.021858)">288 GB/s</text>
-   </g>
-   <g id="text_22">
-    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="194.933386" y="175.815661" transform="rotate(-0 194.933386 175.815661)">320 GB/s</text>
-   </g>
-   <g id="text_23">
-    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="230.38983" y="158.609464" transform="rotate(-0 230.38983 158.609464)">448 GB/s</text>
-   </g>
-   <g id="text_24">
-    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="244.460971" y="141.403267" transform="rotate(-0 244.460971 141.403267)">512 GB/s</text>
-   </g>
    <g id="text_25">
-    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="253.904034" y="124.19707" transform="rotate(-0 253.904034 124.19707)">560 GB/s</text>
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="171.419182" y="229.099368" transform="rotate(-0 171.419182 229.099368)">256 GB/s</text>
    </g>
    <g id="text_26">
-    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="256.872597" y="106.990873" transform="rotate(-0 256.872597 106.990873)">576 GB/s</text>
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="183.830808" y="217.443557" transform="rotate(-0 183.830808 217.443557)">288 GB/s</text>
    </g>
    <g id="text_27">
-    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="256.872597" y="89.784676" transform="rotate(-0 256.872597 89.784676)">576 GB/s</text>
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="183.830808" y="205.787746" transform="rotate(-0 183.830808 205.787746)">288 GB/s</text>
    </g>
    <g id="text_28">
-    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="265.30726" y="72.578479" transform="rotate(-0 265.30726 72.578479)">624 GB/s</text>
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="194.933386" y="194.131936" transform="rotate(-0 194.933386 194.131936)">320 GB/s</text>
    </g>
    <g id="text_29">
-    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="267.975175" y="55.372282" transform="rotate(-0 267.975175 55.372282)">640 GB/s</text>
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="230.38983" y="182.476125" transform="rotate(-0 230.38983 182.476125)">448 GB/s</text>
    </g>
    <g id="text_30">
-    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="273.116538" y="38.166085" transform="rotate(-0 273.116538 38.166085)">672 GB/s</text>
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="244.460971" y="170.820314" transform="rotate(-0 244.460971 170.820314)">512 GB/s</text>
    </g>
    <g id="text_31">
-    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="303.431619" y="20.959888" transform="rotate(-0 303.431619 20.959888)">896 GB/s</text>
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="244.460971" y="159.164503" transform="rotate(-0 244.460971 159.164503)">512 GB/s</text>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="244.460971" y="147.508692" transform="rotate(-0 244.460971 147.508692)">512 GB/s</text>
+   </g>
+   <g id="text_33">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="253.904034" y="135.852881" transform="rotate(-0 253.904034 135.852881)">560 GB/s</text>
+   </g>
+   <g id="text_34">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="256.872597" y="124.19707" transform="rotate(-0 256.872597 124.19707)">576 GB/s</text>
+   </g>
+   <g id="text_35">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="256.872597" y="112.541259" transform="rotate(-0 256.872597 112.541259)">576 GB/s</text>
+   </g>
+   <g id="text_36">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="265.30726" y="100.885449" transform="rotate(-0 265.30726 100.885449)">624 GB/s</text>
+   </g>
+   <g id="text_37">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="267.975175" y="89.229638" transform="rotate(-0 267.975175 89.229638)">640 GB/s</text>
+   </g>
+   <g id="text_38">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="267.975175" y="77.573827" transform="rotate(-0 267.975175 77.573827)">640 GB/s</text>
+   </g>
+   <g id="text_39">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="273.116538" y="65.918016" transform="rotate(-0 273.116538 65.918016)">672 GB/s</text>
+   </g>
+   <g id="text_40">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="279.946813" y="54.262205" transform="rotate(-0 279.946813 54.262205)">717 GB/s</text>
+   </g>
+   <g id="text_41">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="282.702873" y="42.606394" transform="rotate(-0 282.702873 42.606394)">736 GB/s</text>
+   </g>
+   <g id="text_42">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="303.431619" y="30.950583" transform="rotate(-0 303.431619 30.950583)">896 GB/s</text>
+   </g>
+   <g id="text_43">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="310.701883" y="19.294772" transform="rotate(-0 310.701883 19.294772)">960 GB/s</text>
    </g>
    <g id="legend_1">
-    <g id="patch_20">
+    <g id="patch_26">
      <path d="M 256.392763 220.235391 
 L 272.392763 220.235391 
 L 272.392763 214.635391 
@@ -6721,10 +6855,10 @@ L 256.392763 214.635391
 z
 " style="fill: #0072b2; opacity: 0.9; stroke: #0072b2; stroke-linejoin: miter"/>
     </g>
-    <g id="text_32">
+    <g id="text_44">
      <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="278.792763" y="220.235391" transform="rotate(-0 278.792763 220.235391)">measured on the MS-S1 MAX</text>
     </g>
-    <g id="patch_21">
+    <g id="patch_27">
      <path d="M 256.392763 232.236016 
 L 272.392763 232.236016 
 L 272.392763 226.636016 
@@ -6732,13 +6866,13 @@ L 256.392763 226.636016
 z
 " style="fill: #7a828e; opacity: 0.75; stroke: #7a828e; stroke-linejoin: miter"/>
     </g>
-    <g id="text_33">
+    <g id="text_45">
      <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="278.792763" y="232.236016" transform="rotate(-0 278.792763 232.236016)">16 GB cards, vendor spec</text>
     </g>
    </g>
   </g>
   <g id="axes_2">
-   <g id="patch_22">
+   <g id="patch_28">
     <path d="M 415.336513 241.357891 
 L 743.507734 241.357891 
 L 743.507734 2.88 
@@ -6748,597 +6882,819 @@ z
    </g>
    <g id="matplotlib.axis_3">
     <g id="xtick_5">
-     <g id="line2d_23">
+     <g id="line2d_29">
       <path d="M 415.336513 241.357891 
 L 415.336513 2.88 
-" clip-path="url(#p8eb9b392de)" style="fill: none; stroke: var(--line); stroke-width: 0.6; stroke-linecap: square"/>
+" clip-path="url(#p2dd117f3c0)" style="fill: none; stroke: var(--line); stroke-width: 0.6; stroke-linecap: square"/>
      </g>
-     <g id="line2d_24">
+     <g id="line2d_30">
       <g>
        <use xlink:href="#m4284beab1e" x="415.336513" y="241.357891" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_34">
+     <g id="text_46">
       <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: var(--dim)" x="415.336513" y="255.195781" transform="rotate(-0 415.336513 255.195781)">0</text>
      </g>
     </g>
     <g id="xtick_6">
-     <g id="line2d_25">
+     <g id="line2d_31">
       <path d="M 483.705518 241.357891 
 L 483.705518 2.88 
-" clip-path="url(#p8eb9b392de)" style="fill: none; stroke: var(--line); stroke-width: 0.6; stroke-linecap: square"/>
+" clip-path="url(#p2dd117f3c0)" style="fill: none; stroke: var(--line); stroke-width: 0.6; stroke-linecap: square"/>
      </g>
-     <g id="line2d_26">
+     <g id="line2d_32">
       <g>
        <use xlink:href="#m4284beab1e" x="483.705518" y="241.357891" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_35">
+     <g id="text_47">
       <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: var(--dim)" x="483.705518" y="255.195781" transform="rotate(-0 483.705518 255.195781)">50</text>
      </g>
     </g>
     <g id="xtick_7">
-     <g id="line2d_27">
+     <g id="line2d_33">
       <path d="M 552.074522 241.357891 
 L 552.074522 2.88 
-" clip-path="url(#p8eb9b392de)" style="fill: none; stroke: var(--line); stroke-width: 0.6; stroke-linecap: square"/>
+" clip-path="url(#p2dd117f3c0)" style="fill: none; stroke: var(--line); stroke-width: 0.6; stroke-linecap: square"/>
      </g>
-     <g id="line2d_28">
+     <g id="line2d_34">
       <g>
        <use xlink:href="#m4284beab1e" x="552.074522" y="241.357891" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_36">
+     <g id="text_48">
       <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: var(--dim)" x="552.074522" y="255.195781" transform="rotate(-0 552.074522 255.195781)">100</text>
      </g>
     </g>
     <g id="xtick_8">
-     <g id="line2d_29">
+     <g id="line2d_35">
       <path d="M 620.443527 241.357891 
 L 620.443527 2.88 
-" clip-path="url(#p8eb9b392de)" style="fill: none; stroke: var(--line); stroke-width: 0.6; stroke-linecap: square"/>
+" clip-path="url(#p2dd117f3c0)" style="fill: none; stroke: var(--line); stroke-width: 0.6; stroke-linecap: square"/>
      </g>
-     <g id="line2d_30">
+     <g id="line2d_36">
       <g>
        <use xlink:href="#m4284beab1e" x="620.443527" y="241.357891" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_37">
+     <g id="text_49">
       <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: var(--dim)" x="620.443527" y="255.195781" transform="rotate(-0 620.443527 255.195781)">150</text>
      </g>
     </g>
     <g id="xtick_9">
-     <g id="line2d_31">
+     <g id="line2d_37">
       <path d="M 688.812531 241.357891 
 L 688.812531 2.88 
-" clip-path="url(#p8eb9b392de)" style="fill: none; stroke: var(--line); stroke-width: 0.6; stroke-linecap: square"/>
+" clip-path="url(#p2dd117f3c0)" style="fill: none; stroke: var(--line); stroke-width: 0.6; stroke-linecap: square"/>
      </g>
-     <g id="line2d_32">
+     <g id="line2d_38">
       <g>
        <use xlink:href="#m4284beab1e" x="688.812531" y="241.357891" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_38">
+     <g id="text_50">
       <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: var(--dim)" x="688.812531" y="255.195781" transform="rotate(-0 688.812531 255.195781)">200</text>
      </g>
     </g>
-    <g id="text_39">
+    <g id="text_51">
      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: var(--fg)" x="579.422124" y="268.196484" transform="rotate(-0 579.422124 268.196484)">predicted decode, tok/s  (black markers = MS-S1 MAX, measured)</text>
     </g>
    </g>
    <g id="matplotlib.axis_4">
-    <g id="ytick_14">
-     <g id="line2d_33">
-      <g>
-       <use xlink:href="#m248ca47fed" x="415.336513" y="225.356127" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
-      </g>
-     </g>
-    </g>
-    <g id="ytick_15">
-     <g id="line2d_34">
-      <g>
-       <use xlink:href="#m248ca47fed" x="415.336513" y="208.14993" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
-      </g>
-     </g>
-    </g>
-    <g id="ytick_16">
-     <g id="line2d_35">
-      <g>
-       <use xlink:href="#m248ca47fed" x="415.336513" y="190.943733" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
-      </g>
-     </g>
-    </g>
-    <g id="ytick_17">
-     <g id="line2d_36">
-      <g>
-       <use xlink:href="#m248ca47fed" x="415.336513" y="173.737536" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
-      </g>
-     </g>
-    </g>
-    <g id="ytick_18">
-     <g id="line2d_37">
-      <g>
-       <use xlink:href="#m248ca47fed" x="415.336513" y="156.531339" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
-      </g>
-     </g>
-    </g>
-    <g id="ytick_19">
-     <g id="line2d_38">
-      <g>
-       <use xlink:href="#m248ca47fed" x="415.336513" y="139.325142" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
-      </g>
-     </g>
-    </g>
     <g id="ytick_20">
      <g id="line2d_39">
       <g>
-       <use xlink:href="#m248ca47fed" x="415.336513" y="122.118945" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
+       <use xlink:href="#m248ca47fed" x="415.336513" y="227.021243" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
     </g>
     <g id="ytick_21">
      <g id="line2d_40">
       <g>
-       <use xlink:href="#m248ca47fed" x="415.336513" y="104.912748" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
+       <use xlink:href="#m248ca47fed" x="415.336513" y="215.365432" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
     </g>
     <g id="ytick_22">
      <g id="line2d_41">
       <g>
-       <use xlink:href="#m248ca47fed" x="415.336513" y="87.706551" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
+       <use xlink:href="#m248ca47fed" x="415.336513" y="203.709621" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
     </g>
     <g id="ytick_23">
      <g id="line2d_42">
       <g>
-       <use xlink:href="#m248ca47fed" x="415.336513" y="70.500354" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
+       <use xlink:href="#m248ca47fed" x="415.336513" y="192.053811" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
     </g>
     <g id="ytick_24">
      <g id="line2d_43">
       <g>
-       <use xlink:href="#m248ca47fed" x="415.336513" y="53.294157" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
+       <use xlink:href="#m248ca47fed" x="415.336513" y="180.398" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
     </g>
     <g id="ytick_25">
      <g id="line2d_44">
       <g>
-       <use xlink:href="#m248ca47fed" x="415.336513" y="36.08796" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
+       <use xlink:href="#m248ca47fed" x="415.336513" y="168.742189" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
     </g>
     <g id="ytick_26">
      <g id="line2d_45">
       <g>
-       <use xlink:href="#m248ca47fed" x="415.336513" y="18.881763" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
+       <use xlink:href="#m248ca47fed" x="415.336513" y="157.086378" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_27">
+     <g id="line2d_46">
+      <g>
+       <use xlink:href="#m248ca47fed" x="415.336513" y="145.430567" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_28">
+     <g id="line2d_47">
+      <g>
+       <use xlink:href="#m248ca47fed" x="415.336513" y="133.774756" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_29">
+     <g id="line2d_48">
+      <g>
+       <use xlink:href="#m248ca47fed" x="415.336513" y="122.118945" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_30">
+     <g id="line2d_49">
+      <g>
+       <use xlink:href="#m248ca47fed" x="415.336513" y="110.463134" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_31">
+     <g id="line2d_50">
+      <g>
+       <use xlink:href="#m248ca47fed" x="415.336513" y="98.807324" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_32">
+     <g id="line2d_51">
+      <g>
+       <use xlink:href="#m248ca47fed" x="415.336513" y="87.151513" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_33">
+     <g id="line2d_52">
+      <g>
+       <use xlink:href="#m248ca47fed" x="415.336513" y="75.495702" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_34">
+     <g id="line2d_53">
+      <g>
+       <use xlink:href="#m248ca47fed" x="415.336513" y="63.839891" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_35">
+     <g id="line2d_54">
+      <g>
+       <use xlink:href="#m248ca47fed" x="415.336513" y="52.18408" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_36">
+     <g id="line2d_55">
+      <g>
+       <use xlink:href="#m248ca47fed" x="415.336513" y="40.528269" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_37">
+     <g id="line2d_56">
+      <g>
+       <use xlink:href="#m248ca47fed" x="415.336513" y="28.872458" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_38">
+     <g id="line2d_57">
+      <g>
+       <use xlink:href="#m248ca47fed" x="415.336513" y="17.216647" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
     </g>
    </g>
    <g id="LineCollection_1">
-    <path d="M 468.837499 223.291384 
-L 499.40949 223.291384 
-" clip-path="url(#p8eb9b392de)" style="fill: none; stroke: #d55e00; stroke-width: 1.6"/>
+    <path d="M 468.837499 225.622546 
+L 499.40949 225.622546 
+" clip-path="url(#p2dd117f3c0)" style="fill: none; stroke: #d55e00; stroke-width: 1.6"/>
    </g>
-   <g id="line2d_46">
+   <g id="line2d_58">
     <defs>
      <path id="m4978ae66e8" d="M 0 2.5 
 L 0 -2.5 
 " style="stroke: #d55e00"/>
     </defs>
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#m4978ae66e8" x="468.837499" y="223.291384" style="fill: #d55e00; stroke: #d55e00"/>
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#m4978ae66e8" x="468.837499" y="225.622546" style="fill: #d55e00; stroke: #d55e00"/>
     </g>
    </g>
-   <g id="line2d_47">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#m4978ae66e8" x="499.40949" y="223.291384" style="fill: #d55e00; stroke: #d55e00"/>
+   <g id="line2d_59">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#m4978ae66e8" x="499.40949" y="225.622546" style="fill: #d55e00; stroke: #d55e00"/>
     </g>
    </g>
    <g id="LineCollection_2">
-    <path d="M 443.954634 227.420871 
-L 455.922211 227.420871 
-" clip-path="url(#p8eb9b392de)" style="fill: none; stroke: #56b4e9; stroke-width: 1.6"/>
+    <path d="M 443.954634 228.419941 
+L 455.922211 228.419941 
+" clip-path="url(#p2dd117f3c0)" style="fill: none; stroke: #56b4e9; stroke-width: 1.6"/>
    </g>
-   <g id="line2d_48">
+   <g id="line2d_60">
     <defs>
      <path id="mf67e5cad0b" d="M 0 2.5 
 L 0 -2.5 
 " style="stroke: #56b4e9"/>
     </defs>
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#mf67e5cad0b" x="443.954634" y="227.420871" style="fill: #56b4e9; stroke: #56b4e9"/>
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mf67e5cad0b" x="443.954634" y="228.419941" style="fill: #56b4e9; stroke: #56b4e9"/>
     </g>
    </g>
-   <g id="line2d_49">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#mf67e5cad0b" x="455.922211" y="227.420871" style="fill: #56b4e9; stroke: #56b4e9"/>
+   <g id="line2d_61">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mf67e5cad0b" x="455.922211" y="228.419941" style="fill: #56b4e9; stroke: #56b4e9"/>
     </g>
    </g>
-   <g id="line2d_50">
-    <path d="M 496.352291 223.291384 
-" clip-path="url(#p8eb9b392de)" style="fill: none; stroke: var(--fg); stroke-width: 1.5; stroke-linecap: square"/>
+   <g id="line2d_62">
+    <path d="M 496.352291 225.622546 
+" clip-path="url(#p2dd117f3c0)" style="fill: none; stroke: var(--fg); stroke-width: 1.5; stroke-linecap: square"/>
     <defs>
      <path id="m24e072dbfe" d="M 0 5 
 L 0 -5 
 " style="stroke: var(--fg); stroke-width: 1.8"/>
     </defs>
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#m24e072dbfe" x="496.352291" y="223.291384" style="fill: var(--fg); stroke: var(--fg); stroke-width: 1.8"/>
-    </g>
-   </g>
-   <g id="line2d_51">
-    <path d="M 453.320564 227.420871 
-" clip-path="url(#p8eb9b392de)" style="fill: none; stroke: var(--fg); stroke-width: 1.5; stroke-linecap: square"/>
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#m24e072dbfe" x="453.320564" y="227.420871" style="fill: var(--fg); stroke: var(--fg); stroke-width: 1.8"/>
-    </g>
-   </g>
-   <g id="LineCollection_3">
-    <path d="M 475.525122 206.085187 
-L 509.918612 206.085187 
-" clip-path="url(#p8eb9b392de)" style="fill: none; stroke: #d55e00; stroke-width: 1.6"/>
-   </g>
-   <g id="line2d_52">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#m4978ae66e8" x="475.525122" y="206.085187" style="fill: #d55e00; stroke: #d55e00"/>
-    </g>
-   </g>
-   <g id="line2d_53">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#m4978ae66e8" x="509.918612" y="206.085187" style="fill: #d55e00; stroke: #d55e00"/>
-    </g>
-   </g>
-   <g id="LineCollection_4">
-    <path d="M 447.531899 210.214674 
-L 460.995424 210.214674 
-" clip-path="url(#p8eb9b392de)" style="fill: none; stroke: #56b4e9; stroke-width: 1.6"/>
-   </g>
-   <g id="line2d_54">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#mf67e5cad0b" x="447.531899" y="210.214674" style="fill: #56b4e9; stroke: #56b4e9"/>
-    </g>
-   </g>
-   <g id="line2d_55">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#mf67e5cad0b" x="460.995424" y="210.214674" style="fill: #56b4e9; stroke: #56b4e9"/>
-    </g>
-   </g>
-   <g id="LineCollection_5">
-    <path d="M 475.525122 188.87899 
-L 509.918612 188.87899 
-" clip-path="url(#p8eb9b392de)" style="fill: none; stroke: #d55e00; stroke-width: 1.6"/>
-   </g>
-   <g id="line2d_56">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#m4978ae66e8" x="475.525122" y="188.87899" style="fill: #d55e00; stroke: #d55e00"/>
-    </g>
-   </g>
-   <g id="line2d_57">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#m4978ae66e8" x="509.918612" y="188.87899" style="fill: #d55e00; stroke: #d55e00"/>
-    </g>
-   </g>
-   <g id="LineCollection_6">
-    <path d="M 447.531899 193.008477 
-L 460.995424 193.008477 
-" clip-path="url(#p8eb9b392de)" style="fill: none; stroke: #56b4e9; stroke-width: 1.6"/>
-   </g>
-   <g id="line2d_58">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#mf67e5cad0b" x="447.531899" y="193.008477" style="fill: #56b4e9; stroke: #56b4e9"/>
-    </g>
-   </g>
-   <g id="line2d_59">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#mf67e5cad0b" x="460.995424" y="193.008477" style="fill: #56b4e9; stroke: #56b4e9"/>
-    </g>
-   </g>
-   <g id="LineCollection_7">
-    <path d="M 482.212745 171.672793 
-L 520.427734 171.672793 
-" clip-path="url(#p8eb9b392de)" style="fill: none; stroke: #d55e00; stroke-width: 1.6"/>
-   </g>
-   <g id="line2d_60">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#m4978ae66e8" x="482.212745" y="171.672793" style="fill: #d55e00; stroke: #d55e00"/>
-    </g>
-   </g>
-   <g id="line2d_61">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#m4978ae66e8" x="520.427734" y="171.672793" style="fill: #d55e00; stroke: #d55e00"/>
-    </g>
-   </g>
-   <g id="LineCollection_8">
-    <path d="M 451.109164 175.80228 
-L 466.068636 175.80228 
-" clip-path="url(#p8eb9b392de)" style="fill: none; stroke: #56b4e9; stroke-width: 1.6"/>
-   </g>
-   <g id="line2d_62">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#mf67e5cad0b" x="451.109164" y="175.80228" style="fill: #56b4e9; stroke: #56b4e9"/>
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#m24e072dbfe" x="496.352291" y="225.622546" style="fill: var(--fg); stroke: var(--fg); stroke-width: 1.8"/>
     </g>
    </g>
    <g id="line2d_63">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#mf67e5cad0b" x="466.068636" y="175.80228" style="fill: #56b4e9; stroke: #56b4e9"/>
+    <path d="M 453.320564 228.419941 
+" clip-path="url(#p2dd117f3c0)" style="fill: none; stroke: var(--fg); stroke-width: 1.5; stroke-linecap: square"/>
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#m24e072dbfe" x="453.320564" y="228.419941" style="fill: var(--fg); stroke: var(--fg); stroke-width: 1.8"/>
     </g>
    </g>
-   <g id="LineCollection_9">
-    <path d="M 508.963237 154.466596 
-L 562.464222 154.466596 
-" clip-path="url(#p8eb9b392de)" style="fill: none; stroke: #d55e00; stroke-width: 1.6"/>
+   <g id="LineCollection_3">
+    <path d="M 475.525122 213.966735 
+L 509.918612 213.966735 
+" clip-path="url(#p2dd117f3c0)" style="fill: none; stroke: #d55e00; stroke-width: 1.6"/>
    </g>
    <g id="line2d_64">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#m4978ae66e8" x="508.963237" y="154.466596" style="fill: #d55e00; stroke: #d55e00"/>
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#m4978ae66e8" x="475.525122" y="213.966735" style="fill: #d55e00; stroke: #d55e00"/>
     </g>
    </g>
    <g id="line2d_65">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#m4978ae66e8" x="562.464222" y="154.466596" style="fill: #d55e00; stroke: #d55e00"/>
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#m4978ae66e8" x="509.918612" y="213.966735" style="fill: #d55e00; stroke: #d55e00"/>
     </g>
    </g>
-   <g id="LineCollection_10">
-    <path d="M 465.418224 158.596083 
-L 486.361485 158.596083 
-" clip-path="url(#p8eb9b392de)" style="fill: none; stroke: #56b4e9; stroke-width: 1.6"/>
+   <g id="LineCollection_4">
+    <path d="M 447.531899 216.76413 
+L 460.995424 216.76413 
+" clip-path="url(#p2dd117f3c0)" style="fill: none; stroke: #56b4e9; stroke-width: 1.6"/>
    </g>
    <g id="line2d_66">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#mf67e5cad0b" x="465.418224" y="158.596083" style="fill: #56b4e9; stroke: #56b4e9"/>
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mf67e5cad0b" x="447.531899" y="216.76413" style="fill: #56b4e9; stroke: #56b4e9"/>
     </g>
    </g>
    <g id="line2d_67">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#mf67e5cad0b" x="486.361485" y="158.596083" style="fill: #56b4e9; stroke: #56b4e9"/>
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mf67e5cad0b" x="460.995424" y="216.76413" style="fill: #56b4e9; stroke: #56b4e9"/>
     </g>
    </g>
-   <g id="LineCollection_11">
-    <path d="M 522.338484 137.260399 
-L 583.482467 137.260399 
-" clip-path="url(#p8eb9b392de)" style="fill: none; stroke: #d55e00; stroke-width: 1.6"/>
+   <g id="LineCollection_5">
+    <path d="M 475.525122 202.310924 
+L 509.918612 202.310924 
+" clip-path="url(#p2dd117f3c0)" style="fill: none; stroke: #d55e00; stroke-width: 1.6"/>
    </g>
    <g id="line2d_68">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#m4978ae66e8" x="522.338484" y="137.260399" style="fill: #d55e00; stroke: #d55e00"/>
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#m4978ae66e8" x="475.525122" y="202.310924" style="fill: #d55e00; stroke: #d55e00"/>
     </g>
    </g>
    <g id="line2d_69">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#m4978ae66e8" x="583.482467" y="137.260399" style="fill: #d55e00; stroke: #d55e00"/>
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#m4978ae66e8" x="509.918612" y="202.310924" style="fill: #d55e00; stroke: #d55e00"/>
     </g>
    </g>
-   <g id="LineCollection_12">
-    <path d="M 472.572754 141.389886 
-L 496.507909 141.389886 
-" clip-path="url(#p8eb9b392de)" style="fill: none; stroke: #56b4e9; stroke-width: 1.6"/>
+   <g id="LineCollection_6">
+    <path d="M 447.531899 205.108319 
+L 460.995424 205.108319 
+" clip-path="url(#p2dd117f3c0)" style="fill: none; stroke: #56b4e9; stroke-width: 1.6"/>
    </g>
    <g id="line2d_70">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#mf67e5cad0b" x="472.572754" y="141.389886" style="fill: #56b4e9; stroke: #56b4e9"/>
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mf67e5cad0b" x="447.531899" y="205.108319" style="fill: #56b4e9; stroke: #56b4e9"/>
     </g>
    </g>
    <g id="line2d_71">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#mf67e5cad0b" x="496.507909" y="141.389886" style="fill: #56b4e9; stroke: #56b4e9"/>
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mf67e5cad0b" x="460.995424" y="205.108319" style="fill: #56b4e9; stroke: #56b4e9"/>
     </g>
    </g>
-   <g id="LineCollection_13">
-    <path d="M 532.369918 120.054202 
-L 599.24615 120.054202 
-" clip-path="url(#p8eb9b392de)" style="fill: none; stroke: #d55e00; stroke-width: 1.6"/>
+   <g id="LineCollection_7">
+    <path d="M 482.212745 190.655113 
+L 520.427734 190.655113 
+" clip-path="url(#p2dd117f3c0)" style="fill: none; stroke: #d55e00; stroke-width: 1.6"/>
    </g>
    <g id="line2d_72">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#m4978ae66e8" x="532.369918" y="120.054202" style="fill: #d55e00; stroke: #d55e00"/>
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#m4978ae66e8" x="482.212745" y="190.655113" style="fill: #d55e00; stroke: #d55e00"/>
     </g>
    </g>
    <g id="line2d_73">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#m4978ae66e8" x="599.24615" y="120.054202" style="fill: #d55e00; stroke: #d55e00"/>
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#m4978ae66e8" x="520.427734" y="190.655113" style="fill: #d55e00; stroke: #d55e00"/>
     </g>
    </g>
-   <g id="LineCollection_14">
-    <path d="M 477.938652 124.183689 
-L 504.117727 124.183689 
-" clip-path="url(#p8eb9b392de)" style="fill: none; stroke: #56b4e9; stroke-width: 1.6"/>
+   <g id="LineCollection_8">
+    <path d="M 451.109164 193.452508 
+L 466.068636 193.452508 
+" clip-path="url(#p2dd117f3c0)" style="fill: none; stroke: #56b4e9; stroke-width: 1.6"/>
    </g>
    <g id="line2d_74">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#mf67e5cad0b" x="477.938652" y="124.183689" style="fill: #56b4e9; stroke: #56b4e9"/>
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mf67e5cad0b" x="451.109164" y="193.452508" style="fill: #56b4e9; stroke: #56b4e9"/>
     </g>
    </g>
    <g id="line2d_75">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#mf67e5cad0b" x="504.117727" y="124.183689" style="fill: #56b4e9; stroke: #56b4e9"/>
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mf67e5cad0b" x="466.068636" y="193.452508" style="fill: #56b4e9; stroke: #56b4e9"/>
     </g>
    </g>
-   <g id="LineCollection_15">
-    <path d="M 535.71373 102.848005 
-L 604.500711 102.848005 
-" clip-path="url(#p8eb9b392de)" style="fill: none; stroke: #d55e00; stroke-width: 1.6"/>
+   <g id="LineCollection_9">
+    <path d="M 508.963237 178.999302 
+L 562.464222 178.999302 
+" clip-path="url(#p2dd117f3c0)" style="fill: none; stroke: #d55e00; stroke-width: 1.6"/>
    </g>
    <g id="line2d_76">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#m4978ae66e8" x="535.71373" y="102.848005" style="fill: #d55e00; stroke: #d55e00"/>
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#m4978ae66e8" x="508.963237" y="178.999302" style="fill: #d55e00; stroke: #d55e00"/>
     </g>
    </g>
    <g id="line2d_77">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#m4978ae66e8" x="604.500711" y="102.848005" style="fill: #d55e00; stroke: #d55e00"/>
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#m4978ae66e8" x="562.464222" y="178.999302" style="fill: #d55e00; stroke: #d55e00"/>
     </g>
    </g>
-   <g id="LineCollection_16">
-    <path d="M 479.727284 106.977492 
-L 506.654334 106.977492 
-" clip-path="url(#p8eb9b392de)" style="fill: none; stroke: #56b4e9; stroke-width: 1.6"/>
+   <g id="LineCollection_10">
+    <path d="M 465.418224 181.796697 
+L 486.361485 181.796697 
+" clip-path="url(#p2dd117f3c0)" style="fill: none; stroke: #56b4e9; stroke-width: 1.6"/>
    </g>
    <g id="line2d_78">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#mf67e5cad0b" x="479.727284" y="106.977492" style="fill: #56b4e9; stroke: #56b4e9"/>
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mf67e5cad0b" x="465.418224" y="181.796697" style="fill: #56b4e9; stroke: #56b4e9"/>
     </g>
    </g>
    <g id="line2d_79">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#mf67e5cad0b" x="506.654334" y="106.977492" style="fill: #56b4e9; stroke: #56b4e9"/>
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mf67e5cad0b" x="486.361485" y="181.796697" style="fill: #56b4e9; stroke: #56b4e9"/>
     </g>
    </g>
-   <g id="LineCollection_17">
-    <path d="M 535.71373 85.641808 
-L 604.500711 85.641808 
-" clip-path="url(#p8eb9b392de)" style="fill: none; stroke: #d55e00; stroke-width: 1.6"/>
+   <g id="LineCollection_11">
+    <path d="M 522.338484 167.343492 
+L 583.482467 167.343492 
+" clip-path="url(#p2dd117f3c0)" style="fill: none; stroke: #d55e00; stroke-width: 1.6"/>
    </g>
    <g id="line2d_80">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#m4978ae66e8" x="535.71373" y="85.641808" style="fill: #d55e00; stroke: #d55e00"/>
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#m4978ae66e8" x="522.338484" y="167.343492" style="fill: #d55e00; stroke: #d55e00"/>
     </g>
    </g>
    <g id="line2d_81">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#m4978ae66e8" x="604.500711" y="85.641808" style="fill: #d55e00; stroke: #d55e00"/>
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#m4978ae66e8" x="583.482467" y="167.343492" style="fill: #d55e00; stroke: #d55e00"/>
     </g>
    </g>
-   <g id="LineCollection_18">
-    <path d="M 479.727284 89.771295 
-L 506.654334 89.771295 
-" clip-path="url(#p8eb9b392de)" style="fill: none; stroke: #56b4e9; stroke-width: 1.6"/>
+   <g id="LineCollection_12">
+    <path d="M 472.572754 170.140886 
+L 496.507909 170.140886 
+" clip-path="url(#p2dd117f3c0)" style="fill: none; stroke: #56b4e9; stroke-width: 1.6"/>
    </g>
    <g id="line2d_82">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#mf67e5cad0b" x="479.727284" y="89.771295" style="fill: #56b4e9; stroke: #56b4e9"/>
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mf67e5cad0b" x="472.572754" y="170.140886" style="fill: #56b4e9; stroke: #56b4e9"/>
     </g>
    </g>
    <g id="line2d_83">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#mf67e5cad0b" x="506.654334" y="89.771295" style="fill: #56b4e9; stroke: #56b4e9"/>
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mf67e5cad0b" x="496.507909" y="170.140886" style="fill: #56b4e9; stroke: #56b4e9"/>
     </g>
    </g>
-   <g id="LineCollection_19">
-    <path d="M 545.745165 68.435611 
-L 620.264394 68.435611 
-" clip-path="url(#p8eb9b392de)" style="fill: none; stroke: #d55e00; stroke-width: 1.6"/>
+   <g id="LineCollection_13">
+    <path d="M 522.338484 155.687681 
+L 583.482467 155.687681 
+" clip-path="url(#p2dd117f3c0)" style="fill: none; stroke: #d55e00; stroke-width: 1.6"/>
    </g>
    <g id="line2d_84">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#m4978ae66e8" x="545.745165" y="68.435611" style="fill: #d55e00; stroke: #d55e00"/>
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#m4978ae66e8" x="522.338484" y="155.687681" style="fill: #d55e00; stroke: #d55e00"/>
     </g>
    </g>
    <g id="line2d_85">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#m4978ae66e8" x="620.264394" y="68.435611" style="fill: #d55e00; stroke: #d55e00"/>
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#m4978ae66e8" x="583.482467" y="155.687681" style="fill: #d55e00; stroke: #d55e00"/>
     </g>
    </g>
-   <g id="LineCollection_20">
-    <path d="M 485.093182 72.565098 
-L 514.264152 72.565098 
-" clip-path="url(#p8eb9b392de)" style="fill: none; stroke: #56b4e9; stroke-width: 1.6"/>
+   <g id="LineCollection_14">
+    <path d="M 472.572754 158.485075 
+L 496.507909 158.485075 
+" clip-path="url(#p2dd117f3c0)" style="fill: none; stroke: #56b4e9; stroke-width: 1.6"/>
    </g>
    <g id="line2d_86">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#mf67e5cad0b" x="485.093182" y="72.565098" style="fill: #56b4e9; stroke: #56b4e9"/>
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mf67e5cad0b" x="472.572754" y="158.485075" style="fill: #56b4e9; stroke: #56b4e9"/>
     </g>
    </g>
    <g id="line2d_87">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#mf67e5cad0b" x="514.264152" y="72.565098" style="fill: #56b4e9; stroke: #56b4e9"/>
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mf67e5cad0b" x="496.507909" y="158.485075" style="fill: #56b4e9; stroke: #56b4e9"/>
     </g>
    </g>
-   <g id="LineCollection_21">
-    <path d="M 549.088976 51.229414 
-L 625.518955 51.229414 
-" clip-path="url(#p8eb9b392de)" style="fill: none; stroke: #d55e00; stroke-width: 1.6"/>
+   <g id="LineCollection_15">
+    <path d="M 522.338484 144.03187 
+L 583.482467 144.03187 
+" clip-path="url(#p2dd117f3c0)" style="fill: none; stroke: #d55e00; stroke-width: 1.6"/>
    </g>
    <g id="line2d_88">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#m4978ae66e8" x="549.088976" y="51.229414" style="fill: #d55e00; stroke: #d55e00"/>
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#m4978ae66e8" x="522.338484" y="144.03187" style="fill: #d55e00; stroke: #d55e00"/>
     </g>
    </g>
    <g id="line2d_89">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#m4978ae66e8" x="625.518955" y="51.229414" style="fill: #d55e00; stroke: #d55e00"/>
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#m4978ae66e8" x="583.482467" y="144.03187" style="fill: #d55e00; stroke: #d55e00"/>
     </g>
    </g>
-   <g id="LineCollection_22">
-    <path d="M 486.881814 55.358901 
-L 516.800758 55.358901 
-" clip-path="url(#p8eb9b392de)" style="fill: none; stroke: #56b4e9; stroke-width: 1.6"/>
+   <g id="LineCollection_16">
+    <path d="M 472.572754 146.829264 
+L 496.507909 146.829264 
+" clip-path="url(#p2dd117f3c0)" style="fill: none; stroke: #56b4e9; stroke-width: 1.6"/>
    </g>
    <g id="line2d_90">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#mf67e5cad0b" x="486.881814" y="55.358901" style="fill: #56b4e9; stroke: #56b4e9"/>
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mf67e5cad0b" x="472.572754" y="146.829264" style="fill: #56b4e9; stroke: #56b4e9"/>
     </g>
    </g>
    <g id="line2d_91">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#mf67e5cad0b" x="516.800758" y="55.358901" style="fill: #56b4e9; stroke: #56b4e9"/>
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mf67e5cad0b" x="496.507909" y="146.829264" style="fill: #56b4e9; stroke: #56b4e9"/>
     </g>
    </g>
-   <g id="LineCollection_23">
-    <path d="M 555.776599 34.023217 
-L 636.028077 34.023217 
-" clip-path="url(#p8eb9b392de)" style="fill: none; stroke: #d55e00; stroke-width: 1.6"/>
+   <g id="LineCollection_17">
+    <path d="M 532.369918 132.376059 
+L 599.24615 132.376059 
+" clip-path="url(#p2dd117f3c0)" style="fill: none; stroke: #d55e00; stroke-width: 1.6"/>
    </g>
    <g id="line2d_92">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#m4978ae66e8" x="555.776599" y="34.023217" style="fill: #d55e00; stroke: #d55e00"/>
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#m4978ae66e8" x="532.369918" y="132.376059" style="fill: #d55e00; stroke: #d55e00"/>
     </g>
    </g>
    <g id="line2d_93">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#m4978ae66e8" x="636.028077" y="34.023217" style="fill: #d55e00; stroke: #d55e00"/>
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#m4978ae66e8" x="599.24615" y="132.376059" style="fill: #d55e00; stroke: #d55e00"/>
     </g>
    </g>
-   <g id="LineCollection_24">
-    <path d="M 490.459079 38.152704 
-L 521.87397 38.152704 
-" clip-path="url(#p8eb9b392de)" style="fill: none; stroke: #56b4e9; stroke-width: 1.6"/>
+   <g id="LineCollection_18">
+    <path d="M 477.938652 135.173453 
+L 504.117727 135.173453 
+" clip-path="url(#p2dd117f3c0)" style="fill: none; stroke: #56b4e9; stroke-width: 1.6"/>
    </g>
    <g id="line2d_94">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#mf67e5cad0b" x="490.459079" y="38.152704" style="fill: #56b4e9; stroke: #56b4e9"/>
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mf67e5cad0b" x="477.938652" y="135.173453" style="fill: #56b4e9; stroke: #56b4e9"/>
     </g>
    </g>
    <g id="line2d_95">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#mf67e5cad0b" x="521.87397" y="38.152704" style="fill: #56b4e9; stroke: #56b4e9"/>
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mf67e5cad0b" x="504.117727" y="135.173453" style="fill: #56b4e9; stroke: #56b4e9"/>
     </g>
    </g>
-   <g id="LineCollection_25">
-    <path d="M 602.589961 16.81702 
-L 709.591931 16.81702 
-" clip-path="url(#p8eb9b392de)" style="fill: none; stroke: #d55e00; stroke-width: 1.6"/>
+   <g id="LineCollection_19">
+    <path d="M 535.71373 120.720248 
+L 604.500711 120.720248 
+" clip-path="url(#p2dd117f3c0)" style="fill: none; stroke: #d55e00; stroke-width: 1.6"/>
    </g>
    <g id="line2d_96">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#m4978ae66e8" x="602.589961" y="16.81702" style="fill: #d55e00; stroke: #d55e00"/>
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#m4978ae66e8" x="535.71373" y="120.720248" style="fill: #d55e00; stroke: #d55e00"/>
     </g>
    </g>
    <g id="line2d_97">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#m4978ae66e8" x="709.591931" y="16.81702" style="fill: #d55e00; stroke: #d55e00"/>
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#m4978ae66e8" x="604.500711" y="120.720248" style="fill: #d55e00; stroke: #d55e00"/>
     </g>
    </g>
-   <g id="LineCollection_26">
-    <path d="M 515.499934 20.946507 
-L 557.386456 20.946507 
-" clip-path="url(#p8eb9b392de)" style="fill: none; stroke: #56b4e9; stroke-width: 1.6"/>
+   <g id="LineCollection_20">
+    <path d="M 479.727284 123.517643 
+L 506.654334 123.517643 
+" clip-path="url(#p2dd117f3c0)" style="fill: none; stroke: #56b4e9; stroke-width: 1.6"/>
    </g>
    <g id="line2d_98">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#mf67e5cad0b" x="515.499934" y="20.946507" style="fill: #56b4e9; stroke: #56b4e9"/>
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mf67e5cad0b" x="479.727284" y="123.517643" style="fill: #56b4e9; stroke: #56b4e9"/>
     </g>
    </g>
    <g id="line2d_99">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#mf67e5cad0b" x="557.386456" y="20.946507" style="fill: #56b4e9; stroke: #56b4e9"/>
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mf67e5cad0b" x="506.654334" y="123.517643" style="fill: #56b4e9; stroke: #56b4e9"/>
     </g>
    </g>
+   <g id="LineCollection_21">
+    <path d="M 535.71373 109.064437 
+L 604.500711 109.064437 
+" clip-path="url(#p2dd117f3c0)" style="fill: none; stroke: #d55e00; stroke-width: 1.6"/>
+   </g>
    <g id="line2d_100">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#m4978ae66e8" x="535.71373" y="109.064437" style="fill: #d55e00; stroke: #d55e00"/>
+    </g>
+   </g>
+   <g id="line2d_101">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#m4978ae66e8" x="604.500711" y="109.064437" style="fill: #d55e00; stroke: #d55e00"/>
+    </g>
+   </g>
+   <g id="LineCollection_22">
+    <path d="M 479.727284 111.861832 
+L 506.654334 111.861832 
+" clip-path="url(#p2dd117f3c0)" style="fill: none; stroke: #56b4e9; stroke-width: 1.6"/>
+   </g>
+   <g id="line2d_102">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mf67e5cad0b" x="479.727284" y="111.861832" style="fill: #56b4e9; stroke: #56b4e9"/>
+    </g>
+   </g>
+   <g id="line2d_103">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mf67e5cad0b" x="506.654334" y="111.861832" style="fill: #56b4e9; stroke: #56b4e9"/>
+    </g>
+   </g>
+   <g id="LineCollection_23">
+    <path d="M 545.745165 97.408626 
+L 620.264394 97.408626 
+" clip-path="url(#p2dd117f3c0)" style="fill: none; stroke: #d55e00; stroke-width: 1.6"/>
+   </g>
+   <g id="line2d_104">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#m4978ae66e8" x="545.745165" y="97.408626" style="fill: #d55e00; stroke: #d55e00"/>
+    </g>
+   </g>
+   <g id="line2d_105">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#m4978ae66e8" x="620.264394" y="97.408626" style="fill: #d55e00; stroke: #d55e00"/>
+    </g>
+   </g>
+   <g id="LineCollection_24">
+    <path d="M 485.093182 100.206021 
+L 514.264152 100.206021 
+" clip-path="url(#p2dd117f3c0)" style="fill: none; stroke: #56b4e9; stroke-width: 1.6"/>
+   </g>
+   <g id="line2d_106">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mf67e5cad0b" x="485.093182" y="100.206021" style="fill: #56b4e9; stroke: #56b4e9"/>
+    </g>
+   </g>
+   <g id="line2d_107">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mf67e5cad0b" x="514.264152" y="100.206021" style="fill: #56b4e9; stroke: #56b4e9"/>
+    </g>
+   </g>
+   <g id="LineCollection_25">
+    <path d="M 549.088976 85.752815 
+L 625.518955 85.752815 
+" clip-path="url(#p2dd117f3c0)" style="fill: none; stroke: #d55e00; stroke-width: 1.6"/>
+   </g>
+   <g id="line2d_108">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#m4978ae66e8" x="549.088976" y="85.752815" style="fill: #d55e00; stroke: #d55e00"/>
+    </g>
+   </g>
+   <g id="line2d_109">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#m4978ae66e8" x="625.518955" y="85.752815" style="fill: #d55e00; stroke: #d55e00"/>
+    </g>
+   </g>
+   <g id="LineCollection_26">
+    <path d="M 486.881814 88.55021 
+L 516.800758 88.55021 
+" clip-path="url(#p2dd117f3c0)" style="fill: none; stroke: #56b4e9; stroke-width: 1.6"/>
+   </g>
+   <g id="line2d_110">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mf67e5cad0b" x="486.881814" y="88.55021" style="fill: #56b4e9; stroke: #56b4e9"/>
+    </g>
+   </g>
+   <g id="line2d_111">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mf67e5cad0b" x="516.800758" y="88.55021" style="fill: #56b4e9; stroke: #56b4e9"/>
+    </g>
+   </g>
+   <g id="LineCollection_27">
+    <path d="M 549.088976 74.097004 
+L 625.518955 74.097004 
+" clip-path="url(#p2dd117f3c0)" style="fill: none; stroke: #d55e00; stroke-width: 1.6"/>
+   </g>
+   <g id="line2d_112">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#m4978ae66e8" x="549.088976" y="74.097004" style="fill: #d55e00; stroke: #d55e00"/>
+    </g>
+   </g>
+   <g id="line2d_113">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#m4978ae66e8" x="625.518955" y="74.097004" style="fill: #d55e00; stroke: #d55e00"/>
+    </g>
+   </g>
+   <g id="LineCollection_28">
+    <path d="M 486.881814 76.894399 
+L 516.800758 76.894399 
+" clip-path="url(#p2dd117f3c0)" style="fill: none; stroke: #56b4e9; stroke-width: 1.6"/>
+   </g>
+   <g id="line2d_114">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mf67e5cad0b" x="486.881814" y="76.894399" style="fill: #56b4e9; stroke: #56b4e9"/>
+    </g>
+   </g>
+   <g id="line2d_115">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mf67e5cad0b" x="516.800758" y="76.894399" style="fill: #56b4e9; stroke: #56b4e9"/>
+    </g>
+   </g>
+   <g id="LineCollection_29">
+    <path d="M 555.776599 62.441194 
+L 636.028077 62.441194 
+" clip-path="url(#p2dd117f3c0)" style="fill: none; stroke: #d55e00; stroke-width: 1.6"/>
+   </g>
+   <g id="line2d_116">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#m4978ae66e8" x="555.776599" y="62.441194" style="fill: #d55e00; stroke: #d55e00"/>
+    </g>
+   </g>
+   <g id="line2d_117">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#m4978ae66e8" x="636.028077" y="62.441194" style="fill: #d55e00; stroke: #d55e00"/>
+    </g>
+   </g>
+   <g id="LineCollection_30">
+    <path d="M 490.459079 65.238588 
+L 521.87397 65.238588 
+" clip-path="url(#p2dd117f3c0)" style="fill: none; stroke: #56b4e9; stroke-width: 1.6"/>
+   </g>
+   <g id="line2d_118">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mf67e5cad0b" x="490.459079" y="65.238588" style="fill: #56b4e9; stroke: #56b4e9"/>
+    </g>
+   </g>
+   <g id="line2d_119">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mf67e5cad0b" x="521.87397" y="65.238588" style="fill: #56b4e9; stroke: #56b4e9"/>
+    </g>
+   </g>
+   <g id="LineCollection_31">
+    <path d="M 565.181069 50.785383 
+L 650.80653 50.785383 
+" clip-path="url(#p2dd117f3c0)" style="fill: none; stroke: #d55e00; stroke-width: 1.6"/>
+   </g>
+   <g id="line2d_120">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#m4978ae66e8" x="565.181069" y="50.785383" style="fill: #d55e00; stroke: #d55e00"/>
+    </g>
+   </g>
+   <g id="line2d_121">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#m4978ae66e8" x="650.80653" y="50.785383" style="fill: #d55e00; stroke: #d55e00"/>
+    </g>
+   </g>
+   <g id="LineCollection_32">
+    <path d="M 495.489608 53.582777 
+L 529.008175 53.582777 
+" clip-path="url(#p2dd117f3c0)" style="fill: none; stroke: #56b4e9; stroke-width: 1.6"/>
+   </g>
+   <g id="line2d_122">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mf67e5cad0b" x="495.489608" y="53.582777" style="fill: #56b4e9; stroke: #56b4e9"/>
+    </g>
+   </g>
+   <g id="line2d_123">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mf67e5cad0b" x="529.008175" y="53.582777" style="fill: #56b4e9; stroke: #56b4e9"/>
+    </g>
+   </g>
+   <g id="LineCollection_33">
+    <path d="M 569.151846 39.129572 
+L 657.046321 39.129572 
+" clip-path="url(#p2dd117f3c0)" style="fill: none; stroke: #d55e00; stroke-width: 1.6"/>
+   </g>
+   <g id="line2d_124">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#m4978ae66e8" x="569.151846" y="39.129572" style="fill: #d55e00; stroke: #d55e00"/>
+    </g>
+   </g>
+   <g id="line2d_125">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#m4978ae66e8" x="657.046321" y="39.129572" style="fill: #d55e00; stroke: #d55e00"/>
+    </g>
+   </g>
+   <g id="LineCollection_34">
+    <path d="M 497.613609 41.926966 
+L 532.020395 41.926966 
+" clip-path="url(#p2dd117f3c0)" style="fill: none; stroke: #56b4e9; stroke-width: 1.6"/>
+   </g>
+   <g id="line2d_126">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mf67e5cad0b" x="497.613609" y="41.926966" style="fill: #56b4e9; stroke: #56b4e9"/>
+    </g>
+   </g>
+   <g id="line2d_127">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mf67e5cad0b" x="532.020395" y="41.926966" style="fill: #56b4e9; stroke: #56b4e9"/>
+    </g>
+   </g>
+   <g id="LineCollection_35">
+    <path d="M 602.589961 27.473761 
+L 709.591931 27.473761 
+" clip-path="url(#p2dd117f3c0)" style="fill: none; stroke: #d55e00; stroke-width: 1.6"/>
+   </g>
+   <g id="line2d_128">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#m4978ae66e8" x="602.589961" y="27.473761" style="fill: #d55e00; stroke: #d55e00"/>
+    </g>
+   </g>
+   <g id="line2d_129">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#m4978ae66e8" x="709.591931" y="27.473761" style="fill: #d55e00; stroke: #d55e00"/>
+    </g>
+   </g>
+   <g id="LineCollection_36">
+    <path d="M 515.499934 30.271156 
+L 557.386456 30.271156 
+" clip-path="url(#p2dd117f3c0)" style="fill: none; stroke: #56b4e9; stroke-width: 1.6"/>
+   </g>
+   <g id="line2d_130">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mf67e5cad0b" x="515.499934" y="30.271156" style="fill: #56b4e9; stroke: #56b4e9"/>
+    </g>
+   </g>
+   <g id="line2d_131">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mf67e5cad0b" x="557.386456" y="30.271156" style="fill: #56b4e9; stroke: #56b4e9"/>
+    </g>
+   </g>
+   <g id="LineCollection_37">
+    <path d="M 615.965207 15.81795 
+L 730.610175 15.81795 
+" clip-path="url(#p2dd117f3c0)" style="fill: none; stroke: #d55e00; stroke-width: 1.6"/>
+   </g>
+   <g id="line2d_132">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#m4978ae66e8" x="615.965207" y="15.81795" style="fill: #d55e00; stroke: #d55e00"/>
+    </g>
+   </g>
+   <g id="line2d_133">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#m4978ae66e8" x="730.610175" y="15.81795" style="fill: #d55e00; stroke: #d55e00"/>
+    </g>
+   </g>
+   <g id="LineCollection_38">
+    <path d="M 522.654464 18.615345 
+L 567.53288 18.615345 
+" clip-path="url(#p2dd117f3c0)" style="fill: none; stroke: #56b4e9; stroke-width: 1.6"/>
+   </g>
+   <g id="line2d_134">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mf67e5cad0b" x="522.654464" y="18.615345" style="fill: #56b4e9; stroke: #56b4e9"/>
+    </g>
+   </g>
+   <g id="line2d_135">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mf67e5cad0b" x="567.53288" y="18.615345" style="fill: #56b4e9; stroke: #56b4e9"/>
+    </g>
+   </g>
+   <g id="line2d_136">
     <defs>
      <path id="mdfdde5ef39" d="M -2 2 
 L 2 2 
@@ -7347,11 +7703,11 @@ L -2 -2
 z
 " style="stroke: #d55e00; stroke-linejoin: miter"/>
     </defs>
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#mdfdde5ef39" x="484.123494" y="223.291384" style="fill: #d55e00; stroke: #d55e00; stroke-linejoin: miter"/>
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mdfdde5ef39" x="484.123494" y="225.622546" style="fill: #d55e00; stroke: #d55e00; stroke-linejoin: miter"/>
     </g>
    </g>
-   <g id="line2d_101">
+   <g id="line2d_137">
     <defs>
      <path id="mb4ccd0705e" d="M 0 2 
 C 0.530406 2 1.03916 1.789267 1.414214 1.414214 
@@ -7365,207 +7721,267 @@ C -1.03916 1.789267 -0.530406 2 0 2
 z
 " style="stroke: #56b4e9"/>
     </defs>
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#mb4ccd0705e" x="449.938422" y="227.420871" style="fill: #56b4e9; stroke: #56b4e9"/>
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mb4ccd0705e" x="449.938422" y="228.419941" style="fill: #56b4e9; stroke: #56b4e9"/>
     </g>
    </g>
-   <g id="line2d_102">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#mdfdde5ef39" x="492.721867" y="206.085187" style="fill: #d55e00; stroke: #d55e00; stroke-linejoin: miter"/>
+   <g id="line2d_138">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mdfdde5ef39" x="492.721867" y="213.966735" style="fill: #d55e00; stroke: #d55e00; stroke-linejoin: miter"/>
     </g>
    </g>
-   <g id="line2d_103">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#mb4ccd0705e" x="454.263661" y="210.214674" style="fill: #56b4e9; stroke: #56b4e9"/>
+   <g id="line2d_139">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mb4ccd0705e" x="454.263661" y="216.76413" style="fill: #56b4e9; stroke: #56b4e9"/>
     </g>
    </g>
-   <g id="line2d_104">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#mdfdde5ef39" x="492.721867" y="188.87899" style="fill: #d55e00; stroke: #d55e00; stroke-linejoin: miter"/>
+   <g id="line2d_140">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mdfdde5ef39" x="492.721867" y="202.310924" style="fill: #d55e00; stroke: #d55e00; stroke-linejoin: miter"/>
     </g>
    </g>
-   <g id="line2d_105">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#mb4ccd0705e" x="454.263661" y="193.008477" style="fill: #56b4e9; stroke: #56b4e9"/>
+   <g id="line2d_141">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mb4ccd0705e" x="454.263661" y="205.108319" style="fill: #56b4e9; stroke: #56b4e9"/>
     </g>
    </g>
-   <g id="line2d_106">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#mdfdde5ef39" x="501.320239" y="171.672793" style="fill: #d55e00; stroke: #d55e00; stroke-linejoin: miter"/>
+   <g id="line2d_142">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mdfdde5ef39" x="501.320239" y="190.655113" style="fill: #d55e00; stroke: #d55e00; stroke-linejoin: miter"/>
     </g>
    </g>
-   <g id="line2d_107">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#mb4ccd0705e" x="458.5889" y="175.80228" style="fill: #56b4e9; stroke: #56b4e9"/>
+   <g id="line2d_143">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mb4ccd0705e" x="458.5889" y="193.452508" style="fill: #56b4e9; stroke: #56b4e9"/>
     </g>
    </g>
-   <g id="line2d_108">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#mdfdde5ef39" x="535.71373" y="154.466596" style="fill: #d55e00; stroke: #d55e00; stroke-linejoin: miter"/>
+   <g id="line2d_144">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mdfdde5ef39" x="535.71373" y="178.999302" style="fill: #d55e00; stroke: #d55e00; stroke-linejoin: miter"/>
     </g>
    </g>
-   <g id="line2d_109">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#mb4ccd0705e" x="475.889854" y="158.596083" style="fill: #56b4e9; stroke: #56b4e9"/>
+   <g id="line2d_145">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mb4ccd0705e" x="475.889854" y="181.796697" style="fill: #56b4e9; stroke: #56b4e9"/>
     </g>
    </g>
-   <g id="line2d_110">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#mdfdde5ef39" x="552.910475" y="137.260399" style="fill: #d55e00; stroke: #d55e00; stroke-linejoin: miter"/>
+   <g id="line2d_146">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mdfdde5ef39" x="552.910475" y="167.343492" style="fill: #d55e00; stroke: #d55e00; stroke-linejoin: miter"/>
     </g>
    </g>
-   <g id="line2d_111">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#mb4ccd0705e" x="484.540332" y="141.389886" style="fill: #56b4e9; stroke: #56b4e9"/>
+   <g id="line2d_147">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mb4ccd0705e" x="484.540332" y="170.140886" style="fill: #56b4e9; stroke: #56b4e9"/>
     </g>
    </g>
-   <g id="line2d_112">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#mdfdde5ef39" x="565.808034" y="120.054202" style="fill: #d55e00; stroke: #d55e00; stroke-linejoin: miter"/>
+   <g id="line2d_148">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mdfdde5ef39" x="552.910475" y="155.687681" style="fill: #d55e00; stroke: #d55e00; stroke-linejoin: miter"/>
     </g>
    </g>
-   <g id="line2d_113">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#mb4ccd0705e" x="491.028189" y="124.183689" style="fill: #56b4e9; stroke: #56b4e9"/>
+   <g id="line2d_149">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mb4ccd0705e" x="484.540332" y="158.485075" style="fill: #56b4e9; stroke: #56b4e9"/>
     </g>
    </g>
-   <g id="line2d_114">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#mdfdde5ef39" x="570.10722" y="102.848005" style="fill: #d55e00; stroke: #d55e00; stroke-linejoin: miter"/>
+   <g id="line2d_150">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mdfdde5ef39" x="552.910475" y="144.03187" style="fill: #d55e00; stroke: #d55e00; stroke-linejoin: miter"/>
     </g>
    </g>
-   <g id="line2d_115">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#mb4ccd0705e" x="493.190809" y="106.977492" style="fill: #56b4e9; stroke: #56b4e9"/>
+   <g id="line2d_151">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mb4ccd0705e" x="484.540332" y="146.829264" style="fill: #56b4e9; stroke: #56b4e9"/>
     </g>
    </g>
-   <g id="line2d_116">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#mdfdde5ef39" x="570.10722" y="85.641808" style="fill: #d55e00; stroke: #d55e00; stroke-linejoin: miter"/>
+   <g id="line2d_152">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mdfdde5ef39" x="565.808034" y="132.376059" style="fill: #d55e00; stroke: #d55e00; stroke-linejoin: miter"/>
     </g>
    </g>
-   <g id="line2d_117">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#mb4ccd0705e" x="493.190809" y="89.771295" style="fill: #56b4e9; stroke: #56b4e9"/>
+   <g id="line2d_153">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mb4ccd0705e" x="491.028189" y="135.173453" style="fill: #56b4e9; stroke: #56b4e9"/>
     </g>
    </g>
-   <g id="line2d_118">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#mdfdde5ef39" x="583.004779" y="68.435611" style="fill: #d55e00; stroke: #d55e00; stroke-linejoin: miter"/>
+   <g id="line2d_154">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mdfdde5ef39" x="570.10722" y="120.720248" style="fill: #d55e00; stroke: #d55e00; stroke-linejoin: miter"/>
     </g>
    </g>
-   <g id="line2d_119">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#mb4ccd0705e" x="499.678667" y="72.565098" style="fill: #56b4e9; stroke: #56b4e9"/>
+   <g id="line2d_155">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mb4ccd0705e" x="493.190809" y="123.517643" style="fill: #56b4e9; stroke: #56b4e9"/>
     </g>
    </g>
-   <g id="line2d_120">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#mdfdde5ef39" x="587.303965" y="51.229414" style="fill: #d55e00; stroke: #d55e00; stroke-linejoin: miter"/>
+   <g id="line2d_156">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mdfdde5ef39" x="570.10722" y="109.064437" style="fill: #d55e00; stroke: #d55e00; stroke-linejoin: miter"/>
     </g>
    </g>
-   <g id="line2d_121">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#mb4ccd0705e" x="501.841286" y="55.358901" style="fill: #56b4e9; stroke: #56b4e9"/>
+   <g id="line2d_157">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mb4ccd0705e" x="493.190809" y="111.861832" style="fill: #56b4e9; stroke: #56b4e9"/>
     </g>
    </g>
-   <g id="line2d_122">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#mdfdde5ef39" x="595.902338" y="34.023217" style="fill: #d55e00; stroke: #d55e00; stroke-linejoin: miter"/>
+   <g id="line2d_158">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mdfdde5ef39" x="583.004779" y="97.408626" style="fill: #d55e00; stroke: #d55e00; stroke-linejoin: miter"/>
     </g>
    </g>
-   <g id="line2d_123">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#mb4ccd0705e" x="506.166525" y="38.152704" style="fill: #56b4e9; stroke: #56b4e9"/>
+   <g id="line2d_159">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mb4ccd0705e" x="499.678667" y="100.206021" style="fill: #56b4e9; stroke: #56b4e9"/>
     </g>
    </g>
-   <g id="line2d_124">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#mdfdde5ef39" x="656.090946" y="16.81702" style="fill: #d55e00; stroke: #d55e00; stroke-linejoin: miter"/>
+   <g id="line2d_160">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mdfdde5ef39" x="587.303965" y="85.752815" style="fill: #d55e00; stroke: #d55e00; stroke-linejoin: miter"/>
     </g>
    </g>
-   <g id="line2d_125">
-    <g clip-path="url(#p8eb9b392de)">
-     <use xlink:href="#mb4ccd0705e" x="536.443195" y="20.946507" style="fill: #56b4e9; stroke: #56b4e9"/>
+   <g id="line2d_161">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mb4ccd0705e" x="501.841286" y="88.55021" style="fill: #56b4e9; stroke: #56b4e9"/>
     </g>
    </g>
-   <g id="patch_23">
+   <g id="line2d_162">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mdfdde5ef39" x="587.303965" y="74.097004" style="fill: #d55e00; stroke: #d55e00; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="line2d_163">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mb4ccd0705e" x="501.841286" y="76.894399" style="fill: #56b4e9; stroke: #56b4e9"/>
+    </g>
+   </g>
+   <g id="line2d_164">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mdfdde5ef39" x="595.902338" y="62.441194" style="fill: #d55e00; stroke: #d55e00; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="line2d_165">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mb4ccd0705e" x="506.166525" y="65.238588" style="fill: #56b4e9; stroke: #56b4e9"/>
+    </g>
+   </g>
+   <g id="line2d_166">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mdfdde5ef39" x="607.9938" y="50.785383" style="fill: #d55e00; stroke: #d55e00; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="line2d_167">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mb4ccd0705e" x="512.248892" y="53.582777" style="fill: #56b4e9; stroke: #56b4e9"/>
+    </g>
+   </g>
+   <g id="line2d_168">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mdfdde5ef39" x="613.099083" y="39.129572" style="fill: #d55e00; stroke: #d55e00; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="line2d_169">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mb4ccd0705e" x="514.817002" y="41.926966" style="fill: #56b4e9; stroke: #56b4e9"/>
+    </g>
+   </g>
+   <g id="line2d_170">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mdfdde5ef39" x="656.090946" y="27.473761" style="fill: #d55e00; stroke: #d55e00; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="line2d_171">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mb4ccd0705e" x="536.443195" y="30.271156" style="fill: #56b4e9; stroke: #56b4e9"/>
+    </g>
+   </g>
+   <g id="line2d_172">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mdfdde5ef39" x="673.287691" y="15.81795" style="fill: #d55e00; stroke: #d55e00; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="line2d_173">
+    <g clip-path="url(#p2dd117f3c0)">
+     <use xlink:href="#mb4ccd0705e" x="545.093672" y="18.615345" style="fill: #56b4e9; stroke: #56b4e9"/>
+    </g>
+   </g>
+   <g id="patch_29">
     <path d="M 415.336513 241.357891 
 L 415.336513 2.88 
 " style="fill: none; stroke: var(--line); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="patch_24">
+   <g id="patch_30">
     <path d="M 743.507734 241.357891 
 L 743.507734 2.88 
 " style="fill: none; stroke: var(--line); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="patch_25">
+   <g id="patch_31">
     <path d="M 415.336513 241.357891 
 L 743.507734 241.357891 
 " style="fill: none; stroke: var(--line); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="patch_26">
+   <g id="patch_32">
     <path d="M 415.336513 2.88 
 L 743.507734 2.88 
 " style="fill: none; stroke: var(--line); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="legend_2">
-    <g id="LineCollection_27">
+    <g id="LineCollection_39">
      <path d="M 664.082734 217.435391 
 L 672.082734 217.435391 
 " style="fill: none; stroke: #d55e00; stroke-width: 1.6"/>
     </g>
-    <g id="line2d_126">
+    <g id="line2d_174">
      <g>
       <use xlink:href="#m4978ae66e8" x="664.082734" y="217.435391" style="fill: #d55e00; stroke: #d55e00"/>
      </g>
     </g>
-    <g id="line2d_127">
+    <g id="line2d_175">
      <g>
       <use xlink:href="#m4978ae66e8" x="672.082734" y="217.435391" style="fill: #d55e00; stroke: #d55e00"/>
      </g>
     </g>
-    <g id="line2d_128"/>
-    <g id="line2d_129">
+    <g id="line2d_176"/>
+    <g id="line2d_177">
      <g>
       <use xlink:href="#mdfdde5ef39" x="668.082734" y="217.435391" style="fill: #d55e00; stroke: #d55e00; stroke-linejoin: miter"/>
      </g>
     </g>
-    <g id="text_40">
+    <g id="text_52">
      <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="682.482734" y="220.235391" transform="rotate(-0 682.482734 220.235391)">26B-A4B MoE</text>
     </g>
-    <g id="LineCollection_28">
+    <g id="LineCollection_40">
      <path d="M 664.082734 229.436016 
 L 672.082734 229.436016 
 " style="fill: none; stroke: #56b4e9; stroke-width: 1.6"/>
     </g>
-    <g id="line2d_130">
+    <g id="line2d_178">
      <g>
       <use xlink:href="#mf67e5cad0b" x="664.082734" y="229.436016" style="fill: #56b4e9; stroke: #56b4e9"/>
      </g>
     </g>
-    <g id="line2d_131">
+    <g id="line2d_179">
      <g>
       <use xlink:href="#mf67e5cad0b" x="672.082734" y="229.436016" style="fill: #56b4e9; stroke: #56b4e9"/>
      </g>
     </g>
-    <g id="line2d_132"/>
-    <g id="line2d_133">
+    <g id="line2d_180"/>
+    <g id="line2d_181">
      <g>
       <use xlink:href="#mb4ccd0705e" x="668.082734" y="229.436016" style="fill: #56b4e9; stroke: #56b4e9"/>
      </g>
     </g>
-    <g id="text_41">
+    <g id="text_53">
      <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="682.482734" y="232.236016" transform="rotate(-0 682.482734 232.236016)">12B dense</text>
     </g>
    </g>
   </g>
  </g>
  <defs>
-  <clipPath id="p9711e0ea74">
+  <clipPath id="pa6f5d73b75">
    <rect x="116.750234" y="2.88" width="285.366279" height="238.477891"/>
   </clipPath>
-  <clipPath id="p8eb9b392de">
+  <clipPath id="p2dd117f3c0">
    <rect x="415.336513" y="2.88" width="328.171221" height="238.477891"/>
   </clipPath>
  </defs>
@@ -7601,7 +8017,9 @@ python3 mmlu_pro.py  --port 8180 --limit 120 --max-tokens 512      # C axis; 409
   --model_args model=local,base_url=http://127.0.0.1:8180/v1/chat/completions \
   --tasks ifeval --limit 50 --batch_size 1 --apply_chat_template \
   --gen_kwargs max_gen_toks=4096      # 4096 for all nine reasoning arms; gpt-oss-20b-mxfp4's 50-prompt pass landed on 20 Nov</code></pre>
-<p>The manifest at <code>data/provenance.json</code> covers <strong>22 artefacts of the wider model set</strong>, 18 of them verified against the upstream LFS object ids, and <strong>only three of this page's 19 roster files are in it</strong>: <code>LFM2.5-24B-A2B-QAD-Q4_0.gguf</code>, <code>gemma-4-26B_q4_0-it.gguf</code> and <code>XingChen-AGI_Xing4.0-29B-A4B-IQ3_XXS.gguf</code> — the third arrived on 11 December, when that file's bytes were matched to <code>bartowski/XingChen-AGI_Xing4.0-29B-A4B-GGUF</code>'s LFS object id in the main report's §20.5. The other seventeen are listed with their repository, file and licence in Table 8, but their SHA256s are not published here — publishing them is a data export rather than an edit, and until then Table 8's repository and file name are the provenance. The four artefacts that carry no upstream id — five files, the Flash-Next model being split into two shards — are <code>gpt-oss-120b-MXFP4.gguf</code>, <code>Qwen3.8-35B-A3B-Distill-Q4_K_M.gguf</code>, the two <code>Qwen3.8-Flash-Next-GSQ-RCO-abliterated-IQ3_S</code> shards and <code>MiniCPM-V-4_7-35B-A3B-Q6_K.gguf</code>; each was fetched before the fetcher recorded a source repository, so the local SHA256 is recorded and the upstream claim is not. None of the four is on this page's roster, and the per-run aggregates are in <code>data/catalogue.json</code>. The per-item rows behind them stay in <code>~/runs/*.jsonl</code> on the measuring host and are not published, which is why every interval on this page is unpaired (<a class="sref" href="#s4">&#167;4</a>). Figures are generated from the same run archive by <code>charts16.py</code>; the fit arithmetic in the tables is the expression <code>matrix.py budget</code> prints, so a figure and a table cannot disagree. The machine, build and server flags are the table at the top of the page; nothing in that stack is a variable in the commands above. Two HumanEval caps are worth re-running before anything else, and they are not the same cap. <code>groot-19b-a3b</code> needs <strong>8192</strong>: its published row is the 4096 pass, which lost 7 of 10 failures to the cap, so 0.939 is a floor. <code>ornith15-35b-abl-iq3m</code> already ran at 8192 (156/164, 0.951) and still lost 7 of its 8 failures there, so its re-run needs <strong>16384</strong> — the 8192 pass is what it is, and it is not the same outstanding item. The third item was a sample rather than a cap, and it closed on 20 November: <code>gpt-oss-20b-mxfp4</code>'s 50-prompt IFEval pass returned <strong>0.700</strong> at the same 4096 cap, so that cell now sits beside the others and its mean of <strong>0.821</strong> is in Table 2. <code>clover-35b-a3b-iq2</code> no longer needs anything: its row is measured on the build that carries <code>clover_moe</code>, with flash attention on and q8_0 KV, and its four caps are in Table 2.</p>
+<p>The manifest at <code>data/provenance.json</code> covers <strong>22 artefacts of the wider model set</strong>, 18 of them verified against the upstream LFS object ids, and <strong>only three of this page's 19 roster files are in it</strong>: <code>LFM2.5-24B-A2B-QAD-Q4_0.gguf</code>, <code>gemma-4-26B_q4_0-it.gguf</code> and <code>XingChen-AGI_Xing4.0-29B-A4B-IQ3_XXS.gguf</code> — the third arrived on 11 December, when that file's bytes were matched to <code>bartowski/XingChen-AGI_Xing4.0-29B-A4B-GGUF</code>'s LFS object id in the main report's §20.5. The other seventeen are listed with their repository and file in Table 11 (their licence is the one the repository's card declares, <a class="sref" href="#s15">&#167;15</a>), but their SHA256s are not published here — publishing them is a data export rather than an edit, and until then Table 11's repository and file name are the provenance. The four artefacts that carry no upstream id — five files, the Flash-Next model being split into two shards — are <code>gpt-oss-120b-MXFP4.gguf</code>, <code>Qwen3.8-35B-A3B-Distill-Q4_K_M.gguf</code>, the two <code>Qwen3.8-Flash-Next-GSQ-RCO-abliterated-IQ3_S</code> shards and <code>MiniCPM-V-4_7-35B-A3B-Q6_K.gguf</code>; each was fetched before the fetcher recorded a source repository, so the local SHA256 is recorded and the upstream claim is not. None of the four is on this page's roster, and the per-run aggregates are in <code>data/catalogue.json</code>. The per-item rows behind them stay in <code>~/runs/*.jsonl</code> on the measuring host and are not published, which is why every interval on this page is unpaired (<a class="sref" href="#s4">&#167;4</a>). Figures are generated from the same run archive by <code>charts16.py</code>; the fit arithmetic in the tables is the expression <code>matrix.py budget</code> prints, so a figure and a table cannot disagree. The machine, build and server flags are the table at the top of the page; nothing in that stack is a variable in the commands above. Two HumanEval caps are worth re-running before anything else, and they are not the same cap. <code>groot-19b-a3b</code> needs <strong>8192</strong>: its published row is the 4096 pass, which lost 7 of 10 failures to the cap, so 0.939 is a floor. <code>ornith15-35b-abl-iq3m</code> already ran at 8192 (156/164, 0.951) and still lost 7 of its 8 failures there, so its re-run needs <strong>16384</strong> — the 8192 pass is what it is, and it is not the same outstanding item. The third item was a sample rather than a cap, and it closed on 20 November: <code>gpt-oss-20b-mxfp4</code>'s 50-prompt IFEval pass returned <strong>0.700</strong> at the same 4096 cap, so that cell now sits beside the others and its mean of <strong>0.821</strong> is in Table 2. <code>clover-35b-a3b-iq2</code> no longer needs anything: its row is measured on the build that carries <code>clover_moe</code>, with flash attention on and q8_0 KV, and its four caps are in Table 2.</p>
+<p><em>Table 11 — roster provenance: the 19 weight files, the Hugging Face repository each came from (<code>~/bench/16gb/matrix.json</code>, <code>repo</code>), and the roster row(s) that use it. Licences are the ones each repository card declares; the three files also checked in the main report's §20.5 are marked there with their sha256 verification.</em></p>
+<div class="tw"><table class="sortable"><thead><tr><th>file</th><th>repository</th><th>roster row(s)</th></tr></thead><tbody><tr><td><code>Air-26B-A4B.gguf</code></td><td>webAI-Official/Air-26B-A4B-gguf</td><td>air-26b-a4b</td></tr><tr><td><code>Axion-1.0-35B.i1-IQ3_XXS.gguf</code></td><td>mradermacher/Axion-1.0-35B-i1-GGUF</td><td>axion-1.0-35b-iq3</td></tr><tr><td><code>Diffuspace_Clover-35B-A3B-Preview-IQ2_M.gguf</code></td><td>bartowski/Diffuspace_Clover-35B-A3B-Preview-GGUF</td><td>clover-35b-a3b-iq2</td></tr><tr><td><code>gemma-4-12B-it-qat-UD-Q4_K_XL.gguf</code></td><td>unsloth/gemma-4-12b-it-qat-GGUF</td><td>g4-12b-qat</td></tr><tr><td><code>gemma-4-26B_q4_0-it.gguf</code></td><td>google/gemma-4-26B-A4B-it-qat-q4_0-gguf</td><td>g4-26b-a4b-qat, g4-26b-a4b-qat-mtp</td></tr><tr><td><code>gemma-4-E4B-it-qat-UD-Q4_K_XL.gguf</code></td><td>unsloth/gemma-4-E4B-it-qat-GGUF</td><td>g4-e4b-qat</td></tr><tr><td><code>gpt-oss-20b-MXFP4.gguf</code></td><td>ggml-org/gpt-oss-20b-GGUF</td><td>gpt-oss-20b-mxfp4</td></tr><tr><td><code>GrootTeam_Groot-19B-A3B-261023-Q4_K_M.gguf</code></td><td>bartowski/GrootTeam_Groot-19B-A3B-261023-GGUF</td><td>groot-19b-a3b</td></tr><tr><td><code>holo4-35b-heretic-iq4xs/Holo4-35B-A3B-Heretic-GSQ-RCO-IQ4_XS.gguf</code></td><td>lavendercomputing/Holo4-35B-A3B-Heretic-GSQ-RCO-GGUF</td><td>holo4-35b-heretic-iq4xs</td></tr><tr><td><code>huihui-gemma26b-qat-abl/Huihui-gemma-4-26B-A4B-it-qat-q4_0-unquantized-abliterated.Q4_K_M.gguf</code></td><td>mradermacher/Huihui-gemma-4-26B-A4B-it-qat-q4_0-unquantized-abliterated-GGUF</td><td>huihui-gemma26b-qat-abl</td></tr><tr><td><code>huihui-qwen36-35b-abl-q5k/Huihui-Qwen3.6-35B-A3B-abliterated-ggml-model-Q5_K.gguf</code></td><td>huihui-ai/Huihui-Qwen3.6-35B-A3B-abliterated-MTP-GGUF</td><td>huihui-qwen36-35b-abl-q5k</td></tr><tr><td><code>LFM2.5-24B-A2B-QAD-Q4_0.gguf</code></td><td>not recorded in <code>matrix.json</code></td><td>lfm25-24b-a2b, lfm25-24b-a2b-think</td></tr><tr><td><code>LFM2.5-24B-A2B-Uncensored-Heretic-QAD-Q4_0.gguf</code></td><td>OS-Software/LFM2.5-24B-A2B-Uncensored-Heretic-GGUF</td><td>lfm25-24b-a2b-htc, lfm25-24b-a2b-htc-think</td></tr><tr><td><code>mistralai_Mistral-Small-3.1-24B-Instruct-2503-Q4_K_M.gguf</code></td><td>bartowski/mistralai_Mistral-Small-3.1-24B-Instruct-2503-GGUF</td><td>mistral-24b-q4</td></tr><tr><td><code>ornith15-35b-abl-iq3m/Ornith-1.5-35B-A3B-abliterated-GSQ-RCO-IQ3_M.gguf</code></td><td>motchii709/Ornith-1.5-35B-A3B-abliterated-GSQ-RCO-IQ3_M-GGUF</td><td>ornith15-35b-abl-iq3m</td></tr><tr><td><code>Qwen3-14B-Q4_K_M.gguf</code></td><td>Qwen/Qwen3-14B-GGUF</td><td>qwen3-14b-q4</td></tr><tr><td><code>Qwen3-30B-A3B-Q3_K_M.gguf</code></td><td>unsloth/Qwen3-30B-A3B-GGUF</td><td>qwen3-30b-a3b-q3</td></tr><tr><td><code>Qwen3-8B-Q4_K_M.gguf</code></td><td>Qwen/Qwen3-8B-GGUF</td><td>qwen3-8b-q4</td></tr><tr><td><code>XingChen-AGI_Xing4.0-29B-A4B-IQ3_XXS.gguf</code></td><td>bartowski/XingChen-AGI_Xing4.0-29B-A4B-GGUF</td><td>xing4-29b-a4b-iq3xs</td></tr></tbody></table></div>
 <h2 id="s15">15. Licence</h2>
 <p>Everything on this page — the prose, the tables, the figures and the selection of measurements behind them — is published under <strong><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></strong>. You may copy it, quote it, republish it and build on it, including commercially, provided you credit it, link the licence and say what you changed. The attribution line to use:</p>
 <pre><code>16 GiB of VRAM: which local LLMs fit, and what they score — strix-halo-128-benchmarks,

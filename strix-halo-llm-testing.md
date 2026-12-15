@@ -112,8 +112,8 @@ used to take this slot was retired on 2026-11-05. Images: MiniCPM-V. Every one o
 measured; anything that lost its slot has been deleted, and the ledger says why.
 
 **What this cannot tell you.** Each score is 164 code problems and 120 knowledge questions, so a gap under about
-5 points is noise, not a finding — and t21 is 47 items, where one score's standard error is ±7.1 pp at p≈0.6 and
-an unpaired two-row band about ±10 pp (§8). One machine, one version of the software, one set of settings — another box,
+5 points is noise, not a finding — and t21 is 47 items, where one score's standard error is ±7.1 pp (±3.3
+items) at p≈0.6 and an unpaired two-row comparison needs about ±20 pp (≈9 items) at 95% (§8). One machine, one version of the software, one set of settings — another box,
 another build or another kernel will move speed by 10-20% while the quality scores hold. Everything below is
 written to make those limits visible rather than to hide them behind a single number.
 
@@ -1095,10 +1095,11 @@ page projects this table, so the two cannot disagree.
 ### 7.6 The uncensored set — ten abliterated models, 14 December 2026
 
 Ten abliterated models were put through the same 47 items, each served on a scratch port with
-`--spec-type ngram-map-k4v`. Two housekeeping notes for §7.6–§7.8: gaps of one to four items are
-inside noise at n=47 (§8), so "tie", "level" and "matches" are used deliberately; and the readings
-here are from two-pass 512-token runs, which is a different cap-and-pass setting from the five rows
-of §7.5 (three passes, 768) — cross-setting comparisons there are noted where they are made. Six were on disk from the first sweep, `glm45air-reap82b-heretic` and
+`--spec-type ngram-map-k4v`. Two housekeeping notes for §7.6–§7.8: at n=47 one score is uncertain by ±3–4 items and an
+unpaired two-row gap needs about 9 items before it is reliable at 95% (§8), so "tie", "level" and
+"matches" are used deliberately; and the readings here are from two-pass 512-token runs, which is a
+different cap-and-pass setting from the five rows of §7.5 (three passes, 768) — cross-setting
+comparisons there are noted where they are made. Six were on disk from the first sweep, `glm45air-reap82b-heretic` and
 `Qwen4-35B-A3B-abliterated` joined after it, and the two largest files on disk —
 `gpt-oss-120b-abliterated` (59 GiB) and `Qwen3.8-Flash-Next abliterated` (78 GiB, IQ3_S) — were measured
 last with the three residents stopped for headroom.
@@ -1308,11 +1309,12 @@ errors is not evidence of anything. Use this table before ranking two adjacent r
 That is why the table carries `items@cap` in every cell and why a 2-item move at n=164 (156 → 158 in the
 122B drafter arm) was reported as noise rather than as an improvement, while the 35B's 11-item move in
 the same week (137 → 148, sign test p=0.006) was not. The t21 row needs its own sentence: its 47 items
-sit at p≈0.6 across the roster, where one score's SE is ±7.1 pp (±3.3 items) and an unpaired two-row
-band is ±10 pp (nearly five items) — so a one-to-four-item gap in §7.6–§7.8 is inside noise and the
-words there ("tie", "level", "matches") mean exactly that. Every t21 row answers the same 47 items, so
-the sharper test is paired: a sign test or McNemar on the items where two models disagree, which is
-what §5.2's 148-vs-137 sign test already does across models.
+sit at p≈0.6 across the roster, where one score's SE is ±7.1 pp (±3.3 items, a 68% interval). A
+two-row comparison is read at 95% like every other band on this page: unpaired that is
+1.96·√2·7.1 ≈ ±20 pp, about ±9 items — so a gap of one to four items in §7.6–§7.8 is well inside
+noise, and the words there ("tie", "level", "matches") mean exactly that. Every t21 row answers the
+same 47 items, so the sharper test is paired: a sign test or McNemar on the items where the two
+models disagree, which is what §5.2's 148-vs-137 sign test already does across models.
 
 Two forward pointers: **§10** states what may and may not be inferred from one model to another in
 the same family, and **§5.1-5.6** cover quantisation, which is the variable most often confused with
@@ -3302,9 +3304,9 @@ curl -s localhost:8082/props | jq -r .build_info          # -> b3-1a33095
 ### 20.5 Where each file came from
 
 The manifest this report was missing: for every servable artefact, the upstream repository, the licence
-its card declares, and whether the bytes on disk are provably the bytes upstream publishes. **Eighteen of
-twenty-two are verified by sha256 against the repository's own LFS object id** — the same check the fetch
-script performs, re-run against the files as they sit on disk now.
+its card declares, and whether the bytes on disk are provably the bytes upstream publishes. **Nineteen of
+the twenty-three rows below are verified by sha256 against the repository's own LFS object id** — the same
+check the fetch script performs, re-run against the files as they sit on disk now.
 
 | artefact | file | size | upstream | licence (repo card) | provenance |
 |---|---|---|---:|---|---|

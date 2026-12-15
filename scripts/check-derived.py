@@ -482,7 +482,7 @@ def main() -> int:
     cards = re.search(r"\| card \| memory \| peak bandwidth.*?\n((?:\|.*\n)+)", md)
     n_cards = len([l for l in cards.group(1).splitlines()
                    if l.startswith("|") and not l.strip().startswith("|---")]) if cards else 0
-    ok("card table has the reference plus twelve vendor rows", n_cards == 13, f"{n_cards} rows")
+    ok("card table has the reference plus eighteen vendor rows", n_cards == 19, f"{n_cards} rows")
 
     # ---- figures fit percentages and §12's ratio ranges ---------------------
     e4b = footprint(models["g4-e4b-qat"], models["g4-e4b-qat"]["ctx"])

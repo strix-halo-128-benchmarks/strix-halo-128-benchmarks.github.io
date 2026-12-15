@@ -48,9 +48,9 @@ ROSTER = {
     "qwen3-8b-q4":              ("qwen3-8b",           "qwen3-8b"),
     "gpt-oss-20b-mxfp4":        ("gpt-oss-20b",        "gpt-oss-20b-mxfp4"),
     "lfm25-24b-a2b":            ("lfm25-24b-stock",    "lfm25-24b-a2b"),
-    "lfm25-24b-a2b-think":      ("lfm25-24b-stock",    "lfm25-24b-a2b (thinking)"),
+    "lfm25-24b-a2b-think":      (None,                 "lfm25-24b-a2b (thinking)"),
     "lfm25-24b-a2b-htc":        ("lfm25-24b-unc",      "lfm25-24b-a2b-htc"),
-    "lfm25-24b-a2b-htc-think":  ("lfm25-24b-unc",      "lfm25-24b-a2b-htc (thinking)"),
+    "lfm25-24b-a2b-htc-think":  (None,                 "lfm25-24b-a2b-htc (thinking)"),
     "g4-e4b-qat":               ("gemma4-e4b",         "gemma-4-E4B-QAT"),
     "mistral-24b-q4":           ("mistral-small-3.1",  "mistral-small-3.1-24b"),
     "qwen3-30b-a3b-q3":         ("qwen3-30b-a3b",      "qwen3-30b-a3b"),
@@ -88,7 +88,8 @@ FIT_LIMIT = 14.0
 G16_ONLY = {"huihui-gemma26b", "huihui-qwen36-35b", "holo4-heretic", "ornith-abl-iq3m"}
 
 # Labels the master report prints that differ from the archive's label (Table 4b quotes the report).
-PRINTED = {"gemma4-26b-a4b QAT": "gemma-qat"}
+PRINTED = {"gemma4-26b-a4b QAT ¶": "gemma-qat", "gemma4-26b-a4b QAT": "gemma-qat"}
+NOT_RUN = "same file, other arm — not run on t21"
 
 
 def main() -> int:
@@ -138,33 +139,31 @@ def main() -> int:
 
     # ---- 4. Table 4b on the 16 GiB page projects the archive's figures -------------------------
     rows = []
-    in_tbl = False
-    for line in g16.splitlines():
-        if line.startswith("| roster row | master label | t21 (n=47)"):
-            in_tbl = True
+    sec = g16[g16.find("### t21 on this roster"):]
+    sec = sec[: sec.find("\n## ")] if "\n## " in sec else sec
+    for line in sec.splitlines():
+        if not line.startswith("|") or line.startswith("|---"):
             continue
-        if in_tbl:
-            if not line.startswith("|"):
-                break
-            if line.startswith("|---"):
-                continue
-            c = [x.strip() for x in line.strip("|").split("|")]
-            if len(c) == 6:
-                rows.append(c)
-    # header may be slightly different; fall back to the section slice
-    if not rows:
-        sec = g16[g16.find("### t21 on this roster"):]
-        sec = sec[: sec.find("\n## ")] if "\n## " in sec else sec
-        for line in sec.splitlines():
-            if line.startswith("|") and "master label" not in line and not line.startswith("|---"):
-                rows.append([x.strip() for x in line.strip("|").split("|")])
+        c = [x.strip() for x in line.strip("|").split("|")]
+        if len(c) == 6 and c[0] != "roster row":
+            rows.append(c)
     ok("Table 4b is present on the 16 GiB page", len(rows) >= 20, f"{len(rows)} rows parsed")
+    tbl_ids = {c[0] for c in rows}
+    absent_tbl_ids = sorted(set(roster_ids) - tbl_ids)
+    ok("every roster id has a Table 4b line", not absent_tbl_ids, f"no line: {absent_tbl_ids}")
+    arm_rows = {c[0]: c[1] for c in rows if c[1].startswith("same file")}
+    want_arm = {"lfm25-24b-a2b-think", "lfm25-24b-a2b-htc-think"}
+    ok("the two -think arms are marked not run on t21", set(arm_rows) == want_arm and set(arm_rows.values()) == {NOT_RUN},
+       f"marked: {arm_rows}")
+    ok("¶ marks the 768-cap row and has a footnote",
+       any("¶" in c[1] for c in rows if c[0] == "g4-26b-a4b-qat") and "**¶** 768-token cap" in g16,
+       "no ¶ on g4-26b-a4b-qat or no footnote")
 
     parsed: dict[str, list[tuple[str, str, str, str, str]]] = {}
     bad_numbers = []
     for c in rows:
         rid, label, bank, agent, obey, flips = c
-        if label in ("—",) or label.startswith("same weights"):
+        if label in ("—",) or label.startswith("same ") or label.startswith("same weights"):
             continue
         label = PRINTED.get(label, label)
         parsed.setdefault(label, []).append((rid, bank, agent, obey, flips))
