@@ -9,6 +9,15 @@ Versions before 1.3 are summarised compactly: they predate the build register (Â
 
 ---
 
+### Version 1.55 (2026-12-15)
+
+**Patch: cookie-free visit counter on every page.** The GoatCounter tracker (`count.js`, site
+`strix-halo-benchmarks.goatcounter.com`) is in every page head; a read-only "Visits: N" line at the end of
+each page body reads GoatCounter's public counter JSON. No cookies; GoatCounter deduplicates visitors per
+day; the counter requires "Allow adding visitor counts on your website" in the site settings.
+
+---
+
 ### Version 1.54 (2026-12-15)
 
 **Patch: CC BY 4.0's three conditions stated on every page.** The visible licence line (title block and

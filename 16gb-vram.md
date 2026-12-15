@@ -2,7 +2,7 @@
 
 - **Author:** Dom Ashworth ([github.com/barmynon](https://github.com/barmynon)) · measurements, analysis and writing,
   with Hermes Agent (Nous Research) driven by DeepSeek `deepseek-flash`
-- **Document version:** **1.45** · 15th December 2026 · patch: licence line states CC BY 4.0's three conditions
+- **Document version:** **1.46** · 15th December 2026 · patch: cookie-free GoatCounter visit counter at the end of the page
 - **Measured:** 10th November - 11th December 2026 · 22 measured rows over 19 weight files (three files carry two rows each), 231.3 GiB of weights plus a 0.43 GiB drafter · one KV setting, one slot
 - **Axes:** HumanEval 164 items · MMLU-Pro 120 · IFEval 50 prompts · needle 2k/8k · riddles 14 (retired in the main report, kept here as a smoke test) · protocol 3
 - **History of this page:** §16 · **Wider report on this platform:** [index.html](index.html)
@@ -676,6 +676,7 @@ link in the document head, and the same CC BY 4.0 statement in the repository's 
 
 | version | date | what changed |
 |---|---|---|
+| 1.46 | 15th December 2026 | **Patch: visit counter.** A cookie-free GoatCounter counter appears at the end of every page; visitors are deduplicated per day; no content change. |
 | 1.45 | 15th December 2026 | **Patch: licence wording.** Header and footer licence lines name CC BY 4.0's three conditions (credit, link to the licence, a note of any changes); no content change. |
 | 1.44 | 15th December 2026 | **Patch: licence accuracy.** §15 names both commercial restrictions (air-26b-a4b's non-commercial licence; the four LFM rows under the LFM Open License v1.0), MIT obligation stated as keeping the copyright and licence notice, history phrase dropped; every page now carries a `rel="license"` link. |
 | 1.43 | 15th December 2026 | **Patch: licence and citation notice.** Every page now carries a CC BY 4.0 / MIT licence line and citation under the title and in the footer (© 2026 Dom Ashworth, strix-halo-128-benchmarks). No content change. |

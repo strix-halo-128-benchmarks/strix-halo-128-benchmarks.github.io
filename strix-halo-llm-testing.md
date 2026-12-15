@@ -6,7 +6,7 @@
 
 **Why this rig exists, how it is measured, what the numbers mean, and which model to pick for what**
 
-- **Document version:** **1.54** · 15th December 2026 · patch: licence line states CC BY 4.0's three conditions (credit, link to the licence, note of changes); CITATION.cff version now gated against the report version
+- **Document version:** **1.55** · 15th December 2026 · patch: cookie-free GoatCounter visit counter at the end of every page
 - **Host:** Minisforum **MS-S1 MAX** (product_family `MINISFORUM`, board `SHWSA`, BIOS 1.06, EC 0.15)
   · OS: CachyOS Linux · GPU: Radeon 8060S (Strix Halo, gfx1151)
 - **Runtime:** llama.cpp on Vulkan · **Harness:** `~/bench` (`t21` for reasoning and agent axes, `t20` for the lm-eval axes)

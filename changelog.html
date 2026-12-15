@@ -77,13 +77,17 @@ a.sref:hover { color:var(--acc); border-bottom-color:var(--acc); }
 .meta { color:var(--dim); font-size:.9em; }
 @media print { body{background:#fff;color:#000} nav{display:none} h2{page-break-after:avoid}
   pre,table{page-break-inside:avoid} main{max-width:none} }
-</style></head>
+</style><script data-goatcounter="https://strix-halo-benchmarks.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
 <body><main>
 <h1>Change log — every version, and why it changed</h1>
 <nav><strong>Contents</strong><ol></ol></nav>
 
 <p>This document's history, kept separate from the report so the report can stay about the measurement. Each entry states what changed and the numbers that forced the change; a correction is only worth anything if it records what was wrong before it.</p>
 <p>Versions before 1.3 are summarised compactly: they predate the build register (§4.1), the cap discipline (§7.2) and the provenance manifest (§20.5), and their numbers should be read with those absences in mind.</p>
+<hr>
+<h3>Version 1.55 (2026-12-15)</h3>
+<p><strong>Patch: cookie-free visit counter on every page.</strong> The GoatCounter tracker (<code>count.js</code>, site <code>strix-halo-benchmarks.goatcounter.com</code>) is in every page head; a read-only "Visits: N" line at the end of each page body reads GoatCounter's public counter JSON. No cookies; GoatCounter deduplicates visitors per day; the counter requires "Allow adding visitor counts on your website" in the site settings.</p>
 <hr>
 <h3>Version 1.54 (2026-12-15)</h3>
 <p><strong>Patch: CC BY 4.0's three conditions stated on every page.</strong> The visible licence line (title block and footer) now reads "reuse and quote with credit, a link to the licence, and a note of any changes", and <code>CITATION.cff</code>'s <code>version:</code> field is 1.54 and asserted equal to the report version by the build gate.</p>
@@ -499,6 +503,8 @@ a.sref:hover { color:var(--acc); border-bottom-color:var(--acc); }
 <hr>
 <p><em>Source, data and build scripts: <a href="https://github.com/strix-halo-128-benchmarks/strix-halo-128-benchmarks.github.io">github.com/strix-halo-128-benchmarks/strix-halo-128-benchmarks.github.io</a>.</em></p>
 <p><em>Licence and citation: © 2026 Dom Ashworth (github.com/barmynon), strix-halo-128-benchmarks. Text, figures and data are CC BY 4.0 — reuse with credit, a link to the licence (https://creativecommons.org/licenses/by/4.0/), and a note of any changes. Scripts are MIT. Cite via <code>CITATION.cff</code> or: Dom Ashworth, Local LLM benchmarks on AMD Strix Halo (gfx1151), and the 16 GiB VRAM class (2026), https://strix-halo-128-benchmarks.github.io/. Benchmarks belong to their authors (HumanEval MIT; MMLU-Pro MIT; IFEval Apache-2.0); the t21 items are this project's own and CC BY 4.0.</em></p>
+<div class="visit-counter" style="margin-top:2em;font-size:0.9em;color:#777">Visits: <span id="vc-count">&#8211;</span> <span style="font-size:0.9em" title="Counted by GoatCounter without cookies; visitors are deduplicated per day">(no cookies · visitors deduplicated per day)</span></div>
+<script>(function(){var e=document.querySelector('.visit-counter');if(!e)return;fetch('https://strix-halo-benchmarks.goatcounter.com/counter/'+location.pathname+'.json',{mode:'cors'}).then(function(r){return r.ok?r.json():Promise.reject()}).then(function(d){document.getElementById('vc-count').textContent=d.count_unique||d.count}).catch(function(){e.style.display='none'})})();</script>
 </main>
 <script>
 document.querySelectorAll('table.sortable').forEach(function(t){

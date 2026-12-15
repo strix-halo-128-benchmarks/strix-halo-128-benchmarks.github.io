@@ -235,23 +235,21 @@ DESC="Measured capability and throughput for local LLMs on AMD Strix Halo (gfx11
       "The t21 instrument — what each local-LLM test asks and how it is graded" \
       "The test instrument behind the Strix Halo local-LLM benchmarks: 47 generated items across puzzles, structured reasoning, tool calling and prompt injection, the four design rules, deterministic mutation-tested graders, the three-pass noise floor, and the limits of what 47 items can tell you."
 
-# Optional visit counter (cookie-free, self-hosted). Set COUNTER_URL to the public base URL of
-# ~/visit-counter/counter.py on the host (e.g. https://mss1-max.tailca7d0e.ts.net) and it is inserted
-# into each rendered page just before </main>: an aggregate counter only, fetched client-side.
-if [ -n "${COUNTER_URL:-}" ]; then
-python3 - "$REPO" "$COUNTER_URL" <<'PY'
+# Visit counter: GoatCounter (cookie-free, no personal data, daily-deduplicated visitor hash on their side).
+# Adds the tracker script to every page head and a read-only counter at the end of each page body.
+GC="${GOATCOUNTER_SITE:-https://strix-halo-benchmarks.goatcounter.com}"
+python3 - "$REPO" "$GC" <<'PY'
 import os, sys
-repo, base = sys.argv[1], sys.argv[2].rstrip("/")
-snip = ("<div class=\"visit-counter\" data-endpoint=\"" + base + "/hit\" "
-        "style=\"margin-top:2em;font-size:0.9em;color:#777\">"
-        "Visits today: <span id=\"vc-today\">&#8211;</span> &middot; total: "
-        "<span id=\"vc-total\">&#8211;</span> "
-        "<span style=\"font-size:0.9em\">(unique visitors per day, no cookies)</span></div>\n"
+repo, site = sys.argv[1], sys.argv[2].rstrip("/")
+head = ('<script data-goatcounter="' + site + '/count" async src="https://gc.zgo.at/count.js"></script>\n')
+body = ("<div class=\"visit-counter\" style=\"margin-top:2em;font-size:0.9em;color:#777\">"
+        "Visits: <span id=\"vc-count\">&#8211;</span> "
+        "<span style=\"font-size:0.9em\" title=\"Counted by GoatCounter without cookies; "
+        "visitors are deduplicated per day\">(no cookies \u00b7 visitors deduplicated per day)</span></div>\n"
         "<script>(function(){var e=document.querySelector('.visit-counter');if(!e)return;"
-        "var p=location.pathname;fetch(e.dataset.endpoint+'?p='+encodeURIComponent(p),{mode:'cors'})"
+        "fetch('" + site + "/counter/'+location.pathname+'.json',{mode:'cors'})"
         ".then(function(r){return r.ok?r.json():Promise.reject()})"
-        ".then(function(d){document.getElementById('vc-today').textContent=d.today;"
-        "document.getElementById('vc-total').textContent=d.total})"
+        ".then(function(d){document.getElementById('vc-count').textContent=d.count_unique||d.count})"
         ".catch(function(){e.style.display='none'})})();</script>\n")
 for name in ("index.html", "16gb.html", "leaderboards.html", "instrument.html",
              "changelog.html", "retired.html"):
@@ -259,15 +257,16 @@ for name in ("index.html", "16gb.html", "leaderboards.html", "instrument.html",
     if not os.path.exists(p):
         continue
     txt = open(p, encoding="utf-8").read()
+    if "data-goatcounter" not in txt:
+        txt = txt.replace("</head>", head + "</head>", 1)
     if "visit-counter" not in txt:
         if "</main>" in txt:
-            txt = txt.replace("</main>", snip + "</main>", 1)
+            txt = txt.replace("</main>", body + "</main>", 1)
         else:
-            txt = txt.replace("</body>", snip + "</body>", 1)
-        open(p, "w", encoding="utf-8").write(txt)
-        print(f"   {name}: visit counter inserted")
+            txt = txt.replace("</body>", body + "</body>", 1)
+    open(p, "w", encoding="utf-8").write(txt)
+    print(f"   {name}: GoatCounter script + counter inserted")
 PY
-fi
 
 echo "== 5b. discovery files (robots + sitemap)"
 cat > "$REPO/robots.txt" <<ROBOTS
