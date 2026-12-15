@@ -235,6 +235,40 @@ DESC="Measured capability and throughput for local LLMs on AMD Strix Halo (gfx11
       "The t21 instrument — what each local-LLM test asks and how it is graded" \
       "The test instrument behind the Strix Halo local-LLM benchmarks: 47 generated items across puzzles, structured reasoning, tool calling and prompt injection, the four design rules, deterministic mutation-tested graders, the three-pass noise floor, and the limits of what 47 items can tell you."
 
+# Optional visit counter (cookie-free, self-hosted). Set COUNTER_URL to the public base URL of
+# ~/visit-counter/counter.py on the host (e.g. https://mss1-max.tailca7d0e.ts.net) and it is inserted
+# into each rendered page just before </main>: an aggregate counter only, fetched client-side.
+if [ -n "${COUNTER_URL:-}" ]; then
+python3 - "$REPO" "$COUNTER_URL" <<'PY'
+import os, sys
+repo, base = sys.argv[1], sys.argv[2].rstrip("/")
+snip = ("<div class=\"visit-counter\" data-endpoint=\"" + base + "/hit\" "
+        "style=\"margin-top:2em;font-size:0.9em;color:#777\">"
+        "Visits today: <span id=\"vc-today\">&#8211;</span> &middot; total: "
+        "<span id=\"vc-total\">&#8211;</span> "
+        "<span style=\"font-size:0.9em\">(unique visitors per day, no cookies)</span></div>\n"
+        "<script>(function(){var e=document.querySelector('.visit-counter');if(!e)return;"
+        "var p=location.pathname;fetch(e.dataset.endpoint+'?p='+encodeURIComponent(p),{mode:'cors'})"
+        ".then(function(r){return r.ok?r.json():Promise.reject()})"
+        ".then(function(d){document.getElementById('vc-today').textContent=d.today;"
+        "document.getElementById('vc-total').textContent=d.total})"
+        ".catch(function(){e.style.display='none'})})();</script>\n")
+for name in ("index.html", "16gb.html", "leaderboards.html", "instrument.html",
+             "changelog.html", "retired.html"):
+    p = os.path.join(repo, name)
+    if not os.path.exists(p):
+        continue
+    txt = open(p, encoding="utf-8").read()
+    if "visit-counter" not in txt:
+        if "</main>" in txt:
+            txt = txt.replace("</main>", snip + "</main>", 1)
+        else:
+            txt = txt.replace("</body>", snip + "</body>", 1)
+        open(p, "w", encoding="utf-8").write(txt)
+        print(f"   {name}: visit counter inserted")
+PY
+fi
+
 echo "== 5b. discovery files (robots + sitemap)"
 cat > "$REPO/robots.txt" <<ROBOTS
 User-agent: *
