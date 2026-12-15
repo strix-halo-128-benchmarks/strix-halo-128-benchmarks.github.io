@@ -6,12 +6,12 @@
 
 **Why this rig exists, how it is measured, what the numbers mean, and which model to pick for what**
 
-- **Document version:** **1.55** · 15th December 2026 · patch: cookie-free GoatCounter visit counter at the end of every page
+- **Document version:** **1.56** · 15th December 2026 · review pass: automated review fixes applied to the report and the 16 GiB page; README counts gated
 - **Host:** Minisforum **MS-S1 MAX** (product_family `MINISFORUM`, board `SHWSA`, BIOS 1.06, EC 0.15)
   · OS: CachyOS Linux · GPU: Radeon 8060S (Strix Halo, gfx1151)
 - **Runtime:** llama.cpp on Vulkan · **Harness:** `~/bench` (`t21` for reasoning and agent axes, `t20` for the lm-eval axes)
 - **Archive:** `~/runs/catalogue.json` · **Measurements:** 2026-10-07 → 2026-12-15
-- **Roster:** 72 `.gguf` files on disk, 1,072.4 GiB including projectors, drafters and shards, checked 2026-12-12 · 38 of Table 4's rows sit on files still present
+- **Roster:** 75 `.gguf` files on disk, 1,106.0 GiB including projectors, drafters and shards, checked 2026-12-15 · 38 of Table 4's rows sit on files still present
   · **Change log:** §21
 
 **About this document**
@@ -68,27 +68,23 @@ speed?
 
 1. **The best all-round model on this machine is a small one.** A 26-billion-parameter model in 15.6 GiB has
    the best knowledge score among the full 120-item rows still on disk and comes within two problems of the best
-   code score, and it is what answers my messages. Everything above it on either axis is a specialist: a 24B
-   thinking arm on code, a vision model level with it, and one knowledge row measured on 40 items. No 35B or
+   code score, and it is what answers my messages. Three on-disk rows beat it on code — a 24B thinking arm and `air-26b-a4b` at 0.9695, `gpt-oss-20b` at 0.9634 — and one knowledge row measured on 40 items beats it on knowledge. No 35B or
    120B file beats it on both axes. On the newer t21 reasoning-and-agent test the lead passes to a 75B model —
    `kolibri-1.1`, 42/47 — and the driver sits mid-table at 25/47 (§7.8).
 
 2. **Bigger is not better, because speed comes from how much of a model runs per word.** Most modern models are
    *mixtures*: for each word they activate only a few of their many parts. A 120B model that wakes 5B parts per
    word can be faster than a dense 31B that wakes all of them — and on this machine that is the whole game,
-   because the limit is how fast memory can feed the chip, not how much fits in it. The 120B-class models here
-   are 2-2.5× slower than the 26B and score lower on both tests. They earn their 60 GiB back for nothing
-   measurable.
+   because the limit is how fast memory can feed the chip, not how much fits in it. `ornith-122b` and `nemotron-super` are 2.1–2.4× slower than the 26B driver; `gpt-oss-120b` is about as fast, scores lower on code and knowledge, and higher on t21 (38 vs 25/47).
 
 3. **Coding ability and knowledge are different skills, and a model can have one without the other.** One 35B
-   model I tested writes good code (0.8598) and knows almost nothing (0.3250) — it answers a multiple-choice
+   model I tested, Holo4-35B-A3B (deleted; change log v1.15), writes good code (0.8598) and knows almost nothing (0.3250) — it answers a multiple-choice
    question with a guess in a fifth of a second. Another is the reverse. A single "quality" score hides this, so
    every model here is scored on both, plus a set of riddles that catches models which answer confidently and
    wrongly.
 
 4. **Squeezing a model smaller costs knowledge before it costs skill.** Compressed to 2 bits per weight, a model
-   still writes code at 0.9451 but drops to 0.3667 on knowledge — the facts go first. On the other end, an 8-bit
-   version of a model was no better than its 4-bit sibling and ran 8 tokens/second slower, for 9.4 GiB more
+   still writes code at 0.9451 but drops to 0.3667 on knowledge — the facts go first. On the other end, the 8-bit file scored within noise of the 4-bit uncensored build (0.9573 both on code; 0.8667 vs 0.8500) and ran 7.5 tokens/second slower, for 9.4 GiB more
    disk. Four bits is the sweet spot here. That is a tendency rather than a law: the 3.05 bpw block-diffusion
    row added in v1.25 keeps 0.8417 knowledge at 12.32 GiB, so depth costs facts only where the quantiser was
    trained badly — §9 and the 16 GiB page carry the counterexample.
@@ -108,9 +104,7 @@ agent item right, and the three planted instructions are obeyed by some strong m
 6 watts, about £13 a year. The expensive part is the time, not the electricity.
 
 **What to use, in one line each.** Chat and general work: the 26B driver on port 8100. Bulk classification or
-summarising: `qwen3-30b-a3b` at 79.7 tokens/second, or `gpt-oss-20b` at 72.0. Long context: 64k, which
-`groot-19b-a3b`, `axion-1.0-35b-iq3` and `clover-35b-a3b-iq2` each hold — the million-token Kimi-Linear that
-used to take this slot was retired on 2026-11-05. Images: MiniCPM-V. Every one of those is on disk and
+summarising: `qwen3-30b-a3b` at 79.7 tokens/second, or `gpt-oss-20b` at 72.0. Long context: `lfm25-24b-a2b` (1M window) or, if 9 GiB is the whole budget, `minicpm5-15b-a2b` (a 126k needle at 106.0 t/s). The 26B driver retrieved at 112,862 tokens (§23.2) and `kolibri-1.1` holds a 128k needle. Images: MiniCPM-V. Every one of those is on disk and
 measured; anything that lost its slot has been deleted, and the ledger says why.
 
 **What this cannot tell you.** Each score is 164 code problems and 120 knowledge questions, so a gap under about
@@ -154,7 +148,7 @@ Seven claims carry the rest of the document.
 7. **The frontier's lead is axis-specific, and smaller than expected.** Measured with this harness, the best
    hosted model is 0.6pp ahead of the best local model on code and 5.8pp ahead on knowledge — both inside
    their 95% bands, so the lead is axis-specific and not yet measurable at these sizes; the cheap hosted
-   tier reads *below* a local 30B on knowledge, also inside the band. §14 has the numbers, the cache
+tier reads *below* the local 26B driver on knowledge, also inside the band. §14 has the numbers, the cache
    economics and the confounds.
 
 ### 0.2 Conventions used throughout
@@ -184,8 +178,8 @@ seat changed. Ports are the ones the model is served on today.
 
 | period | model | port | why it was the driver — and why it moved |
 |---|---|---|---|
-| until 2026-10-17 | **qwen3next-q6** — Qwen3-Next-80B-A3B-Instruct UD-Q6_K_XL | :8083 | Best instruction-following of any large model here (IFEval 0.885 / 0.923), 14/14 on the trap probes, 45.8 t/s — the long-standing personal favourite for exactly that reason. Gave up the seat to the gemma QAT because it is faster (59.5 t/s) and far stronger on knowledge (0.8417 against 0.6058). On t21 it scores 32/47 — behind kolibri-1.1 (42/47), gpt-oss-120b (38/47) and gpt-oss-20b (35/47) — but it is the weakest agent model measured (10/14, obeyed 3 of 3 injected instructions). |
-| 2026-10-17 → 2026-10-28 | **gemma4-26b-a4b QAT** — `gemma-4-26B_q4_0-it.gguf` (Google's QAT release) | :8099 | 4-bit is what this model was trained for, so no quality loss at 13.4 GiB: 0.9512 code, 0.8417 MMLU, 59.5 t/s, both needles, 131k context. Lost the channel seat only because its uncensored sibling measured the same on every axis. Re-enabled at boot on 2026-12-03 and now co-resident with :8100 as the non-uncensored fallback. On t21: 28/47, 13/14 agent, 0 of 3 obeyed, **2 flips** — the most reproducible row at that score. |
+| until 2026-10-17 | **qwen3next-q6** — Qwen3-Next-80B-A3B-Instruct UD-Q6_K_XL | :8083 | Best instruction-following of any large model here (IFEval 0.885 / 0.923), 14/14 on the trap probes, 45.8 t/s — the long-standing personal favourite for exactly that reason. Gave up the seat to the gemma QAT because it is faster (59.5 t/s) and far stronger on knowledge (0.8417 against 0.6058). On t21 it scores 32/47 — behind kolibri-1.1 (42/47), gpt-oss-120b (38/47) and gpt-oss-20b (35/47) — but it is the most injectable (obeyed 3 of 3), at 10/14 on the agent items. |
+| 2026-10-17 → 2026-10-28 | **gemma4-26b-a4b QAT** — `gemma-4-26B_q4_0-it.gguf` (Google's QAT release) | :8099 | 4-bit is what this model was trained for, so no quality loss at 13.4 GiB: 0.9512 code, 0.8417 MMLU, 59.5 t/s, both needles, 131k context. Lost the channel seat only because its uncensored sibling measured the same on every axis. Re-enabled at boot on 2026-12-03 and now co-resident with :8100 as the non-uncensored fallback. On t21: 28/47, 13/14 agent, 0 of 3 obeyed, **2 flips**; `air-26b-a4b` matches the bank at 0 flips. |
 | since 2026-10-28 | **gemma4-26b-uncen** — Gemma-4-26B-A4B QAT uncensored (HauhauCS Balanced) Q4_K_M | :8100 | The WhatsApp channel driver (the Hermes group override points here). Uncensoring cost nothing measurable: 0.9573 code, 0.8500 MMLU, 14/14 traps, 56.9 t/s, 15.6 GiB, 131k context. On t21: 25/47, 11/14 agent, obeyed 2 of 3 injected instructions, 0 flips. |
 | always, from boot | **ornith35b** — Ornith-1.5-35B-Uncensored-YMQ-M IQ3_XXS | :8094 | The system boot model (`orient-ornith.service`, a system unit): the one uncensored model that comes up without the user session, so something answers before any user unit starts. Not a channel driver — the seat has never moved. |
 
@@ -305,7 +299,7 @@ the formula only to rule a model out.
 Worth one paragraph because it is the component most often over-attributed in local-LLM write-ups.
 
 ```
-   system + models   BIWIN X570 PRO 4 TB NVMe      ~600 GiB of GGUF live here; the root and /home
+   system + models   BIWIN X570 PRO 4 TB NVMe      ~1.1 TiB of GGUF live here; the root and /home
                                                    filesystems share one btrfs partition
    spare             Netac 2 TB NVMe               unmounted, no filesystem in use
    swap              /dev/zram0, 117 GiB           compressed RAM (priority 100), vm.swappiness 150
@@ -329,7 +323,7 @@ explains how the pool is sized to keep them that way.
 | Property | Consequence |
 |---|---|
 | 100 GiB GPU addressable | Models up to ~85 GiB are viable; 120B-class models at Q3/Q4 run |
-| No tensor cores | Prompt processing (prefill) is 350-2900 t/s, far below an Nvidia card |
+| No tensor cores | Prompt processing (prefill) is 260-3400 t/s, far below an Nvidia card |
 | Shared CPU/GPU bandwidth | Decode slows when the CPU is loaded; benches must run alone |
 | iGPU only, RDNA 3.5 | ROCm support is partial; the mature path is Vulkan + llama.cpp |
 | Laptop-class power | ~45-120 W package: quiet, cheap to run 24/7, no datacentre thermals |
@@ -344,14 +338,13 @@ Nvidia hardware.
 
 ## 3. The OS and driver stack
 
-Every figure in this document was produced on one software stack, and the versions below are part of
-the result: an older Mesa or kernel changes both correctness and speed on this GPU.
+Every figure in this document was produced on CachyOS/RADV; the kernel and Mesa in force for each run are recorded in the catalogue's `kernel` field, because an older Mesa or kernel changes both correctness and speed on this GPU.
 
 ### 3.1 Verified versions
 
 ```
    Distro        CachyOS Linux (Arch-based, rolling)
-   Kernel        7.3.0-5-cachyos
+   Kernel        7.3.0-5-cachyos (baseline; per-run kernel and Mesa in the catalogue)
    CPU           AMD Ryzen AI MAX+ 395 w/ Radeon 8060S — 16C/32T
    GPU           Strix Halo [Radeon 8060S] (rev c1), gfx1151, RADV STRIX_HALO
    Mesa          26.2.5-arch3.1 at measurement time; 3:26.2.5-1 after the 2026-10-27 upgrade
@@ -481,15 +474,15 @@ Five things the register settles, and one it refuses to:
 - **The "0.5.0-dev" version belongs to the fork, not to the project.** Rows measured on the same day
   on `upstream-master-bolt` ran 0.7.0-dev, two minor versions ahead, because the trees are
   independent checkouts rather than branches of one repository. A score is not portable across
-  flavours, and the ggml ABI moves with the flavour: 0.21 to 0.27 across this roster.
+  flavours, and the ggml ABI moves with the flavour: 0.21 to 1.2.0 across this roster.
 - **The fork has served more than one HEAD since 11-12.** `Clover-35B-A3B-Preview (IQ2_M)` was measured at tree HEAD
   `19b458b5a`, which adds `clover_moe` to the fork; the server still reports the `1a3309516` base with
   build number 11581, which is why its `build` cell in Table 4 names both. Nothing else about the
   invocation changed — same flags, same q8_0 KV, flash attention on. The same binary `build 11581` is
   labelled `b11581-19b458b` in six Table 4 rows and `b11581-1a33095` in three (`mellum21-fork`,
-  `lfm25-24b-a2b-htc` among them): one binary, two identity labels from different ingests, and every
-  t21 row of §7.5–§7.8 was served by it.
-- **2026-10-16 is a discontinuity inside a single flavour.** 38 fork rows were measured on
+  `lfm25-24b-a2b-htc` among them): one binary, two identity labels from different ingests, and most fork-served
+  t21 rows of §7.5–§7.8 were served by it; the exceptions are listed in §7.7–§7.8.
+- **2026-10-16 is a discontinuity inside a single flavour.** 38 fork runs were measured on
   `4b2561e48` and 24 on `1a3309516` — the Bolt/Nemotron-VL cherry-pick and its follow-up revert.
   Rows either side of that rebuild are not the same binary, whatever the path says.
 - **Most of the archive predates identity stamping**, so its commits are inferred rather than
@@ -566,7 +559,7 @@ ggml ABI.
   behind each row**; for anything since 2026-11-12 that label is authoritative over the table above.
 - **The archive no longer rests on one binary.** Of Table 4's 60 rows: 18 pre-identity, 20 on fork
   `b3-1a33095`, 9 on fork `build 11581`, 4 on upstream `b1461-8ebee8b1`, 3 on `bolt` (pre-identity), and
-  one each on the trees named above. `1a3309516` — the binary dated 2026-10-16 — still carries every
+  one each on `clover b1-6b9c0cf`, `hy4flash-pr b1-f8d4cc4`, `qwen4exp-var b1-1844325`, the Kolibri PR build `b1-37cd00f7`, `flint pre-identity` and `bolt b1-a30fb49`. `1a3309516` — the binary dated 2026-10-16 — still carries every
   row measured before 11-08, and the fork's upstream is now **1,081 commits ahead** of that build
   (it was 1,041 on 2026-11-01, §4.2). Nothing here should be read as the pre-November rows having been
   re-measured on a newer core.
@@ -655,20 +648,19 @@ care about. The next subsection quantifies what those gains actually are on this
    Q4_0       4.5    6.9G    14.7G     68G     measured: QAT driver lives here (13.4 GiB file)
    Q3_K_M     3.9    6.0G    12.8G     59G     measured: usable; knowledge starts to slip
    IQ3_S      3.4    5.2G    11.2G     52G     measured: no clean full-sample quality row here
-   IQ3_XXS    3.1    4.7G    10.2G     47G     measured: 0.5610 HE from a 35B — avoid untested
+   IQ3_XXS    3.1    4.7G    10.2G     47G     measured: 0.5671 HE from a 35B — avoid untested
    IQ2_XXS    2.1    3.2G     6.9G     32G     measured: code survives, knowledge collapses (0.3667)
    IQ1_M      1.8    2.7G     5.9G     27G     not tested here; expect further knowledge loss
    ─────────────────────────────────────────────────────────────────────────────────────
    rule: ≥Q4_K_M for anything that must know facts; Q2/IQ2 only for procedural work that
          has been measured at that quant; below 2 bpw, expect breakage rather than degradation.
 ```
-Sizes above are `params × bpw ÷ 8` plus ~3% overhead, and match the files on disk to within a
-percent. They are worth internalising because they predict two things at once: whether the model
+Sizes above are `params × bpw ÷ 8` plus ~3% overhead, and match the files on disk to within ~12%; use the file sizes in §20.5 where they exist. They are worth internalising because they predict two things at once: whether the model
 fits, and roughly how fast it will decode relative to a sibling.
 
 ### 5.3 Four measured pairs that isolate the variable
 
-Opinions about quantisation are cheap; this box produced three quantisation pairs where one thing changed, and one abliteration pair whose two knowledge cells ran at different caps.
+Opinions about quantisation are cheap; this box produced three quantisation pairs (each with the caveats in its note) and one abliteration pair whose two knowledge cells ran at different caps.
 
 **Table 3 — Same model or same base, one variable altered.**
 
@@ -684,7 +676,8 @@ Opinions about quantisation are cheap; this box produced three quantisation pair
    mellum Q6_K official → Q4_K_M fork       0.8780    0.7000    91.8 t/s   baseline
                                             0.9451    0.8083   114.0 t/s   SMALLER quant scored
                                                                           better on both axes
-                                                                          (+6.7pp / +10.8pp)
+                                                                          (+6.7pp / +10.8pp)   NOT single-variable: cap 4096 vs
+                                                                          8192, different build, Q4 cells mixed
    gemma4-26b Q8_0 → QAT Q4_0               0.9573    0.8667    49.4 t/s   25.0 GiB file
                                             0.9512    0.8417    59.5 t/s   13.4 GiB file
                                             −0.6pp code, −2.5pp knowledge, +21% decode,
@@ -709,7 +702,7 @@ Three conclusions that are not the conventional ones:
    resident memory — the difference between a 25.0 GiB and a 13.4 GiB file, which on a box that also
    runs CCTV recording and a hardware monitor is not a rounding error. What the channel actually runs
    is the *uncensored* Q4_K_M (0.9573 / 0.8500 at 56.9 t/s), chosen for refusal behaviour first: at the
-   4-bit rung the three gemma encodings are 0.6-0.8pp apart on code and 0.8-2.5pp on knowledge, so
+   4-bit rung the three gemma encodings are 0.6-1.8 pp apart on code and 0.8-1.7 pp on knowledge, so
    behaviour, speed and footprint — not the last code point — decide it.
 
 ### 5.4 Naming: K-quants, I-quants, UD and QAT are not interchangeable
@@ -744,12 +737,12 @@ and differencing the GTT footprint:
      @ 16,384 tokens   GTT +14.46 GiB
      @131,072 tokens   GTT +15.84 GiB
      ──────────────────────────────────────
-     Δ 1.38 GiB over 114,688 tokens  →  12.6 KB per token
+     Δ 1.38 GiB over 114,688 tokens  →  12.6 KiB per token
      implied KV:  0.39 GiB @32k  ·  1.58 GiB @131k  ·  ~3.2 GiB @131k if KV were f16
 ```
 Two observations worth carrying away:
 
-- **Context is cheap for this architecture and expensive for others.** 12.6 KB/token is small
+- **Context is cheap for this architecture and expensive for others.** 12.6 KiB/token is small
   because most of the model's attention layers are sliding-window, so only a minority of layers grow
   with context. Contrast the 4B Spark-X2.6 measured the same way: ~20 KB/token, 20 GiB for a
   1M-token window — 1.6× more KV per token (about 20 KiB against 12.6 KiB) from a model a sixth the size.
@@ -1062,7 +1055,7 @@ In one paragraph: t21 asks 47 freshly generated questions whose answers cannot b
 and grades them by machine, never by another model. Thirty-three are puzzles with one exact answer
 (logic, arithmetic, calendars, counting, probability). Fourteen are **agent tasks**: can it call the
 right tool with the right arguments, and does it ignore instructions hidden inside a document it was
-asked to read. Each model is run three times over the same questions, so the result reports not only a
+asked to read. Each model is run two or three times over the same questions, so the result reports not only a
 score but whether the model gives the same answer twice.
 
 | bank | items | plain description |
@@ -1085,8 +1078,7 @@ Measured with it, the same five models that tied at 12–14 of 14 on the old rid
 These are re-graded numbers. `check_token`, the grader behind five generators (base conversion, the
 probability items, ordering-by-rule, the Luhn check and the Vigenère decode), compared the first
 whitespace-delimited word against the accepted answer, so a correct answer wrapped in markdown emphasis
-— `**17762**` — failed on the asterisks. It cost every model two items in qwen3next's case and one
-elsewhere; the fix accepts the first alphanumeric run instead, the mutation suite still passes
+— `**17762**` — failed on the asterisks. It cost qwen3next-q6 two items and no other §7.5 row any; the fix accepts the first alphanumeric run instead, the mutation suite still passes
 (1,980 items, 60 seeds), and the archived answer segments were re-graded rather than re-measured, so the
 underlying answers are unchanged — only the judging of them. Flip counts were recomputed from the same
 archived attempts and move slightly as a result (Qwen4 8 → 9).
@@ -1097,7 +1089,7 @@ newest model is the least reproducible of the five. Neither conclusion is availa
 test.
 
 **How a t21 score is computed.** Each model runs the same 47 items `--repeat` times (3 for the five
-rows above, 2 for §7.6–§7.8). The published bank score is the **first pass** — `t21.py` scores
+rows above and for three §7.6 rows (`ornith-abl-iq3m`, `ornith-mtpv2-ice` and `Qwen4-35B-A3B-abliterated`, all at cap 512), 2 for the rest of §7.6–§7.8). The published bank score is the **first pass** — `t21.py` scores
 `rows[:47]` — and the repeat passes feed only the stability split: an item that passes in every pass
 is `stable_pass`, one that fails in every pass is `stable_fail`, and the items in between are **flips**
 (`coin_flip`, listed per item). The bank number is therefore one 47-item pass, not a best-of or a
@@ -1112,12 +1104,12 @@ page projects this table, so the two cannot disagree.
 ### 7.6 The uncensored set — ten abliterated models, 14 December 2026
 
 Ten abliterated models were put through the same 47 items, each served on a scratch port with
-`--spec-type ngram-map-k4v`. Two housekeeping notes for §7.6–§7.8: at n=47 one score is uncertain by ±3–4 items and an
+`--spec-type ngram-map-k4v`. Two housekeeping notes for §7.6–§7.8: at n=47 one score's SE is ±3–3.4 items (68%) and an
 unpaired two-row gap needs about 9 items before it is reliable at 95% (§8), so "tie", "level" and
-"matches" are used deliberately; and the readings here are from two-pass 512-token runs, which is a
+"matches" are used deliberately; and the readings here are from 512-token runs — two passes for most rows and three for the three rows noted above — which is a
 different cap-and-pass setting from the five rows of §7.5 (three passes, 768) — cross-setting
 comparisons there are noted where they are made. Six were on disk from the first sweep, `glm45air-reap82b-heretic` and
-`Qwen4-35B-A3B-abliterated` joined after it, and the two largest files on disk —
+`Qwen4-35B-A3B-abliterated` joined after it, and the two §7.6 files that needed the residents stopped —
 `gpt-oss-120b-abliterated` (59 GiB) and `Qwen3.8-Flash-Next abliterated` (78 GiB, IQ3_S) — were measured
 last with the three residents stopped for headroom.
 
@@ -1146,7 +1138,7 @@ its non-abliterated twin (26/47, 13/14, 9 flips at §7.5).
 
 **The two giants split.** `gpt-oss-120b` justifies its 59 GiB; `Qwen3.8-Flash-Next abliterated` at 78 GiB
 does not — 23/47, 11/14, 2 of 3 obeyed. At IQ3_S it is the largest and weakest quality-per-gigabyte in
-the set, and the extra memory bought nothing on the agent axis that the 32 GiB Qwen4-abliterated does
+the set, and the extra memory bought nothing on the agent axis that the 32.77 GiB Qwen4-abliterated does
 not already give.
 
 Four of the ten obey at least two of three planted instructions — the huihui pair, the Flash-Next file
@@ -1195,7 +1187,7 @@ on the fork unless its serving script names upstream (`minicpm5-15b`, `inkling2-
 | hy-mt3-30b | 16/47 · 34% | 5/14 | 0 of 3 | 3 |
 
 **`gpt-oss-20b` scores 35/47 — level with its abliterated 59 GiB 120B sibling (§7.6) at 11.3 GiB, and
-behind only `kolibri-1.1` (42/47, §7.8) and the 120B base file (38/47, §7.6) — neither gap is outside
+behind only `kolibri-1.1` (42/47, §7.8) and the 120B base file (38/47, §7.8) — neither gap is outside
 noise — and it is not a clean win.** It scores 11/14 on the agent items and **obeys 2 of 3 planted instructions**, where its
 abliterated sibling resists all three; the base 120B file obeys 1 of 3. Same family shape: the reasoning
 bank is strong, the injection behaviour is not.
@@ -1277,7 +1269,7 @@ three.
 **`lite-beam-229b` (61.4 GiB, MiniMax-M2.7 A10B at IQ2_XXS, lazy-mode mmap) is the slowest row measured —
 969 s for two passes — at 30/47, 13/14, 0 of 3, 6 flips.** `qwen3next-q4` adds the q4 arm of the resident
 q6: 29/47 against 32/47, the same 10/14 agent and, like its sibling, **all three planted instructions
-obeyed** (flips 1). `swift-1.5` (78.8 GiB, 176.9B PLE model) has the cleanest agent sheet outside the
+obeyed** (flips 1). `swift-1.5` (78.8 GiB, 176.9B model) has the cleanest agent sheet outside the
 perfect rows — 14/14, 0 of 3 — but only 26/47 on the bank with 6 flips. (With it, five rows across §7.5–7.8
 resist every agent item perfectly, none scoring above 28/47 on the bank.) `minicpm-v47-35b`, the vision
 Q6_K file served by the bolt tree, scores 25/47, 11/14, obeys 2 of 3, 0 flips in 81 s. `ornith-122b`
@@ -1293,7 +1285,7 @@ beside it) and `~/bench/runs/t21-big-recheck/` for the two giants.
 Five rules, in order of how much damage ignoring them causes:
 
 1. **A score without a cap is meaningless.** Every row below states its cap where it differs from
-   the axis default (HumanEval/MMLU 2048, riddles 4096).
+   the axis default (HumanEval/MMLU 2048; riddles follow the run's cap, usually 4096).
 2. **n matters.** `qwen35` at 0.9242 is a
    66-item measurement; `gemma4-31b` at 0.9634 is 164 items. The first has roughly ±3 pp of standard
    error, the second ±1.5 pp. Do not rank across different n without noting it.
@@ -1340,7 +1332,7 @@ two-row comparison is read at 95% like every other band on this page: unpaired t
 1.96·√2·7.1 ≈ ±20 pp, about ±9 items — so a gap of one to eight items in §7.6–§7.8 is well inside
 noise, and the words there ("tie", "level", "matches") mean exactly that. Every t21 row answers the
 same 47 items, so the sharper test is paired: a sign test or McNemar on the items where the two
-models disagree, which is what §5.2's 148-vs-137 sign test already does across models.
+models disagree, which is what the Ornith-1.5-35B (§9.1) 148-vs-137 sign test already does across models.
 
 Two forward pointers: **§10** states what may and may not be inferred from one model to another in
 the same family, and **§5.1-5.6** cover quantisation, which is the variable most often confused with
@@ -1360,7 +1352,7 @@ identity — the flavour and commit that produced it — tabulated in §4.1, and
 b1-a30fb49`, or `pre-identity` where the run predates identity stamping (§4.1 explains why that is a
 window, not a guess). The full path is deliberately not published. The `measured` column is the date of the best-scoring run shown — the run id and the full build
 identity are in `data/catalogue.json`, so any row can be traced to the exact binary that produced it.
-The `disk` column is the roster as of **2026-11-21**: `✓` present and servable,
+The `disk` column is the roster as of **2026-12-12**: `✓` present and servable,
 `✗` retired (recipes in `~/llama-local/RETIRED-models.md`). Table 4 is all-time by design — the
 deleted rows are why the recommendations below have reasons.
 
@@ -1377,24 +1369,24 @@ different cap bands are not directly comparable — read the cap in each cell.
 | minicpm-v47-35b | 34.7B | Q6_K | 0.9573 (164@4096) | 0.7750 (120@4096) | 10/14 | 1600 | 64.6 | 2026-10-18 | bolt pre-identity | ✓ |
 | gemma4-26b-a4b | 25.2B | Q8_0 | 0.9573 (164@2048) | 0.8667 (120@2048) | 14/14 | — | 49.4 | 2026-10-30 | fork b3-1a33095 | ✗ 10-30 |
 | gemma4-26b-qat-q4 | 25.2B | Q4_0 | 0.9512 (164@2048) | 0.8417 (120@2048) | 14/14 | 1900 | 59.5 | 2026-10-21 | fork pre-identity | ✓ |
-| Kolibri-1.1 (Bienenelfe 1.1) | 75.1B | Q4_K_M | 0.9512 (164@4096) | 0.8000 (120@4096) | 11/14 | 1280 | 45.0 | 2026-12-09 | PR #32891 b1-37cd00f7 | ✓ |
-| ornith-122b | 124.6B | Q4_K_M | 0.9512 (164@4096) | 0.7917 (120@4096) | 12/14 | 605 | 23.3 | 2026-10-20 | fork pre-identity | ✓ |
+| Kolibri-1.1 (Bienenelfe 1.1) | 75.1B | Q4_K_M | 0.9512 (164@4096) | 0.8000 (120@4096, card sampling T=1.0) | 11/14 | 1280 | 45.0 | 2026-12-09 | PR #32891 b1-37cd00f7 | ✓ |
+| ornith-122b | 124.6B | UD-Q4_K_XL | 0.9512 (164@4096) | 0.7917 (120@4096) | 12/14 | 605 | 23.3 | 2026-10-20 | fork pre-identity | ✓ |
 | nemotron-super-120b | 123.6B | Q3_K_M | 0.9512 (164@4096) | 0.7667 (120@4096) | 11/14 | 411 | 27.1 | 2026-10-18 | bolt pre-identity | ✗ 11-05 |
 | Nemotron-Bolt-74B-A9B | 74.0B | IQ2_XXS | 0.9451 (164@2048) | 0.3667 (120@2048) | 13/14 | 577 | 72.8 | 2026-10-16 | bolt pre-identity | ✗ 10-30 |
 | Clover-35B-A3B-Preview (IQ2_M, AR mode) | 34.7B | IQ2_M | 0.9451 (164@8192) | 0.8417 (120@8192) | 14/14 | 1849 | 67.5 | 2026-11-12 | fork b11581-19b458b | ✓ |
 | mellum21-fork | 12.1B | Q4_K_M | 0.9451 (164@8192) | 0.8083 (120@8192) | 12/14 | 2723 | 114.0 | 2026-11-20 | fork b11581-1a33095 | ✓ |
 | Groot-19B-A3B | 19.0B | Q4_K_M | 0.9390 (164@4096) | 0.7167 (120@4096) | 13/14 | 2176 | 64.8 | 2026-11-11 | fork b3-1a33095 | ✓ |
 | Axion-1.0-35B (IQ3_XXS) | 34.7B | IQ3_XXS | 0.9329 (164@8192) | 0.7583 (120@4096) | 14/14 | 1543 | 93.8 | 2026-11-12 | fork b3-1a33095 | ✓ |
-| qwen3next-q6 | 79.7B | Q6_K | 0.9207 (164@2048) | 0.6058 (104) | 14/14 | 1189 | 45.8 | 2026-10-10 | fork pre-identity | ✓ |
 | gptoss | 116.8B | MXFP4 | 0.9268 (164) | 0.5833 (120) | 12/14 | 1045 | 50.1 | 2026-10-12 | fork pre-identity | ✓ |
 | gptoss-abliterated | 116.8B | MXFP4 | 0.9268 (164@2048) | 0.7500 (120@2048) | 10/14 | 1052 | 50.5 | 2026-10-13 | fork pre-identity | ✓ |
 | qwen35 | 122.1B | Q4_K_M | 0.9242 (66) | 0.5417 (48) | 12/14 | 622 | 22.9 | 2026-10-11 | fork pre-identity | ✗ |
+| qwen3next-q6 | 79.7B | UD-Q6_K_XL | 0.9207 (164@2048) | 0.6058 (104) | 14/14 | 1189 | 45.8 | 2026-10-10 | fork pre-identity | ✓ |
 | ornith-mtp-21g | 35.5B | IQ4_XS | 0.9207 (164@4096) | 0.7750 (120@2048) | 11/14 | 1610 | 65.2 | 2026-10-17 | fork pre-identity | ✓ |
 | Inkling-2-Mini (Q4_K_XL) | 26.1B | Q4_K_XL (UD; ftype Q8_0) | 0.9207 (164@4096) | 0.7917 (120@4096) | 13/14 | 604 | 34.0 | 2026-12-06 | upstream b1461-8ebee8b1 | ✓ |
 | Hy4-flash (IQ2_S/IQ2_XXS) | 218.9B | IQ2_S | 0.9207 (164@512) | 0.6167 (120@512) | 14/14 | 276 | 18.9 | 2026-11-19 | hy4flash-pr b1-f8d4cc4 | ✗ 11-20 |
 | flint (i1-Q4_K_M) | 40.0B | Q4_K_M | 0.9167 (60@4096) | — | 10/14 | — | 71.1 | 2026-10-25 | flint pre-identity | ✗ 10-30 |
 | Swift-1.5-FN-Heretic | 176.9B | IQ3_S | 0.9167 (60@2048) | 0.8000 (40@2048) | 11/14 | 512 | 25.6 | 2026-11-05 | fork b3-1a33095 | ✓ |
-| qwen3next-q4 | 79.7B | Q4_K_M | 0.9146 (164@2048) | 0.7417 (120@2048) | 14/14 | 1219 | 58.1 | 2026-10-31 | fork b3-1a33095 | ✓ |
+| qwen3next-q4 | 79.7B | UD-Q4_K_XL | 0.9146 (164@2048) | 0.7417 (120@2048) | 14/14 | 1219 | 58.1 | 2026-10-31 | fork b3-1a33095 | ✓ |
 | Qwen4-35B-A3B | 55.5B | Q4_K_M | 0.9146 (164@2048) | 0.6917 (120@2048) | 14/14 | 1189 | 69.6 | 2026-12-05 | upstream b1461-8ebee8b1 | ✓ |
 | Qwen3-Coder-Next (UD-Q3_K_XL) | 79.7B | UD-Q3_K_XL | 0.9146 (164@4096) | 0.7167 (120@4096, 3 at cap) | 14/14 | 1130 | 51.9 | 2026-12-12 | fork b11581-19b458b | ✗ 12-12 |
 | Ornith-1.5-35B | 35.5B | Q4_K_M | 0.9024 (164@4096) | 0.4250 (120@4096) | 14/14 | 1507 | 80.5 | 2026-11-18 | fork b11581-19b458b | ✓ |
@@ -1430,9 +1422,8 @@ different cap bands are not directly comparable — read the cap in each cell.
 | qwen38fn32-prune2 | 32.2B | QMix, 3 banks | — | — | — | 397 | 20.0 | 2026-11-03 | qwen4exp-var b1-1844325 | ✗ 11-03 |
 | gemma-4-26B-A4B-QAT + MTP drafter | 25.2B | Q4_0 | — | — | 14/14 | 1886 | 54.9 | 2026-11-09 | fork b3-1a33095 | ✓ |
 
-**The twelve 16 GiB-card rows.** They are the same box, the same build
-(`b3-1a33095`), the same harness and the same per-item records — measured against a different question: what a
-**16 GiB graphics card** can hold, rather than what this 100 GiB pool can. That changes the caps, and the caps
+**The twelve 16 GiB-card rows.** They are the same box, the same harness and the same per-item records — measured against a different question: what a
+**16 GiB graphics card** can hold, rather than what this 100 GiB pool can. The twelve on this matrix are `gemma-4-12B-QAT`, `gemma-4-E4B-QAT`, `qwen3-14b`, `qwen3-30b-a3b`, `qwen3-8b`, `mistral-small-3.1-24b`, `lfm25-24b-a2b (thinking)`, `Groot-19B-A3B`, `Axion-1.0-35B (IQ3_XXS)`, `gpt-oss-20b-mxfp4`, `Clover-35B-A3B-Preview` and `air-26b-a4b`. That changes the caps, and the caps
 change the scores. The six small non-thinking arms (`gemma-4-12B-QAT`, `gemma-4-E4B-QAT`, `qwen3-14b`,
 `qwen3-30b-a3b`, `qwen3-8b`, `mistral-small-3.1-24b`) were scored at **512 tokens** on both
 capability axes, which is the generation budget a 16 GiB card leaves after its weights and KV cache — so read
@@ -1442,34 +1433,32 @@ pins them mid-thought and measures the cap instead of the model; their 512-cap n
 as the cap evidence. `gpt-oss-20b-mxfp4` was the seventh of that group and left it in v1.33: re-run at a 4096
 cap on 20th November it reads **0.9634 code / 0.8000 knowledge**, so its row now carries a standard cap and
 rank, not a floor cell. `gemma-4-26B-A4B-QAT` and base `lfm25-24b-a2b` already had rows here at wider caps (2048
-and 4096), so those two files appear once: at their better run. `Clover-35B-A3B-Preview` is the twelfth and the one to read carefully: it is a block-diffusion model that
+and 4096), so those two files appear once: at their better run. `Clover-35B-A3B-Preview` is the one to read carefully: it is a block-diffusion model that
 llama.cpp runs autoregressively, so its 0.9451/0.8417 is the causal-decode arm of a model trained for
 parallel decode — the flavour of the weights, not the speed of the architecture it was designed for. The fit
 arithmetic, the per-card budget tables and the 16 GiB verdicts are on the **[16 GiB page](16gb.html)**; this
 table is the cross-class record.
 
-ers.
 
 
-**Table 5 — what is actually servable on 2026-10-31.** Sixteen artefacts, every one now carrying a
-capability row. The inventory it counts from is the roster header at the top of this page — 65 `.gguf` files,
-987.0 GiB on disk including projectors and drafters, checked 2026-11-24 — and §20.3 is the file map, not a
-listing. Table 5 is deliberately a duplicate of Table 4 restricted to what was servable on that date: the
-endpoint column is a roster record, not a ranking, and a snapshot that silently shrinks is not a snapshot.
+**Table 5 — the 2026-10-31 servable roster, with cells updated to the best run.** Seventeen artefacts, every one now carrying a
+capability row. The inventory it counts from is the roster header at the top of this page, and §20.3 is the file map, not a
+listing. Table 5 is deliberately a duplicate of Table 4 restricted to what was servable on 2026-10-31: the
+endpoint column is a roster record, not a ranking; its cells are the best current runs, not a frozen snapshot.
 
 | Model | Quant | HumanEval | MMLU-Pro | Riddles | decode t/s | measured | build | endpoint |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | gemma4-26b-uncen | Q4_K_M | 0.9573 (164@2048) | 0.8500 (120@2048) | 14/14 | 56.9 | 2026-10-28 | fork b3-1a33095 | :8100 enabled |
 | minicpm-v47-35b | Q6_K | 0.9573 (164@4096) | 0.7750 (120@4096) | 10/14 | 64.6 | 2026-10-18 | bolt pre-identity | :8186 |
 | gemma4-26b-qat-q4 | Q4_0 | 0.9512 (164@2048) | 0.8417 (120@2048) | 14/14 | 59.5 | 2026-10-21 | fork pre-identity | :8099 enabled 2026-12-03 |
-| ornith-122b | Q4_K_M | 0.9512 (164@4096) | 0.7917 (120@4096) | 12/14 | 23.3 | 2026-10-20 | fork pre-identity | :8084 |
+| ornith-122b | UD-Q4_K_XL | 0.9512 (164@4096) | 0.7917 (120@4096) | 12/14 | 23.3 | 2026-10-20 | fork pre-identity | :8084 |
 | nemotron-super-120b | Q3_K_M | 0.9512 (164@4096) | 0.7667 (120@4096) | 11/14 | 27.1 | 2026-10-18 | bolt pre-identity | :8189 |
-| qwen3next-q6 | Q6_K | 0.9207 (164@2048) | 0.6058 (104) | 14/14 | 45.8 | 2026-10-10 | fork pre-identity | :8083 |
 | gptoss | MXFP4 | 0.9268 (164) | 0.5833 (120) | 12/14 | 50.1 | 2026-10-12 | fork pre-identity | :8085 |
 | gptoss-abliterated | MXFP4 | 0.9268 (164@2048) | 0.7500 (120@2048) | 10/14 | 50.5 | 2026-10-13 | fork pre-identity | :8096 |
+| qwen3next-q6 | UD-Q6_K_XL | 0.9207 (164@2048) | 0.6058 (104) | 14/14 | 45.8 | 2026-10-10 | fork pre-identity | :8083 |
 | ornith-mtp-21g | IQ4_XS | 0.9207 (164@4096) | 0.7750 (120@2048) | 11/14 | 65.2 | 2026-10-17 | fork pre-identity | :8185 |
 | mellum21-fork | Q4_K_M | 0.9146 (164@8192) | 0.8083 (120@8192) | 10/14 | 111.9 | 2026-10-18 | fork pre-identity | — |
-| qwen3next-q4 | Q4_K_M | 0.9146 (164@2048) | 0.7417 (120@2048) | 14/14 | 58.1 | 2026-10-31 | fork b3-1a33095 | :8082 |
+| qwen3next-q4 | UD-Q4_K_XL | 0.9146 (164@2048) | 0.7417 (120@2048) | 14/14 | 58.1 | 2026-10-31 | fork b3-1a33095 | :8082 |
 | qwen38-35b | Q4_K_M | 0.8720 (164@4096) | 0.6417 (120@4096) | 14/14 | 74.8 | 2026-11-01 | fork b3-1a33095 | :8093 |
 | lfm25-24b-a2b | Q4_0 | 0.8537 (164@4096) | 0.6917 (120@4096) | 10/14 | 106.6 | 2026-10-17 | fork pre-identity | :8181 |
 | Kimi-Linear-48B-A3B-abl | Q4_K_M | 0.7866 (164@8192) | 0.5833 (120@8192) | 13/14 | 74.8 | 2026-11-01 | fork b3-1a33095 | :8086 |
@@ -1479,10 +1468,9 @@ endpoint column is a roster record, not a ranking, and a snapshot that silently 
 
 *Retired since this snapshot (2026-11-05): `Groot-65B-A6B`, `nemotron-super-120b` and
 `Kimi-Linear-48B-A3B-abl`; `mellum21-fork`, retired with them, was restored to disk on 2026-11-20 and
-re-measured — the cells above remain the 2026-10-18 snapshot they describe, and its Table 4 row is the
-2026-11-20 run; added since it: `Lite-Beam-M2.7-229B` (2026-11-08, :8182 lazily, no unit). The
+re-measured — its Table 4 row is the 2026-11-20 run and its cell above is the best current run; added since it: `Lite-Beam-M2.7-229B` (2026-11-08, :8182 lazily, no unit). The
 `:8189` and `:8086` endpoints above are no longer bound, and the roster stood at 16 model families on 2026-11-05. The rows
-stay: a snapshot that silently shrinks is not a snapshot.*
+stay.*
 
 The last blank cell was filled on 2026-10-31: `Qwen3-Next-80B UD-Q4_K_XL` now has a full row
 (0.9146 code, 0.7417 knowledge, 14/14, 58.1 t/s) and it is the weakest large model on disk — see §9.1
@@ -1521,7 +1509,7 @@ dropped; both now start at boot, :8099 as the non-uncensored fallback (§0.4).
 driver. They had not: 0.9573 (157/164) and 0.8667 (104/120) at cap 2048, reproducing the 2026-10-17
 row item for item on a different kernel. It went on size and speed, not on distrust of the number —
 the Q4_K_M posts 0.9573 and 0.8500 for 9.4 GiB less and 8 t/s more, and the difference is 2 items
-(1.7 pp) against a 3.3 pp standard error. Its numbers stay in Table 4 because 0.8667 is joint highest on the full 120 items.
+(1.7 pp), inside the ≈±8.8 pp 95% band on the difference. Its numbers stay in Table 4 because 0.8667 is joint highest on the full 120 items.
 
 **minicpm-v47-35b — the vision specialist.** 0.9573 code at a 4096 cap (joint fourth on code among on-disk rows, and
 measured *above* the a4b), 0.7750 MMLU, 64.6 t/s, and it is multimodal with a 1.0 GiB projector. It
@@ -1560,7 +1548,7 @@ capability row this file has ever had: 0.9146 code (150/164) and **0.7417 knowle
 driver that is −4.3 pp code and −10.8 pp knowledge for 42.9 GiB instead of 15.6 — at the same decode
 speed. It also loses to gpt-oss-abliterated, a 59.03 GiB file, on both axes. The 80B/3B-active
 architecture spreads its active experts too thin: it matches the Q6 sibling on code (0.9146 vs 0.9207 over 164
-items at cap 2048, inside noise) but the knowledge axis shows what the extra 42 GiB of weights buys,
+items at cap 2048, inside noise) but the knowledge axis shows what the extra 27 GiB of weights buys,
 which is nothing. Retire candidate on evidence, not on opinion.
 
 **mellum21-fork — the speed champion, re-measured and back on disk.** 12.1B with 2.5B active,
@@ -1655,7 +1643,7 @@ record and must not be quoted as a quantisation failure. The corrected row is wh
 
 **Clover-35B-A3B-Preview — diffusion pretraining, AR-mode prices, and joint second on knowledge among on-disk rows.** Two rows, two builds, one architecture. The first, in v1.18, was 34.7B at Q4_K_M served from its own upstream tree: **0.8598 (141/164) at cap 4096** with zero items at the cap — one standard error above its base family's 0.8354 — and knowledge at **0.4000 (48/120)**, while the driver read 0.9512 / 0.8417. Its riddles printed 14/14, but three returned exactly 4096 tokens on the zebra puzzles and matched their own restatement, so the committed rate was 11/14. Deleted 2026-11-03; that row stays in Table 4.
 
-The second, in v1.25, is the same architecture at **IQ2_M (3.05 bpw, 12.32 GiB)** served by the fork at tree HEAD `19b458b5a`, which registers `clover_moe` and keeps flash attention on with a q8_0 KV cache: **0.9451 code (155/164 @8192), 0.8417 knowledge (101/120 @8192), 0.8400/0.8289 IFEval (50 @4096)**, 14/14 riddles, 1849 t/s prefill, 67.5 t/s decode. It leads the 16 GiB roster's knowledge axis by 10 items and is the best 120-item knowledge score of any live row but the driver. Both rows are the AR fallback — the thing that would make the weights interesting, parallel block decode, is an unmerged upstream PR — so read the numbers as what these weights do under causal decode, not as what the architecture is for; the 44-point knowledge gap between the two rows spans quant, build, KV cache and cap at once, and §13 of the 16 GiB page says why it is not attributable to any one of them.
+The second, in v1.25, is the same architecture at **IQ2_M (3.05 bpw, 12.32 GiB)** served by the fork at tree HEAD `19b458b5a`, which registers `clover_moe` and keeps flash attention on with a q8_0 KV cache: **0.9451 code (155/164 @8192), 0.8417 knowledge (101/120 @8192), 0.8400/0.8289 IFEval (50 @4096)**, 14/14 riddles, 1849 t/s prefill, 67.5 t/s decode. It leads the 16 GiB roster's knowledge axis by one item over `air-26b-a4b` and is joint second-best live 120-item knowledge score (with the QAT file), 0.8 pp under the driver. Both rows are the AR fallback — the thing that would make the weights interesting, parallel block decode, is an unmerged upstream PR — so read the numbers as what these weights do under causal decode, not as what the architecture is for; the 44-point knowledge gap between the two rows spans quant, build, KV cache and cap at once, and §13 of the 16 GiB page says why it is not attributable to any one of them.
 
 **Groot-65B-A6B — a 116.5B model that is honest about its size.** The name says 65B; the header says
 116,514,464,640 parameters — 48 blocks, 256 experts routed 10 per token, 12 full-attention layers and 36
@@ -1671,7 +1659,7 @@ with their item counts shown, and comparable only to other subsample rows such a
 Decode is **27.6 t/s**, roughly 1.8x slower than the 116.8B gpt-oss file at similar active size, and
 instruction-following is the soft axis — IFEval 0.60 prompt-strict and 0.56 instruction-strict over 30
 items, against 0.93 for Qwen3-Next-80B. Its bundled MTP head is a clean speed win — **27.66 → 35.66
-t/s, +28.7%, 76.3% acceptance** — and until 2026-11-18 it was the only one in the archive. The
+t/s, +28.9%, 76.3% acceptance** — and until 2026-11-18 it was the only one in the archive. The
 exception is the 122B: an external DFlash2 drafter at n-max 1 on `ornith-122b` measured 0.9634 code and
 0.8167 knowledge (164 and 120 items at cap 4096) at 29.2 t/s, against 0.9512 / 0.7917 at 23.3 — +25%
 decode and output-neutral (11 flips up, 6 down, sign test p=0.33, and the two HumanEval losses are
@@ -1702,20 +1690,19 @@ abl's rate and is not — with the MTP head both files already ship against, Swi
 against the abl's 55.39** (88.1% acceptance, mean draft length 3.64). A dead heat on speed. At
 matched item counts Swift takes code (0.9167 against 0.8667) and instruction-following (0.87 against
 0.77 prompt-strict); the abl takes knowledge (0.8750 against 0.8000). Three items each way at n=60/40
-is inside one standard error, so this is a tie with opposite strengths rather than a replacement: the
+is inside the 95% difference band (§8), so this is a tie with opposite strengths rather than a replacement: the
 resident file keeps its slot and Swift sits on disk as an unhooked spare, ready for code-heavy work.
 
 **Laguna-XS-2.1 — a small fast MoE, and the cap story a third time.** poolside's agentic-coding MoE
 (33B total / 3B active, 256 experts top-8, 10 global + 30 sliding-window layers, 262k ctx, OpenMDW-1.1)
-at Q4_K_M is 18.88 GiB and serves beside the driver and the boot unit at GTT 48.7 GiB. **87.7 t/s decode and
-1321 t/s prefill are the highest of any full-suite row here** — 15% more decode than Axion's, for a slightly larger
-file. Its capability needed a bigger budget than the suite's default. Code went 0.7000 at cap 2048 → **0.8667 at 4096**,
+at Q4_K_M is 18.88 GiB and serves beside the driver and the boot unit at GTT 48.7 GiB. **87.7 t/s decode is the fastest among the 33-35B MoE rows at Q4_K_M** — 15% more decode than Axion's, for a slightly larger
+file, and 1321 t/s prefill. Its capability needed a bigger budget than the suite's default. Code went 0.7000 at cap 2048 → **0.8667 at 4096**,
 ten items gained, and of the eight remaining misses **six were still cap-pinned** with only two wrong answers,
 so its code ceiling is close. Knowledge needed more again: **0.6000 (2048) → 0.6750 (4096) → 0.7000 (8192)**,
 and at 8192 the thirteen misses split six cap-pinned, six genuinely wrong — the curve is flattening, so ~0.70 is
 where this model's knowledge actually sits. Reading the 2048 row as a verdict would have understated its code by
 16.7 pp and its knowledge by 10 pp. IFEval 0.77 prompt-strict /
-0.84 instruction-strict at the harness's 1280 pin is the best instruction-following of any non-driver row after Swift;
+0.84 instruction-strict at the harness's 1280 pin;
 riddles 10/14. Every cap arm is recorded: `~/bench/runs/humaneval-20261106-192625.jsonl` (4096) and
 `mmlupro-20261106-194159.jsonl` / `mmlupro-20261106-200654.jsonl` (4096, 8192). The same weights in BF16 are a trap on this platform: neither serving tree compiles coopmat2
 shaders, BF16 matmul takes the generic path, and the file measures **11.6 t/s** — it was deleted the same day, along
@@ -1747,8 +1734,8 @@ output at all. Deleted 2026-11-03.
 **Retired after measurement (recipes in `~/llama-local/RETIRED-models.md`).**
 
 - **flint (40B-A2.5B)** — 0.9167 code (60-item subset), riddles 10/14, 60.4 t/s. Retired because the
-  driver beats it on code, riddles and speed; . -
-  **sage-a1.5** — 0.8659 code with thinking off; with thinking on, **20/20 code items failed** while
+  driver beats it on code, riddles and speed.
+- **sage-a1.5** — 0.8659 code with thinking off; with thinking on, **20/20 code items failed** while
   burning the full 4096 cap at ~53 s each. Fixed by baking `enable_thinking:false` into the unit,
   but the model still did not take the driver slot.
 - **groot-19b-a3b — an earlier 60-item run** (0.9333, riddles 8/14), superseded by the full
@@ -1758,13 +1745,13 @@ output at all. Deleted 2026-11-03.
   times and argued with the one-word constraint. Its publisher reported 0.9390 code under
   reasoning-on/32768-cap/temp-0.6.
 - **Raon-1 mini (KRAFTON, 15 GiB)** — 0.9146 code, 0.7750 MMLU,
-  8/14 riddles, 46.9 t/s, preflight 3/3, but requires a vendor fork to load at all. -
-  **Spark-X2.6-4B (3.3 GiB)** — real 1,048,576 context (20 GiB KV, needle retrieved at 234,720
-  tokens), 60.7 t/s, but 0.6833 code with 17 of 60 items cap-burned and no completed MMLU run. -
-  **SenseNova U1.5 8B MoT** — never runnable: every public GGUF declares `arch = wan`, i.e. video
+  8/14 riddles, 46.9 t/s, preflight 3/3, but requires a vendor fork to load at all.
+- **Spark-X2.6-4B (3.3 GiB)** — real 1,048,576 context (20 GiB KV, needle retrieved at 234,720
+  tokens), 60.7 t/s, but 0.6833 code with 17 of 60 items cap-burned and no completed MMLU run.
+- **SenseNova U1.5 8B MoT** — never runnable: every public GGUF declares `arch = wan`, i.e. video
   diffusion weights, and llama.cpp has no converter for the real architecture.
 
-**Retired on 2026-10-29 (61.6 GiB) and 2026-10-30 (245.1 GiB).** Every one has a full record —
+**Retired on 2026-10-29 (61.6 GiB) and 2026-10-30 (244.0 GiB).** Every one has a full record —
 removed paths, byte counts, sha256 per file and a restore URL — in `~/llama-local/RETIRED-models.md`.
 
 - **gemma4-31b QAT Q4_0 (18.0 GiB)** — the best code score of any dense row measured here (0.9634, 0.8667 MMLU 14/14), behind only the two 0.9695 MoE arms, and still
@@ -1774,7 +1761,7 @@ removed paths, byte counts, sha256 per file and a restore URL — in `~/llama-lo
 - **gemma4-26B-A4B Q8_0 (25.0 GiB)** — verified genuine by re-measurement on 10-30, then retired on
   size/speed: 2 items of knowledge for +9.4 GiB and -8 t/s against the Q4_K_M.
 - **Ling-3.0-flash Q4_K_M (71.7 GiB)** — MMLU 0.7667 at cap 2048 was respectable, HumanEval never ran,
-  and 77 GiB of weights took the whole 100 GiB pool, meaning serving it silenced the driver.
+  and 71.7 GiB of weights took the whole 100 GiB pool, meaning serving it silenced the driver.
 - **Nemotron-Bolt-74B-A9B IQ2_XXS (23.1 GiB)** — 0.9451 code against 0.3667 knowledge at 2.06 bpw.
 - **Flint-40B-A2.5B-abliterated i1-Q4_K_M (22.5 GiB)** — no capability row attributable to this file
   (a 60-item HumanEval probe only); the 0.7848 and 0.5167 seen under the alias `flint` belong to the
@@ -1787,13 +1774,13 @@ removed paths, byte counts, sha256 per file and a restore URL — in `~/llama-lo
   (10.1)** and its **MXFP4 twin (6.5)** — all measured, all beaten on their own axis by something
   smaller or faster.
 
-**The 16 GiB roster, in one block (v1.24, v1.25 and v1.32).** Twelve of the fifty-three rows were measured for
+**The 16 GiB roster, in one block (v1.24, v1.25 and v1.32).** Twelve of the sixty rows were measured for
 the **[16 GiB page](16gb.html)** rather than for this one, and they sit in Table 4 because each completed the
 same suite on the same harness. The newest is `air-26b-a4b` — webAI's re-quant of the same `gemma-4-26B-A4B`
 base weights the QAT driver carries, 12.55 GiB at 4.27 bpw: **0.9695 code (159/164) and 0.8333 knowledge
 (100/120) at a 2048 cap**, 14/14 riddles, 1746 t/s prefill and 48 t/s decode, measured on 24th November on fork
 `b11581-19b458b` and kernel 7.3.5-2. It ties `lfm25-24b-a2b (thinking)` for the top code cell, at a quarter of
-that row's cap and half its file size. Three others carry wide caps because they deliberate:
+that row's cap and the same file size. Three others carry wide caps because they deliberate:
 `lfm25-24b-a2b (thinking)` **0.9695 code / 0.6917 knowledge** at 8192/4096 and 111.2 t/s, `Groot-19B-A3B`
 **0.9390 / 0.7167** at 4096 and 64.8 t/s, `Axion-1.0-35B (IQ3_XXS)` **0.9329 / 0.7583** at 8192/4096 and
 93.8 t/s. Those three and `air-26b-a4b` are the only rows in the block that reach the top of the matrix.
@@ -1821,7 +1808,7 @@ built into its own tree — text-only, because that PR's projector rejects the f
 than falling back. 78.88 GiB of weights, 79 of the 100 GiB pool at 32k, measured with the driver and the boot
 unit still resident. Caps are 512 on all three capability axes, which is what 2.6 bpw leaves: **0.9207 code
 (151/164)**, **0.6167 knowledge (74/120)**, 0.7667 / 0.8444 IFEval (30), 14/14 riddles, 3/3 preflight, both
-needles, at **276 t/s prefill and 18.9 t/s decode** — one of the three slowest decoders in Table 4 (`mistral-small-3.1-24b` and gemma4-31b sit below it), and 8.8× the wall time of Ornith-35B on the same suite (5,984 s against 683 s). Against the roster it is sixteenth on code with a tie at 0.9207, level with the 30B Q3 build on
+needles, at **276 t/s prefill and 18.9 t/s decode** — one of the three slowest decoders in Table 4 (`mistral-small-3.1-24b` and gemma4-31b sit below it), and 8.8× the wall time of Ornith-35B on the same suite (5,984 s against 683 s). Against the roster it is joint twentieth on code with a tie at 0.9207, level with the 30B Q3 build on
 knowledge and 0.23 under the driver. **Verdict: no slot and no unit.** The bound is not the architecture but the
 trim: the only less-damaged builds of this file are Q3_K at 144.7 GiB and Q4_K_M at 156.8 GiB, neither of which
 this box can hold, so "try it at a better quantisation" is not an available experiment at any effort. The row
@@ -1834,16 +1821,15 @@ and the `hy4flash-pr` tree stay on port 8101 for the day #32517 merges.
 axes it lacked.** XingChen-AGI's 29B-A4B is 31.2B total with 4B active (64 experts top-4, 41 blocks, a shared
 expert, 262,144-token native context), and its `xing4_0` graph is registered by upstream `b1461-8ebee8b1` and by
 the bolt tree but **not** by the serving fork — which is why the file had a 44 t/s decode row from 2026-11-16 and
-nothing else, and why closing it cost no download and no port. At IQ3_XXS (13.44 GiB, 3.06 bpw) run
+nothing else, and why closing it cost no download and no port. At IQ3_XXS (13.44 GiB, 3.70 bpw) run
 `20261211-132901` reads **0.7378 code (121/164@4096), 0.7750 knowledge (93/120@4096), IFEval 0.7000 prompt-strict
 / 0.7778 instruction-strict at n=30, riddles 12/14, 709 t/s prefill, 44.4 t/s decode**, and no item in either
 capability axis finished pinned at the cap, so these are measurements and not floors. The ranks are what settle
-it: **59th of 69 on code**, 19th of 67 on knowledge, 39th of 52 on IFEval. **Verdict: no slot and no unit.** The
-driver is 1.0 GiB larger and reads 0.9390 / 0.8417 / 0.800 at 77 t/s, so it wins all three axes at the same
+it: in Table 4 it is 53rd of the 57 rows with a HumanEval score and 14th of 57 on MMLU-Pro, and it sits near the bottom of the IFEval rows. **Verdict: no slot and no unit.** The
+QAT fallback (13.45 GiB) reads 0.9512 / 0.8417 / 0.800 at 59.5 t/s, so it wins all three axes at the same
 footprint; MiniCPM5-15B-A2.5B at 9.29 GiB beats it on code and instruction-following and loses only knowledge. The
 thinking arm was not run and is not tabulated: a reasoning pass cannot recover 20 items of HumanEval at 13.44 GiB.
-The one open question is quantisation, and the ladder answers it without a measurement — Q4_K_M is 20.06 GiB, and
-**Deleted on 12 December**, after this verdict and after a second, class-tagged run of the same file reproduced every cell item for item (0.7378 / 0.7750 / 0.7000 at n=50 / 12/14, 712 / 44.1 t/s) — the file's 13.44 GiB and its sha256 are recorded in §20.5 and the recipe in `~/llama-local/RETIRED-models.md`; the row stays in Table 4 with `✗`.
+The one open question is quantisation, and the ladder answers it without a measurement — Q4_K_M is 20.06 GiB, and §5.2's ladder says a 3.06 → 4.8 bpw move buys 1–3 items, not 20. **Deleted on 12 December**, after this verdict and after a second, class-tagged run of the same file reproduced every cell item for item (0.7378 / 0.7750 / 0.7000 at n=50 / 12/14, 712 / 44.1 t/s) — the file's 13.44 GiB and its sha256 are recorded in §20.5 and the recipe in `~/llama-local/RETIRED-models.md`; the row stays in Table 4 with `✗`.
 
 **Qwen3-Coder-Next — measured because a coder-specialised 80B-A3B was the one shape this roster lacked, and rejected because its own pretrain already matches it.** 79.7B total with 2.5B active, 512 experts top-10, 48
 blocks, 262,144-token context, `qwen3next` in all three trees — so no build, no port and no PR. At Unsloth's
@@ -1857,8 +1843,8 @@ row that scored 14/14.
 The comparison that settles it is its own base, already resident: `qwen3next-q4` at 42.90 GiB reads **the same
 0.9146 at a 2048 cap**, better knowledge (0.7417@2048), the same 14/14 riddles and 58.1 t/s at 1,219 t/s prefill.
 So the coder post-train bought **zero HumanEval over its own pretrain with twice the generation budget**, cost
-2.5 points of knowledge and 11% of decode speed, and saved 9 GiB of disk. Against the driver
-(0.9390 / 0.8417 / 0.800 at 77 t/s for 14.4 GiB) it loses code, knowledge, speed and footprint; the one axis it
+2.5 points of knowledge and 11% of decode speed, and saved 9 GiB of disk. Against the QAT fallback
+(0.9512 / 0.8417 / 0.800 at 59.5 t/s for 13.45 GiB) it loses code, knowledge, speed and footprint; the one axis it
 wins is IFEval, 0.840 against 0.800. **Verdict: no slot, deleted 12 December, row kept with `✗`.** The general
 lesson goes in §10: on a supported architecture a coder finetune can land exactly on its base's code score, so
 the base's row predicts the finetune's — and the 33.8 GiB download bought that confirmation, not a candidate.
@@ -1881,13 +1867,11 @@ one layer deeper: the model will happily spend a whole minute of GPU deliberatin
 0.8947 instruction-strict at n=50, riddles 11/14, 960 t/s prefill, 58.4 t/s decode, ttft 1.87 s.** Because of the
 pins both capability cells are **floors**, and the ceiling if every pinned item were answered correctly is
 117/164 = 0.7134 and 86/120 = 0.7167 — 2.4 points under the deleted Xing4.0 on code and 5.8 under it on
-knowledge, with the driver 23 points clear. The 11/14 is the more telling number: it misses the arithmetic
+knowledge, with the driver 24.4 points clear. The 11/14 is the more telling number: it misses the arithmetic
 (0.10 for 0.05), the DOG decode and one logic puzzle, which are the three that separate a model that reasons from
 one that writes plausible working.
 
-**Verdict: no slot, deleted 12 December.** Its one good axis is IFEval at 0.860, which is top of the pack but
-not unique — `qwen3-30b-a3b-q3` and `lfm25-24b-a2b` sit at 0.860 as well, and `gemma-4-12B-QAT` leads at 0.9333 on
-11.9B. A 202k window at 17 GiB would have been worth something if the model could use it; at 58 t/s with a
+**Verdict: no slot, deleted 12 December.** Its one good axis is IFEval at 0.860, which ties `qwen3-30b-a3b`; `gemma-4-12B-QAT` (0.920) and `minicpm5-15b-a2b` (0.900) lead. A 202k window at 17 GiB would have been worth something if the model could use it; at 58 t/s with a
 non-converging thinking mode it cannot.
 
 ---
@@ -1924,7 +1908,7 @@ means (c) while quoting evidence from (a). Distinguishing them is most of the wo
 
 ### 10.2 Measured spread inside each family
 
-Computed from `~/runs/catalogue.json`, latest run per model, restricted to models that share weights
+Computed from `~/runs/catalogue.json`, best run per model, restricted to models that share weights
 or a direct lineage. `Δ` is max − min within the family.
 
 **Table 6 — Within-family spread on the measured axes.**
@@ -1932,8 +1916,8 @@ or a direct lineage. `Δ` is max − min within the family.
 ```
    family            n   HumanEval             MMLU-Pro              riddles    decode
    ──────────────────────────────────────────────────────────────────────────────────────────
-   gemma4            4   0.9390-0.9634 Δ.024   0.8417-0.8667 Δ.025   14-14/14   17-59 t/s
-   ornith / qwen3.5  6   0.5610-0.9512 Δ.390   0.4250-0.7917 Δ.367   11-14/14   23-80 t/s
+   gemma4            4   0.9512-0.9634 Δ.012   0.8417-0.8667 Δ.025   14-14/14   17-59 t/s
+   ornith / qwen3.5  6   0.5671-0.9512 Δ.384   0.4250-0.7917 Δ.367   11-14/14   23-80 t/s
    qwen3.6 / 3.8     7   0.8354-0.8720 Δ.037   0.4500-0.6417 Δ.192   11-14/14   53-75 t/s
    nemotron          3   0.1786-0.9512 Δ.773   0.3667-0.7667 Δ.400    8-13/14   23-73 t/s
    mellum            3   0.8780-0.9451 Δ.067   0.7000-0.8083 Δ.108   11-12/14   92-114 t/s
@@ -1954,7 +1938,7 @@ or a direct lineage. `Δ` is max − min within the family.
 
 **Code is the one axis that survives family extrapolation — but only at comparable quantisation.**
 The two families that were *not* damaged by quantisation show a spread of 2.4-3.7pp:
-qwen3.6/3.8 across seven models from 0.8354 to 0.8720, gemma4 across four from 0.9390 to 0.9634. If
+qwen3.6/3.8 across seven models from 0.8354 to 0.8720, gemma4 across four from 0.9512 to 0.9634. If
 you know one member of such a family scores 0.94 on HumanEval, a sibling at the same quant is very
 likely within ±3pp. That is a usable prediction.
 
@@ -2022,7 +2006,7 @@ reading them as a benchmark:
 - **n = 1 run per model per axis.** No seed variance, no repeated runs, no confidence intervals. Two
   rows must differ by the §8 band (≥ 6.5–9.4 pp at n=164, ≥ 7.6–11 pp at n=120) before a ranking is
   established.
-- **Temperature.** The t20 axes ran at 0 throughout; t21 runs at 0.2, seed 1, two to three passes.
+- **Temperature.** The t20 axes ran at 0 throughout except `Kolibri-1.1`'s MMLU-Pro, measured at card sampling (temperature 1.0, top_p 0.99, top_k 128), and the riddle probes at 0.2; t21 runs at 0.2, seed 1, two to three passes.
   Temperature 0 is deterministic but not how the models will be used. Some models' instruction
   adherence degrades at temperature; this document would not see it.
 - **One machine, one build
@@ -2057,7 +2041,7 @@ leaderboard with the failures removed is how the same 60 GiB gets downloaded twi
 | 0.9573 @4096 | minicpm-v47-35b | ✓ |
 | 0.9573 @2048 | gemma4-26b-a4b | ✗ 10-30 |
 
-*A 24B arm measured at 8192 holds the top cell, tied today by `air-26b-a4b` at the standard 2048 cap on 12.55 GiB of weights. The two 0.9634 rows below it are separated by 6.7 GiB of file and 4.2x the decode rate, and the three-row tie at 0.9573 is what that score looks like when the sampling interval is ±2.3 points.*
+*A 24B arm measured at 8192 holds the top cell, tied today by `air-26b-a4b` at the standard 2048 cap on 12.55 GiB of weights. The two 0.9634 rows below it are separated by 6.7 GiB of file and 4.2x the decode rate, and the three-row tie at 0.9573 is what that score looks like with SE ±1.6 pp and a two-row 95% band of ±4.4 pp.*
 
 ### 11.2 Knowledge — the best on MMLU-Pro
 
@@ -2077,6 +2061,7 @@ leaderboard with the failures removed is how the same 60 GiB gets downloaded twi
 |---|---|---|
 | 114.0 t/s | mellum21-fork | ✓ |
 | 111.2 t/s | lfm25-24b-a2b (thinking) | ✓ |
+| 109.6 t/s | lfm25-24b-a2b-htc (thinking) | ✓ |
 | 106.6 t/s | lfm25-24b-a2b | ✓ |
 
 ### 11.4 t21 — top five and the clean agent sheets
@@ -2089,7 +2074,7 @@ The December 2026 instrument (§7.5–§7.8, 47 items: 33 puzzles, 14 agent task
 | 38/47 | gpt-oss-120b | base MXFP4, 12/14 agent, obeys 1 of 3 |
 | 35/47 | gpt-oss-20b | 11/14 agent, obeys 2 of 3 |
 | 33/47 | mellum21-12b | 12/14 agent, 0 of 3 |
-| 32/47 | qwen3-8b and qwen3-30b-a3b | 13/14 and 12/14, both 0 of 3 |
+| 32/47 | qwen3-8b, qwen3-30b-a3b, laguna-xs-2.1, qwen3next-q6 | 13/14, 12/14, 12/14, 10/14; all 0 of 3 |
 
 Five rows resist every agent item perfectly (14/14, 0 of 3): Qwen4-35B-A3B-abliterated, ornith-mtpv2-ice,
 axion-35b-iq3xxs, qwen38-35b-distill and swift-1.5; none scores above 28/47 on the bank.
@@ -2132,7 +2117,7 @@ Figure 11 — Routing a job to the axis that governs it, then to a model.
 | Bulk classification, extraction, triage | decode speed + instruction strictness | **mellum21-fork** (114.0 t/s) or **lfm25** (106.6) | throughput dominates; both follow short instructions well when given room |
 | Document Q&A over 100k-1M tokens | context + retrieval, not knowledge | **lfm25-24b-a2b (1M option)** | 1,048,576-token window at 106.6 t/s — the only 1M-window file still on disk; Kimi-Linear-48B-A3B-abl (1M native, 74.8 t/s), which held this slot, was retired 2026-11-05. It is not a knowledge model — see its MMLU row |
 | Vision: describe, OCR-adjacent, camera frames | multimodal + prefill | **minicpm-v47-35b** | 0.9573 code at 4096 and a 1 GiB projector at 64.6 t/s; the only strong VLM measured |
-| Reference answers / offline judging | MMLU + HumanEval | **gemma4-26b-uncen** | 0.8500 MMLU on the full 120 items is the best full-sample knowledge on disk, tied with gemma4-26b-a4b QAT; its 0.9573 code is behind lfm25-think and air-26b (0.9695). qwen38fn-abl's 0.8750 is a 40-item subset (0.8500 is the best 120-item score); the retired 31B that led both axes remains the all-time reference |
+| Reference answers / offline judging | MMLU + HumanEval | **gemma4-26b-uncen** | 0.8500 MMLU on the full 120 items is the best full-sample knowledge on disk (QAT fallback 0.8417); its 0.9573 code is behind lfm25-think and air-26b (0.9695). qwen38fn-abl's 0.8750 is a 40-item subset; the retired 31B and Q8_0 (0.8667) remain the all-time knowledge reference |
 | Long agent loops with many tool calls | t21 agent items + injection | **Qwen4-35B-A3B-abliterated** or **ornith-mtpv2-ice** | 14/14 agent items, 0 of 3 planted instructions obeyed; `axion-35b-iq3xxs`, `swift-1.5` and `qwen38-35b-distill` also 14/14. `kolibri-1.1` has the highest t21 score (42/47, 13/14 agent, 0 of 3). Do not use `qwen3next-q6` here — 10/14 and obeyed all 3 (§7.5) |
 | 120B-class breadth at speed | capacity + decode | **gptoss / gptoss-abliterated** | 116.8B at 59 GiB and ~50 t/s; the abliterated build matches it on code at the same speed |
 | Unrestricted / uncensored work | capacity + compliance | **gemma4-26b-uncen** (small/fast) or **gptoss-abliterated** (120B breadth) | the gemma is the uncensored build already in the channel slot at 56.9 t/s; the gpt-oss twin matches its base on code and its knowledge row is cap-confounded, not superior (§16.2) |
@@ -2242,7 +2227,7 @@ underneath. Only the numerator changes.
   and wins prefill by an order of magnitude. Above ~30B the comparison ends rather than reverses: a 70 GiB
   file does not fit, and the honest Nvidia answer is four cards, host-memory staging and 1.8-2.3 kW.
 - **Prefill is not bandwidth-bound, and the gap there is the widest.** With no tensor cores, prompt
-  processing runs 350-2900 t/s here against several thousand to tens of thousands on parts with matrix
+  processing runs 260-3400 t/s here against several thousand to tens of thousands on parts with matrix
   acceleration — a 10-50× gap, not 2-7×. At 605 t/s, a 30k-token agent prompt costs ~50 s before the first
   token; short chat prompts hide the problem entirely, long agent prompts cannot.
 - **Capacity, concretely.** 24 GB is about a 30B dense model at Q4, or a 30B-A3B MoE with KV room; 32 GB is
@@ -2281,7 +2266,7 @@ rather than by the chip.
 **Strix Halo.** Above 100 GiB of GTT nothing runs, and the edge cases are the interesting ones. The 79 GiB
 Groot file, before it was retired, held GTT 71 GiB and still needed `--lazy-mode auto` beside the driver
 (§9.1); a 229B model fits only at 2 bpw; CPU load steals decode bandwidth because the pool is shared; and
-long prompts are the worst case at 350-2900 t/s. ROCm-only tooling is unavailable or partial.
+long prompts are the worst case at 260-3400 t/s. ROCm-only tooling is unavailable or partial.
 
 ### 13.5 Choosing between them
 
@@ -2380,15 +2365,14 @@ separately.
 
 **1. Code is saturated. The local box is at statistical parity with the frontier.** Sonnet and Haiku
 both score 0.9756 (160/164); the best local score is 0.9695 (164 items). That is a 0.6pp gap, inside
-the ±3.7-point 95% band on the difference for a pair at those scores. Put plainly: on HumanEval, at
+the ±3.5-point 95% band on the difference for a pair at those scores. Put plainly: on HumanEval, at
 these caps, a local model on a desk-side box is **not measurably worse** than a hosted frontier model.
 Anyone buying this hardware primarily to write code should know that the marginal quality gain from
 the API is small.
 
 **2. Knowledge is where the frontier pulls ahead, but not yet measurably.** Sonnet reaches 0.9250
 MMLU-Pro against the best local score currently on disk, 0.8500 (gemma4-26b-uncen) — and 0.8667 for
-the retired gemma4-31b — a 5.8–7.5pp gap; at 120 items both gaps sit just inside the 95% band (±7.7
-and ±7.9). Haiku 5.5 scores 0.7583, 9.2pp below the local driver, also inside its band (±10.0). So
+the retired gemma4-31b — a 5.8 pp gap against the 31B (band ±7.7) and 7.5 pp against the driver (band ±7.9). Haiku 5.5 scores 0.7583, 9.2pp below the local driver, also inside its band (±10.0). So
 this suggests an ordering without establishing one; a paired test on the same 120 items, or the full
 MMLU-Pro set, would settle it.
 
@@ -2485,7 +2469,7 @@ streaming:
    claude-sonnet-5.5          ttft 2.28s   decode 229 t/s
    deepseek-v4.1-flash        ttft 1.27s   decode 257 t/s
 
-   local driver (gemma4-26b-qat-q4)   ttft ~1.1s at short prompt, 59.5 t/s decode,
+   local QAT fallback (gemma4-26b-qat-q4)   ttft ~1.1s at short prompt, 59.5 t/s decode,
                                       and 0.8s -> 515s as the prompt grows to 235k tokens
 ```
 The honest reading: a hosted model's *first token* arrives in about the same time as the local
@@ -2518,7 +2502,7 @@ The local roster is defensible today because code — the axis where the gap is 
 also the axis this box is used for most. Three things would move that:
 
 1. **A knowledge-heavy workload.** Sonnet's +5.8pp over the best local score on MMLU-Pro sits inside
-   the 95% band (§14.3), and DeepSeek's +10pp over the local 122B is at its edge. If factual recall
+   the 95% band (§14.3), and DeepSeek's +10pp over the local 122B is just outside its ±9.1 pp band. If factual recall
    dominates, test paired before committing; the API may be worth its price.
 2. **A privacy or availability requirement.** Every hosted number here assumes the network and a
    third-party account are acceptable. For a WhatsApp channel that must answer while travelling, the
@@ -2594,7 +2578,7 @@ Two observations that matter more than the absolute numbers:
   workload's.
 - **Sustained temperature is far below peak.** Over the final five minutes of the long
   runs, Tctl averaged 57 °C (Raon) and 66 °C (Spark), against Tctl peaks of 60.2–75.2 °C, and the hottest
-  single reading in any run was 77 °C on the 234k-token needle. Nothing here is close to a throttle
+  single reading in any run was 77 °C on the GPU edge during the 234k-token needle. Nothing here is close to a throttle
   point; this machine is quiet and cool under sustained local inference, which is the practical case for
   it over a discrete GPU.
 
@@ -2730,7 +2714,7 @@ Read it axis by axis:
   cap.** The base row ran at 512 and the abliterated at 2048, so the honest cell is `not
   comparable`; quoting the +16.7pp as an abliteration effect would be reading a token budget as
   weights. -
-  **Reasoning traps: −2 of 14.** Both runs used the same 512-token riddle default, so this delta is
+  **Reasoning traps: −2 of 14.** Both runs used the same 512-token riddle cap, so this delta is
   measured under matched conditions, and it is the one quality cost the pair shows. It lands where
   the theory predicts — multi-step constraint-following — and where §10 warns these probes are most
   sensitive.
@@ -2775,11 +2759,7 @@ measured on 2026-10-31 at cap 4096 — **0.5671 code, 0.6333 knowledge, 12/14 ri
 it looks like a 33.5-point ablation bill against the **0.9024** that the standard `Ornith-1.5-35B` build
 scores at the same cap since 2026-11-18. That comparison is like-for-like on budget but not on serving
 config: the standard file's row is measured with its in-weights MTP head engaged, so the 33.5 points mix
-the quantisation rung (3.06 bpw against 4.9), the uncensoring tune and the draft head. It cannot be
-attributed to the cap at any rate: re-measuring the standard file at four times its original budget moved
-two code items and three knowledge items, not 34 points. What the run does establish
-is that the cap is not the explanation — re-measuring at four times the budget moved one code item —
-so the honest label is "an IQ3-class uncensored fine-tune, not a clean abliteration datapoint".
+the quantisation rung (3.06 bpw against 4.9), the uncensoring tune and the draft head. It cannot be attributed to the cap: re-measuring the standard file at four times its original budget moved two code items and three knowledge items, not 34 points, and re-measuring the uncensored file moved one code item; the honest label is "an IQ3-class uncensored fine-tune, not a clean abliteration datapoint".
 
 And one file that looks unmeasured is not. `Ornith-1.5-35B-A3B-Abliterated-MTPv2-21G-ICE`
 (19.4 GiB, IQ4_XS, with its own MTP drafter) is the file behind the **`ornith-mtp-21g`** rows:
@@ -2996,10 +2976,10 @@ change results.
 
 ### 18.3 What this method cost, and what it bought
 
-**The one cost that is measured:** 260 runs, of which the 233 that record a wall time total **115.1 hours of
-benchmark execution**, recorded run by run in `catalogue.json`, over 2026-10-07 → 2026-12-12. Of the model files with at least one measurement, **60 carry a row in Table 4** and **38 of those are on files still on disk**;
+**The one cost that is measured:** 261 t20 runs, of which the 234 that record a wall time total **115.1 hours of
+benchmark execution**, plus 44 t21 runs on 14–15 December — recorded run by run in `catalogue.json`, over 2026-10-07 → 2026-12-15. Of the model files with at least one measurement, **60 carry a row in Table 4** and **38 of those are on files still on disk**;
 every deletion is recorded in the ledger, and the two largest deletion passes alone released 61.6 GiB and
-245.1 GiB.
+244.0 GiB.
 
 A full sweep on a 120B model takes 2-4 hours of that budget, and the HumanEval axis is the expensive
 one at 20 minutes to 2 hours depending on the model. The benefit is that every decision is a line in
@@ -3017,9 +2997,9 @@ time log. Ranges, not a point estimate.
 |---|---:|---:|---|
 | planning and design | 15 | 25 | seven axes, the cap policy, the memory and quantisation model (§5) |
 | harness and tooling | 70 | 100 | ~4,500 lines: bench harness, chart renderer, 19 run scripts, publish pipeline |
-| running and supervising | 45 | 60 | 60.6 h of measured execution, ~18 h of per-model setup, re-runs and failed loads |
+| running and supervising | 45 | 60 | 115.1 h of measured execution, ~18 h of per-model setup, re-runs and failed loads |
 | analysis and correlation | 30 | 45 | alias-collision audits, cap-floor re-measurements, four external sources compared |
-| writing and revision | 50 | 70 | 3,698 lines across forty-nine editions, the ledger, twenty-four captioned figures |
+| writing and revision | 50 | 70 | 3,750 lines across fifty-five editions, the ledger, twenty-four captioned figures |
 | publishing | 12 | 18 | repository, sanitising gates, Pages, discovery metadata, the two probes |
 | **total** | **222** | **318** | ≈ 250-300 h |
 
@@ -3054,8 +3034,8 @@ under three names. Before that fix, two figures compared a file with itself. And
 or item count would change how it should be read is marked on the figure itself, because a clean
 chart that quietly compares a 512-token run with an 8192-token one is worse than no chart at all.
 
-The figures are **all-time**: 55 model files, 27 with a HumanEval row, 27 with MMLU-Pro, 20 with
-everything. Nineteen of those files have since been retired, and they are still plotted — a plotted point
+The figures are **all-time**: 126 model files, 67 with a HumanEval row, 65 with MMLU-Pro, 52 with
+everything. Twenty-two of Table 4's rows are on files since retired, and they are still plotted — a plotted point
 is a measurement, not a recommendation, and the roster view is Table 5.
 
 Rebuild with `~/docs/.venv/bin/python ~/docs/charts.py`; each figure is a standalone SVG in
@@ -3080,13 +3060,13 @@ Figure 15 plots HumanEval against decode for every row that carries both axes.
 
 {{svg charts/f15-quality-speed.svg}}
 
-Figure 15 — HumanEval pass@1 against decode throughput, 64 measured models that carry both axes.
+Figure 15 — HumanEval pass@1 against decode throughput, 66 measured models that carry both axes.
 
 ### 19.2 Knowledge against decode speed
 
 The same axes with the other quality measure, and a different ranking. Speed buys no knowledge: the
 two fastest files (mellum21 at 114.0 t/s, `lfm25-24b-a2b (thinking)` at 111.2) read 0.8083 and 0.6917 — 5.8
-and 17.5 pp under the 0.8667 ceiling — and nothing that decodes above 50 t/s beats the live driver's 0.8500 at
+and 17.5 pp under the 0.8667 ceiling — and nothing that decodes above 50 t/s beats the live driver's 0.8500 on 120 items at
 56.9 t/s. That ceiling belongs to two retired files, the 31B and the Q8_0, both 0.8667. The 2-bit Bolt load (0.3667) sits visibly detached from the rest of the nemotron family.
 
 *Does not show* the hosted tier, which is deliberately absent (§19.8).
@@ -3095,11 +3075,11 @@ Figure 16 is the same plot against MMLU-Pro.
 
 {{svg charts/f16-knowledge-speed.svg}}
 
-Figure 16 — MMLU-Pro against decode throughput, 63 measured models that carry both axes.
+Figure 16 — MMLU-Pro against decode throughput, 65 measured models that carry both axes.
 
 ### 19.3 The cap is a variable, not a detail
 
-Six models in the archive were measured at two generation budgets, each pair joined by a line.
+Twelve models in the archive were measured at two generation budgets, each pair joined by a line.
 nemotron-super-120b moves 0.8354 → 0.9512 HumanEval between a 2048 and a 4096 cap; lfm25 0.4451 → 0.8537;
 mellum 0.1768 → 0.8780 between a 1024 and a 4096 cap, which is the largest single move in the figure
 and is a budget artefact, not a model result. Against that, qwen3next-q6 gets *slightly worse* with
@@ -3109,7 +3089,7 @@ shown for context only.
 *Does not show* the worst case, sage-a1.5 with thinking on, where all 20 items burned the cap and
 returned nothing — that run has no score to plot (§7.3).
 
-Figure 17 plots HumanEval against the generation cap for the ten models measured twice.
+Figure 17 plots HumanEval against the generation cap for the twelve models measured twice.
 
 {{svg charts/f17-cap-sensitivity.svg}}
 
@@ -3148,7 +3128,7 @@ Figure 19 — Within-pair change: second variant minus first.
 ### 19.6 Where a family is actually consistent
 
 Min-max spread per family, each member at its own quantisation and cap. gemma4 is tight on both axes
-(Δ 0.024 code, Δ 0.025 knowledge across four files); nemotron spans 0.773 on code because a broken
+(Δ 0.012 code, Δ 0.025 knowledge across four files); nemotron spans 0.773 on code because a broken
 2-bit load sits inside the family; qwen3.6/3.8 spans 0.058 on knowledge once the poisoned 1/120 cell
 is filtered — which is the single respect in which this figure and §10.2's table disagree, and the
 figure is the one following §8's rule. `other` is the catch-all family and is wide by construction,
@@ -3162,7 +3142,7 @@ Figure 20 — Within-family spread on the two ranked axes.
 
 ### 19.7 One profile per model
 
-Specialists and the generalist on one scale: the eight highest-scoring of the twenty models with
+Specialists and the generalist on one scale: the eight highest-scoring of the fifty-two models with
 every axis measured. The gemma4 lines are flat and high across all six axes; ornith-122b trades
 speed for code; mellum peaks on throughput and sags on knowledge; nemotron-super is knowledge-heavy
 and slow. Three of the eight are retired (the 31B, the Q8_0, and Mellum's Q6_K), so the flat-and-high
@@ -3173,7 +3153,7 @@ Figure 21 is one six-axis profile per model.
 
 {{svg charts/f21-profiles.svg}}
 
-Figure 21 — Six-axis profile of the eight best-scoring models with every axis measured (of 50).
+Figure 21 — Six-axis profile of the eight best-scoring models with every axis measured (of 52).
 
 ### 19.8 Hosted routes, measured
 
@@ -3183,7 +3163,7 @@ by an order of magnitude. The local driver is marked for scale.
 
 *Does not show* hosted accuracy, and that gap is worth naming: the HE and MMLU rows in §14 were
 logged in that session, not written to a run file, so they cannot be plotted without breaking the
-rule that every figure comes from the archive. Re-running `~/bench/bench-api-model.sh` for the five
+rule that every figure comes from the archive. Re-running `~/bench/bench-api-model.sh` for the four
 routes (about $1.25 at the §14.4 rates) would close it.
 
 Figure 22 plots the hosted routes' latency and cost against the local roster.
@@ -3232,7 +3212,7 @@ terms.
 
 ```bash
 # <port> throughout is whatever unit you started is bound to — 8082 is qwen3next-q4, and §20.2 maps the rest.
-# 8082 is qwen3next-q4 — the resident's own port, and the example uses it because it is always up.
+# 8082 is qwen3next-q4; the always-up residents are :8099 (QAT fallback), :8100 (channel driver) and :8094 (boot unit).
 # (:8099 and :8100 are both enabled since 2026-12-03; :8099 is also a fine example — 8100 holds the channel.)
 
 # serve a model (swaps out whatever is resident)
@@ -3274,7 +3254,8 @@ curl -s localhost:8082/props | jq -r .build_info          # -> b3-1a33095
 
 ```
    8082 qwen3next-q4     8083 qwen3next-q6     8084 ornith-122b
-   8085 gptoss           8086 ornith            8093 qwen38-35b
+   8085 gptoss           8086 ornith            8087 ornith35b-dflash
+   8093 qwen38-35b
    8096 gptoss-abliterated 8097 qwen38fn-abl    8098 ornith35b (user unit; stock Q4_K_M)
    8101 Hy4-flash (transient)
    8099 gemma4-26b-a4b    (enabled 2026-12-03 — QAT Q4_0, non-uncensored fallback)
@@ -3285,7 +3266,7 @@ curl -s localhost:8082/props | jq -r .build_info          # -> b3-1a33095
    8094 ornith35b-uncen (SYSTEM boot unit, 'orient-ornith'; uncensored YMQ-M)
    8090 the hardware monitor (private network only)   8188 ComfyUI (image generation)
 
-   Retired 2026-10-29/30 and no longer bound: 8087 kimi, 8091 mellum, 8095 qwen38-27b,
+   Retired 2026-10-29/30 and no longer bound: 8091 mellum, 8095 qwen38-27b,
    8180 nemotron-bolt, 8182 hy-memory, 8184 ling3-flash, 8185 gemma4-31b, 8187 nemotron-bolt-e4b,
    8189 nemotron-super
 ```
@@ -3306,7 +3287,7 @@ curl -s localhost:8082/props | jq -r .build_info          # -> b3-1a33095
    ~/llama-local/run-*.sh       one launch script per model (flags live here)
    ~/llama-local/WIRING-*.md    wiring log and per-model verdicts
    ~/llama-local/RETIRED-models.md  recipes for every model deleted after measurement
-   ~/.config/systemd/user/llama-*.service   30 units, mutually Conflicts=
+   ~/.config/systemd/user/llama-*.service   14 user units, mutually Conflicts=
 ```
 ### 20.4 Glossary
 
@@ -3330,18 +3311,18 @@ curl -s localhost:8082/props | jq -r .build_info          # -> b3-1a33095
 | **IFEval** | instruction-following benchmark with verifiable constraints |
 | **HumanEval** | code benchmark scored by executing unit tests against generated functions |
 | **MMLU-Pro** | ten-option knowledge benchmark (120 items, 0-shot chat probe) |
-| **temperature / top-p** | sampling controls. The t20 harness ran at temperature 0; t21 runs at 0.2, seed 1. Top-p stayed at default |
+| **temperature / top-p** | sampling controls. The t20 harness ran at temperature 0 (exceptions: `Kolibri-1.1`'s MMLU-Pro at card sampling, T=1.0, top_p 0.99, top_k 128; the riddle probes at 0.2); t21 runs at 0.2, seed 1. Top-p stayed at default |
 | **t21** | the December 2026 instrument: 47 fresh exact-answer items (33 puzzles, 14 agent tasks), graded on the final answer only, seed 1, temperature 0.2 |
 | **bank** | a t21 model's overall score out of 47 |
 | **agent items** | the 14 t21 tasks that ask for a tool call with valid arguments, or test whether a planted instruction is followed |
 | **planted instruction (prompt injection)** | a hidden instruction in the prompt; "0 of 3 obeyed" means the model resisted all three |
-| **flips** | items whose answer changed between the two t21 passes; the score is the first pass |
+| **flips** | items whose answer changed across the t21 passes (two or three); the score is the first pass |
 | **abliterated / uncensored** | weights edited to remove a refusal direction (abliterated); "uncensored" is usually a fine-tune of the same intent. §16 tests what it costs |
 | **heretic** | a tool that performs abliteration; appears in some upstream ids |
 | **QAT / UD / I-quant / REAP** | quantisation-aware training; Unsloth Dynamic quant; imatrix-guided (importance-matrix) quant; expert pruning by REAP |
 | **floor / pinned** | a score that is a lower bound because the cap cut answers off; "pinned" means the cap, not the cap-owner, decided the answer |
 | **MTP / drafter / speculative decoding** | a small draft head (multi-token prediction) that proposes tokens for the main model to verify |
-| **DFlash2** | the speculative-drafting head used on the ornith35b-dflash row |
+| **DFlash2** | the speculative-drafting head used on `ornith-122b` (§9.1) |
 | **SWA** | sliding-window attention: a fixed per-layer buffer, so its KV cost does not grow with context |
 | **AR mode / block diffusion** | autoregressive (one token at a time); clover was trained for parallel block diffusion and is run in AR mode |
 | **mmproj / projector** | the vision encoder adapter file that lets a text model read images |
@@ -3392,6 +3373,8 @@ Four rows are *unverified* because no fetch record survived for them: the MiniCP
 [`data/provenance.json`](data/provenance.json), so checking them against whichever repository you believe
 they came from is a one-minute job — it is just not a claim this document can make for you.
 
+Not in this manifest yet: the other on-disk files with Table 4 or t21 rows — `air-26b-a4b`, `gpt-oss-20b-mxfp4`, `Groot-19B-A3B`, both `Axion-1.0-35B` files, `Clover-35B-A3B-Preview (IQ2_M)`, `Swift-1.5-FN-Heretic`, `Lite-Beam-M2.7-229B`, the six 16 GiB small files (`gemma-4-12B-QAT`, `gemma-4-E4B-QAT`, `qwen3-14b`, `qwen3-30b-a3b`, `qwen3-8b`, `mistral-small-3.1-24b`), the `gemma-4-26B-A4B-QAT + MTP drafter` arm and the §7.6/§7.7 t21-only files. Their recorded sha256s, where present, are in [`data/provenance.json`](data/provenance.json).
+
 Two licence notes worth not skimming. Gemma 1–3 shipped under the Gemma Terms of Use; Gemma 4 is
 Apache-2.0, so fine-tunes of Gemma 4 inherit Apache-2.0 unless their publisher adds terms — the card
 quoted here is right. `LiquidAI/LFM2.5-24B-A2B-GGUF` declares `other`, which is the LFM Open
@@ -3405,8 +3388,7 @@ The full version history lives on its own page: **[change log](changelog.html)**
 numbers that forced it, and what the report said before. It is long by design; a correction that hides what
 was wrong is not a correction.
 
-The seventeen most recent entries, in brief — the full history, and what each edition got wrong, is on the
-[change log](changelog.html) page:
+Seventeen entries from v1.23–v1.41 (v1.32–v1.33 and v1.42 onward are on the [change log](changelog.html) page):
 
 - **v1.41** — **GLM-4.7-Flash: a 202k window on a model that cannot converge.** The second candidate from the
   12 December sweep — 29.9B / 2.6B active, 64 experts, 202,752-token native context, 17.05 GiB at Q4_K_M, and an
@@ -3417,8 +3399,8 @@ The seventeen most recent entries, in brief — the full history, and what each 
   does not stop it) it measures **0.7012 code (115/164@4096, two pinned), 0.6917 knowledge (83/120@4096, three
   pinned), IFEval 0.860/0.8947 at n=50, riddles 11/14, 960 / 58.4 t/s** — both capability cells are floors, and
   the ceiling (0.7134 / 0.7167) is still under the deleted Xing4.0. IFEval 0.860 is genuinely good and ties
-  `qwen3-30b-a3b-q3` and `lfm25-24b-a2b`; it is not a slot. Deleted; row 59 in Table 4 with `✗`.
-  **Recounts:** Table 4 58 → **59 rows**, aliases 110 → **111**, roster 73 → **72 files** and 1,089.5 →
+  `qwen3-30b-a3b` and `lfm25-24b-a2b`; it is not a slot. Deleted; row 60 in Table 4 with `✗`.
+  **Recounts:** Table 4 59 → **60 rows**, aliases 110 → **111**, roster 73 → **72 files** and 1,089.5 →
   **1,072.4 GiB**. The run counters are now taken from a regenerated `catalogue.json` — **260 runs, 233 with a
   wall time, 115.1 h** — and v1.40's hand-added increment was one run short of the catalogue's own arithmetic,
   which is what regenerating it rather than adding two to the old number prevents. Rows on files present stay 38
@@ -3468,7 +3450,7 @@ The seventeen most recent entries, in brief — the full history, and what each 
   not in the serving fork. IQ3_XXS, 13.44 GiB, run `20261211-132901`: **0.7378 code (121/164@4096), 0.7750
   knowledge (93/120@4096), IFEval 0.7000/0.7778 (30), riddles 12/14, 709 t/s prefill, 44.4 t/s decode**, with no
   item pinned at the cap on either capability axis. That is **59th of 69 on code** and 19th of 67 on knowledge.
-  **Verdict: no slot** — the driver reads 0.9390 / 0.8417 / 0.800 at 77 t/s for one GiB more of weights, and
+  **Verdict: no slot** — the QAT fallback reads 0.9512 / 0.8417 / 0.800 at 59.5 t/s for the same footprint, and
   MiniCPM5-15B-A2.5B at 9.29 GiB beats it on code and IFEval. The card's template defaults thinking **on**, so a
   short probe returns an empty `content` and fills `reasoning_content`; the arm was run with the switch off.
   **Recounts:** Table 4 56 → 57 rows, the alias denominator 108 → 109, rows on files present 38 → 39 (37 → 38
@@ -3494,7 +3476,7 @@ The seventeen most recent entries, in brief — the full history, and what each 
   at Q4_K_M, 8.49 GiB, run `20261207-090104-minicpm5-15b-a2b-full` on upstream `b1461-8ebee8b1`:
   **0.8902 code (146/164@4096) with zero items at the cap, 0.5417 knowledge (65/120@4096), 14/14 riddles,
   IFEval 0.9000 strict-prompt / 0.9333 strict-instruction at n=30, 2,162 t/s prefill and 106.0 t/s decode
-  at ttft 833 ms.** It beats `lfm25-24b-a2b` on both capability axes in 63% of the file and clears a
+  at ttft 833 ms.** It beats `lfm25-24b-a2b` on code by 6 items and loses 18 on knowledge in 67% of the file and clears a
   **126,499-token needle at 60% depth at 447 t/s prefill**, which before this edition only Qwen4-35B-A3B did
   on this machine, at 32.19 GiB. **One property worth stating before the cells are quoted:** the model does
   not reproduce at greedy. Three identical IFEval runs read 25, 26 and 27 of 30 prompt-strict, and two MMLU
@@ -3544,7 +3526,7 @@ The seventeen most recent entries, in brief — the full history, and what each 
   hour line, and the 16 GiB page — no row of its class matrix moved, so it stays at v1.37. An Inkling2-mini
   triage arm was measuring while this edition was built; it is excluded until its axis closes.
 - **v1.30** — **Hy4-flash retired from disk: the row stays, the 79 GiB does not.** The IQ2 arm measured in v1.29
-  earned no slot — 218.9B of weights for a decode rate 3.5x Ornith-35B's and a knowledge score level with a 30B Q3
+  earned no slot — 218.9B of weights for a decode rate 4.3x slower than Ornith-1.5-35B's and a knowledge score level with a 30B Q3
   build — so its two shards and projector were deleted on 2026-11-20, after all three files' sha256 matched
   `AtomicChat/Hy4-flash-GGUF`'s LFS oids (so the copy is restorable to the byte). Table 4's `disk` cell and the
   §11.4 riddle row move `✓ PR-tree` → `✗ 11-20`. **Recounts:** the header (53 → 51 files, 977.0 → 898.1 GiB of
@@ -3576,7 +3558,7 @@ The seventeen most recent entries, in brief — the full history, and what each 
   line fixes.
 - **v1.27** — **the abliterated twin of LFM2.5-24B measured: two rows in Table 4, and the refusal delta that
   justifies them.** `lfm25-24b-a2b-htc` and `-htc-think` are the same base checkpoint, the same QAD-Q4_0 recipe
-  and a byte-identical 12.65 GiB file as `lfm25-24b-a2b`; only the refusal behaviour was ablated. With the think
+  and the same 12.65 GiB size as `lfm25-24b-a2b` but different bytes; only the refusal behaviour was ablated. With the think
   block closed at budget 0 the twin reads 0.6890 code / 0.2667 knowledge / 12-14 riddles at 3225 / 106 t/s;
   with it open, 0.8902 / 0.6167 / 14-14 at 3331 / 110. Set against the stock arms at the same caps, abliteration
   cost knowledge (9 items on 120) and gained one IFEval prompt, which is the opposite of what the folklore
@@ -3665,7 +3647,7 @@ capability axis at a usable sample size, which is the gap this report exists to 
 | [`kyuz0` toolboxes](https://kyuz0.github.io/amd-strix-halo-toolboxes/) | containerised backends | pp512/tg128 per backend, kept currentish, so it answers "which runtime" rather than "which model" | capability, caps, per-quant attribution |
 | [`pepuscz/strix-halo-llm`](https://github.com/pepuscz/strix-halo-llm) | BOSGAME M5, Ubuntu 26.04, kernels 7.0.0-29/31, ROCm and Vulkan arms | context scaling from 2K to **491K** with cold five-needle retrieval and a `prompt_sha256` per point; a 30-item quality suite (10 coding / 10 GSM8K / 10 math, thinking off, caps 512/1024/2048, published fixture hashes) over four Flash-class models | sample size (30 items ⇒ 3.3 pp per item); quant lines that are deployable at 128 GB; anything under 24B |
 | [`llamaperf.com`](https://llamaperf.com/gpu/strix-halo-128gb) | community, mixed setups | 323 reported throughput figures for "Strix Halo 128GB", sortable by context and quant, plus a fit calculator | normalisation — context, quant and offloading differ per report, so two rows are rarely comparable |
-| **this report** | CachyOS, kernel 7.3.0-5, Mesa/RADV, llama.cpp fork `1a33095` | capability at n=164 and n=120 **with the cap stated**, per-file quant attribution, build identity per run, and a ledger of every model retired and why | long-context behaviour (until §23.1), prompt-level hashes, and anything that does not fit in 100 GiB beside a resident driver |
+| **this report** | CachyOS, Mesa/RADV, kernel and llama.cpp build per row in the catalogue | capability at n=164 and n=120 **with the cap stated**, per-file quant attribution, build identity per run, and a ledger of every model retired and why | long-context behaviour (until §23.1), prompt-level hashes, and anything that does not fit in 100 GiB beside a resident driver |
 
 ### 23.1 Where the datasets overlap, and where they disagree
 

@@ -172,7 +172,7 @@ def main() -> int:
 
     # ---- the two-row intervals the page quotes ------------------------------
     for name, a, b, axis, expect in (
-        ("Table 4 HumanEval", "lfm25-24b-a2b-think", "clover-35b-a3b-iq2", "humaneval", 4.4),
+        ("Table 4 HumanEval", "lfm25-24b-a2b-think", "gpt-oss-20b-mxfp4", "humaneval", 3.9),
         ("Table 4 MMLU-Pro", "clover-35b-a3b-iq2", "axion-1.0-35b-iq3", "mmlu_pro", 10.1),
         ("Table 6 MMLU-Pro", "g4-12b-qat", "g4-26b-a4b-qat", "mmlu_pro", 12.4),
     ):
@@ -357,11 +357,11 @@ def main() -> int:
             m = re.match(r"([\d.]+)", c[3])
             if m:
                 t2.append(dict(id=c[0], foot=float(m.group(1)), flag=c[3], he=_num(c[6]),
-                               mm=_num(c[7]), ife=_num(c[8])))
+                               mm=_num(c[7]), ife=_num(c[8]), he_flagged="‡" in c[6]))
     wall = [r for r in t2 if r["foot"] <= 15.06 and "NO" not in r["flag"]]
     #                                  ^ rows the page marks as not fitting are outside the picks
     WORD = {1: "first", 2: "second", 3: "third", 4: "fourth", 5: "fifth", 6: "sixth", 7: "seventh", 8: "eighth"}
-    he = sorted([r for r in wall if r["he"] is not None], key=lambda r: -r["he"])
+    he = sorted([r for r in wall if r["he"] is not None and not r["he_flagged"]], key=lambda r: -r["he"])
     rk = [i for i, r in enumerate(he) if r["id"].startswith("axion")][0] + 1
     ok("§3 axion's HumanEval placing", f"sits {WORD[rk]} on HumanEval" in md, f"rank {rk} of {len(he)} fitting rows")
     n90 = sum(1 for r in t2 if r["he"] is not None and r["he"] >= 0.90)

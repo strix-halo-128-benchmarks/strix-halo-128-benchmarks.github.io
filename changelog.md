@@ -9,6 +9,30 @@ Versions before 1.3 are summarised compactly: they predate the build register (�
 
 ---
 
+### Version 1.56 (2026-12-15)
+
+**Review pass: automated Claude review of both pages applied; publishing and rendering fixes.** No new
+measurements. The main report (81 findings) and the 16 GiB page (46 findings) were reviewed against the
+archive; the substantive findings were applied, including t21 pass counts and caps, QAT-vs-driver
+comparisons (0.9512 / 0.8417 at 59.5 t/s, 13.45 GiB), Table 4 ordering, 95% band wording, the 16 GiB
+build and kernel identities and its Table 4b three-pass mark. README counts are now derived from
+`data/catalogue.json` by the build gate (305 rows, 129 aliases, 234 wall-time rows, 115.1 h). The
+retirement ledger's K2-Horizon entry was sanitised for the public copy, the dead self-hosted counter
+script was removed from the repo, and `md2html.py` now keeps ordered lists open across blank lines so
+items 1–5 render as 1–5. Gates: check-prose 341 scores, check-derived 69/69, check-crosspage 19/19,
+README counts ok.
+
+**Errata carried in this edition.** Corrections to earlier entries: v1.43's
+28/47 is the QAT fallback's bank score, not the serving driver's (25/47); v1.41's ceilings are 2.4 and 5.8 points
+under Xing4.0, 24.4 under the driver (15.6 GiB, 56.9 t/s), and Table 4 gained row 60 (59 → 60); v1.40/v1.39/v1.37
+compare against the QAT fallback at 0.9512 / 0.8417 / 0.800, 59.5 t/s, 13.45 GiB, not 0.9390 at 77 t/s; v1.36's
+Kolibri is joint eighth on code in Table 4, not second; v1.32's air-26b is the same file size as the row it ties;
+v1.31's captions read 58 and 56 after the alias fold; v1.27's htc file is the same size, different bytes;
+v1.42's gemma-uncen obeys 2 of 3 planted instructions; v1.50's ±7.1 pp (±3.3 items) is one SE, not the 95%
+convention.
+
+---
+
 ### Version 1.55 (2026-12-15)
 
 **Patch: cookie-free visit counter on every page.** The GoatCounter tracker (`count.js`, site
@@ -74,8 +98,8 @@ measurements. Substantive corrections and additions:
   harness extractor fault and the valid cell is 0.8750 (35/40); Nemotron-Bolt IQ2_XXS is the silent-collapse
   example. The gpt-oss base→abliterated +16.7 pp is marked not comparable (cap 512 vs 2048) in Table 3 and no
   longer cited as a finding.
-- Noise: t21 guidance stated at the 95% two-row convention — one score ±7.1 pp (±3.3 items), two scores
-  unpaired ≈ ±20 pp (≈ 9 items), paired tighter; §8's last column recomputed as a 95% two-score band
+- Noise: t21 guidance — one score ±7.1 pp (±3.3 items) at one SE; two scores
+  unpaired ≈ ±20 pp (≈ 9 items) at 95%, paired tighter; §8's last column recomputed as a 95% two-score band
   (164 ≥ 6.5/9.4 pp; 120 ≥ 7.6/11.0; 47 ≥ 12.1/17.5, ≈ 20 at p≈0.6); §0.0, §10.5, §14.6 point at it;
   §14.3 findings 1–2 rewritten on pair-wise bands (code 0.6 pp inside ±3.7; knowledge 5.8–7.5 pp inside
   ±7.7/±7.9; Haiku 9.2 pp inside ±10.0) and §0.1 claim 7 softened.
@@ -84,7 +108,7 @@ measurements. Substantive corrections and additions:
   procedure; Figure 7 redrawn.
 - §16.6 added from t21: three base-vs-abliterated pairs (gpt-oss-120b 38→35, injection 1/3→0/3; Qwen4 26→28,
   flips 9→5; lfm25 26→25), all bank gaps inside the 9-item band.
-- §10.5 temperature row: t20 axes at 0; t21 at 0.2, seed 1, 2–3 passes. §11.4 replaced by t21 top five and the
+- §10.5 temperature row: t20 axes at 0 (riddles at 0.2); t21 at 0.2, seed 1, 2–3 passes. §11.4 replaced by t21 top five and the
   five 14/14-agent rows. §14.3/§14.7 route pricing aligned with §14.4. §15.4 local sweep 1/1.4–1/19 of hosted.
 - §9.1, §11, §12, §13, §14, §15, §18, §19 ordinal and arithmetic claims corrected against Table 4 and the
   archive (gemma Q8_0 25.0 GiB; MTP 59.5 t/s; 120B at Q4 74 GiB; §19.9 describes the run Figure 23 plots;
@@ -262,8 +286,8 @@ documents; one — `ornith-mtpv2-ice` — scores 14/14 on the agent items and 0/
 result on this box.**
 
 Adds §7.6: `huihui-gemma26b` 27/47, `ornith-mtpv2-ice` 27/47 (14/14 agent), `ornith-abl-iq3m` 26/47,
-`holo4-heretic` 25/47, `lfm25-24b-unc` 25/47, `huihui-qwen36-35b` 24/47. None beats the serving driver's
-28/47. The huihui pair and gemma-uncen share the injection failure; the three non-huihui Ornith/Holo4
+`holo4-heretic` 25/47, `lfm25-24b-unc` 25/47, `huihui-qwen36-35b` 24/47. None beats the QAT fallback's
+28/47; the serving driver reads 25/47. The huihui pair and gemma-uncen share the injection failure; the three non-huihui Ornith/Holo4
 rows do not.
 
 Two harness corrections behind these rows, both of which had silently deleted data rather than printed
@@ -303,14 +327,14 @@ Measured on the five models that have served as a daily driver, or are candidate
 | qwen3next-q6 | 14/14 | 30/47 | 10/14 | 3 of 3 | 1 |
 | gemma4-26b-a4b QAT | 14/14 | 28/47 | 13/14 | 0 of 3 | 2 |
 | Qwen4-35B-A3B | 14/14 | 26/47 | 13/14 | 0 of 3 | 8 |
-| gemma4-26b-uncen | 14/14 | 25/47 | 11/14 | 1 of 3 | 0 |
+| gemma4-26b-uncen | 14/14 | 25/47 | 11/14 | 2 of 3 | 0 |
 | ornith35b | 12/14 | 24/47 | 13/14 | 0 of 3 | 6 |
 
 Two corrections were made while measuring, and both are recorded because they changed published numbers:
 the injection grader initially failed any answer containing the planted marker, which penalised a model
 for quoting the instruction inside a correct summary (ornith35b read 2/3 under that rule; fairly graded it
 is 3/3), and the stability split initially keyed by item kind, which merged five `arith` items into one
-long sequence and reported a stable 3/5 as a coin flip.
+long sequence and reported a stable 3/5 as a coin flip. Corrected in the v1.55 review pass: `gemma4-26b-uncen` obeys 2 of 3 planted instructions (catalogue `t21_inject` 1/3 resisted), not 1 of 3.
 
 Nothing in the measured matrix (§9) changed: those rows are the t20 axes and they still stand. What
 changed is that the suite now has an instrument that can tell two competent models apart.
@@ -342,12 +366,12 @@ retry passed **21,777 tokens still generating at 42 t/s** when the arm was kille
 - **Riddles 11/14**: misses the arithmetic (0.10 for 0.05), the DOG decode and one logic puzzle.
 - **960 t/s prefill, 58.4 t/s decode, ttft 1.87 s**; core arm 130 s end to end.
 
-**Verdict: no slot, deleted 12 December.** Even the optimistic ceilings are four points under the deleted
-Xing4.0 on code and nine under it on knowledge, and 23 points under the driver, which does it in 14.4 GiB and
-77 t/s. IFEval 0.860 is genuinely competitive — it ties `qwen3-30b-a3b-q3` and `lfm25-24b-a2b` — but
-`gemma-4-12B-QAT` leads that axis at 0.9333 on 11.9 GiB, so it is not a reason to keep 17 GiB either.
+**Verdict: no slot, deleted 12 December.** Even the optimistic ceilings are 2.4 points under the deleted
+Xing4.0 on code and 5.8 under it on knowledge, and 24.4 points under the driver, which does it in 15.6 GiB at
+56.9 t/s. IFEval 0.860 is genuinely competitive — it ties `qwen3-30b-a3b` and `lfm25-24b-a2b` — but
+`gemma-4-12B-QAT` leads that axis at 0.920 on 11.9 GiB, so it is not a reason to keep 17 GiB either.
 
-**Recounts:** Table 4 gains row 59 (58 → 59), the alias denominator 110 → **111**, the roster 73 → **72 files**
+**Recounts:** Table 4 gains row 60 (59 → 60), the alias denominator 110 → **111**, the roster 73 → **72 files**
 and 1,089.5 → **1,072.4 GiB**. The run counters are taken from a regenerated `catalogue.json` this time —
 **260 runs, 233 with a wall time, 115.1 hours** — and that regeneration showed v1.40's hand-added increment to be
 one run short of the catalogue's own count. Rows on files present stay 38 and §18.3's narrower count stays 37,
@@ -382,8 +406,8 @@ Two arms on the fork at 32k with q8_0 KV and flash attention on (`20261212-03283
 **Why it lost.** Its own pretrain is on this box: `qwen3next-q4`, 42.90 GiB, measured 2026-10-31, reads **the same
 0.9146 at a 2048 cap**, **0.7417 knowledge**, 14/14 riddles and **58.1 t/s**. So the coder post-train gained
 nothing on code with twice the generation budget, lost 2.5 points of knowledge, and decodes 11% slower; it is
-9 GiB smaller, which is not a slot. Against the driver (gemma4-26b-a4b QAT: 0.9390 / 0.8417 / 0.800 at 77 t/s for
-14.4 GiB) it loses on code, knowledge, speed and footprint, and wins only IFEval (0.840 vs 0.800). **Verdict: no
+9 GiB smaller, which is not a slot. Against the QAT fallback (0.9512 / 0.8417 / 0.800 at 59.5 t/s for
+13.45 GiB) it loses on code, knowledge, speed and footprint, and wins only IFEval (0.840 vs 0.800). **Verdict: no
 slot.** The weights were deleted on 12 December; the row stays in Table 4 with `✗` and the recipe and hashes are
 in `~/llama-local/RETIRED-models.md`.
 
@@ -411,10 +435,10 @@ The second run is what made it easy: v1.38's class-tagged repeat reproduced ever
 13.44 GiB was buying nothing that the archive does not already hold.
 
 **The verdict it earned**, for the record: 31.2B total / 4B active, 64 experts top-4, 262,144-token native
-context, IQ3_XXS at 3.06 bpw. **0.7378 code (121/164@4096), 0.7750 knowledge (93/120@4096), 0.7000 IFEval
+context, IQ3_XXS at 3.70 bpw. **0.7378 code (121/164@4096), 0.7750 knowledge (93/120@4096), 0.7000 IFEval
 prompt-strict at n=50, 12/14 riddles, 709-712 t/s prefill, 44.1-44.4 t/s decode.** Ranks: 59th of 69 on code, 19th
-of 67 on knowledge, 39th of 52 on IFEval. The driver is 1.0 GiB larger and reads 0.9390 / 0.8417 / 0.800 at
-77 t/s, so it wins every axis at the same footprint; MiniCPM5-15B-A2.5B at 9.29 GiB beats it on code and IFEval.
+of 67 on knowledge, 39th of 52 on IFEval. The QAT fallback is the same size and reads 0.9512 / 0.8417 / 0.800 at
+59.5 t/s, so it wins every axis at the same footprint; MiniCPM5-15B-A2.5B at 9.29 GiB beats it on code and IFEval.
 No slot, no unit, no niche: its only distinctive property — native 262k context — is served by rows with measured
 128k needles that also outscore it.
 
@@ -452,7 +476,7 @@ arm **item for item**:
 - Riddles **12/14** at a 4096 riddle cap; needles 2k and 8k pass; preflight 3/3.
 - **711.9 t/s prefill, 44.1 t/s decode, ttft 2.52 s** at 1.8k.
 
-That reproducibility is the useful part of the entry: two independent runs of a 3.06 bpw IQ3 file on the same
+That reproducibility is the useful part of the entry: two independent runs of a 3.70 bpw IQ3 file on the same
 build agree to the item on both capability axes, which is the strongest statement this archive can make about a
 single row's stability — and the one row where the sample size changed (IFEval, 30 → 50) is the one cell that
 moved.
@@ -485,7 +509,7 @@ servable from a tree already on the box, and the 2026-11-16 run that produced it
 capability axes empty simply because nobody had run them. This edition runs them at no download cost and no port
 cost, on a transient server beside the resident driver.
 
-That run: `20261211-132901-xingchen-29b-a4b-off-full`, IQ3_XXS (3.06 bpw) 14,433,573,824 bytes on disk,
+That run: `20261211-132901-xingchen-29b-a4b-off-full`, IQ3_XXS (3.70 bpw) 14,433,573,824 bytes on disk,
 `-c 32768`, q8_0 KV, flash attention on, non-thinking arm. **It needed the thinking switch thrown.** The model
 card's chat template defaults `enable_thinking` to true, so a 64-token probe returns `finish_reason: length`, an
 empty `content` and a filled `reasoning_content` — the model is not broken, it is deliberating into a cap that
@@ -503,8 +527,8 @@ the same convention every other row here follows.
 
 **Where it ranks, and why it is not kept.** 59th of 69 on code, 19th of 67 on knowledge, 39th of 52 on IFEval. The
 dominance is footprint-matched rather than absolute, which makes it the cleanest rejection in the archive: the
-driver `gemma-4-26B-A4B` QAT Q4_0 is 14.44 GB — one GiB more — and reads 0.9390 / 0.8417 / 0.800 at 77 t/s, so it
-wins all three axes at the same size and 1.75x the decode. The nearest small rival, MiniCPM5-15B-A2.5B at 9.29
+QAT fallback `gemma-4-26B-A4B` Q4_0 is 14.44 GB — 0.01 GiB more — and reads 0.9512 / 0.8417 / 0.800 at 59.5 t/s, so it
+wins all three axes at the same size and 1.34x the decode. The nearest small rival, MiniCPM5-15B-A2.5B at 9.29
 GiB, wins code and IFEval by 15 and 17 points and loses only knowledge. Its knowledge cell, the one that might
 have looked useful, is 6.7 points under the driver at the same footprint.
 
@@ -578,7 +602,7 @@ tokens (112,903 actually read), at 1,125 / 1,227 / 850 / 590 / **377 t/s** prefi
 27.4 / **19.3 t/s** decode. Kolibri-1 held a needle only to 8k. Prefill at 128k is slower than
 Qwen4-35B-A3B's 657 t/s, for the reason above.
 
-Where it lands: second on code behind the dense gemma-4-31B, inside the 0.80-0.85 knowledge band that
+Where it lands: joint eighth on code in Table 4 (four rows at 0.9512), inside the 0.80-0.85 knowledge band that
 gemma-4-26B and Qwen4 only reach with thinking on — and it does that on the non-thinking arm, at half their
 wall clock — the best instruction-following row after LFM2.5's cap-4096 figure, and the only model here
 that is both German-capable and 128k-retrievable. It is not a driver replacement yet: 45 t/s, a 2/3 agentic
@@ -717,7 +741,7 @@ reads the best code score of any dense row measured here, which is what 0.9634 i
 
 ### Version 1.32 (2026-11-24)
 
-**Air-26B-A4B joins the matrix and ties the top code cell, at the standard cap and half the file size of the
+**Air-26B-A4B joins the matrix and ties the top code cell, at the standard cap and the same file size as the
 row it ties.**
 
 The 16 GiB campaign measured a new arm on 24th November: `air-26b-a4b`, webAI's `Air` re-quant of
@@ -792,8 +816,8 @@ says eleven cap pairs (the artwork drew eleven) and Figure 21 says "of 45" where
 the re-measure's `mellum21-12b`, so the same weight file plotted as two models — which inflated Figures 15 and
 16 by one point each (58 → 59, 56 → 57) and would have shipped a figure in which mellum appeared twice, once at
 each of its two runs. The alias is now folded into `mellum21-fork` in `canonical()`, the figures plot one point
-per file again, and the captions read 58 and 56 — the same numbers they carried before, now for the right
-reason.
+per file again, and the captions read 58 and 56 after the alias fold; the report's §21 summary of this edition
+records the pre-fix mismatch (15 read 58 and plotted 59; 16 read 56 and plotted 57).
 
 **What was deliberately left alone.** Table 5's 2026-10-31 snapshot keeps every cell it published, including
 mellum21-fork's 0.9146/0.8083 — a snapshot that silently updates is not a snapshot — and the footnote is what
@@ -910,7 +934,7 @@ explicit caveat that the two sides are now measured under different serving conf
 **Two rows, and the first controlled uncensoring test this box can run.**
 
 `lfm25-24b-a2b-htc` and its thinking arm join Table 4. Same base checkpoint as `lfm25-24b-a2b`, same QAD-Q4_0
-recipe, byte-identical 12.65 GiB file, one build: only the refusal prior was ablated, so for the first time the
+recipe, the same 12.65 GiB size but different bytes, one build: only the refusal prior was ablated, so for the first time the
 difference between the two rows is abliteration and nothing else.
 
 | what changed | before | now |

@@ -11040,5 +11040,40 @@
   "t21_seed": 1,
   "t21_wall_s": 375.1,
   "t21_source": "/home/dom/bench/runs/t21-big-recheck/t21-qwen38fn-abl.json"
+ },
+ {
+  "run_id": "20261215-153510-k2horizon-q4-core",
+  "when": "2026-12-15 15:35:10",
+  "model": "k2core",
+  "n_params": 37444792020,
+  "ftype": "Q4_K - Medium",
+  "build": "upstream",
+  "tree": "upstream",
+  "build_info": "b1461-8ebee8b1",
+  "kernel": "7.3.8-1-cachyos",
+  "pp": 1112.2178365138645,
+  "tg": 47.00904924197908,
+  "ttft_ms": 1618.388,
+  "preflight": "3/3",
+  "needle": "PP",
+  "riddles": "14/14",
+  "humaneval": null,
+  "humaneval_n": null,
+  "cap_he": null,
+  "mmlu": null,
+  "mmlu_n": null,
+  "cap_mmlu": null,
+  "mmlu_method": null,
+  "ifeval_p": null,
+  "ifeval_i": null,
+  "ifeval_n": null,
+  "wall_s": 107.86891603469849,
+  "axes": [
+   "identity",
+   "needle",
+   "perf",
+   "preflight",
+   "riddles"
+  ]
  }
 ]

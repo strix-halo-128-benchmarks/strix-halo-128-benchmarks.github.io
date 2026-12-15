@@ -27,8 +27,8 @@ Two documents:
 | [retired.html](retired.html) | the retirement ledger — every deleted model with the reason, the measured scores that justified it, file sizes, sha256s, upstream repo and the flags that worked, so any deletion can be reversed or re-tested |
 
 Every number in the report comes from a run recorded in [`data/catalogue.json`](data/catalogue.json):
-226 rows across 96 model aliases, 2026-10-07 → 2026-11-19. Retired models keep their rows there too,
-marked with the retirement date.
+305 rows across 129 model aliases, 2026-10-07 → 2026-12-15. Retired models keep their rows there too;
+the retirement dates, sizes and hashes are in the [retirement ledger](retired.html).
 
 ## Why this exists
 
@@ -79,7 +79,7 @@ it compares close scores. Not affiliated with AMD, llama.cpp, or any model vendo
 
 ## Cost
 
-226 measured runs, of which the 200 that record a wall time total **95.1 hours of benchmark execution** —
+305 measured rows, of which the 234 that record a wall time total **115.1 hours of benchmark execution** —
 that figure is exact, from the archive.
 Building the report around them was an estimated 220–320 hours, of which 40–60 needed a person;
 reproducing the numbers elsewhere is roughly 40–60 hours now that the harness and tools are public

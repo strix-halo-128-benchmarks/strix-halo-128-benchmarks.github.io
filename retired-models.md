@@ -1617,6 +1617,51 @@ Restore:
     $HOME/llama-local/fetch-hf-curl.sh unsloth/GLM-4.7-Flash-GGUF GLM-4.7-Flash-Q4_K_M.gguf .
     # expect 18,312,339,808 B; serve with --chat-template-kwargs '{"enable_thinking": false}'
 
+## K2-Horizon-MoVA-36B-A4B (Q4_K_M) — measured on t21 and deleted, 2026-12-15
+
+Re-fetch of a model first perf-tested on Q8_0 (39.83 GB, 29.9-33.3 t/s decode, flat across prompt sizes)
+and deleted 2026-10-19. Re-fetched Q4_K_M on 2026-12-15 for the capability question the first pass never
+answered, then deleted on the same day's verdict. **Weights removed 2026-12-15; run rows kept.**
+
+    file removed: ~/llama-local/models/K2-Horizon-MoVA-36B-A4B-Q4_K_M.gguf
+    source:       IFM/K2-Horizon-MoVA-36B-A4B-GGUF (apache-2.0, official GGUF)
+    bytes:        22,368,011,616 B (20.83 GiB)
+    sha256:       513dd78590ac29135a7cea5a99865d57d65291b1f857a8904fb9b1878d4f4cbd
+    arch:         k2-horizon (upstream-llama.cpp b1461-8ebee8b1; no fork patch needed)
+    shape:        37.44B total / 4B active, 48 layers, 100 routed experts top-8 + 1 shared,
+                  MoVA value experts 64 top-4, 524,288 ctx, text only (no mmproj)
+
+Served on :8182 (32k ctx, q8_0 KV, load 10 s) beside the three residents. Non-thinking arm needs
+`--chat-template-kwargs '{"enable_thinking":false}'`: the template's default is reasoning_effort=high and
+`--reasoning off` alone does not close the think block. Even with the block closed the model reasons
+inline in `content` (7 of 47 items hit the 512 cap).
+
+| axis | value |
+|---|---|
+| t21, 512 cap x 2 (wave protocol) | **32/47 (68%)**, 7 items pinned at 512 -> floor, ceiling 39; agent 10/14; injection resisted 3/3; flips 5 |
+| t21, 2048 cap x 2 | **35/47 (74%)**, 3 items pinned at 2048 -> floor, ceiling 38; agent 10/14; injection resisted 3/3; flips 6 |
+| perf | pp 1112 t/s, tg 47 t/s (7-token t20 sample) / 54 t/s in the t21 server log, ttft 1.62 s |
+| core | preflight 3/3, needles 2k+8k PASS, 14/14 old riddles at 512 |
+
+The same four agent/tool items fail in both arms: `tool_select_sql`, `tool_negative_reverse`,
+`tool_no_extras`, `tool_multi_order`. On the t21 board 35/47 ties `gpt-oss-120b-abliterated` and
+`gpt-oss-20b` (behind `kolibri-1.1` 42 and `gpt-oss-120b` 38); at 512 it ties `qwen3-8b`,
+`qwen3-30b-a3b` and `laguna-xs-2.1` — all inside the ~9-item 95% band. Not run: HumanEval/MMLU-Pro and
+the card-recommended `reasoning_effort=high` arm (not worth the GPU time: the agent column and the
+cap floors already decide against keeping it at 20.8 GiB / 54 t/s beside a 14.4 GiB gemma QAT driver
+that reads 13/14 agent items at 2 flips and 77 t/s).
+
+Run files: `~/bench/runs/t21-wave1/t21-k2-horizon-36b-a4b.json`,
+`~/bench/runs/t21-wave1/t21-k2-horizon-36b-a4b-cap2048.json`,
+`~/runs/20261215-153510-k2horizon-q4-core.jsonl`. Skill note:
+the K2-Horizon skill reference.
+
+Restore (verify against the sha256 before serving):
+
+    bash ~/.hermes/skills/software-development/local-model-benchmark-suite/scripts/fetch-hf-curl.sh \
+      "IFM/K2-Horizon-MoVA-36B-A4B-GGUF" "K2-Horizon-MoVA-36B-A4B-Q4_K_M.gguf" \
+      ~/llama-local/models K2-Horizon-MoVA-36B-A4B-Q4_K_M.gguf
+
 ---
 
 *Source: [github.com/strix-halo-128-benchmarks/strix-halo-128-benchmarks.github.io](https://github.com/strix-halo-128-benchmarks/strix-halo-128-benchmarks.github.io). Entries written after 2026-10-30 record the sha256 before deleting; earlier ones say when a hash was never captured.*

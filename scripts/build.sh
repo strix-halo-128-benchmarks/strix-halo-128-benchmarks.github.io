@@ -309,6 +309,22 @@ print(f"   {len(out)} rows")
 PY
 
 echo "== 7. gate"
+# README counts are derived from the catalogue, never hand-maintained.
+python3 - "$REPO/README.md" "$REPO/data/catalogue.json" <<'PY'
+import json, re, sys
+txt = open(sys.argv[1], encoding="utf-8").read()
+rows = json.load(open(sys.argv[2]))
+models = {r.get("model") for r in rows if r.get("model")}
+when = [r["when"] for r in rows if r.get("when")]
+wall = [r["wall_s"] for r in rows if r.get("wall_s")]
+want = (f"{len(rows)} rows across {len(models)} model aliases, {min(when)[:10]} → {max(when)[:10]}",
+        f"{len(rows)} measured rows", f"{len(wall)} that record a wall time", f"{sum(wall)/3600:.1f} hours")
+for w in want:
+    if w not in txt:
+        print(f"FAIL: README is missing the derived count '{w}'")
+        sys.exit(1)
+print(f"   ok: README counts — {len(rows)} rows, {len(models)} aliases, {len(wall)} wall times, {sum(wall)/3600:.1f} h")
+PY
 grep -q '{{svg' "$REPO/index.html" && { echo "FAIL: unresolved figure placeholder"; exit 1; } || true
 test "$(grep -c '<svg' "$REPO/index.html")" -ge 10 || { echo "FAIL: expected 10 inline figures"; exit 1; }
 grep -q 'retired.html' "$REPO/index.html" || { echo "FAIL: report does not link the ledger"; exit 1; }
