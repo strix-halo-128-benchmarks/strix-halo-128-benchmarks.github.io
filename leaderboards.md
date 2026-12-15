@@ -1,5 +1,5 @@
 # Leaderboards, by axis
-> **Cut from the main report v1.49** on 2026-12-15. This page has no version of its own: every row below is a projection of that report — Table 4 for the code, knowledge and speed axes, §7.5–§7.7 for t21 — regenerated on each build by `scripts/leaderboards.py`, so a correction appears here in the same build it appears there.
+> **Cut from the main report v1.50** on 2026-12-15. This page has no version of its own: every row below is a projection of that report — Table 4 for the code, knowledge and speed axes, §7.5–§7.7 for t21 — regenerated on each build by `scripts/leaderboards.py`, so a correction appears here in the same build it appears there.
 
 
 Every number here comes from the same matrix as the report, with the same rules. Ranked on one axis at a

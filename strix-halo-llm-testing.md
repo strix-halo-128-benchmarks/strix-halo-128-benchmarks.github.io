@@ -4,7 +4,7 @@
 
 **Why this rig exists, how it is measured, what the numbers mean, and which model to pick for what**
 
-- **Document version:** **1.49** · 15th December 2026 · §7.8: wave 2 — the seven models that need the box (`kolibri-1.1` 42/47 has the highest t21 score); guard-contamination correction for wave 2 and the two §7.6 giants
+- **Document version:** **1.50** · 15th December 2026 · review pass: claims re-derived against Table 4, the archive and the gates — qwen3next-q6 HumanEval 0.9207 (164@2048), §6 for the current 14-unit roster and guard hold file, t21 noise at the 95% two-row band, §9.1/§11–§19 corrections, §16.6 on t21, glossary and source-side sanitiser wording
 - **Host:** Minisforum **MS-S1 MAX** (product_family `MINISFORUM`, board `SHWSA`, BIOS 1.06, EC 0.15)
   · OS: CachyOS Linux · GPU: Radeon 8060S (Strix Halo, gfx1151)
 - **Runtime:** llama.cpp on Vulkan · **Harness:** `~/bench` (`t21` for reasoning and agent axes, `t20` for the lm-eval axes)

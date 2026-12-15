@@ -9,6 +9,45 @@ Versions before 1.3 are summarised compactly: they predate the build register (�
 
 ---
 
+### Version 1.50 (2026-12-15)
+
+**Review pass over the whole report: claims re-derived against Table 4, the archive and the gates.** No new
+measurements. Substantive corrections and additions:
+
+- `qwen3next-q6` HumanEval **0.9296 (142) → 0.9207 (164@2048)** (run `20261016-113430-driver-he164-cap2048`),
+  applying the best-complete-run rule; new `complete_run_check` gate in `check-prose.py` refuses a Table 4
+  cell that quotes a partial sample when a complete 164-item run at a recorded cap exists.
+- The qwen38fn-abl 0.0083 "knowledge collapse" is no longer used as a quantisation example anywhere: it was a
+  harness extractor fault and the valid cell is 0.8750 (35/40); Nemotron-Bolt IQ2_XXS is the silent-collapse
+  example. The gpt-oss base→abliterated +16.7 pp is marked not comparable (cap 512 vs 2048) in Table 3 and no
+  longer cited as a finding.
+- Noise: t21 guidance stated at the 95% two-row convention — one score ±7.1 pp (±3.3 items), two scores
+  unpaired ≈ ±20 pp (≈ 9 items), paired tighter; §8's last column recomputed as a 95% two-score band
+  (164 ≥ 6.5/9.4 pp; 120 ≥ 7.6/11.0; 47 ≥ 12.1/17.5, ≈ 20 at p≈0.6); §0.0, §10.5, §14.6 point at it;
+  §14.3 findings 1–2 rewritten on pair-wise bands (code 0.6 pp inside ±3.7; knowledge 5.8–7.5 pp inside
+  ±7.7/±7.9; Haiku 9.2 pp inside ±10.0) and §0.1 claim 7 softened.
+- §6 rewritten for the current roster (14 user units; gemma pair co-resident since 2026-12-03; boot unit
+  outside the switcher) and the `llama-model-guard` container-conflict plus `~/llama-local/.guard-hold`
+  procedure; Figure 7 redrawn.
+- §16.6 added from t21: three base-vs-abliterated pairs (gpt-oss-120b 38→35, injection 1/3→0/3; Qwen4 26→28,
+  flips 9→5; lfm25 26→25), all bank gaps inside the 9-item band.
+- §10.5 temperature row: t20 axes at 0; t21 at 0.2, seed 1, 2–3 passes. §11.4 replaced by t21 top five and the
+  five 14/14-agent rows. §14.3/§14.7 route pricing aligned with §14.4. §15.4 local sweep 1/1.4–1/19 of hosted.
+- §9.1, §11, §12, §13, §14, §15, §18, §19 ordinal and arithmetic claims corrected against Table 4 and the
+  archive (gemma Q8_0 25.0 GiB; MTP 59.5 t/s; 120B at Q4 74 GiB; §19.9 describes the run Figure 23 plots;
+  §19.6 Δ 0.024; §19.10 +0.4 t/s; §12 0.0061; §11 driver joint fourth on code).
+- Glossary: PPL row removed as wrong (not a sampling control), temperature row split; 19 terms added (t21,
+  bank, agent items, planted instruction, flips, abliterated/uncensored, heretic, QAT/UD/I-quant/REAP,
+  floor/pinned, MTP/drafter, DFlash2, SWA, AR/diffusion, mmproj, lazy mmap, driver/resident, PLE).
+- Runs of bulleted/numbered items split back onto their own lines (48 in 19 sections); GB/GiB convention
+  stated in §0.2; §4.1 tree register and Table 4 captions corrected; §20.1 t21 command; §20.2 port map;
+  sanitiser residue fixed at source (the built copy now reads "the hardware monitor" without a doubled article).
+
+Gates: check-prose 335 scores traceable (with the new complete-run check), check-derived 69/69,
+check-crosspage 19/19.
+
+---
+
 ### Version 1.49 (2026-12-15)
 
 **New §7.8: the models that need the box — wave 2, seven files.** The remaining on-disk files that do not
