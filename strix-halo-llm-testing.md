@@ -141,7 +141,7 @@ Seven claims carry the rest of the document.
    and the burn count is how good models get discarded and bad ones kept.
 
 5. **Quantisation on this machine is a performance decision before it is a capacity decision.** Decode is
-   bandwidth-bound, so fewer bits per weight means more tokens per second — measured at +22% and +43% in two
+   bandwidth-bound, so fewer bits per weight means more tokens per second — measured at +24% and +43% in two
    pairs. The conventional "quantise only to fit" framing is a CUDA habit and gives the wrong answer here.
 
 6. **Results do not transfer across a family in the way intuition suggests.** Code scores travel within
@@ -312,7 +312,7 @@ Worth one paragraph because it is the component most often over-attributed in lo
 **Storage affects load time and nothing else measured in this report.** Decode is bound by LPDDR5X
 bandwidth (~256 GB/s shared with the CPU) and prefill by shader occupancy; neither reads the SSD once
 the weights are resident. A model loads from NVMe at the drive's sequential rate — a 42.9 GiB file
-appears in a few tens of seconds — and is then faulted into GTT and never re-read.
+appears in a minute or two at the measured drive rate — and is then faulted into GTT and never re-read.
 
 **Paging is deliberately not disk-backed.** Swap is a zram device, so any pressure costs CPU to
 compress and decompress rather than NVMe reads. That distinction matters when reading a benchmark:
@@ -750,7 +750,7 @@ Two observations worth carrying away:
 - **Context is cheap for this architecture and expensive for others.** 12.6 KB/token is small
   because most of the model's attention layers are sliding-window, so only a minority of layers grow
   with context. Contrast the 4B Spark-X2.6 measured the same way: ~20 KB/token, 20 GiB for a
-  1M-token window — six times more KV per token from a model a sixth the size.
+  1M-token window — 1.6× more KV per token (about 20 KiB against 12.6 KiB) from a model a sixth the size.
 - **The saving from
   q8_0 KV is real but bounded.** Halving KV precision halves the KV term; if the KV term is 1.6 GiB
   at 131k, the saving is 1.6 GiB, not 13 GiB. Decide based on measurement for the specific
@@ -1040,7 +1040,7 @@ proportionally to each axis's cost at the model's measured speed:
 
 ```
    t20 --port 8099 --core                      # quick pass: perf, preflight, needles, riddles
-   t20 --port 8099 --max-gen-toks 4096         # + HumanEval 164, MMLU-Pro 120, IFEval 30
+   t20 --port 8099 --max-gen-toks 4096         # + HumanEval 164, MMLU-Pro 120, IFEval 50
    t20 --port 8099 --budget 1800 --tag mysweep # cap total wall time
 ```
 Artefacts: `~/runs/<timestamp>-<tag>.jsonl` (per-item rows) and `~/runs/catalogue.json` (one row per
@@ -1155,7 +1155,7 @@ as `g16` arms at the cap the **[16 GiB page](16gb.html)** sets, so those figures
 they exist only as t21 rows and have no Table 4 row.
 
 `glm45air-reap82b-heretic` is the weak outlier at 20/47 despite keeping 0.878 HumanEval and 0.767
-MMLU-Pro on its t20 rows: expert pruning to 82B did not buy agent behaviour.
+MMLU-Pro on its t20 rows: expert pruning to 82B kept agent behaviour (11/14) but not the bank (20/47).
 
 ### 7.7 The rest of the local roster — wave 1, twenty models, 14 December 2026
 
@@ -1228,8 +1228,8 @@ server log of each load — are under `~/bench/runs/t21-wave1/`.
 
 ### 7.8 The models that need the box — wave 2, seven files, 14–15 December 2026
 
-Seven files on disk do not fit beside the three residents. `minicpm-v47-35b` (26.6 GiB) still does and ran
-with the residents up; the other six — `kolibri-1.1`, `qwen3next-q4`, `gpt-oss-120b` (the base MXFP4),
+Seven files remained; six do not fit beside the three residents, and `minicpm-v47-35b` (26.6 GiB) does but
+had not been run; the other six — `kolibri-1.1`, `qwen3next-q4`, `gpt-oss-120b` (the base MXFP4),
 `lite-beam-229b`, `swift-1.5` and `ornith-122b` — ran on the scratch port with both gemma user units and the
 boot unit stopped. Same instrument as §7.6–7.7: `--part all --repeat 2 --max-tokens 512`, seed 1,
 temperature 0.2, two passes.
@@ -1487,7 +1487,7 @@ and §21. Every artefact in this table has been scored on both capability axes.
 
 Models measured on the core axes only (no HumanEval row, all-time): `qwen38-flash-next-abl`
 (31.5 t/s, retired 10-30), `coder390-abl` (16.3 t/s, retired 10-30), `nemotron-bolt-e4b` (never
-measured, retired 10-30), `kolibri` (78.1B, 60.5 t/s, 13/14 — an `reasoning_effort=none` arm on the same file also measured
+measured, retired 10-30), `kolibri` (78.1B, 60.5 t/s, 13/14 — a `reasoning_effort=none` arm on the same file also measured
 HE 0.8293 (136/164 @512) and MMLU-Pro 0.4000 (48/120 @512), and is excluded from the matrix only
 because it disables deliberation and its MMLU grader accepts refusal-shaped strings containing
 the letter), `qwen38` (27.3B Q6_K, 8.8 t/s),
@@ -1500,8 +1500,7 @@ the letter), `qwen38` (27.3B Q6_K, 8.8 t/s),
 riddles, 3/3 preflight, both needles, 56.9 t/s decode at 1759 t/s prefill, 15.6 GiB resident, 131k
 context. Measured 2026-10-28 and serving since: `llama-gemma4-26b-uncen.service` on :8100 is the WhatsApp
 channel driver and the model the channel override points at. It is the best knowledge score among the full 120-item
-rows on disk and the second-best code row on disk — `lfm25-24b-a2b (thinking)` beats it on code, and
-`qwen38fn-abl`'s 0.8750 is a 40-item re-run — and the uncensoring costs nothing measurable: same architecture,
+rows on disk and joint fourth on code among on-disk rows — air-26b and `lfm25-24b-a2b (thinking)` are at 0.9695, gpt-oss-20b at 0.9634, and `qwen38fn-abl`'s 0.8750 is a 40-item re-run — and the uncensoring costs nothing measurable: same architecture,
 same quant rung, same speed
 class as the QAT file below.
 
@@ -1520,7 +1519,7 @@ the Q4_K_M posts 0.9573 and 0.8500 for 10.5 GiB less and 8 t/s more, and the dif
 (1.7 pp) against a 3.3 pp standard error. Its numbers stay in Table 4 because 0.8667 is the highest
 knowledge score ever measured on this box.
 
-**minicpm-v47-35b — the vision specialist.** 0.9573 code at a 4096 cap (second best on code, and
+**minicpm-v47-35b — the vision specialist.** 0.9573 code at a 4096 cap (joint fourth on code among on-disk rows, and
 measured *above* the a4b), 0.7750 MMLU, 64.6 t/s, and it is multimodal with a 1.0 GiB projector. It
 fails preflight 0/3 for a benign reason: its template expects image content and refuses bare chat
 probes. Treat the 0/3 as a template artefact, not a quality signal — but do not wire it behind a
@@ -1528,14 +1527,14 @@ text-only agent interface either.
 
 **ornith-122b — the best big model.** 124.6B at Q4_K_M (74 GiB), 0.9512 code, 0.7917 MMLU, 23.3 t/s
 and 605 t/s prefill. This is the honest big-model result on Strix Halo: 74 GiB fits, it works, it is
-slightly better on code than the 26B driver and clearly worse on speed. Its niche is difficult code
+slightly worse on code than the 26B driver (0.9512 against 0.9573) and clearly worse on speed. Its niche is difficult code
 and long single-shot reasoning where 20 seconds of latency is acceptable.
 
 **nemotron-super-120b — biggest and least ergonomic.** 123.6B at Q3_K_M, 0.9512 code, 0.7667 MMLU,
 27.1 t/s but only 411 t/s prefill and the weakest instruction-following of the large models
 (0.600/0.533). It is beaten by the 26B driver on knowledge and instruction, and by the 122B on
-prefill. Kept because it is genuinely 120B-class and sometimes size alone matters, not because it
-wins an axis.
+prefill. Retired 2026-11-05; it was kept because it is genuinely 120B-class and sometimes size alone
+matters, not because it wins an axis.
 
 **Nemotron-Bolt-74B-A9B at IQ2_XXS — retired 2026-10-30, kept as the quantisation warning.** 0.9451
 code (excellent), 13/14 riddles, 72.8 t/s — and **0.3667 MMLU**, 44 of 120 items at 2.06 bits per
@@ -1555,7 +1554,7 @@ faster and stronger on knowledge.
 capability row this file has ever had: 0.9146 code (150/164) and **0.7417 knowledge** (89/120) at cap
 2048, 14/14 riddles, both needles, 3/3 preflight, 58.1 t/s decode at 1219 t/s prefill. Against the
 driver that is −4.3 pp code and −10.8 pp knowledge for 42.9 GiB instead of 15.6 — at the same decode
-speed. It also loses to gpt-oss-abliterated, an 18.7 GiB file, on both axes. The 80B/3B-active
+speed. It also loses to gpt-oss-abliterated, a 59.03 GiB file, on both axes. The 80B/3B-active
 architecture spreads its active experts too thin: it matches the Q6 sibling on code (0.9146 vs 0.9207 over 164
 items at cap 2048, inside noise) but the knowledge axis shows what the extra 42 GiB of weights buys,
 which is nothing. Retire candidate on evidence, not on opinion.
@@ -1577,9 +1576,9 @@ classification, extraction, triage — not for hard reasoning or needle retrieva
 option. Its IFEval 0.3333 in the archive is an lm-eval artefact; standalone at a 4096 cap it
 measures 0.9333, which is one of the best instruction scores on this machine.
 
-**lfm25-24b-a2b-htc — the same file with the refusal prior ablated, and the only controlled uncensoring test
-this box can run.** Same base, same quantisation recipe, a byte-identical 12.65 GiB footprint: the abliteration
-is the only variable. Two rows, because the LFM template hardcodes a think block — 0.6890 code / 0.2667
+**lfm25-24b-a2b-htc — the same file with the refusal prior ablated, and one of two controlled uncensoring tests
+this box can run.** Same base, same quantisation recipe, the same architecture and 12.65 GiB size but
+different bytes: the abliteration is the only design variable. Two rows, because the LFM template hardcodes a think block — 0.6890 code / 0.2667
 knowledge / 12-14 riddles at 3225 / 106 t/s with the block closed at budget 0, and 0.8902 / 0.6167 / 14-14 at
 3331 / 110 with it open. Against the stock arms at matched caps that is 9 items of knowledge lost and one IFEval
 prompt gained, so the cost is real but narrow, and it sits in the analysis channel rather than in what the
@@ -1602,7 +1601,7 @@ published row was measured at. The full million-token window therefore needs the
 
 **hy-memory-30b-a3b — retired 2026-10-29.** 74.7 t/s, 0.7805 code, 0.7250 MMLU, and a Q8 variant
 that raised knowledge to 0.7500 while dropping to 52.3 t/s. Retired as a redundant 30B: 17 GiB for a
-knowledge row 12.5 pp behind the 26B driver at two-thirds the speed. The Q4/Q8 pair remains the
+knowledge row 12.5 pp behind the 26B driver, at 1.3× its speed (74.7 against 56.9 t/s). The Q4/Q8 pair remains the
 cleanest quant-ladder datapoint in the archive (§10.3).
 
 **qwen38-35b / qwen36-35b / ornith35b / Ornith-1.5-35B — the 35B trough.** Three of the four land
@@ -1647,10 +1646,10 @@ scores **0.8750 (35/40)**, the highest knowledge figure in Table 4. The old cell
 failure (a placeholder scored 1.0 at a null cap, §19); it stays in the archive as the run's own
 record and must not be quoted as a quantisation failure. The corrected row is what Table 4 shows.
 
-**graft-50b-a3b — perfect riddles, ordinary code.** 14/14 when almost nothing else scores 14/14, but
+**graft-50b-a3b — perfect riddles, ordinary code.** 14/14 riddles, but
 0.7805 code and 0.6583 knowledge. A curiosity rather than a pick.
 
-**Clover-35B-A3B-Preview — diffusion pretraining, AR-mode prices, and one revision later the best knowledge row on the page.** Two rows, two builds, one architecture. The first, in v1.18, was 34.7B at Q4_K_M served from its own upstream tree: **0.8598 (141/164) at cap 4096** with zero items at the cap — one standard error above its base family's 0.8354 — and knowledge at **0.4000 (48/120)**, while the driver read 0.9512 / 0.8417. Its riddles printed 14/14, but three returned exactly 4096 tokens on the zebra puzzles and matched their own restatement, so the committed rate was 11/14. Deleted 2026-11-03; that row stays in Table 4.
+**Clover-35B-A3B-Preview — diffusion pretraining, AR-mode prices, and joint second on knowledge among on-disk rows.** Two rows, two builds, one architecture. The first, in v1.18, was 34.7B at Q4_K_M served from its own upstream tree: **0.8598 (141/164) at cap 4096** with zero items at the cap — one standard error above its base family's 0.8354 — and knowledge at **0.4000 (48/120)**, while the driver read 0.9512 / 0.8417. Its riddles printed 14/14, but three returned exactly 4096 tokens on the zebra puzzles and matched their own restatement, so the committed rate was 11/14. Deleted 2026-11-03; that row stays in Table 4.
 
 The second, in v1.25, is the same architecture at **IQ2_M (3.05 bpw, 12.32 GiB)** served by the fork at tree HEAD `19b458b5a`, which registers `clover_moe` and keeps flash attention on with a q8_0 KV cache: **0.9451 code (155/164 @8192), 0.8417 knowledge (101/120 @8192), 0.8400/0.8289 IFEval (50 @4096)**, 14/14 riddles, 1849 t/s prefill, 67.5 t/s decode. It leads the 16 GiB roster's knowledge axis by 10 items and is the best 120-item knowledge score of any live row but the driver. Both rows are the AR fallback — the thing that would make the weights interesting, parallel block decode, is an unmerged upstream PR — so read the numbers as what these weights do under causal decode, not as what the architecture is for; the 44-point knowledge gap between the two rows spans quant, build, KV cache and cap at once, and §13 of the 16 GiB page says why it is not attributable to any one of them.
 
@@ -1805,7 +1804,7 @@ page therefore ranks them in a separate floor table rather than against the 2048
 a 16 GiB card delivers, not as a ceiling.
 
 The eleventh is a perf-only row: `gemma-4-26B-A4B-QAT + MTP drafter` is the same weights as `g4-26b-a4b-qat` plus
-a 0.43 GiB draft head, decoding 54.9 t/s against 59.2 without it, at 15.06 GiB and 8k context — over a 16 GiB
+a 0.43 GiB draft head, decoding 54.9 t/s against 59.5 without it, at 15.06 GiB and 8k context — over a 16 GiB
 card's budget by 0.06 GiB, which is §10's worked example. **What the block changed in the ranking:** the top code
 cell moved to a 24B arm at 8192, the three-row tie at 0.9573 dropped to fourth, and the best 120-item knowledge
 score among live rows is now a 3.05 bpw diffusion export at 12.32 GiB (0.8417), a point below the driver.
@@ -1879,7 +1878,7 @@ one layer deeper: the model will happily spend a whole minute of GPU deliberatin
 (115/164, two items pinned at the cap), 0.6917 knowledge (83/120, three pinned), IFEval 0.860 prompt-strict /
 0.8947 instruction-strict at n=50, riddles 11/14, 960 t/s prefill, 58.4 t/s decode, ttft 1.87 s.** Because of the
 pins both capability cells are **floors**, and the ceiling if every pinned item were answered correctly is
-117/164 = 0.7134 and 86/120 = 0.7167 — still four points under the deleted Xing4.0 on code and nine under it on
+117/164 = 0.7134 and 86/120 = 0.7167 — 2.4 points under the deleted Xing4.0 on code and 5.8 under it on
 knowledge, with the driver 23 points clear. The 11/14 is the more telling number: it misses the arithmetic
 (0.10 for 0.05), the DOG decode and one logic puzzle, which are the three that separate a model that reasons from
 one that writes plausible working.
@@ -2021,8 +2020,8 @@ reading them as a benchmark:
 - **n = 1 run per model per axis.** No seed variance, no repeated runs, no confidence intervals. Two
   rows must differ by the §8 band (≥ 6.5–9.4 pp at n=164, ≥ 7.6–11 pp at n=120) before a ranking is
   established.
-- **Temperature 0 throughout.**
-  Deterministic, reproducible, and not how the models will be used. Some models' instruction
+- **Temperature.** The t20 axes ran at 0 throughout; t21 runs at 0.2, seed 1, two to three passes.
+  Temperature 0 is deterministic but not how the models will be used. Some models' instruction
   adherence degrades at temperature; this document would not see it.
 - **One machine, one build
   lineage.** Vulkan on gfx1151 with a specific llama.cpp build. Scores are hardware-robust in a way
@@ -2106,8 +2105,8 @@ leaderboard with the failures removed is how the same 60 GiB gets downloaded twi
 
 ---
 
-What the full tables show that these three do not: the **shape of the roster**. gemma4 owns breadth — the
-driver is top-three on code, **the best knowledge score among the full 120-item rows still on disk**, and
+What the full tables show that these four do not: the **shape of the roster**. gemma4 owns breadth — the
+driver is joint fourth on code, **the best knowledge score among the full 120-item rows still on disk**, and
 clears all fourteen reasoning traps — at 15.6 GiB. Everything else on disk is a specialist that wins exactly
 one axis: minicpm on vision, ornith-122b on generous-cap code, gptoss on 120B breadth, qwen3next-q6 on
 instruction adherence, `lfm25-24b-a2b (thinking)` on code, `clover-35b-a3b-iq2` on knowledge at a 3.05 bpw
@@ -2163,7 +2162,7 @@ Three anti-patterns this matrix is designed to prevent:
 1. **Putting the smartest model in front of the chat channel.** gemma4-31b was the best model on the
    box and the worst choice for a messaging channel: 17 t/s and 350 t/s prefill meant the reply
    arrived long after the user had moved on — which is why the channel is served by a 26B MoE at
-   56.9 t/s that gives up 0.0067 on code for 3.3x the decode rate.
+   56.9 t/s that gives up 0.0061 on code for 3.3x the decode rate.
 2. **Judging a vision model by preflight.** minicpm fails 0/3
    and is still the right answer for images. The gate tests chat-shaped behaviour, which is not what
    a VLM is for.
@@ -2231,7 +2230,7 @@ capacity: the memory is soldered, and the top rung (512 GB on an M3 Ultra) is pr
 **Strix Halo — the cap is GTT, and the copy never happens.** The GPU maps system DRAM through the GTT
 aperture: 100 GiB here against 128 GB installed, with an 8 GiB VRAM carve-out left unused. That aperture is
 set by kernel parameters, not by a card. Weights arrive by `mmap`, so the mapped pages *are* the page cache:
-a 61 GiB load is a fault-in from NVMe in about ten seconds, not a 61 GiB transfer. Everything that follows in
+a 61 GiB load is a fault-in from NVMe at the drive's measured 0.5–1.9 GB/s, about 35–130 seconds, not a 61 GiB transfer. Everything that follows in
 this report follows from that one property — since nothing has to be copied, file size raises a capacity
 question and nothing else.
 
@@ -2714,10 +2713,10 @@ direction from *every* weight matrix that happens to have a component along it, 
 lands in whatever else the model encoded in that direction. In principle the casualties should be
 the behaviours that lean on the same structure: instruction-following precision, multi-step
 reasoning, and the consistency of long derivations — and code, which is largely pattern-and-syntax,
-should be the least affected. The measurements agree with that prediction, on the one pair
+should be the least affected. The measurements agree with that prediction, on the pair
 available.
 
-### 16.2 The one controlled pair on this box
+### 16.2 A controlled pair on this box
 
 **Table 11 — gpt-oss 120B base against its abliterated build, same harness and caps.**
 
@@ -3186,7 +3185,7 @@ Figure 21 — Six-axis profile of the eight best-scoring models with every axis 
 
 ### 19.8 Hosted routes, measured
 
-What each hosted route's money buys, across the five routes measured: the pinned DeepSeek route has
+What each hosted route's money buys, across the four routes measured: the pinned DeepSeek route has
 the lowest time-to-first-token and the highest effective throughput, Sonnet the highest cost per call
 by an order of magnitude. The local driver is marked for scale.
 
@@ -3222,8 +3221,8 @@ Figure 23 — CPU package power through the 2026-11-01 Kimi-Linear-48B full suit
 
 ### 19.10 What abliteration cost
 
-The one controlled pair on five axes at true scale. Code and speed are identical (0.9268 both,
-+0.9 t/s); riddles and instruction-following each lose one to two items; knowledge is hatched
+One of the two controlled pairs, on five axes at true scale. Code and speed are identical (0.9268 both,
++0.4 t/s); riddles and instruction-following each lose one to two items; knowledge is hatched
 because the two rows ran at different caps and the +16.7 pp is the budget, not the weights (§16.2).
 
 Figure 24 compares the base and abliterated builds on the same axes.
@@ -3310,7 +3309,7 @@ curl -s localhost:8082/props | jq -r .build_info          # -> b3-1a33095
    ~/bench/api-calls.jsonl      per-call tokens, cached tokens, reasoning tokens, cost
    ~/runs/catalogue.json        one row per axis per model — source of every table here
    ~/runs/*.jsonl               per-item results, one file per axis per run
-   ~/llama-local/llama-switch   30-unit switcher; writes .intent-model
+   ~/llama-local/llama-switch   switcher units directory (§6.1 describes the 14 user units); writes .intent-model
    ~/llama-local/model-guard.sh availability guard (60 s timer, 3 restarts/hour budget)
    ~/llama-local/run-*.sh       one launch script per model (flags live here)
    ~/llama-local/WIRING-*.md    wiring log and per-model verdicts
@@ -3362,7 +3361,7 @@ curl -s localhost:8082/props | jq -r .build_info          # -> b3-1a33095
 
 ### 20.5 Where each file came from
 
-The manifest this report was missing: for every servable artefact, the upstream repository, the licence
+The manifest this report was missing: for every file with a recorded fetch, the upstream repository, the licence
 its card declares, and whether the bytes on disk are provably the bytes upstream publishes. **Nineteen of
 the twenty-three rows below are verified by sha256 against the repository's own LFS object id** — the same
 check the fetch script performs, re-run against the files as they sit on disk now.

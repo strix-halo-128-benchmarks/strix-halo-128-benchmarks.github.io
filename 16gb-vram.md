@@ -203,7 +203,7 @@ What that table means in practice:
 what pushes it out of the `ok` band.
 - **`huihui-gemma26b-qat-abl` is the highest mean on the page and does not fit the card.** 0.970 HumanEval,
   0.833 MMLU-Pro and 0.840 IFEval average **0.881**, above clover's 0.876 — and it does it with the reasoning
-  block closed, so unlike the four leaders above it, none of its three cells needed a wide cap. Its 15.64 GiB of
+  block closed, at a 4096 cap, so it did not need the wide cap the four leaders above it used. Its 15.64 GiB of
   weights put the footprint at 16.89 GiB at 16k and 16.82 at 8k: over the wall at every context it was run at,
   which is why it sits in Table 7's 24 GB rung and not in Table 4. `ornith15-35b-abl-iq3m` is the same case one
   step down — 0.848, over the wall by 0.06 only because it was measured at 64k, and 14.08 GiB if it were run at
