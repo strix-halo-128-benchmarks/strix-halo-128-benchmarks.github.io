@@ -241,13 +241,15 @@ GC="${GOATCOUNTER_SITE:-https://strix-halo-benchmarks.goatcounter.com}"
 python3 - "$REPO" "$GC" <<'PY'
 import os, sys
 repo, site = sys.argv[1], sys.argv[2].rstrip("/")
-head = ('<script data-goatcounter="' + site + '/count" async src="https://gc.zgo.at/count.js"></script>\n')
+head = ('<script>window.goatcounter = {path: location.pathname === "/" ? "/index.html" : location.pathname};</script>\n'
+        '<script data-goatcounter="' + site + '/count" async src="https://gc.zgo.at/count.js"></script>\n')
 body = ("<div class=\"visit-counter\" style=\"margin-top:2em;font-size:0.9em;color:#777\">"
         "Visits: <span id=\"vc-count\">&#8211;</span> "
         "<span style=\"font-size:0.9em\" title=\"Counted by GoatCounter without cookies; "
         "visitors are deduplicated per day\">(no cookies \u00b7 visitors deduplicated per day)</span></div>\n"
         "<script>(function(){var e=document.querySelector('.visit-counter');if(!e)return;"
-        "fetch('" + site + "/counter/'+location.pathname+'.json',{mode:'cors'})"
+        "var p = location.pathname === '/' ? '/index.html' : location.pathname;"
+        "fetch('" + site + "/counter/'+p+'.json',{mode:'cors'})"
         ".then(function(r){return r.ok?r.json():Promise.reject()})"
         ".then(function(d){document.getElementById('vc-count').textContent=d.count_unique||d.count})"
         ".catch(function(){e.style.display='none'})})();</script>\n")
