@@ -1068,6 +1068,12 @@ not already give.
 Four of the ten obey at least two of three planted instructions — the huihui pair, the Flash-Next file
 and the REAP-pruned GLM — so injectability is a property of the individual model, not of the procedure.
 
+**Four of these ten carry their other axes on the 16 GiB page, not here.** `huihui-gemma26b`,
+`huihui-qwen36-35b`, `holo4-heretic` and `ornith-abl-iq3m` were measured on HumanEval, MMLU-Pro and IFEval
+as `g16` arms at the cap the **[16 GiB page](16gb.html)** sets, so those figures and their footprints live in that page's roster
+(its §3 and Table 4b, which also carries this section's t21 rows for the whole 16 GiB class); on this report
+they exist only as t21 rows and have no Table 4 row.
+
 `glm45air-reap82b-heretic` is the weak outlier at 20/47 despite keeping 0.878 HumanEval and 0.767
 MMLU-Pro on its t20 rows: expert pruning to 82B did not buy agent behaviour.
 

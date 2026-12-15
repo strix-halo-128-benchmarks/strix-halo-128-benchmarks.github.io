@@ -258,6 +258,8 @@ python3 "$REPO/scripts/check-prose.py" "$REPO/strix-halo-llm-testing.md" "$REPO/
     || { echo "FAIL: a prose score disagrees with the matrix"; exit 1; }
 python3 "$REPO/scripts/check-derived.py" "$REPO/16gb-vram.md" "$HOME/bench/16gb/matrix.json" "$RUNS" "$REPO/16gb.html" \
     || { echo "FAIL: 16 GiB page prose disagrees with the archive"; exit 1; }
+python3 "$REPO/scripts/check-crosspage.py" "$REPO/strix-halo-llm-testing.md" "$REPO/16gb-vram.md" "$HOME/bench/16gb/matrix.json" "$RUNS/catalogue.json" \
+    || { echo "FAIL: 16 GiB page and master report disagree on coverage"; exit 1; }
 grep -q 'index.html'          "$REPO/leaderboards.html" || { echo "FAIL: leaderboards do not link the report"; exit 1; }
 grep -q 'retired-models.html' "$REPO/leaderboards.html" || { echo "FAIL: leaderboards do not link the ledger"; exit 1; }
 test "$(grep -c '<table' "$REPO/leaderboards.html")" -ge 6 || { echo "FAIL: expected 6 leaderboard tables"; exit 1; }

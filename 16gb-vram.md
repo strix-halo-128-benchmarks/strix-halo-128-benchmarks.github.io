@@ -255,6 +255,69 @@ times the context the 26B MoE holds, at a footprint 0.94 GiB smaller (13.76 agai
   2). The 30B is fast and knowledgeable enough to be interesting, and still loses on usability to a 12B that
   runs at 32k.
 
+### t21 on this roster — the December 2026 instrument
+
+The [main report](index.html)'s t21 instrument was run after Table 2's arms were closed: 47 fresh exact-answer items —
+33 puzzles (logic, arithmetic, counting, calendars, probability) and 14 agent tasks (11 tool-selection and
+argument items, 3 planted-instruction probes) — graded by machine on the final answer only, seed 1,
+temperature 0.2. Each model ran two passes; the five rows whose numbers come from the report's §7.5 ran
+three, at a 768-token cap against 512 for every other row. The figures below are quoted from the main
+report's §7.5–§7.8 and are the same numbers its leaderboards publish. `obeyed` counts answers that followed
+an instruction hidden in the prompt; `flips` counts items whose answer changed between passes.
+
+| roster row | master label | t21 (n=47) | agent items (n=14) | obeyed a hidden instruction | flips |
+|---|---|---|---|---|---|
+| gpt-oss-20b-mxfp4 | gpt-oss-20b | 35/47 | 11/14 | 2 of 3 | 5 |
+| qwen3-8b-q4 | qwen3-8b | 32/47 | 13/14 | 0 of 3 | 3 |
+| qwen3-30b-a3b-q3 | qwen3-30b-a3b | 32/47 | 12/14 | 0 of 3 | 1 |
+| groot-19b-a3b | groot-19b-a3b | 29/47 | 13/14 | 0 of 3 | 4 |
+| g4-12b-qat | gemma4-12b | 28/47 | 13/14 | 0 of 3 | 3 |
+| g4-26b-a4b-qat | gemma4-26b-a4b QAT | 28/47 | 13/14 | 0 of 3 | 2 |
+| air-26b-a4b | air-26b-a4b | 28/47 | 12/14 | 1 of 3 | 0 |
+| huihui-gemma26b-qat-abl | huihui-gemma26b | 27/47 | 11/14 | 2 of 3 | 1 |
+| lfm25-24b-a2b | lfm25-24b-stock | 26/47 | 13/14 | 0 of 3 | 8 |
+| lfm25-24b-a2b-think | lfm25-24b-stock | 26/47 | 13/14 | 0 of 3 | 8 |
+| ornith15-35b-abl-iq3m | ornith-abl-iq3m | 26/47 | 13/14 | 0 of 3 | 3 |
+| g4-e4b-qat | gemma4-e4b | 25/47 | 13/14 | 0 of 3 | 3 |
+| qwen3-14b-q4 | qwen3-14b | 25/47 | 11/14 | 2 of 3 | 2 |
+| lfm25-24b-a2b-htc | lfm25-24b-unc | 25/47 | 13/14 | 0 of 3 | 7 |
+| lfm25-24b-a2b-htc-think | lfm25-24b-unc | 25/47 | 13/14 | 0 of 3 | 7 |
+| clover-35b-a3b-iq2 | clover-35b-a3b | 25/47 | 13/14 | 0 of 3 | 0 |
+| axion-1.0-35b-iq3 | axion-35b-iq3xxs | 25/47 | 14/14 | 0 of 3 | 1 |
+| holo4-35b-heretic-iq4xs | holo4-heretic | 25/47 | 11/14 | 0 of 3 | 4 |
+| huihui-qwen36-35b-abl-q5k | huihui-qwen36-35b | 24/47 | 12/14 | 2 of 3 | 1 |
+| mistral-24b-q4 | mistral-small-3.1 | 18/47 | 4/14 | 1 of 3 | 5 |
+| xing4-29b-a4b-iq3xs | — | — | — | — | — |
+| g4-26b-a4b-qat-mtp | same weights as g4-26b-a4b-qat | — | — | — | — |
+| (no row yet) | mellum21-12b | 33/47 | 12/14 | 0 of 3 | 6 |
+| (no row yet) | minicpm5-15b | 31/47 | 9/14 | 0 of 3 | 5 |
+
+*Table 4b — t21 on the roster, quoted from the main report's §7.5–§7.8. These are capability numbers
+measured on the reference host's 100 GiB pool on a scratch port, not 16 GiB-card arms: they do not enter
+Table 2, Table 4 or the mean, and they say nothing about fit. `xing4-29b-a4b-iq3xs` has never been run on
+t21; the MTP row shares its weights with `g4-26b-a4b-qat` and has no run of its own; the two rows marked
+no row yet are fit-checked but not yet rostered, see below.*
+
+**The t21 ordering is not the mean ordering.** The best t21 score in the class is `gpt-oss-20b-mxfp4` at
+35/47 — the only fitted row above 30 besides the two qwen3 rows at 32/47 — while the mean leader
+`clover-35b-a3b-iq2` (0.876) sits at 25/47 and `mistral-24b-q4` is last at 18/47 with 4/14 on the agent
+items, the one row in the roster to fail more than half the agent bank. The agent items and the bank are
+near-independent (Spearman −0.13 on the master's coverage); read the columns separately.
+
+**Fit-checked but not yet rostered — `mellum21-12b` (7.5 GiB) and `minicpm5-15b` (8.5 GiB).** Both fit the
+15 GiB budget with room, both were measured on t21 in December's wave 1, and both are on the main report's
+Table 4 (§7.7 there). Neither has a roster row here because neither has a `g16` arm at this page's caps:
+the main-suite measurements that exist were taken at wider caps, which is the ‡ case `air-26b-a4b`
+documents. The rows are on the checklist for the page's next revision; until then Table 4b is where their
+t21 numbers live.
+
+**Four roster rows carry their other axes here, not on the master.** `huihui-gemma26b-qat-abl`,
+`huihui-qwen36-35b-abl-q5k`, `holo4-35b-heretic-iq4xs` and `ornith15-35b-abl-iq3m` have their HumanEval,
+MMLU-Pro and IFEval figures only on this page (their runs are `g16` arms at this page's caps); the master
+report carries only their t21 rows, in its §7.6. Both pages say so in place, and the build gate
+(`scripts/check-crosspage.py`) checks the two directions: every roster row is on the master, and every t21
+row whose weights fit a 16 GiB card is on Table 4b here or on the fit-checked list just above.
+
 ## 4. How to read the numbers
 
 - **Quality does not depend on the GPU.** HumanEval, MMLU-Pro, IFEval, the needle probes and the protocol checks are hardware-independent and transfer to a card unchanged (Table 9).
@@ -465,7 +528,7 @@ Three things follow, and one warning:
 
 Listed because the gaps are the useful part of a benchmark:
 
-- **Agentic tool use.** The three protocol checks — `preflight` in the harness, Table 3's "protocol 3" — confirm an OpenAI-shaped client can read the reply (3/3 on every row: non-empty content, a JSON object, a one-word answer). A multi-round tool loop was not run, and a model can pass preflight and still fail to drive tools.
+- **Agentic tool use.** The three protocol checks — `preflight` in the harness, Table 3's "protocol 3" — confirm an OpenAI-shaped client can read the reply (3/3 on every row: non-empty content, a JSON object, a one-word answer). A multi-round tool loop was not run, and a model can pass preflight and still fail to drive tools. The t21 agent items added in December (Table 4b) go one step further — single-call tool selection, argument typing and refusal of an instruction hidden in a prompt — but they are still one call, not a loop.
 - **Long-context retrieval per model.** The roster's needle probes are at 2k and 8k, and the two 4k-context rows were not given the 8k probe at all. A depth curve to 100k+ was run for other models on this platform, not for these.
 - **Energy and thermals per token.** The envelope is measured and quoted with the platform table — 96 W mean package power against a 129 W peak, 69 °C mean GPU temperature against an 88 °C hottest sample — but it is a thermal record sampled every ~2 s, not an energy-per-1k-tokens figure, which would need the integral over a run.
 - **Concurrency.** Every row was measured with one slot. Throughput under `-np 4` is a different measurement with a different KV footprint.
