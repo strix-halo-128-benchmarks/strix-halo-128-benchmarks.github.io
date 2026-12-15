@@ -194,7 +194,8 @@ foot = ("\n\n*Licence and citation: © 2026 Dom Ashworth (github.com/barmynon), 
         "Text, figures and data are CC BY 4.0 — attribution required: credit Dom Ashworth and link this "
         "page. Scripts are MIT. Cite via `CITATION.cff` or: Dom Ashworth, Local LLM benchmarks on AMD "
         "Strix Halo (gfx1151), and the 16 GiB VRAM class (2026), "
-        "https://strix-halo-128-benchmarks.github.io/.*\n")
+        "https://strix-halo-128-benchmarks.github.io/. Benchmarks belong to their authors (HumanEval MIT; "
+        "MMLU-Pro MIT; IFEval Apache-2.0); the t21 items are this project's own and CC BY 4.0.*\n")
 for name in ("strix-halo-llm-testing.md", "retired-models.md", "changelog.md",
              "leaderboards.md", "16gb-vram.md", "instrument.md"):
     p = os.path.join(repo, name)
@@ -294,6 +295,10 @@ python3 "$REPO/scripts/check-derived.py" "$REPO/16gb-vram.md" "$HOME/bench/16gb/
 python3 "$REPO/scripts/check-crosspage.py" "$REPO/strix-halo-llm-testing.md" "$REPO/16gb-vram.md" "$HOME/bench/16gb/matrix.json" "$RUNS/catalogue.json" \
     || { echo "FAIL: 16 GiB page and master report disagree on coverage"; exit 1; }
 grep -q 'index.html'          "$REPO/leaderboards.html" || { echo "FAIL: leaderboards do not link the report"; exit 1; }
+for pg in index 16gb leaderboards instrument changelog retired; do
+  grep -q 'rel="license"' "$REPO/$pg.html" || { echo "FAIL: $pg.html has no rel=license link"; exit 1; }
+  grep -q '"license":"https://creativecommons.org/licenses/by/4.0/"' "$REPO/$pg.html" || { echo "FAIL: $pg.html has no JSON-LD license"; exit 1; }
+done
 grep -q 'retired.html' "$REPO/leaderboards.html" || { echo "FAIL: leaderboards do not link the ledger"; exit 1; }
 test "$(grep -c '<table' "$REPO/leaderboards.html")" -ge 6 || { echo "FAIL: expected 6 leaderboard tables"; exit 1; }
 for f in "$REPO"/*.md "$REPO"/*.html "$REPO"/tools/*.py "$REPO"/tools/*.md; do leakcheck "$f"; done

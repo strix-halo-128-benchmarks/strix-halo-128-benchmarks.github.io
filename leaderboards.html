@@ -3,6 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Leaderboards by axis — local LLMs on AMD Strix Halo</title><meta name="description" content="Per-axis rankings of local LLMs measured on Strix Halo: HumanEval, MMLU-Pro, reasoning traps, decode and prefill, each row with its token cap, item count and llama.cpp build.">
 <link rel="canonical" href="https://strix-halo-128-benchmarks.github.io/leaderboards.html">
+<link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Leaderboards by axis — local LLMs on AMD Strix Halo">
 <meta property="og:description" content="Per-axis rankings of local LLMs measured on Strix Halo: HumanEval, MMLU-Pro, reasoning traps, decode and prefill, each row with its token cap, item count and llama.cpp build.">
@@ -82,7 +83,7 @@ a.sref:hover { color:var(--acc); border-bottom-color:var(--acc); }
 <nav><strong>Contents</strong><ol></ol></nav>
 
 <blockquote><strong>© 2026 Dom Ashworth (https://github.com/barmynon) · strix-halo-128-benchmarks.</strong> Text, figures and data: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> — reuse and quote with credit and a link to this page. Scripts: <a href="https://github.com/strix-halo-128-benchmarks/strix-halo-128-benchmarks.github.io/blob/main/LICENSE-MIT">MIT</a>. Model weights keep their own licences. <strong>Cite:</strong> Dom Ashworth, <em>Local LLM benchmarks on AMD Strix Halo (gfx1151), and the 16 GiB VRAM class</em> (2026), https://strix-halo-128-benchmarks.github.io/ — see <code>CITATION.cff</code>.</blockquote>
-<blockquote><strong>Cut from the main report v1.52</strong> on 2026-12-15. This page has no version of its own: every row below is a projection of that report — Table 4 for the code, knowledge and speed axes, §7.5–§7.7 for t21 — regenerated on each build by <code>scripts/leaderboards.py</code>, so a correction appears here in the same build it appears there.</blockquote>
+<blockquote><strong>Cut from the main report v1.53</strong> on 2026-12-15. This page has no version of its own: every row below is a projection of that report — Table 4 for the code, knowledge and speed axes, §7.5–§7.7 for t21 — regenerated on each build by <code>scripts/leaderboards.py</code>, so a correction appears here in the same build it appears there.</blockquote>
 <p>Every number here comes from the same matrix as the report, with the same rules. Ranked on one axis at a time, because there is no composite score and this project does not publish one — a model that wins code and loses knowledge is not "0.7 of a model".</p>
 <p><strong>Three things to read before the first table.</strong></p>
 <ol>
@@ -140,7 +141,7 @@ a.sref:hover { color:var(--acc); border-bottom-color:var(--acc); }
 <li><strong>No per-watt axis yet.</strong> Power is measured (§15) but not paired with throughput per model, so any efficiency ranking here would be invented.</li>
 </ul>
 <p><em>Source, data and build scripts: <a href="https://github.com/strix-halo-128-benchmarks/strix-halo-128-benchmarks.github.io">github.com/strix-halo-128-benchmarks/strix-halo-128-benchmarks.github.io</a>. Full report and caveats: <a href="index.html">index.html</a> · deleted models and restore recipes: <a href="retired.html">retired.html</a>.</em></p>
-<p><em>Licence and citation: © 2026 Dom Ashworth (github.com/barmynon), strix-halo-128-benchmarks. Text, figures and data are CC BY 4.0 — attribution required: credit Dom Ashworth and link this page. Scripts are MIT. Cite via <code>CITATION.cff</code> or: Dom Ashworth, Local LLM benchmarks on AMD Strix Halo (gfx1151), and the 16 GiB VRAM class (2026), https://strix-halo-128-benchmarks.github.io/.</em></p>
+<p><em>Licence and citation: © 2026 Dom Ashworth (github.com/barmynon), strix-halo-128-benchmarks. Text, figures and data are CC BY 4.0 — attribution required: credit Dom Ashworth and link this page. Scripts are MIT. Cite via <code>CITATION.cff</code> or: Dom Ashworth, Local LLM benchmarks on AMD Strix Halo (gfx1151), and the 16 GiB VRAM class (2026), https://strix-halo-128-benchmarks.github.io/. Benchmarks belong to their authors (HumanEval MIT; MMLU-Pro MIT; IFEval Apache-2.0); the t21 items are this project's own and CC BY 4.0.</em></p>
 </main>
 <script>
 document.querySelectorAll('table.sortable').forEach(function(t){

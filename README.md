@@ -95,10 +95,15 @@ catalogue.
 
 ## Licence and citation
 
-Text, figures and data: **CC BY 4.0**. See [LICENSE](LICENSE). Reuse the numbers freely with
-attribution; if you disagree with one, the run ids and caps are in the data so you can check it.
+Text, figures and data: **CC BY 4.0** — see [LICENSE](LICENSE) (the full legal code). Code in
+`scripts/` and `tools/`: **MIT** — see [LICENSE-MIT](LICENSE-MIT). Model weights are not distributed
+here and keep their own licences. Reuse the numbers freely with attribution; if you disagree with one,
+the run ids and caps are in the data so you can check it.
 
 ```
-Local LLM benchmarks on AMD Strix Halo (gfx1151), measured 2026-10-07 → 2026-10-31.
+Local LLM benchmarks on AMD Strix Halo (gfx1151), measured 2026-10-07 → 2026-12-15.
 https://strix-halo-128-benchmarks.github.io/
 ```
+
+Cite via [CITATION.cff](CITATION.cff): Dom Ashworth, *Local LLM benchmarks on AMD Strix Halo (gfx1151),
+and the 16 GiB VRAM class* (2026).

@@ -2,7 +2,7 @@
 
 - **Author:** Dom Ashworth ([github.com/barmynon](https://github.com/barmynon)) · measurements, analysis and writing,
   with Hermes Agent (Nous Research) driven by DeepSeek `deepseek-flash`
-- **Document version:** **1.43** · 15th December 2026 · patch: licence and citation notice added to the top and footer of every page
+- **Document version:** **1.44** · 15th December 2026 · patch: §15 commercial restrictions (air-26b and the four LFM rows), MIT notice wording, rel="license" link in every page head
 - **Measured:** 10th November - 11th December 2026 · 22 measured rows over 19 weight files (three files carry two rows each), 231.3 GiB of weights plus a 0.43 GiB drafter · one KV setting, one slot
 - **Axes:** HumanEval 164 items · MMLU-Pro 120 · IFEval 50 prompts · needle 2k/8k · riddles 14 (retired in the main report, kept here as a smoke test) · protocol 3
 - **History of this page:** §16 · **Wider report on this platform:** [index.html](index.html)
@@ -658,12 +658,14 @@ That is worth stating precisely, because "a licence on information" is only part
   the licence gives you no assurance they describe your hardware, and CC licences grant no patent rights.
 - **Model weights are not distributed here.** Every file named on this page carries its own licence from
   its publisher, and nothing on this page changes it — check the model card before you redistribute
-  weights. `air-26b-a4b` is the one row where that matters commercially: webAI's non-commercial licence
-  v1.0 sits over Google's Apache-2.0 weights, so a re-quant of a permissive base is not itself permissive,
-  and it is the one model on this page whose weights you cannot use commercially.
+  weights. Two groups carry commercial restrictions: `air-26b-a4b` (webAI's non-commercial licence v1.0
+  over Google's Apache-2.0 base — a re-quant of a permissive base is not itself permissive) and the four
+  LFM rows (`lfm25-24b-a2b`, `-think`, `-htc`, `-htc-think`; LFM Open License v1.0 — commercial use only
+  below a revenue threshold). Check every other file's card before commercial use; Table 11 gives the
+  repository.
 - **The benchmarks belong to their authors.** HumanEval, MMLU-Pro and IFEval are run against this box, not
   republished; cite the papers when you cite the scores.
-- **The code is MIT, the writing is CC BY 4.0.** `scripts/` and `tools/` carry `LICENSE-MIT`, added in 1.29: CC BY is written for prose, and this code is meant to be copied, changed and shipped inside someone else's harness, which MIT permits with no obligation beyond the copyright line. The prose, the figures and the compiled data on this page remain CC BY 4.0 as described above, and no model weights are distributed here under either licence.
+- **The code is MIT, the writing is CC BY 4.0.** `scripts/` and `tools/` carry `LICENSE-MIT`: CC BY is written for prose, and this code is meant to be copied, changed and shipped inside someone else's harness, which MIT permits with no obligation beyond keeping the copyright and licence notice. The prose, the figures and the compiled data on this page remain CC BY 4.0 as described above, and no model weights are distributed here under either licence.
 
 The copyright holder is **Dom Ashworth** ([github.com/barmynon](https://github.com/barmynon)); the repository's `CITATION.cff` carries the citable form of that attribution, as `given-names: Dom` / `family-names: Ashworth` with the `barmynon` alias.
 
@@ -674,6 +676,7 @@ link in the document head, and the same CC BY 4.0 statement in the repository's 
 
 | version | date | what changed |
 |---|---|---|
+| 1.44 | 15th December 2026 | **Patch: licence accuracy.** §15 names both commercial restrictions (air-26b-a4b's non-commercial licence; the four LFM rows under the LFM Open License v1.0), MIT obligation stated as keeping the copyright and licence notice, history phrase dropped; every page now carries a `rel="license"` link. |
 | 1.43 | 15th December 2026 | **Patch: licence and citation notice.** Every page now carries a CC BY 4.0 / MIT licence line and citation under the title and in the footer (© 2026 Dom Ashworth, strix-halo-128-benchmarks). No content change. |
 | 1.42 | 15th December 2026 | **Patch only.** No measured value or page content changes; this bump follows the main report's v1.51 caption and wording patch. |
 | 1.41 | 15th December 2026 | **Review pass and the t21 instrument.** Adds Table 4b — t21 on this roster, quoted from the main report's §7.5–§7.8 (22 roster rows: arms marked, 768-cap row flagged, two fit-checked rows marked no row yet); Table 10 grows to eighteen vendor cards (RX 6800 XT, RX 6900 XT, RX 9070 XT, RTX 4080, 4080 Super, RTX 5080; 288–960 GB/s) and the 5080 top bullet replaces the 5070 Ti one; Table 11 records provenance for the 19 weight files; Table 1's kernel cell is rebuilt by row from the g16 identities; noise at the 95% two-row band; §4 error bullets split into three paragraphs with the pair-band table; §14 split into provenance, Outstanding measurements and Closed; §12 rounding and wording; glossary row for PPL corrected; lists reflowed. No measured value changes on the 22 roster rows; the t21 numbers are the main report's. |
@@ -728,4 +731,4 @@ previous value was, on the same rule the main report follows.*
 
 *Source, data and build scripts: [github.com/strix-halo-128-benchmarks/strix-halo-128-benchmarks.github.io](https://github.com/strix-halo-128-benchmarks/strix-halo-128-benchmarks.github.io). Text, figures and data: CC BY 4.0 · `scripts/` and `tools/`: MIT.*
 
-*Licence and citation: © 2026 Dom Ashworth (github.com/barmynon), strix-halo-128-benchmarks. Text, figures and data are CC BY 4.0 — attribution required: credit Dom Ashworth and link this page. Scripts are MIT. Cite via `CITATION.cff` or: Dom Ashworth, Local LLM benchmarks on AMD Strix Halo (gfx1151), and the 16 GiB VRAM class (2026), https://strix-halo-128-benchmarks.github.io/.*
+*Licence and citation: © 2026 Dom Ashworth (github.com/barmynon), strix-halo-128-benchmarks. Text, figures and data are CC BY 4.0 — attribution required: credit Dom Ashworth and link this page. Scripts are MIT. Cite via `CITATION.cff` or: Dom Ashworth, Local LLM benchmarks on AMD Strix Halo (gfx1151), and the 16 GiB VRAM class (2026), https://strix-halo-128-benchmarks.github.io/. Benchmarks belong to their authors (HumanEval MIT; MMLU-Pro MIT; IFEval Apache-2.0); the t21 items are this project's own and CC BY 4.0.*

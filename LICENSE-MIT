@@ -2,11 +2,6 @@ MIT License
 
 Copyright (c) 2026 Dom Ashworth (https://github.com/barmynon) and the strix-halo-128-benchmarks project
 
-This licence covers the code in `scripts/` and `tools/` of this repository. The prose, the
-figures and the compiled data (`*.md`, `*.html`, `charts/`, `data/`) are published under
-CC BY 4.0 — see `LICENSE` and section 15 of the 16 GiB page. Model weights are not
-distributed from this repository under any licence.
-
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
 in the Software without restriction, including without limitation the rights

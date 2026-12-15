@@ -1,10 +1,12 @@
 # Testing Local LLMs on AMD Strix Halo
+> **© 2026 Dom Ashworth (https://github.com/barmynon) · strix-halo-128-benchmarks.** Text, figures and data: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — reuse and quote with credit and a link to this page. Scripts: [MIT](https://github.com/strix-halo-128-benchmarks/strix-halo-128-benchmarks.github.io/blob/main/LICENSE-MIT). Model weights keep their own licences. **Cite:** Dom Ashworth, *Local LLM benchmarks on AMD Strix Halo (gfx1151), and the 16 GiB VRAM class* (2026), https://strix-halo-128-benchmarks.github.io/ — see `CITATION.cff`.
+
 > **Also published:** [Leaderboards by axis](leaderboards.html) — code, knowledge, reasoning, decode and prefill, each row with its cap and build · [The t21 instrument](instrument.html) — what each test asks, how it is graded, and what it cannot measure · [Retired models — what was deleted, why, with hashes and restore recipes](retired.html) · [Change log](changelog.html) — every correction and the numbers that forced it · [16 GiB of VRAM — local LLMs](16gb.html) — what fits on a 16 GiB card, what it scores, and why the answer changes with the memory architecture.
 
 
 **Why this rig exists, how it is measured, what the numbers mean, and which model to pick for what**
 
-- **Document version:** **1.52** · 15th December 2026 · patch: licence and citation notice added to the top and footer of every page (CC BY 4.0 text, figures and data; MIT scripts; © 2026 Dom Ashworth)
+- **Document version:** **1.53** · 15th December 2026 · patch: licence accuracy and reuse terms — Gemma 4 is Apache-2.0 (§20.5 cell and note), §20.5 licence column 'where recorded' with 'not recorded' cells, §22 harness/date line covers t20 and t21 to 2026-12-15
 - **Host:** Minisforum **MS-S1 MAX** (product_family `MINISFORUM`, board `SHWSA`, BIOS 1.06, EC 0.15)
   · OS: CachyOS Linux · GPU: Radeon 8060S (Strix Halo, gfx1151)
 - **Runtime:** llama.cpp on Vulkan · **Harness:** `~/bench` (`t21` for reasoning and agent axes, `t20` for the lm-eval axes)
@@ -3354,14 +3356,16 @@ curl -s localhost:8082/props | jq -r .build_info          # -> b3-1a33095
 The manifest this report was missing: for every file with a recorded fetch, the upstream repository, the licence
 its card declares, and whether the bytes on disk are provably the bytes upstream publishes. **Nineteen of
 the twenty-three rows below are verified by sha256 against the repository's own LFS object id** — the same
-check the fetch script performs, re-run against the files as they sit on disk now.
+check the fetch script performs, re-run against the files as they sit on disk now. Licences are recorded
+only for files with a fetch record; for any other model, read its card before reuse, and no recorded
+licence is not a permission.
 
-| artefact | file | size | upstream | licence (repo card) | provenance |
+| artefact | file | size | upstream | licence (repo card, where recorded) | provenance |
 |---|---|---|---:|---|---|
-| gemma4-26b-uncen | `Gemma4-26B-A4B-QAT-Uncensored-HauhauCS-Balanced-Q4_K_M.gguf` | 15.64 GiB | [HauhauCS/Gemma4-26B-A4B-QAT-Uncensored-HauhauCS-Balanced-MTP](https://huggingface.co/HauhauCS/Gemma4-26B-A4B-QAT-Uncensored-HauhauCS-Balanced-MTP) | gemma | ✓ sha256 |
-| minicpm-v47-35b | `MiniCPM-V-4_7-35B-A3B-Q6_K.gguf` | 26.56 GiB | **not recorded** | — | unverified |
-| gemma4-26b-qat-q4 | `gemma-4-26B_q4_0-it.gguf` | 13.45 GiB | [google/gemma-4-26B-A4B-it-qat-q4_0-gguf](https://huggingface.co/google/gemma-4-26B-A4B-it-qat-q4_0-gguf) | apache-2.0 (card) — Gemma Terms upstream | ✓ sha256 |
-| ornith-122b | 2 shards | 74.23 GiB | [unsloth/Ornith-1.5-122B-GGUF](https://huggingface.co/unsloth/Ornith-1.5-122B-GGUF) | — | ✓ sha256 |
+| gemma4-26b-uncen | `Gemma4-26B-A4B-QAT-Uncensored-HauhauCS-Balanced-Q4_K_M.gguf` | 15.64 GiB | [HauhauCS/Gemma4-26B-A4B-QAT-Uncensored-HauhauCS-Balanced-MTP](https://huggingface.co/HauhauCS/Gemma4-26B-A4B-QAT-Uncensored-HauhauCS-Balanced-MTP) | gemma (base is Apache-2.0) | ✓ sha256 |
+| minicpm-v47-35b | `MiniCPM-V-4_7-35B-A3B-Q6_K.gguf` | 26.56 GiB | **not recorded** | not recorded | unverified |
+| gemma4-26b-qat-q4 | `gemma-4-26B_q4_0-it.gguf` | 13.45 GiB | [google/gemma-4-26B-A4B-it-qat-q4_0-gguf](https://huggingface.co/google/gemma-4-26B-A4B-it-qat-q4_0-gguf) | apache-2.0 | ✓ sha256 |
+| ornith-122b | 2 shards | 74.23 GiB | [unsloth/Ornith-1.5-122B-GGUF](https://huggingface.co/unsloth/Ornith-1.5-122B-GGUF) | not recorded | ✓ sha256 |
 | nemotron-super-120b | 2 shards | 61.24 GiB | [unsloth/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF](https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF) | other (NVIDIA card) | ✓ sha256 · **retired 2026-11-05** |
 | qwen3next-q6 | 2 shards | 63.81 GiB | [unsloth/Qwen3-Next-80B-A3B-Instruct-GGUF](https://huggingface.co/unsloth/Qwen3-Next-80B-A3B-Instruct-GGUF) | apache-2.0 | ✓ sha256 |
 | gptoss | `gpt-oss-120b-MXFP4.gguf` | 59.03 GiB | **not recorded** | apache-2.0 upstream | unverified |
@@ -3373,7 +3377,7 @@ check the fetch script performs, re-run against the files as they sit on disk no
 | qwen38-35b | `Qwen3.8-35B-A3B-Distill-Q4_K_M.gguf` | 20.22 GiB | **not recorded** | apache-2.0 (empero-ai card; filename differs there) | unverified |
 | lfm25-24b-a2b | `LFM2.5-24B-A2B-QAD-Q4_0.gguf` | 12.65 GiB | [LiquidAI/LFM2.5-24B-A2B-GGUF](https://huggingface.co/LiquidAI/LFM2.5-24B-A2B-GGUF) | other (LFM Open License) | ✓ sha256 |
 | Kimi-Linear-48B-A3B-abl | `Kimi-Linear-48B-A3B-Instruct-abliterated-bf16.i1-Q4_K_M.gguf` | 27.66 GiB | [mradermacher/Kimi-Linear-48B-A3B-Instruct-abliterated-bf16-i1-GGUF](https://huggingface.co/mradermacher/Kimi-Linear-48B-A3B-Instruct-abliterated-bf16-i1-GGUF) | mit | ✓ sha256 · **retired 2026-11-05** |
-| qwen38fn-abl | 2 shards | 78.10 GiB | **not recorded** | — | unverified |
+| qwen38fn-abl | 2 shards | 78.10 GiB | **not recorded** | not recorded | unverified |
 | Ornith-1.5-35B | `Ornith-1.5-35B-Q4_K_M.gguf` | 20.22 GiB | [ornith-ai/Ornith-1.5-35B-A3B-GGUF](https://huggingface.co/ornith-ai/Ornith-1.5-35B-A3B-GGUF) | mit | ✓ sha256 |
 | ornith35b (uncensored) | `Ornith-1.5-35B-Uncensored-YMQ-M.gguf` | 15.07 GiB | [zerodigest/Ornith-1.5-35B-Uncensored-YMQ-MTP-GGUF](https://huggingface.co/zerodigest/Ornith-1.5-35B-Uncensored-YMQ-MTP-GGUF) | apache-2.0 | ✓ sha256 |
 | Qwen4-35B-A3B | 3 shards + projector + MTP head | 32.19 GiB | [ggml-org/Qwen4-35B-A3B-GGUF](https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF) | apache-2.0 | ✓ sha256 |
@@ -3388,9 +3392,9 @@ Four rows are *unverified* because no fetch record survived for them: the MiniCP
 [`data/provenance.json`](data/provenance.json), so checking them against whichever repository you believe
 they came from is a one-minute job — it is just not a claim this document can make for you.
 
-Two licence notes worth not skimming. `gemma-4-26B_q4_0-it` reports **apache-2.0 on its model card**, while
-Gemma models are normally distributed under the Gemma Terms of Use — the card is what is quoted here, and
-the discrepancy belongs to the card. `LiquidAI/LFM2.5-24B-A2B-GGUF` declares `other`, which is the LFM Open
+Two licence notes worth not skimming. Gemma 1–3 shipped under the Gemma Terms of Use; Gemma 4 is
+Apache-2.0, so fine-tunes of Gemma 4 inherit Apache-2.0 unless their publisher adds terms — the card
+quoted here is right. `LiquidAI/LFM2.5-24B-A2B-GGUF` declares `other`, which is the LFM Open
 License; "other" is not a permission, so read it before commercial use.
 
 Every shard's hash, not just the first: [`data/provenance.json`](data/provenance.json).
@@ -3633,8 +3637,8 @@ The seventeen most recent entries, in brief — the full history, and what each 
 
 ## 22. Credits and tooling
 
-**Measurement.** Every figure here was produced by `~/bench/t20` and the per-axis scripts on the
-machine described in §2, run by the operator between 2026-10-07 and 2026-11-05. The numbers come from
+**Measurement.** Every figure here was produced by `~/bench/t20` and `~/bench/t21` and the per-axis scripts on the
+machine described in §2, run by the operator between 2026-10-07 and 2026-12-15. The numbers come from
 those runs and from the hardware monitor's SQLite history; none is estimated, and each is traceable to
 a run id in `~/runs/catalogue.json`.
 
@@ -3753,4 +3757,4 @@ page; every correction is in [the change log](changelog.html).*
 
 *Source, data and build scripts: [github.com/strix-halo-128-benchmarks/strix-halo-128-benchmarks.github.io](https://github.com/strix-halo-128-benchmarks/strix-halo-128-benchmarks.github.io). Every row above is backed by a run id in [`data/catalogue.json`](data/catalogue.json); corrections are welcome as issues there.*
 
-*Licence and citation: © 2026 Dom Ashworth (github.com/barmynon), strix-halo-128-benchmarks. Text, figures and data are CC BY 4.0 — attribution required: credit Dom Ashworth and link this page. Scripts are MIT. Cite via `CITATION.cff` or: Dom Ashworth, Local LLM benchmarks on AMD Strix Halo (gfx1151), and the 16 GiB VRAM class (2026), https://strix-halo-128-benchmarks.github.io/.*
+*Licence and citation: © 2026 Dom Ashworth (github.com/barmynon), strix-halo-128-benchmarks. Text, figures and data are CC BY 4.0 — attribution required: credit Dom Ashworth and link this page. Scripts are MIT. Cite via `CITATION.cff` or: Dom Ashworth, Local LLM benchmarks on AMD Strix Halo (gfx1151), and the 16 GiB VRAM class (2026), https://strix-halo-128-benchmarks.github.io/. Benchmarks belong to their authors (HumanEval MIT; MMLU-Pro MIT; IFEval Apache-2.0); the t21 items are this project's own and CC BY 4.0.*

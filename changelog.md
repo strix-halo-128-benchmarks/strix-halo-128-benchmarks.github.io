@@ -9,6 +9,20 @@ Versions before 1.3 are summarised compactly: they predate the build register (�
 
 ---
 
+### Version 1.53 (2026-12-15)
+
+**Patch: licence accuracy.** Gemma 4 is Apache-2.0 (Google dropped the Gemma Terms for the fourth generation):
+the §20.5 cell reads `apache-2.0` and the note no longer calls it a card discrepancy; `gemma4-26b-uncen` reads
+`gemma (base is Apache-2.0)`. The §20.5 licence column is titled "where recorded", `—` cells read "not
+recorded" with the sentence that no recorded licence is not a permission. §22's measurement line covers
+`~/bench/t20` and `~/bench/t21` and the window to 2026-12-15. Repo: `LICENSE` is the full CC BY 4.0 legal
+code, `LICENSE-MIT` is the canonical MIT text (scope moved to README), `CITATION.cff` updated (v1.52,
+2026-12-15, eighteen cards, MIT note), every page head has `rel="license"` and the build gates it. The 16 GiB
+page's §15 now names both commercial restrictions (air-26b-a4b; the four LFM rows under LFM Open License
+v1.0) and states MIT's obligation as keeping the copyright and licence notice.
+
+---
+
 ### Version 1.52 (2026-12-15)
 
 **Patch: licence and citation made visible on every page.** All six published documents now carry a notice
@@ -1694,4 +1708,4 @@ axis](leaderboards.html).*
 
 *Source, data and build scripts: [github.com/strix-halo-128-benchmarks/strix-halo-128-benchmarks.github.io](https://github.com/strix-halo-128-benchmarks/strix-halo-128-benchmarks.github.io).*
 
-*Licence and citation: © 2026 Dom Ashworth (github.com/barmynon), strix-halo-128-benchmarks. Text, figures and data are CC BY 4.0 — attribution required: credit Dom Ashworth and link this page. Scripts are MIT. Cite via `CITATION.cff` or: Dom Ashworth, Local LLM benchmarks on AMD Strix Halo (gfx1151), and the 16 GiB VRAM class (2026), https://strix-halo-128-benchmarks.github.io/.*
+*Licence and citation: © 2026 Dom Ashworth (github.com/barmynon), strix-halo-128-benchmarks. Text, figures and data are CC BY 4.0 — attribution required: credit Dom Ashworth and link this page. Scripts are MIT. Cite via `CITATION.cff` or: Dom Ashworth, Local LLM benchmarks on AMD Strix Halo (gfx1151), and the 16 GiB VRAM class (2026), https://strix-halo-128-benchmarks.github.io/. Benchmarks belong to their authors (HumanEval MIT; MMLU-Pro MIT; IFEval Apache-2.0); the t21 items are this project's own and CC BY 4.0.*

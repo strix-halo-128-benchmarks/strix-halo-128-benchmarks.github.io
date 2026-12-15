@@ -7,7 +7,8 @@ authors:
     given-names: "Dom"
     alias: "barmynon"
     website: "https://github.com/barmynon"
-date-released: 2026-11-10
+date-released: 2026-12-15
+version: 1.52
 url: "https://strix-halo-128-benchmarks.github.io/"
 repository-code: "https://github.com/strix-halo-128-benchmarks/strix-halo-128-benchmarks.github.io"
 license: CC-BY-4.0
@@ -17,9 +18,10 @@ abstract: >-
   Vulkan. HumanEval pass@1 and MMLU-Pro accuracy at stated token caps, IFEval,
   prefill and decode, all with build identity and quant per run; plus a roster
   defined by what fits a 16 GiB graphics card, with fit and KV-cache arithmetic,
-  context budgets, twelve 16 GB cards compared, and the platform differences
+  context budgets, eighteen 16 GB cards compared, and the platform differences
   between a unified APU, a discrete card and Apple Silicon. Every figure is
-  traceable to a run id in the published catalogue.
+  traceable to a run id in the published catalogue. Code in scripts/ and tools/ is MIT; text, figures
+  and data are CC BY 4.0.
 keywords:
   - local LLM
   - llama.cpp
