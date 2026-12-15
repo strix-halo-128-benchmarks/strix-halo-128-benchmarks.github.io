@@ -4,7 +4,7 @@
 
 **Why this rig exists, how it is measured, what the numbers mean, and which model to pick for what**
 
-- **Document version:** **1.50** · 15th December 2026 · review pass: claims re-derived against Table 4, the archive and the gates — qwen3next-q6 HumanEval 0.9207 (164@2048), §6 for the current 14-unit roster and guard hold file, t21 noise at the 95% two-row band, §9.1/§11–§19 corrections, §16.6 on t21, glossary and source-side sanitiser wording
+- **Document version:** **1.51** · 15th December 2026 · patch: Table 4 caption corrected (gemma4-26b-a4b Q8_0 and gemma4-26b-qat-q4 are different files), §14.7 knowledge-gap wording aligned with §14.3, retired-ledger and 9.4 GiB size figures
 - **Host:** Minisforum **MS-S1 MAX** (product_family `MINISFORUM`, board `SHWSA`, BIOS 1.06, EC 0.15)
   · OS: CachyOS Linux · GPU: Radeon 8060S (Strix Halo, gfx1151)
 - **Runtime:** llama.cpp on Vulkan · **Harness:** `~/bench` (`t21` for reasoning and agent axes, `t20` for the lm-eval axes)
@@ -86,7 +86,7 @@ speed?
 
 4. **Squeezing a model smaller costs knowledge before it costs skill.** Compressed to 2 bits per weight, a model
    still writes code at 0.9451 but drops to 0.3667 on knowledge — the facts go first. On the other end, an 8-bit
-   version of a model was no better than its 4-bit sibling and ran 8 tokens/second slower, for 10.5 GiB more
+   version of a model was no better than its 4-bit sibling and ran 8 tokens/second slower, for 9.4 GiB more
    disk. Four bits is the sweet spot here. That is a tendency rather than a law: the 3.05 bpw block-diffusion
    row added in v1.25 keeps 0.8417 knowledge at 12.32 GiB, so depth costs facts only where the quantiser was
    trained badly — §9 and the 16 GiB page carry the counterexample.
@@ -1362,7 +1362,7 @@ The `disk` column is the roster as of **2026-11-21**: `✓` present and servable
 `✗` retired (recipes in `~/llama-local/RETIRED-models.md`). Table 4 is all-time by design — the
 deleted rows are why the recommendations below have reasons.
 
-**Table 4 — The measured matrix, all-time: one row per model, best run, caps shown with item counts.** `gemma4-26b-a4b` and `gemma4-26b-qat-q4` are one weight file measured twice (156/164 and 154/164 at cap 2048, MMLU 101/120 in both): each row carries its own file's numbers. Sorted by HumanEval score across cap bands; cells in
+**Table 4 — The measured matrix, all-time: one row per model, best run, caps shown with item counts.** `gemma4-26b-a4b` and `gemma4-26b-qat-q4` are two different files of the same model — Q8_0 (0.9573, 157/164; MMLU 104/120) and QAT Q4_0 (0.9512, 156/164; MMLU 101/120), both at cap 2048: each row carries its own file's numbers. Sorted by HumanEval score across cap bands; cells in
 different cap bands are not directly comparable — read the cap in each cell.
 
 | Model | Params | Quant | HumanEval | MMLU-Pro | Riddles | prefill t/s | decode t/s | measured | build | disk |
@@ -1518,7 +1518,7 @@ dropped; both now start at boot, :8099 as the non-uncensored fallback (§0.4).
 2026-10-30 specifically to test a suspicion that its stored numbers had been borrowed from the
 driver. They had not: 0.9573 (157/164) and 0.8667 (104/120) at cap 2048, reproducing the 2026-10-17
 row item for item on a different kernel. It went on size and speed, not on distrust of the number —
-the Q4_K_M posts 0.9573 and 0.8500 for 10.5 GiB less and 8 t/s more, and the difference is 2 items
+the Q4_K_M posts 0.9573 and 0.8500 for 9.4 GiB less and 8 t/s more, and the difference is 2 items
 (1.7 pp) against a 3.3 pp standard error. Its numbers stay in Table 4 because 0.8667 is joint highest on the full 120 items.
 
 **minicpm-v47-35b — the vision specialist.** 0.9573 code at a 4096 cap (joint fourth on code among on-disk rows, and
@@ -1770,7 +1770,7 @@ removed paths, byte counts, sha256 per file and a restore URL — in `~/llama-lo
   MoE at the same score, and for one item more than the 26B driver at a third of the speed. Shape and
   speed, not quality.
 - **gemma4-26B-A4B Q8_0 (25.0 GiB)** — verified genuine by re-measurement on 10-30, then retired on
-  size/speed: 2 items of knowledge for +10.5 GiB and -8 t/s against the Q4_K_M.
+  size/speed: 2 items of knowledge for +9.4 GiB and -8 t/s against the Q4_K_M.
 - **Ling-3.0-flash Q4_K_M (71.7 GiB)** — MMLU 0.7667 at cap 2048 was respectable, HumanEval never ran,
   and 77 GiB of weights took the whole 100 GiB pool, meaning serving it silenced the driver.
 - **Nemotron-Bolt-74B-A9B IQ2_XXS (23.1 GiB)** — 0.9451 code against 0.3667 knowledge at 2.06 bpw.
@@ -2515,9 +2515,10 @@ advantage in latency narrows sharply while their per-token cost keeps climbing.
 The local roster is defensible today because code — the axis where the gap is measurably zero — is
 also the axis this box is used for most. Three things would move that:
 
-1. **A knowledge-heavy workload.** The +5.8pp (Sonnet) or +10pp (DeepSeek over the local 122B) gap
-   on MMLU-Pro is real and outside noise. If factual recall dominates, the API is worth its price.
-   2. **A privacy or availability requirement.** Every hosted number here assumes the network and a
+1. **A knowledge-heavy workload.** Sonnet's +5.8pp over the best local score on MMLU-Pro sits inside
+   the 95% band (§14.3), and DeepSeek's +10pp over the local 122B is at its edge. If factual recall
+   dominates, test paired before committing; the API may be worth its price.
+2. **A privacy or availability requirement.** Every hosted number here assumes the network and a
    third-party account are acceptable. For a WhatsApp channel that must answer while travelling, the
    local model's failure mode is "slow"; a hosted model's failure mode is "offline".
 3. **A cheaper
@@ -2987,7 +2988,7 @@ change results.
    a design constraint here, not an inconvenience — it is why `Conflicts=` and the availability
    guard exist. Since 2026-12-03 the two gemma units (:8099, :8100) are co-resident by design
    (§6.1); every other pair still excludes.
-   10. **Do not trust a repo name.** A `*-GGUF` repo can contain diffusion weights (one measured
+10. **Do not trust a repo name.** A `*-GGUF` repo can contain diffusion weights (one measured
    case declared `arch = wan`). Read the header before a 15 GiB download: `head -c 4M model.gguf`
    and parse the metadata.
 

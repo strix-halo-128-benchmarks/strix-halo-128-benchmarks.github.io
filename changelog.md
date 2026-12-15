@@ -9,6 +9,19 @@ Versions before 1.3 are summarised compactly: they predate the build register (�
 
 ---
 
+### Version 1.51 (2026-12-15)
+
+**Patch: three wrong statements introduced or left by the v1.50 review pass.** Table 4's caption said
+`gemma4-26b-a4b` and `gemma4-26b-qat-q4` were "one weight file measured twice"; they are different files of
+one model — Q8_0 (0.9573, 157/164; MMLU 104/120) and QAT Q4_0 (0.9512, 156/164; MMLU 101/120). §14.7 #1
+called the Sonnet knowledge gap "outside noise"; it sits inside the 95% band (§14.3 now says the same) and
+DeepSeek's +10 pp over the local 122B is at its edge. The "10.5 GiB" size difference at §0.0 and §9.1 was
+computed from the old, wrong 26.1 GiB Q8_0 figure and becomes 9.4 GiB against the 15.64 GiB Q4_K_M file;
+the retirement ledger's header now reads 25.02 GiB. Two list items indented under the previous item
+(§14.7 #2–3, §18.2 #10) are at column zero. No measured value changes.
+
+---
+
 ### Version 1.50 (2026-12-15)
 
 **Review pass over the whole report: claims re-derived against Table 4, the archive and the gates.** No new
