@@ -24,7 +24,7 @@ Two documents:
 | [16gb.html](16gb.html) | the 16 GiB card page — a roster defined by what fits 16 GiB of VRAM, measured
   on the same host, with fit arithmetic, KV/context budgets, a quantisation ladder and a three-platform
   comparison |
-| [retired-models.html](retired-models.html) | the retirement ledger — every deleted model with the reason, the measured scores that justified it, file sizes, sha256s, upstream repo and the flags that worked, so any deletion can be reversed or re-tested |
+| [retired.html](retired.html) | the retirement ledger — every deleted model with the reason, the measured scores that justified it, file sizes, sha256s, upstream repo and the flags that worked, so any deletion can be reversed or re-tested |
 
 Every number in the report comes from a run recorded in [`data/catalogue.json`](data/catalogue.json):
 226 rows across 96 model aliases, 2026-10-07 → 2026-11-19. Retired models keep their rows there too,

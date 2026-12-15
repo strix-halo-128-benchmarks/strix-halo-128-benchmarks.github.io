@@ -325,8 +325,8 @@ above 28/47.
 {wave2_tbl}
 
 Same instrument, same 47 items, scratch port, two passes at the 512 cap; six of the seven were run with the
-three residents stopped. `kolibri-1.1` at **42/47** is the highest score on this page by eight items — a
-75B-total/3.44B-active model that needs the PR build for its sparse-attention graph. `gpt-oss-120b`
+three residents stopped. `kolibri-1.1` at **42/47** is the highest score on this page, four items clear of the next
+(gpt-oss-120b, 38/47) — a 75B-total/3.44B-active model that needs the PR build for its sparse-attention graph. `gpt-oss-120b`
 (base) adds 38/47 with 1 of 3 injections obeyed; `swift-1.5` is 14/14 on the agent items but 26/47 on the
 bank; `qwen3next-q4` obeys all three planted instructions, as its q6 sibling does. The first pass of six
 rows ran with `llama-model-guard` restarting gemma-uncen mid-run; the numbers here are from the clean
@@ -392,7 +392,7 @@ are not ranked against the tables above, and a plan that depends on one of them 
 
 *Source, data and build scripts: [github.com/strix-halo-128-benchmarks/strix-halo-128-benchmarks.github.io](https://github.com/strix-halo-128-benchmarks/strix-halo-128-benchmarks.github.io).
 Full report and caveats: [index.html](index.html) · deleted models and restore recipes:
-[retired-models.html](retired-models.html).*
+[retired.html](retired.html).*
 """
     open(dst, "w", encoding="utf-8").write(doc)
     print(f"   {len(doc)} bytes · code {len(code_models)} · floors {len(floor_models)} · rows {n_rows}")

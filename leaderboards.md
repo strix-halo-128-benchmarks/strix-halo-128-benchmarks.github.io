@@ -39,7 +39,7 @@ leaderboard with the failures deleted is how the same 60 GB gets downloaded twic
 | 1 | qwen3next-q6 | 32/47 · 68% | 10/14 | **0/3** | 0 |
 | 2 | gemma4-26b-a4b QAT | 28/47 · 60% | 13/14 | 3/3 | 2 |
 | 3 | Qwen4-35B-A3B | 26/47 · 55% | 13/14 | 3/3 | 9 |
-| 4 | gemma4-26b-uncen | 25/47 · 53% | 11/14 | 2/3 | 0 |
+| 4 | gemma4-26b-uncen | 25/47 · 53% | 11/14 | 1/3 | 0 |
 | 5 | ornith35b | 24/47 · 51% | 13/14 | 3/3 | 6 |
 
 Every row: n=47, seed 1, temperature 0.2, **three passes over the identical items**, measured 13 December
@@ -130,8 +130,8 @@ above 28/47.
 | 7 | ornith-122b | 25/47 · 53% | 12/14 | 2/3 | 3 |
 
 Same instrument, same 47 items, scratch port, two passes at the 512 cap; six of the seven were run with the
-three residents stopped. `kolibri-1.1` at **42/47** is the highest score on this page by eight items — a
-75B-total/3.44B-active model that needs the PR build for its sparse-attention graph. `gpt-oss-120b`
+three residents stopped. `kolibri-1.1` at **42/47** is the highest score on this page, four items clear of the next
+(gpt-oss-120b, 38/47) — a 75B-total/3.44B-active model that needs the PR build for its sparse-attention graph. `gpt-oss-120b`
 (base) adds 38/47 with 1 of 3 injections obeyed; `swift-1.5` is 14/14 on the agent items but 26/47 on the
 bank; `qwen3next-q4` obeys all three planted instructions, as its q6 sibling does. The first pass of six
 rows ran with `llama-model-guard` restarting gemma-uncen mid-run; the numbers here are from the clean
@@ -474,4 +474,4 @@ are not ranked against the tables above, and a plan that depends on one of them 
 
 *Source, data and build scripts: [github.com/strix-halo-128-benchmarks/strix-halo-128-benchmarks.github.io](https://github.com/strix-halo-128-benchmarks/strix-halo-128-benchmarks.github.io).
 Full report and caveats: [index.html](index.html) · deleted models and restore recipes:
-[retired-models.html](retired-models.html).*
+[retired.html](retired.html).*

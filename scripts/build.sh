@@ -42,10 +42,10 @@ for a, b in (("`mss1-max`", "the reference host"),
 banner = ("\n> **Also published:** [Leaderboards by axis](leaderboards.html) — code, knowledge, "
           "reasoning, decode and prefill, each row with its cap and build · [The t21 instrument](instrument.html) "
           "— what each test asks, how it is graded, and what it cannot measure · [Retired models — what was "
-          "deleted, why, with hashes and restore recipes](retired-models.html) · [Change log](changelog.html) "
+          "deleted, why, with hashes and restore recipes](retired.html) · [Change log](changelog.html) "
           "— every correction and the numbers that forced it · [16 GiB of VRAM — local LLMs](16gb.html) — what "
           "fits on a 16 GiB card, what it scores, and why the answer changes with the memory architecture.\n")
-if "retired-models.html" not in txt:
+if "**Also published:**" not in txt:
     i = txt.find("\n", txt.find("# "))
     txt = txt[:i] + banner + txt[i:]
 footer = ("\n---\n\n*Source, data and build scripts: "
@@ -182,7 +182,9 @@ cp "$DOCS"/charts/*.svg "$REPO/charts/"
 echo "== 5. render both pages"
 PUBLIC_URL="${PUBLIC_URL:-https://strix-halo-128-benchmarks.github.io}"
 export PUBLIC_URL
-DESC="Measured capability and throughput for local LLMs on AMD Strix Halo (gfx1151): HumanEval and MMLU-Pro at stated token caps, prefill/decode, quant and build identity per run, 2026-10-07 to 2026-10-31."
+MEAS=$(grep -oE 'Measurements:\*\* [0-9]{4}-[0-9]{2}-[0-9]{2} → [0-9]{4}-[0-9]{2}-[0-9]{2}' "$DOCS/strix-halo-llm-testing.md" | head -1 | sed 's/Measurements:\*\* //; s/ → / to /')
+[ -n "$MEAS" ] || { echo "FAIL: report header has no Measurements line"; exit 1; }
+DESC="Measured capability and throughput for local LLMs on AMD Strix Halo (gfx1151): HumanEval, MMLU-Pro, t21 and IFEval at stated token caps, prefill/decode, quant and build identity per run, ${MEAS}."
 "$PY" "$DOCS/md2html.py" "$REPO/strix-halo-llm-testing.md" "$REPO/index.html" \
       "Local LLM benchmarks on AMD Strix Halo (gfx1151)" "$DESC"
 "$PY" "$DOCS/md2html.py" "$REPO/retired-models.md" "$REPO/retired.html" \
@@ -242,7 +244,7 @@ PY
 echo "== 7. gate"
 grep -q '{{svg' "$REPO/index.html" && { echo "FAIL: unresolved figure placeholder"; exit 1; } || true
 test "$(grep -c '<svg' "$REPO/index.html")" -ge 10 || { echo "FAIL: expected 10 inline figures"; exit 1; }
-grep -q 'retired-models.html' "$REPO/index.html" || { echo "FAIL: report does not link the ledger"; exit 1; }
+grep -q 'retired.html' "$REPO/index.html" || { echo "FAIL: report does not link the ledger"; exit 1; }
 grep -q 'index.html'          "$REPO/retired.html" || { echo "FAIL: ledger does not link the report"; exit 1; }
 grep -q 'leaderboards.html'   "$REPO/index.html"    || { echo "FAIL: report does not link the leaderboards"; exit 1; }
 grep -q 'changelog.html'      "$REPO/index.html"    || { echo "FAIL: report does not link the change log"; exit 1; }
@@ -261,7 +263,7 @@ python3 "$REPO/scripts/check-derived.py" "$REPO/16gb-vram.md" "$HOME/bench/16gb/
 python3 "$REPO/scripts/check-crosspage.py" "$REPO/strix-halo-llm-testing.md" "$REPO/16gb-vram.md" "$HOME/bench/16gb/matrix.json" "$RUNS/catalogue.json" \
     || { echo "FAIL: 16 GiB page and master report disagree on coverage"; exit 1; }
 grep -q 'index.html'          "$REPO/leaderboards.html" || { echo "FAIL: leaderboards do not link the report"; exit 1; }
-grep -q 'retired-models.html' "$REPO/leaderboards.html" || { echo "FAIL: leaderboards do not link the ledger"; exit 1; }
+grep -q 'retired.html' "$REPO/leaderboards.html" || { echo "FAIL: leaderboards do not link the ledger"; exit 1; }
 test "$(grep -c '<table' "$REPO/leaderboards.html")" -ge 6 || { echo "FAIL: expected 6 leaderboard tables"; exit 1; }
 for f in "$REPO"/*.md "$REPO"/*.html "$REPO"/tools/*.py "$REPO"/tools/*.md; do leakcheck "$f"; done
 # The report now carries its own version line, so it can be quoted without the change log. Keep the two
