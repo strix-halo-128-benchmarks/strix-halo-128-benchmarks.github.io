@@ -2585,7 +2585,7 @@ Two observations that matter more than the absolute numbers:
   GPU idles during test execution. A benchmark's average power is therefore lower than a serving
   workload's.
 - **Sustained temperature is far below peak.** Over the final five minutes of the long
-  runs, Tctl averaged 57 °C (Raon) and 66 °C (Spark), against peaks of 62-70 °C, and the hottest
+  runs, Tctl averaged 57 °C (Raon) and 66 °C (Spark), against Tctl peaks of 60.2–75.2 °C, and the hottest
   single reading in any run was 77 °C on the 234k-token needle. Nothing here is close to a throttle
   point; this machine is quiet and cool under sustained local inference, which is the practical case for
   it over a discrete GPU.
@@ -2601,7 +2601,7 @@ At an assumed £0.25/kWh — change the tariff and every figure scales linearly:
    ─────────────────────────────────────────────────────────────────
    for comparison, the hosted sweeps in §14:  $0.06 (Haiku) to $0.85 (Sonnet)
 ```
-So the marginal cost of a local sweep is roughly **1/10th to 1/40th of a hosted one**, and the
+So the marginal cost of a local sweep is roughly **1/1.4 to 1/19 of a hosted one** (3.5p ≈ $0.044 against the hosted sweeps' $0.06–$0.85), and the
 electricity is not the reason to care: the upfront hardware is. The hosted cost scales with every
 future call; the local cost was paid once and then runs at a few pence per sweep.
 
@@ -3186,16 +3186,14 @@ Figure 22 — Hosted routes: latency, effective throughput and cost per call.
 
 ### 19.9 Power through one run
 
-Package power at 1 Hz through the full suite run on the live driver
-(`20261028-123736-gemma4-26b-uncen-full`, 2,078 samples over ~39 minutes): **mean 78 W, peak 123 W**,
-idle floor 6 W. The spikes are prefill bursts; the troughs are Python executing generated code, which
-is exactly why a benchmark's average power understates a serving workload's (§15.3).
-
-The trace points at the longest full-suite run still inside the raw window (a 112-minute 48B sweep on 2026-11-01), so
-it is reproducible today and will stay so for as long as the raw window lasts. **The lesson is
-structural:** a figure whose source ages out does not fail loudly, it silently keeps the last SVG that
-found data. This one is now picked from a list of runs that are known to be recent, and the build prints
-the run it plotted.
+Package power at 1 Hz through the full suite run the figure plots —
+`20261101-140102-kimi-linear-abl-cap8192`, a 112-minute 48B sweep across both capability axes on
+2026-11-01. The spikes are prefill bursts; the troughs are Python executing generated code, which is
+exactly why a benchmark's average power understates a serving workload's (§15.3). It is the longest
+full-suite run still inside the 1 Hz raw window, so it is reproducible today and will stay so for as
+long as the raw window lasts. **The lesson is structural:** a figure whose source ages out does not
+fail loudly, it silently keeps the last SVG that found data. This one is now picked from a list of
+runs that are known to be recent, and the build prints the run it plotted.
 
 Figure 23 is the power trace through one full suite run.
 
@@ -3269,17 +3267,19 @@ curl -s localhost:8082/props | jq -r .build_info          # -> b3-1a33095
 ```
    8082 qwen3next-q4     8083 qwen3next-q6     8084 ornith-122b
    8085 gptoss           8086 ornith            8093 qwen38-35b
-   8096 gptoss-abliterated 8097 qwen38fn-abl    8098 ornith35b (user unit)
+   8096 gptoss-abliterated 8097 qwen38fn-abl    8098 ornith35b (user unit; stock Q4_K_M)
+   8101 Hy4-flash (transient)
    8099 gemma4-26b-a4b    (enabled 2026-12-03 — QAT Q4_0, non-uncensored fallback)
    8100 gemma4-26b-uncen  (ENABLED — the WhatsApp channel driver)
-   8181 lfm25-24b-a2b    8182 groot65b-a6b (transient bench unit, on demand; was hy-memory)
+   8181 lfm25-24b-a2b    8182 t21 scratch port (transient server; was hy-memory, then groot65b-a6b)
    8183 swift15-fn-heretic (transient bench unit; on disk, no roster unit)
    8185 ornith-mtp-21g    8186 minicpm-v47-35b        (8185 was gemma4-31b until 10-30)
-   8189 nemotron-super   8094 ornith35b-uncen (SYSTEM unit, boot model; 'orient-ornith')
+   8094 ornith35b-uncen (SYSTEM boot unit, 'orient-ornith'; uncensored YMQ-M)
    8090 the hardware monitor (private network only)   8188 ComfyUI (image generation)
 
    Retired 2026-10-29/30 and no longer bound: 8087 kimi, 8091 mellum, 8095 qwen38-27b,
-   8180 nemotron-bolt, 8182 hy-memory, 8184 ling3-flash, 8185 gemma4-31b, 8187 nemotron-bolt-e4b
+   8180 nemotron-bolt, 8182 hy-memory, 8184 ling3-flash, 8185 gemma4-31b, 8187 nemotron-bolt-e4b,
+   8189 nemotron-super
 ```
 ### 20.3 File map
 
