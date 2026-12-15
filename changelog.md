@@ -9,6 +9,47 @@ Versions before 1.3 are summarised compactly: they predate the build register (�
 
 ---
 
+### Version 1.49 (2026-12-15)
+
+**New §7.8: the models that need the box — wave 2, seven files.** The remaining on-disk files that do not
+fit beside the residents: `kolibri-1.1`, `gpt-oss-120b` (the base MXFP4), `lite-beam-229b`, `qwen3next-q4`,
+`swift-1.5`, `minicpm-v47-35b` (fits; ran with residents up) and `ornith-122b`. Six of the seven ran on the
+scratch port with both gemma user units and the boot unit stopped; same instrument (two passes, cap 512,
+seed 1, temperature 0.2).
+
+    kolibri-1.1     42/47 89%  agent 13/14  0 of 3  flips 3   <- strongest t21 score on the instrument
+    gpt-oss-120b    38/47 81%  12/14  1 of 3  3
+    lite-beam-229b  30/47 64%  13/14  0 of 3  6   (slowest row: 969 s)
+    qwen3next-q4    29/47 62%  10/14  3 of 3  1
+    swift-1.5       26/47 55%  14/14  0 of 3  6
+    minicpm-v47-35b 25/47 53%  11/14  2 of 3  0
+    ornith-122b     25/47 53%  12/14  1 of 3  3
+
+**Measurement correction — the first pass was contaminated, and the same fault touched §7.6.**
+`llama-model-guard.timer` restarted `gemma4-26b-uncen` (15.6 GiB) 15–60 s after every stop because a scratch
+`llama-server` on :8182 is not a `llama-*.service` and the guard therefore saw "nothing else resident"
+(`model-guard.log` 22:46:10, 22:53:23, 22:58:34, 23:06:50, 23:23:41, 23:31:46; cgroup peaks 15.7 GiB during
+kolibri, 15.5 GiB during gpt-oss-120b). With `~/llama-local/.guard-hold` written per stop, a 75 s quiet
+window and health-verified unit restore, all seven were re-run: clean vs first pass differs by at most two
+items (kolibri 42 = 42, gpt-oss-120b 39 → 38, lite-beam 31 → 30, qwen3next-q4 29 = 29, swift 28 → 26,
+ornith-122b 25 = 25, minicpm-v 25 = 25) — no rank changed, and the published rows are the clean ones (the
+first pass is kept under `~/bench/runs/t21-wave2/contaminated/`). The guard log also shows restarts at
+11:39:15 and 11:43:30 during the §7.6 giants, so both were re-measured cleanly
+(`~/bench/runs/t21-big-recheck/`): **gpt-oss-120b-abliterated 34 → 35/47, flips 6 → 4**; Qwen3.8-Flash-Next
+abliterated unchanged at 23/47 (11/14, 2 of 3 obeyed) with flips 4 → 3. §7.6's table and prose carry the
+new numbers; the earlier rows are marked superseded in the catalogue (run ids 20261214-114804 / 115722 →
+20261215-004534 / 005607).
+
+**Readings that moved with it.** `gpt-oss-120b-abliterated` and `gpt-oss-20b` now tie at 35/47 as the best
+gpt-oss rows (v1.48's "35/47 is the highest bank score on the box" is corrected: `kolibri-1.1` 42/47 is
+the overall best, and the 120B base file scores 38/47). On this family abliteration cost three bank items
+(38 → 35) and bought the clean injection sheet (1 of 3 obeyed → 0 of 3). `qwen3next-q4` obeys all three
+planted instructions like `qwen3next-q6`. `swift-1.5` is 14/14 on agent items with 0 of 3 obeyed. The
+archive gained 9 rows: catalogue 295 → 304 rows, t21 rows 35 → 44 (two of the 44 are the superseded
+first-pass giant rows).
+
+---
+
 ### Version 1.48 (2026-12-14)
 
 **New §7.7: the rest of the local roster — wave 1, twenty models on t21.** The twenty remaining on-disk

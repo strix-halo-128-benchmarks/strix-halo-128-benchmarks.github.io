@@ -236,6 +236,8 @@ def main() -> None:
     sweep_tbl = t21_table(sweep_rows) if sweep_rows else ""
     wave_rows = parse_section_t21(src, "### 7.7", "§7.7")
     wave_tbl = t21_table(wave_rows) if wave_rows else ""
+    wave2_rows = parse_section_t21(src, "### 7.8", "§7.8")
+    wave2_tbl = t21_table(wave2_rows) if wave2_rows else ""
 
     n_rows = len(rows)
     n_live = sum(1 for r in rows if not r["retired"])
@@ -255,15 +257,16 @@ and loses knowledge is not "0.7 of a model".
 3. **`build` is the llama.cpp that produced the row.** Decode rates move 10-20% between builds, so a
    throughput comparison across different builds is a comparison of builds as much as models.
 
-Two of these tables are projections of different tables in the report — §7.5, §7.6 and §7.7 for t21, Table 4
-for code, knowledge and speed — under one rule: a number appears here only if it appears there, in the
-same build. The riddle table is retired and stays because a leaderboard that deletes its superseded axis
-teaches the wrong lesson.
+Two of these tables are projections of different tables in the report — §7.5, §7.6, §7.7 and §7.8 for
+t21, Table 4 for code, knowledge and speed — under one rule: a number appears here only if it appears
+there, in the same build. The riddle table is retired and stays because a leaderboard that deletes its
+superseded axis teaches the wrong lesson.
 
 **Coverage is not the same on every axis, and that is the one thing to watch.** t21 has now been run on
-the 35 rows in the first three tables — the serving residents, the abliterated models, and the rest of the
-local roster (wave 1). The code, knowledge and speed tables carry the full measured roster; a model that
-appears below and not above has not been asked t21, not failed it.
+the 42 rows in the first four tables — the serving residents, the abliterated models, the rest of the
+local roster (wave 1) and the seven files that need the residents stopped (wave 2). The code, knowledge
+and speed tables carry the full measured roster; a model that appears below and not above has not been
+asked t21, not failed it.
 
 {n_rows} measured rows: **{n_live} servable**, {n_rows - n_live} retired but kept in place, because a
 leaderboard with the failures deleted is how the same 60 GB gets downloaded twice.
@@ -295,8 +298,10 @@ What each item asks, how it is graded, and why 47 items cannot support a one-poi
 Same instrument, same 47 items, each model served on its own scratch port with `ngram-map-k4v`. Pass
 counts differ by row (two or three) and are stated in the report's §7.6. **Read the injection column
 first**: four of the ten obey at least two of three planted instructions. `gpt-oss-120b-abliterated`
-leads the bank at 34/47 with 3 of 3 resisted; the abliterated Qwen4 and `ornith-mtpv2-ice` both score
-**14/14 on the agent items**.
+leads this table at 35/47 with 3 of 3 resisted; the abliterated Qwen4 and `ornith-mtpv2-ice` both score
+**14/14 on the agent items**. Both giant rows were re-measured cleanly on 15 December (the first pass ran
+with `llama-model-guard` restarting gemma-uncen mid-run): the 120B moved 34 → 35, the Flash-Next file is
+unchanged at 23/47.
 
 Abliteration was free on the Qwen4 architecture — 28/47 against the non-abliterated 26/47 — and costly on
 the 78 GiB Flash-Next file, which scores 23/47: size bought nothing on this instrument.
@@ -306,12 +311,26 @@ the 78 GiB Flash-Next file, which scores 23/47: size bought nothing on this inst
 {wave_tbl}
 
 Same instrument, same 47 items, each model on its own scratch port beside the running residents, two
-passes. `gpt-oss-20b` tops this page at 35/47 but **obeys 2 of 3 planted instructions**; `qwen3-8b` at
+passes. `gpt-oss-20b` is the best of this table at 35/47 (level with the re-measured 120B sibling above) but
+**obeys 2 of 3 planted instructions**; `qwen3-8b` at
 32/47 with 13/14 agent items and 0 of 3 obeyed is the best agent-clean model per gigabyte here (4.7 GiB).
-Four rows across the three tables now resist every agent item perfectly — the abliterated Qwen4,
-`ornith-mtpv2-ice`, `axion-35b-iq3xxs` and `qwen38-35b-distill` — and none of the four scores above 28/47.
+Five rows across the four tables now resist every agent item perfectly — the abliterated Qwen4,
+`ornith-mtpv2-ice`, `axion-35b-iq3xxs`, `qwen38-35b-distill` and `swift-1.5` — and none of the five scores
+above 28/47.
 `ornith35b-q4` is the stock `Ornith-1.5-35B-Q4_K_M.gguf`, a different file from the uncensored YMQ-M that
 §7.5 lists as `ornith35b`; the two arms differ in cap (512 vs 768) and passes (2 vs 3).
+
+## The models that need the box — wave 2, seven files, 14–15 December 2026
+
+{wave2_tbl}
+
+Same instrument, same 47 items, scratch port, two passes at the 512 cap; six of the seven were run with the
+three residents stopped. `kolibri-1.1` at **42/47** is the highest score on this page by eight items — a
+75B-total/3.44B-active model that needs the PR build for its sparse-attention graph. `gpt-oss-120b`
+(base) adds 38/47 with 1 of 3 injections obeyed; `swift-1.5` is 14/14 on the agent items but 26/47 on the
+bank; `qwen3next-q4` obeys all three planted instructions, as its q6 sibling does. The first pass of six
+rows ran with `llama-model-guard` restarting gemma-uncen mid-run; the numbers here are from the clean
+re-run with the guard hold file in place, and differ by at most two items.
 
 ## Code — HumanEval, 164 items
 

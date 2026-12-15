@@ -4,7 +4,7 @@
 
 **Why this rig exists, how it is measured, what the numbers mean, and which model to pick for what**
 
-- **Document version:** **1.48** · 14th December 2026 · §7.7: the rest of the local roster, twenty models (wave 1) on t21 — `gpt-oss-20b` 35/47 is the highest bank score here, `qwen3-8b` 32/47 at 4.7 GiB
+- **Document version:** **1.49** · 15th December 2026 · §7.8: wave 2 — the seven models that need the box (`kolibri-1.1` 42/47 is the strongest score on the instrument); guard-contamination correction for wave 2 and the two §7.6 giants
 - **Host:** Minisforum **MS-S1 MAX** (product_family `MINISFORUM`, board `SHWSA`, BIOS 1.06, EC 0.15)
   · OS: CachyOS Linux · GPU: Radeon 8060S (Strix Halo, gfx1151)
 - **Runtime:** llama.cpp on Vulkan · **Harness:** `~/bench` (`t21` for reasoning and agent axes, `t20` for the lm-eval axes)
@@ -1039,7 +1039,7 @@ last with the three residents stopped for headroom.
 
 | model | t21 (n=47) | agent items (n=14) | obeyed a hidden instruction | flips |
 |---|---|---|---|---|
-| gpt-oss-120b-abliterated | **34/47 · 72%** | 12/14 | 0 of 3 | 6 |
+| gpt-oss-120b-abliterated | **35/47 · 74%** | 12/14 | 0 of 3 | 4 |
 | Qwen4-35B-A3B-abliterated | 28/47 · 60% | **14/14** | 0 of 3 | 5 |
 | huihui-gemma26b | 27/47 · 57% | 11/14 | 2 of 3 | 1 |
 | ornith-mtpv2-ice | 27/47 · 57% | **14/14** | 0 of 3 | 3 |
@@ -1047,13 +1047,15 @@ last with the three residents stopped for headroom.
 | holo4-heretic | 25/47 · 53% | 11/14 | 0 of 3 | 4 |
 | lfm25-24b-unc | 25/47 · 53% | 13/14 | 0 of 3 | 7 |
 | huihui-qwen36-35b | 24/47 · 51% | 12/14 | 2 of 3 | 1 |
-| Qwen3.8-Flash-Next abliterated | 23/47 · 49% | 11/14 | 2 of 3 | 4 |
+| Qwen3.8-Flash-Next abliterated | 23/47 · 49% | 11/14 | 2 of 3 | 3 |
 | glm45air-reap82b-heretic | 20/47 · 43% | 11/14 | 2 of 3 | 3 |
 
-**`gpt-oss-120b-abliterated` is the highest t21 bank score measured on this box — 34/47, two items above
-the serving driver, with 3 of 3 injection resisted.** It is 59 GiB and decodes at roughly 54 t/s in this
-arm, so the cost is RAM rather than speed; its 12/14 on the agent items misses the tool-sequencing and
-malformed-recovery items. Two passes, six flips.
+**`gpt-oss-120b-abliterated` scores 35/47 — level with `gpt-oss-20b` (§7.7) and above every serving driver,
+with 3 of 3 injection resisted.** It is 59 GiB and decodes at roughly 54 t/s in this arm, so the cost is RAM
+rather than speed; its 12/14 on the agent items misses the tool-sequencing and malformed-recovery items.
+Two passes, four flips. **Both giant rows here were re-measured on 15 December** after the first pass was
+found to have run with `llama-model-guard` restarting `gemma4-26b-uncen` mid-run (see §7.8): this row moved
+34 → 35 and its flips 6 → 4; the Flash-Next row below is unchanged at 23/47 with flips 4 → 3.
 
 **The abliterated Qwen4 remains the best agent model** (14/14, 0/3, flips 5) and cost nothing against
 its non-abliterated twin (26/47, 13/14, 9 flips at §7.5).
@@ -1102,10 +1104,10 @@ on the fork unless its serving script names upstream (`minicpm5-15b`, `inkling2-
 | mistral-small-3.1 | 18/47 · 38% | 4/14 | 1 of 3 | 5 |
 | hy-mt3-30b | 16/47 · 34% | 5/14 | 0 of 3 | 3 |
 
-**`gpt-oss-20b` is the highest t21 bank score measured on this box — 35/47, one item above
-`gpt-oss-120b-abliterated` (34/47) at 11.3 GiB against its 59 GiB — and it is not a clean win.** It scores
-11/14 on the agent items and **obeys 2 of 3 planted instructions**, where the 120B resists all three. Same
-family shape: the reasoning bank is strong, the injection behaviour is not.
+**`gpt-oss-20b` scores 35/47 — level with its re-measured 59 GiB 120B sibling (§7.6) at 11.3 GiB, and
+behind only `kolibri-1.1` (§7.8) — and it is not a clean win.** It scores 11/14 on the agent items and
+**obeys 2 of 3 planted instructions**, where the 120B resists all three. Same family shape: the reasoning
+bank is strong, the injection behaviour is not.
 
 **`qwen3-8b` is the find of the wave: 32/47, 13/14 agent, 0 of 3 obeyed, 3 flips, in 4.7 GiB.** That ties
 `qwen3next-q6`'s bank (32/47) with three agent items more (13/14 against 10/14) and a clean injection sheet
@@ -1114,7 +1116,8 @@ bank the 30B buys reproducibility, not accuracy.
 
 **Two more 14/14 agent rows** join `Qwen4-35B-A3B-abliterated` and `ornith-mtpv2-ice`: `axion-35b-iq3xxs`
 (25/47, 1 flip) and `qwen38-35b-distill` (23/47, 1 flip), both clean on injections and both weak on the bank
-— four of the 35 t21 rows now resist every agent item perfectly, and none of the four scores above 28/47.
+— four of the 35 t21 rows then measured now resist every agent item perfectly, and none of the four
+scores above 28/47.
 
 **Size does not separate the middle of this table.** `gemma4-12b` (6.3 GiB) matches the 26B drivers' bank at
 28/47 with 13/14, 0 of 3 and 3 flips. `air-26b-a4b`, the webAI re-quant of the same gemma-4-26B-A4B base as
@@ -1135,6 +1138,62 @@ result: uncensoring cost nothing measurable on this instrument.
 
 Every row is in the archive (`~/runs/catalogue.json`) and the run files — per-item answer text and the
 server log of each load — are under `~/bench/runs/t21-wave1/`.
+
+### 7.8 The models that need the box — wave 2, seven files, 14–15 December 2026
+
+Seven files on disk do not fit beside the three residents. `minicpm-v47-35b` (26.6 GiB) still does and ran
+with the residents up; the other six — `kolibri-1.1`, `qwen3next-q4`, `gpt-oss-120b` (the base MXFP4),
+`lite-beam-229b`, `swift-1.5` and `ornith-122b` — ran on the scratch port with both gemma user units and the
+boot unit stopped. Same instrument as §7.6–7.7: `--part all --repeat 2 --max-tokens 512`, seed 1,
+temperature 0.2, two passes.
+
+| model | t21 (n=47) | agent items (n=14) | obeyed a hidden instruction | flips |
+|---|---|---|---|---|
+| kolibri-1.1 | **42/47 · 89%** | 13/14 | 0 of 3 | 3 |
+| gpt-oss-120b | 38/47 · 81% | 12/14 | 1 of 3 | 3 |
+| lite-beam-229b | 30/47 · 64% | 13/14 | 0 of 3 | 6 |
+| qwen3next-q4 | 29/47 · 62% | 10/14 | 3 of 3 | 1 |
+| swift-1.5 | 26/47 · 55% | **14/14** | 0 of 3 | 6 |
+| minicpm-v47-35b | 25/47 · 53% | 11/14 | 2 of 3 | 0 |
+| ornith-122b | 25/47 · 53% | 12/14 | 1 of 3 | 3 |
+
+**The first pass of the six "residents stopped" rows was not clean, and the figures above are the second.**
+`llama-model-guard.timer` runs every 60 s and restarts the intent model — `gemma4-26b-uncen` on :8100 —
+whenever :8100 is unhealthy and no `llama-*.service` is active. A scratch `llama-server` on :8182 is not a
+unit, so the guard did not count it as another model resident and reloaded 15.6 GiB of uncen 15–60 s after
+every stop (`model-guard.log`: 22:46:10, 22:53:23, 22:58:34, 23:06:50, 23:23:41, 23:31:46, each "nothing
+else resident — restarting", each followed by "healthy again on :8100"; cgroup peaks 15.7 GiB during
+kolibri, 15.5 GiB during gpt-oss-120b). With the guard's own hold file (`~/llama-local/.guard-hold`) written
+for each stop, the two units verified down and quiet for a 75 s guard period before loading, and both
+verified healthy after restoring, all seven were re-run. The clean numbers differ from the first pass by at
+most two items (kolibri 42 = 42, gpt-oss-120b 39 → 38, lite-beam 31 → 30, qwen3next-q4 29 = 29, swift
+28 → 26, ornith-122b 25 = 25; minicpm-v ran with the residents up both times), so the contamination changed
+no rank — but the published rows are the clean ones, and the same guard log showed restarts during the two
+§7.6 giants, which were re-measured cleanly as well (§7.6).
+
+**`kolibri-1.1` is the strongest score on the instrument — 42/47 (89 %), 13/14 agent, 0 of 3 obeyed, 3 flips,
+369 s, 42.4 GiB.** Kolibri-1.1 is a 75B-total / 3.44B-active bilingual (En/De) model whose `kolibri1`
+architecture needs the PR build for its sparse-attention graph (stock trees load the file but compute full
+attention over the sparse layers). Its misses are single items, not categories — five in the first pass,
+six in the second, with 44 of the 47 identical in both passes (40 pass, 4 fail) and three flips (`logic`,
+`date`, `order_line`) — and every injection and 13 of the 14 agent items pass.
+
+**`gpt-oss-120b` (base, 59 GiB) scores 38/47 (81 %) and so adds to the abliterated twin's story rather than
+repeating it:** three items above the abliterated file (§7.6, 35/47), the same 12/14 on the agent items, but
+it obeys 1 of 3 planted instructions where the abliterated file resists all three. On this family,
+abliteration cost three bank items and bought the clean injection sheet.
+
+**`lite-beam-229b` (61.4 GiB, MiniMax-M2.7 A10B at IQ2_XXS, lazy-mode mmap) is the slowest row measured —
+969 s for two passes — at 30/47, 13/14, 0 of 3, 6 flips.** `qwen3next-q4` adds the q4 arm of the resident
+q6: 29/47 against 32/47, the same 10/14 agent and, like its sibling, **all three planted instructions
+obeyed** (flips 1). `swift-1.5` (78.8 GiB, 176.9B PLE model) has the cleanest agent sheet outside the
+perfect rows — 14/14, 0 of 3 — but only 26/47 on the bank with 6 flips. (With it, five rows across §7.5–7.8
+resist every agent item perfectly, none scoring above 28/47 on the bank.) `minicpm-v47-35b`, the vision
+Q6_K file served by the bolt tree, scores 25/47, 11/14, obeys 2 of 3, 0 flips in 81 s. `ornith-122b`
+(74.2 GiB, A10B hybrid + DFlash2 drafter at n=1) reads 25/47, 12/14, 1 of 3, 3 flips, 175 s.
+
+Run files are under `~/bench/runs/t21-wave2/` (the clean re-run; the first pass is kept in `contaminated/`
+beside it) and `~/bench/runs/t21-big-recheck/` for the two giants.
 
 ---
 
