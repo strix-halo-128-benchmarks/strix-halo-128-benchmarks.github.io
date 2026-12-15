@@ -250,7 +250,7 @@ body = ("<div class=\"visit-counter\" style=\"margin-top:2em;font-size:0.9em;col
         "<script>(function(){var e=document.querySelector('.visit-counter');if(!e)return;"
         "var p = location.pathname === '/' ? '/index.html' : location.pathname;"
         "fetch('" + site + "/counter/'+p+'.json',{mode:'cors'})"
-        ".then(function(r){return r.ok?r.json():Promise.reject()})"
+        ".then(function(r){return r.json()})"
         ".then(function(d){document.getElementById('vc-count').textContent=d.count_unique||d.count})"
         ".catch(function(){e.style.display='none'})})();</script>\n")
 for name in ("index.html", "16gb.html", "leaderboards.html", "instrument.html",
