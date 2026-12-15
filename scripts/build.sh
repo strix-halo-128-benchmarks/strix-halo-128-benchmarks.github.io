@@ -185,14 +185,14 @@ import os, sys
 repo = sys.argv[1]
 top = ("\n> **© 2026 Dom Ashworth (https://github.com/barmynon) · strix-halo-128-benchmarks.** "
        "Text, figures and data: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — reuse and "
-       "quote with credit and a link to this page. Scripts: [MIT]"
+       "quote with credit, a link to the licence, and a note of any changes. Scripts: [MIT]"
        "(https://github.com/strix-halo-128-benchmarks/strix-halo-128-benchmarks.github.io/blob/main/LICENSE-MIT). "
        "Model weights keep their own licences. **Cite:** Dom Ashworth, *Local LLM benchmarks on AMD "
        "Strix Halo (gfx1151), and the 16 GiB VRAM class* (2026), "
        "https://strix-halo-128-benchmarks.github.io/ — see `CITATION.cff`.\n")
 foot = ("\n\n*Licence and citation: © 2026 Dom Ashworth (github.com/barmynon), strix-halo-128-benchmarks. "
-        "Text, figures and data are CC BY 4.0 — attribution required: credit Dom Ashworth and link this "
-        "page. Scripts are MIT. Cite via `CITATION.cff` or: Dom Ashworth, Local LLM benchmarks on AMD "
+        "Text, figures and data are CC BY 4.0 — reuse with credit, a link to the licence "
+        "(https://creativecommons.org/licenses/by/4.0/), and a note of any changes. Scripts are MIT. Cite via `CITATION.cff` or: Dom Ashworth, Local LLM benchmarks on AMD "
         "Strix Halo (gfx1151), and the 16 GiB VRAM class (2026), "
         "https://strix-halo-128-benchmarks.github.io/. Benchmarks belong to their authors (HumanEval MIT; "
         "MMLU-Pro MIT; IFEval Apache-2.0); the t21 items are this project's own and CC BY 4.0.*\n")
@@ -310,7 +310,9 @@ VER_CHANGELOG=$(grep -oE '^### Version [0-9]+\.[0-9]+' "$DOCS/strix-halo-changel
 [ "$VER_REPORT" = "$VER_CHANGELOG" ] || { echo "FAIL: report says v$VER_REPORT, newest changelog entry is v$VER_CHANGELOG"; exit 1; }
 VER_16=$(grep -oE '^\s*-\s*\*\*Document version:\*\* \*\*[0-9]+\.[0-9]+\*\*' "$REPO/16gb-vram.md" | grep -oE '[0-9]+\.[0-9]+' | head -1 || true)
 [ -n "$VER_16" ] || { echo "FAIL: 16 GiB page has no 'Document version' line"; exit 1; }
-echo "   ok: versions — report v$VER_REPORT (== newest changelog entry), 16 GiB page v$VER_16"
+VER_CFF=$(grep -oE '^version: *[0-9]+\.[0-9]+' "$REPO/CITATION.cff" | grep -oE '[0-9]+\.[0-9]+' | head -1 || true)
+[ "$VER_CFF" = "$VER_REPORT" ] || { echo "FAIL: CITATION.cff says v$VER_CFF, report is v$VER_REPORT"; exit 1; }
+echo "   ok: versions — report v$VER_REPORT (== newest changelog entry == CITATION.cff), 16 GiB page v$VER_16"
 echo "   ok: report $(stat -c%s "$REPO/index.html") B / $(grep -c '<svg' "$REPO/index.html") figures," \
      "ledger $(stat -c%s "$REPO/retired.html") B, cross-linked"
 echo "== done — review 'git diff', then commit"
