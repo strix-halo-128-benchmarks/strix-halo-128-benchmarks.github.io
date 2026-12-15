@@ -674,7 +674,7 @@ Restore:
 
 ## gemma-4-26B-A4B-it Q8_0 — RETIRED, but its row was genuine — retired 2026-10-30  [T2, 25.02 GiB]
 
-Why it went: Duplicate quant of a family that already has two better-value files on disk. Re-measured 2026-10-30 specifically to settle a suspicion that its Oct 17 baseline row had borrowed the driver numbers: it had not — it reproduces item-for-item — so this is a SIZE/SPEED decision, not a distrust decision. Q8 157/164 + 104/120 @2048 at 49.4 t/s and 26.1 GiB versus the uncen Q4_K_M 157/164 + 102/120 at 56.9 t/s and 15.6 GiB, i.e. +10.5 GiB and -8 t/s for 2 items (1.7 pp against a 3.3 pp SE = noise).
+Why it went: Duplicate quant of a family that already has two better-value files on disk. Re-measured 2026-10-30 specifically to settle a suspicion that its Oct 17 baseline row had borrowed the driver numbers: it had not — it reproduces item-for-item — so this is a SIZE/SPEED decision, not a distrust decision. Q8 157/164 + 104/120 @2048 at 49.4 t/s and 25.02 GiB versus the uncen Q4_K_M 157/164 + 102/120 at 56.9 t/s and 15.6 GiB, i.e. +9.4 GiB and -8 t/s for 2 items (1.7 pp against a 3.3 pp SE = noise).
 
 Measured:
 
