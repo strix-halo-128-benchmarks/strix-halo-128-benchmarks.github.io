@@ -1769,7 +1769,7 @@ removed paths, byte counts, sha256 per file and a restore URL — in `~/llama-lo
   the right thing to drop: dense 30.7B at 17.0 t/s, so a suite on it costs 2.5x the wall clock of any
   MoE at the same score, and for one item more than the 26B driver at a third of the speed. Shape and
   speed, not quality.
-- **gemma4-26B-A4B Q8_0 (26.1 GiB)** — verified genuine by re-measurement on 10-30, then retired on
+- **gemma4-26B-A4B Q8_0 (25.0 GiB)** — verified genuine by re-measurement on 10-30, then retired on
   size/speed: 2 items of knowledge for +10.5 GiB and -8 t/s against the Q4_K_M.
 - **Ling-3.0-flash Q4_K_M (71.7 GiB)** — MMLU 0.7667 at cap 2048 was respectable, HumanEval never ran,
   and 77 GiB of weights took the whole 100 GiB pool, meaning serving it silenced the driver.
@@ -2261,7 +2261,7 @@ underneath. Only the numerator changes.
   merges rather than when a vendor kernel ships. That is why the harness (§7) speaks HTTP to `llama-server`
   and nothing else.
 - **The quantisation habit inverts.** On CUDA, Q4 is what you do to fit; here it is also what you do to go
-  faster, because decode is bandwidth-bound (§5.1). Measured on one family: Q8_0 at 26.1 GiB decodes 49.4 t/s,
+  faster, because decode is bandwidth-bound (§5.1). Measured on one family: Q8_0 at 25.0 GiB decodes 49.4 t/s,
   the QAT Q4_0 at 13.4 GiB decodes 59.5 t/s, and the two are three items apart on MMLU-Pro at n=120 — the
   smaller file is faster, cheaper in memory, and level on knowledge.
 
