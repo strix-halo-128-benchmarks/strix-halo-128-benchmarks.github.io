@@ -126,6 +126,47 @@ def pair_check(report: str) -> list[str]:
     return problems
 
 
+def complete_run_check(report: str, runs_dir: str) -> list[str]:
+    """A Table 4 cell must quote the best complete run at a recorded cap, not a partial sample.
+
+    Finds models for which the archive holds both a partial HumanEval sample (n < 164) and a complete
+    164-item run with a recorded cap, then fails if the Table 4 block prints the partial score as "(n)".
+    """
+    block = re.search(r"\| Model \| Params \| Quant \| HumanEval.*?\n\n", report, re.S)
+    if not block:
+        return []
+    tbl = block.group(0)
+    partial_by_file = {}
+    complete = set()
+    for f in glob.glob(os.path.join(runs_dir, "*.jsonl")):
+        try:
+            rows = [json.loads(l) for l in open(f, encoding="utf-8") if l.strip()]
+        except Exception:
+            continue
+        ident = next((r for r in rows if r.get("axis") == "identity"), None)
+        if not ident or not ident.get("id"):
+            continue
+        mid = ident["id"]
+        for r in rows:
+            if r.get("axis") != "humaneval":
+                continue
+            n = r.get("n") or 0
+            sc = r.get("pass_rate") if r.get("pass_rate") is not None else r.get("score")
+            if sc is None:
+                continue
+            if n >= 164 and r.get("max_tokens"):
+                complete.add(mid)
+            elif 0 < n < 164:
+                partial_by_file[(mid, n, f"{float(sc):.4f}")] = f.split("/")[-1]
+    out = []
+    for (mid, n, sc), fname in partial_by_file.items():
+        if mid not in complete:
+            continue
+        if f"{sc} ({n})" in tbl or f"{sc}({n})" in tbl:
+            out.append(f"Table 4 HumanEval shows {sc} ({n}) for {mid} — a complete 164-item run exists ({fname})")
+    return out
+
+
 def main() -> None:
     report = open(sys.argv[1], encoding="utf-8").read()
     changelog = open(sys.argv[2], encoding="utf-8").read() if len(sys.argv) > 2 else ""
@@ -140,6 +181,12 @@ def main() -> None:
     known = matrix_scores(report) | archive_scores(runs_dir) | allowed
     history = set(re.findall(r"0\.\d{4}", changelog))
     bad = [(i, v, l) for i, v, l in prose_scores(report) if v not in known and v not in history]
+    partial = complete_run_check(report, runs_dir)
+    if partial:
+        print(f"   FAIL: {len(partial)} Table 4 cell(s) quote a partial run where a complete one exists")
+        for p_ in partial[:10]:
+            print(f"     {p_}")
+        sys.exit(1)
     pairs = pair_check(report)
     if pairs:
         print(f"   FAIL: {len(pairs)} prose/row mismatch(es) — the sentence disagrees with the model's own row")
