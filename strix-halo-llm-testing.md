@@ -14,6 +14,20 @@
 - **Roster:** 75 `.gguf` files on disk, 1,106.0 GiB including projectors, drafters and shards, checked 2026-12-15 · 38 of Table 4's rows sit on files still present
   · **Change log:** §21
 
+## How this document is written and reviewed
+
+This document is developed alongside the LLM tests it reports under a split writer/reviewer process. Documentation is the primary method of distribution for this work, so the process is designed to improve all the quality characteristics the document is judged by — accuracy, independence, traceability, reproducibility, clarity and consistency — as the tests are developed. The prose, tables and figures are drafted by Hermes Agent (Nous Research) running DeepSeek's `deepseek-flash`, from measurements read off this machine, and reviewed in a separate, read-only pass by Claude Opus 5.5 (`claude-opus-5-5`, Claude Code 2.1.333). Neither model produces a measurement: the runs and their result files do, and every number in the tables is recomputed from those files by a script before it is written. The separation is deliberate — neither model measures its own work or approves its own prose — and it is what underpins the accuracy and independence of the text.
+
+**Writing (DeepSeek).** The writer session has tool access: it reads run directories and logs, derives counts and intervals in Python, regenerates figures from the same result files, edits the source, and applies review findings one at a time. It is the only one of the two that edits the document. Keeping the long, tool-heavy session with `deepseek-flash` puts the repeated context on a provider with automatic prompt caching. In the whole-document review window on 15 December 2026 (15:42–16:09 GMT), across 135 API calls with prompts from 14,594 to 481,187 tokens, 34,537,472 of 34,903,802 input tokens (98.95%) were cache reads and mean call latency was 4.32 s; 139,537 output tokens were generated (`~/.hermes/logs/agent.log`, API-call records for this session). A context compaction or a changed prefix costs one cold write: after the 06:28 GMT compaction on 16 December, cache hits were 20% on the first call, 85–90% on the next four and 97% on the sixth. Between calls, an idle-cache refresh read 286,336 cached tokens at $0.0009, against $0.041 expected saving from the cache write it prevented.
+
+**Review (Claude).** The reviewer runs headless in a fresh Claude Code session with no write access (`Read`, `Grep`, `Glob`, `Bash` allowed; `Write`, `Edit`, `NotebookEdit` denied), a 30-turn cap and a $5 budget per pass or round. It reads a review directory containing the full source, any figure scripts and evidence, and a prompt that states what to check; it returns findings only, as numbered claims, which the writer verifies against the result files before applying any of them. Claude reviewed the two documents on 15 December 2026: the main report ran 6 turns in 448.2 s and was reported by Claude Code as $2.815; the 16 GiB page ran 6 turns in 353.3 s at $2.259. Of the main report review's input tokens 67.0% were cache reads (423,186 of 631,392) and of the 16 GiB page's 72.7% (445,604 of 612,558); output was 53,251 and 41,737 tokens, including 39,478 and 31,625 thinking tokens. Together those whole-document passes wrote 375,138 cache tokens and read 868,790. The shorter two-round review of the Ornith row on 16 December read 90.4% and 91.4% of its input from cache and was reported at $0.680 and $0.637.
+
+**Why the split.** The division is deliberate: the writer has the machine evidence and the long context; the reviewer has independence, a focused packet and the right to say "not supported" without being able to silently edit a claim. One model drafting and approving its own prose would remove that independence; having Claude write the first draft would add a second long-context editing loop for no measurement gain. A full-document pass is used when the whole page changes; a changed row or figure gets a targeted round, with a second round to check that fixes landed and catch residuals. The reviewer gets the previous review and the changed texts, not the writer's tool transcript, which keeps its prompt short and its attention on the document. Every review finding is a claim to be checked, not a patch: the writer recomputes the arithmetic and reads the cited files before accepting it. No result is marked reviewed before the fixes are applied.
+
+**Human review.** After every major change the operator reads the revised content personally, removes or corrects anything that does not hold, and gives the go-ahead before any version is bumped or page is published. The models draft and review; the operator owns the published text.
+
+The figures above come from `~/reviews/2026-12-15-main/run.json`, `~/reviews/2026-12-15-16gb/run.json` and the corresponding Claude session logs, the Ornith review's `run.json` and `run2.json` under `~/reviews/2026-12-16-polyglot-ornith-gate50/`, and the `agent.log` API-call records for this session; they are per-pass and not extrapolated to other work. Caching changes cost and latency, not the measured benchmark scores.
+
 **About this document**
 
 *Audience:* someone deciding what to run on a 128 GB unified-memory AMD machine, and someone
@@ -24,6 +38,8 @@ is a measurement of one machine, at one software version, at stated caps — §1
 exactly how far that can be pushed.
 
 **Contents**
+
+> **How this document is written and reviewed** — the split writer/reviewer process, accuracy and independence (first section)
 
 ```
    0   Executive summary                seven claims that frame everything
@@ -48,7 +64,7 @@ exactly how far that can be pushed.
   19   The same data, plotted           ten figures built from the archive
   20   Appendix                         commands, port map, file map, glossary
   21   Change log                       what each edition changed, and why
-  22   Credits and tooling              who measured, what wrote the text
+  22   Credits and tooling              who measured, what wrote and reviewed the text
   23   Prior art                        the four other sources, and which question each answers
 
    Figures 1-24 · Tables 1-13
@@ -3627,7 +3643,11 @@ a run id in `~/runs/catalogue.json`.
 **Assistance.** The benchmark runs, the analysis and the drafting of this document were carried out
 with **Hermes Agent (Nous Research) driven by DeepSeek's `deepseek-flash`** model, working alongside the
 operator: the agent scheduled and monitored the runs, read their outputs, built the tables and figures,
-and maintained the retirement record. The model did not produce any measurement — it read them.
+and maintained the retirement record. Every edition is then read in a separate, read-only pass by
+**Claude Opus 5.5 (`claude-opus-5-5`, Claude Code 2.1.333)**, which returns findings only; the writer
+verifies and applies them. The models did not produce any measurement — they read them. The division of
+labour, token counts and caching figures are in **How this document is written and reviewed** at the
+front of this report.
 
 **Publication.** The public site is generated from these same sources by `scripts/build.sh`, which
 refuses to publish if a sanitising check fails, and the retirement ledger is published beside this

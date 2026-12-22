@@ -69,6 +69,8 @@ blockquote { margin:1.1em 0; padding:.7em 1.1em; border-left:3px solid var(--acc
 blockquote strong { color:var(--fg); }
 nav a { color:var(--acc); text-decoration:none; }
 nav a:hover { text-decoration:underline; }
+nav li.toc-front { margin:.2em 0 .5em; padding:.25em .55em; border-left:3px solid var(--acc); background:rgba(127,176,255,0.14); border-radius:4px; }
+nav li.toc-front a { color:var(--acc); font-weight:700; }
 p.docver { margin:.1em 0 1.1em; font-size:.92em; color:var(--dim); letter-spacing:.01em; }
 p.docver strong { color:var(--fg); }
 nav ol { margin:.4em 0 0; padding-left:.2em; list-style:none; }
@@ -83,10 +85,10 @@ a.sref:hover { color:var(--acc); border-bottom-color:var(--acc); }
 </head>
 <body><main>
 <h1>Leaderboards, by axis</h1>
-<nav><strong>Contents</strong><ol></ol></nav>
+<nav><strong>Contents</strong><ol><li class="toc-front"><a href="#reasoning-and-agent-behaviour-t21-47-generated-items">Reasoning and agent behaviour — t21, 47 generated items</a></li><li class="toc-front"><a href="#uncensored-set-ten-abliterated-models-14-december-2026">Uncensored set — ten abliterated models, 14 December 2026</a></li><li class="toc-front"><a href="#the-rest-of-the-local-roster-wave-1-twenty-models-14-december-2026">The rest of the local roster — wave 1, twenty models, 14 December 2026</a></li><li class="toc-front"><a href="#the-models-that-need-the-box-wave-2-seven-files-14-15-december-2026">The models that need the box — wave 2, seven files, 14–15 December 2026</a></li><li class="toc-front"><a href="#code-humaneval-164-items">Code — HumanEval, 164 items</a></li><li class="toc-front"><a href="#knowledge-mmlu-pro-120-items-chat-0-shot">Knowledge — MMLU-Pro, 120 items, chat 0-shot</a></li><li class="toc-front"><a href="#reasoning-traps-riddles-and-arithmetic-14-items-retired-axis">Reasoning traps — riddles and arithmetic, 14 items (**retired axis**)</a></li><li class="toc-front"><a href="#speed-decode-tokens-second">Speed — decode tokens/second</a></li><li class="toc-front"><a href="#prefill-prompt-tokens-second">Prefill — prompt tokens/second</a></li><li class="toc-front"><a href="#floors-humaneval-measured-below-the-2048-token-standard">Floors — HumanEval measured below the 2048-token standard</a></li><li class="toc-front"><a href="#what-is-deliberately-missing">What is deliberately missing</a></li></ol></nav>
 
 <blockquote><strong>© 2026 Dom Ashworth (https://github.com/barmynon) · strix-halo-128-benchmarks.</strong> Text, figures and data: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> — reuse and quote with credit, a link to the licence, and a note of any changes. Scripts: <a href="https://github.com/strix-halo-128-benchmarks/strix-halo-128-benchmarks.github.io/blob/main/LICENSE-MIT">MIT</a>. Model weights keep their own licences. <strong>Cite:</strong> Dom Ashworth, <em>Local LLM benchmarks on AMD Strix Halo (gfx1151), and the 16 GiB VRAM class</em> (2026), https://strix-halo-128-benchmarks.github.io/ — see <code>CITATION.cff</code>.</blockquote>
-<blockquote><strong>Cut from the main report v1.56</strong> on 2026-12-15. This page has no version of its own: every row below is a projection of that report — Table 4 for the code, knowledge and speed axes, §7.5–§7.7 for t21 — regenerated on each build by <code>scripts/leaderboards.py</code>, so a correction appears here in the same build it appears there.</blockquote>
+<blockquote><strong>Cut from the main report v1.56</strong> on 2026-12-20. This page has no version of its own: every row below is a projection of that report — Table 4 for the code, knowledge and speed axes, §7.5–§7.7 for t21 — regenerated on each build by <code>scripts/leaderboards.py</code>, so a correction appears here in the same build it appears there.</blockquote>
 <p>Every number here comes from the same matrix as the report, with the same rules. Ranked on one axis at a time, because there is no composite score and this project does not publish one — a model that wins code and loses knowledge is not "0.7 of a model".</p>
 <p><strong>Three things to read before the first table.</strong></p>
 <ol>
