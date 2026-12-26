@@ -9,6 +9,25 @@ Versions before 1.3 are summarised compactly: they predate the build register (�
 
 ---
 
+### Version 1.57 (2026-12-26)
+
+**New rows (§7.9) and the 25 December retirement pass recorded.** Four further t21 rows measured after the
+v1.56 cut-off join §7.9 — `swift-qwen4-35b-a3b` 30/47, `aeon4-35b-a3b-liberated` 30/47 (14/14 agent),
+`bocian-s-1.01` 26/47 (14/14 agent, IQ3_S + PLE sidecar on a locally pinned `c873d177` build) and
+`eleutheria-i1` 5/47 (82 of 94 completions at the 512 cap) — with Bocian's t20 axes beside them: HumanEval
+149/164 = 0.9085, MMLU-Pro 79/120 = 0.6583, IFEval 0.8333/0.8889 (n=30), riddles 14/14, 1106 t/s prefill,
+49.6 t/s decode. Fourteen model files (27 files, 422.08 GiB) were retired on 25 December 2026 on the
+owner's instruction; every file's sha256 was matched to its publisher's LFS object id before deletion and
+each has a ledger section (class, rows, bytes, hash, restore). Table 4 marks five rows `✗ 12-25`
+(`Swift-1.5-FN-Heretic`, `Qwen4-35B-A3B`, `Axion-1.0-35B` Q4_K_M, `mistral-small-3.1-24b`,
+`Lite-Beam-M2.7-229B`); the disk roster is 62 `.gguf` files / 995.0 GiB and 33 of Table 4's rows sit on
+files still present; §18.3's cost line is 262 t20 runs / 235 wall-time rows / 115.5 h plus 48 t21 runs;
+§20.5 and the 16 GiB page §14 now quote the manifest's current 34 artefacts, 32 verified (six of the 19
+roster files, and two unverified artefacts rather than four). The 16 GiB page (v1.48) keeps the three
+retired roster rows as measurements and says so. No measured value on an existing row changes.
+
+---
+
 ### Version 1.56 (2026-12-15)
 
 **Review pass: automated Claude review of both pages applied; publishing and rendering fixes.** No new

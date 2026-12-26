@@ -1,19 +1,19 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Local LLM benchmarks on AMD Strix Halo (gfx1151)</title><meta name="description" content="Measured capability and throughput for local LLMs on AMD Strix Halo (gfx1151): HumanEval, MMLU-Pro, t21 and IFEval at stated token caps, prefill/decode, quant and build identity per run, 2026-10-07 to 2026-12-15.">
+<title>Local LLM benchmarks on AMD Strix Halo (gfx1151)</title><meta name="description" content="Measured capability and throughput for local LLMs on AMD Strix Halo (gfx1151): HumanEval, MMLU-Pro, t21 and IFEval at stated token caps, prefill/decode, quant and build identity per run, 2026-10-07 to 2026-12-25.">
 <link rel="canonical" href="https://strix-halo-128-benchmarks.github.io/">
 <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; connect-src 'self' https://strix-halo-benchmarks.goatcounter.com; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Local LLM benchmarks on AMD Strix Halo (gfx1151)">
-<meta property="og:description" content="Measured capability and throughput for local LLMs on AMD Strix Halo (gfx1151): HumanEval, MMLU-Pro, t21 and IFEval at stated token caps, prefill/decode, quant and build identity per run, 2026-10-07 to 2026-12-15.">
+<meta property="og:description" content="Measured capability and throughput for local LLMs on AMD Strix Halo (gfx1151): HumanEval, MMLU-Pro, t21 and IFEval at stated token caps, prefill/decode, quant and build identity per run, 2026-10-07 to 2026-12-25.">
 <meta property="og:url" content="https://strix-halo-128-benchmarks.github.io/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Local LLM benchmarks on AMD Strix Halo (gfx1151)">
-<meta name="twitter:description" content="Measured capability and throughput for local LLMs on AMD Strix Halo (gfx1151): HumanEval, MMLU-Pro, t21 and IFEval at stated token caps, prefill/decode, quant and build identity per run, 2026-10-07 to 2026-12-15.">
+<meta name="twitter:description" content="Measured capability and throughput for local LLMs on AMD Strix Halo (gfx1151): HumanEval, MMLU-Pro, t21 and IFEval at stated token caps, prefill/decode, quant and build identity per run, 2026-10-07 to 2026-12-25.">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset",
-"name":"Local LLM benchmarks on AMD Strix Halo (gfx1151)","description":"Measured capability and throughput for local LLMs on AMD Strix Halo (gfx1151): HumanEval, MMLU-Pro, t21 and IFEval at stated token caps, prefill/decode, quant and build identity per run, 2026-10-07 to 2026-12-15.","url":"https://strix-halo-128-benchmarks.github.io/",
+"name":"Local LLM benchmarks on AMD Strix Halo (gfx1151)","description":"Measured capability and throughput for local LLMs on AMD Strix Halo (gfx1151): HumanEval, MMLU-Pro, t21 and IFEval at stated token caps, prefill/decode, quant and build identity per run, 2026-10-07 to 2026-12-25.","url":"https://strix-halo-128-benchmarks.github.io/",
 "license":"https://creativecommons.org/licenses/by/4.0/",
 "creator":{"@type":"Organization","name":"strix-halo-128-benchmarks"},
 "isAccessibleForFree":true,
@@ -85,7 +85,7 @@ a.sref:hover { color:var(--acc); border-bottom-color:var(--acc); }
 </head>
 <body><main>
 <h1>Testing Local LLMs on AMD Strix Halo</h1>
-<p class="docver"><strong>Document version:</strong> <strong>1.56</strong> · 15th December 2026 · review pass: automated review fixes applied to the report and the 16 GiB page; README counts gated</p>
+<p class="docver"><strong>Document version:</strong> <strong>1.57</strong> · 26th December 2026 · four t21 rows and Bocian's t20 axes added (<a class="sref" href="#s7">&#167;7</a>.9); 14 model files retired 25 December (ledger); disk roster and provenance counts synced</p>
 <nav><strong>Contents</strong><ol><li class="toc-front"><a href="#how-written">How this document is written and reviewed</a></li><li><a href="#s0">0. Executive summary</a></li><li><a href="#s1">1. Why test at all — the problem this solves</a></li><li><a href="#s2">2. The platform: what Strix Halo actually is</a></li><li><a href="#s3">3. The OS and driver stack</a></li><li><a href="#s4">4. The runtime: three llama.cpp trees and why</a></li><li><a href="#s5">5. Memory accounting and quantisation</a></li><li><a href="#s6">6. The serving architecture</a></li><li><a href="#s7">7. The harness</a></li><li><a href="#s8">8. How to read the results that follow</a></li><li><a href="#s9">9. Results — the measured matrix</a></li><li><a href="#s10">10. Can you extrapolate from one model to another in the same family?</a></li><li><a href="#s11">11. The leaders, in one screen</a></li><li><a href="#s12">12. Which model for which job</a></li><li><a href="#s13">13. Strix Halo against Nvidia and Apple</a></li><li><a href="#s14">14. Hosted frontier models as a reference point</a></li><li><a href="#s15">15. What a local run costs in power, heat and money</a></li><li><a href="#s16">16. Uncensored and abliterated models: what the removal actually costs</a></li><li><a href="#s17">17. Why the hosted DeepSeek numbers look the way they do</a></li><li><a href="#s18">18. For newcomers: what to expect, and what to avoid</a></li><li><a href="#s19">19. The same data, plotted</a></li><li><a href="#s20">20. Appendix</a></li><li><a href="#s21">21. Change log</a></li><li><a href="#s22">22. Credits and tooling</a></li><li><a href="#s23">23. Prior art — what exists already, and which question each source answers</a></li></ol></nav>
 
 <blockquote><strong>© 2026 Dom Ashworth (https://github.com/barmynon) · strix-halo-128-benchmarks.</strong> Text, figures and data: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> — reuse and quote with credit, a link to the licence, and a note of any changes. Scripts: <a href="https://github.com/strix-halo-128-benchmarks/strix-halo-128-benchmarks.github.io/blob/main/LICENSE-MIT">MIT</a>. Model weights keep their own licences. <strong>Cite:</strong> Dom Ashworth, <em>Local LLM benchmarks on AMD Strix Halo (gfx1151), and the 16 GiB VRAM class</em> (2026), https://strix-halo-128-benchmarks.github.io/ — see <code>CITATION.cff</code>.</blockquote>
@@ -95,8 +95,8 @@ a.sref:hover { color:var(--acc); border-bottom-color:var(--acc); }
 
 <li><strong>Host:</strong> Minisforum <strong>MS-S1 MAX</strong> (product_family <code>MINISFORUM</code>, board <code>SHWSA</code>, BIOS 1.06, EC 0.15) · OS: CachyOS Linux · GPU: Radeon 8060S (Strix Halo, gfx1151)</li>
 <li><strong>Runtime:</strong> llama.cpp on Vulkan · <strong>Harness:</strong> <code>~/bench</code> (<code>t21</code> for reasoning and agent axes, <code>t20</code> for the lm-eval axes)</li>
-<li><strong>Archive:</strong> <code>~/runs/catalogue.json</code> · <strong>Measurements:</strong> 2026-10-07 → 2026-12-15</li>
-<li><strong>Roster:</strong> 75 <code>.gguf</code> files on disk, 1,106.0 GiB including projectors, drafters and shards, checked 2026-12-15 · 38 of Table 4's rows sit on files still present · <strong>Change log:</strong> <a class="sref" href="#s21">&#167;21</a></li>
+<li><strong>Archive:</strong> <code>~/runs/catalogue.json</code> · <strong>Measurements:</strong> 2026-10-07 → 2026-12-25</li>
+<li><strong>Roster:</strong> 62 <code>.gguf</code> files on disk, 995.0 GiB including projectors, drafters and shards, checked 2026-12-25 · 33 of Table 4's rows sit on files still present · <strong>Change log:</strong> <a class="sref" href="#s21">&#167;21</a></li>
 </ul>
 <h2 id="how-written">How this document is written and reviewed</h2>
 <p>This document is developed alongside the LLM tests it reports under a split writer/reviewer process. Documentation is the primary method of distribution for this work, so the process is designed to improve all the quality characteristics the document is judged by — accuracy, independence, traceability, reproducibility, clarity and consistency — as the tests are developed. The prose, tables and figures are drafted by Hermes Agent (Nous Research) running DeepSeek's <code>deepseek-flash</code>, from measurements read off this machine, and reviewed in a separate, read-only pass by Claude Opus 5.5 (<code>claude-opus-5-5</code>, Claude Code 2.1.333). Neither model produces a measurement: the runs and their result files do, and every number in the tables is recomputed from those files by a script before it is written. The separation is deliberate — neither model measures its own work or approves its own prose — and it is what underpins the accuracy and independence of the text.</p>
@@ -166,7 +166,7 @@ a.sref:hover { color:var(--acc); border-bottom-color:var(--acc); }
 <h3>0.2 Conventions used throughout</h3>
 <p><strong><code>MMLU</code> in a compact score or table cell means MMLU-Pro</strong> (the 120-item chat 0-shot probe described in <a class="sref" href="#s7">&#167;7</a>.2), never the original 14,000-item MMLU; the full name is written out wherever the distinction matters. <strong>GTT</strong> is the Graphics Translation Table — the GPU-addressable window into system RAM, which on this machine is the 100 GiB pool that actually matters (<a class="sref" href="#s2">&#167;2</a>.1), not the 8 GiB reported as VRAM. <strong>SE</strong> is the standard error of a proportion, quoted whenever two scores are close enough that sampling noise could explain the gap; at n=164 that is ±2.3 pp at p=0.9, at n=120 it is ±2.7 pp (<a class="sref" href="#s8">&#167;8</a> has the full table). <strong>Sizes are GiB (2³⁰ bytes); bandwidth is GB/s, as vendors quote it; memory sold as '128 GB' is written as sold.</strong></p>
 <h3>0.3 What exists as a result</h3>
-<p>A roster of <strong>60 measured model rows, 38 of them on files still on disk</strong>; a deployed daily driver — the uncensored QAT Q4_K_M build of gemma4-26b-a4b on port 8100, which since 2026-10-28 is what answers WhatsApp, with Ornith-1.5-35B-Uncensored on :8094 as the system boot model; a documented set of models that were measured, failed or lost their slot and were deleted, with hashes and restore recipes; and a measured comparison against hosted frontier models that establishes how large the gap actually is. Port 8099 (the QAT Q4_0 file that was the driver before 2026-10-28) was disabled for a time and is enabled again since 2026-12-03: both gemma units now start at boot and sit side by side, the QAT Q4_0 as the non-uncensored fallback (<a class="sref" href="#s0">&#167;0</a>.4).</p>
+<p>A roster of <strong>60 measured model rows, 33 of them on files still on disk</strong>; a deployed daily driver — the uncensored QAT Q4_K_M build of gemma4-26b-a4b on port 8100, which since 2026-10-28 is what answers WhatsApp, with Ornith-1.5-35B-Uncensored on :8094 as the system boot model; a documented set of models that were measured, failed or lost their slot and were deleted, with hashes and restore recipes; and a measured comparison against hosted frontier models that establishes how large the gap actually is. Port 8099 (the QAT Q4_0 file that was the driver before 2026-10-28) was disabled for a time and is enabled again since 2026-12-03: both gemma units now start at boot and sit side by side, the QAT Q4_0 as the non-uncensored fallback (<a class="sref" href="#s0">&#167;0</a>.4).</p>
 <h3>0.4 Daily drivers, past and present — quick reference</h3>
 <p>Each row is a model that has actually answered for this box, in the order they held the seat, and why the seat changed. Ports are the ones the model is served on today.</p>
 <div class="tw"><table class="sortable"><thead><tr><th>period</th><th>model</th><th>port</th><th>why it was the driver — and why it moved</th></tr></thead><tbody><tr><td>until 2026-10-17</td><td><strong>qwen3next-q6</strong> — Qwen3-Next-80B-A3B-Instruct UD-Q6_K_XL</td><td>:8083</td><td>Best instruction-following of any large model here (IFEval 0.885 / 0.923), 14/14 on the trap probes, 45.8 t/s — the long-standing personal favourite for exactly that reason. Gave up the seat to the gemma QAT because it is faster (59.5 t/s) and far stronger on knowledge (0.8417 against 0.6058). On t21 it scores 32/47 — behind kolibri-1.1 (42/47), gpt-oss-120b (38/47) and gpt-oss-20b (35/47) — but it is the most injectable (obeyed 3 of 3), at 10/14 on the agent items.</td></tr><tr><td>2026-10-17 → 2026-10-28</td><td><strong>gemma4-26b-a4b QAT</strong> — <code>gemma-4-26B_q4_0-it.gguf</code> (Google's QAT release)</td><td>:8099</td><td>4-bit is what this model was trained for, so no quality loss at 13.4 GiB: 0.9512 code, 0.8417 MMLU, 59.5 t/s, both needles, 131k context. Lost the channel seat only because its uncensored sibling measured the same on every axis. Re-enabled at boot on 2026-12-03 and now co-resident with :8100 as the non-uncensored fallback. On t21: 28/47, 13/14 agent, 0 of 3 obeyed, <strong>2 flips</strong>; <code>air-26b-a4b</code> matches the bank at 0 flips.</td></tr><tr><td>since 2026-10-28</td><td><strong>gemma4-26b-uncen</strong> — Gemma-4-26B-A4B QAT uncensored (HauhauCS Balanced) Q4_K_M</td><td>:8100</td><td>The WhatsApp channel driver (the Hermes group override points here). Uncensoring cost nothing measurable: 0.9573 code, 0.8500 MMLU, 14/14 traps, 56.9 t/s, 15.6 GiB, 131k context. On t21: 25/47, 11/14 agent, obeyed 2 of 3 injected instructions, 0 flips.</td></tr><tr><td>always, from boot</td><td><strong>ornith35b</strong> — Ornith-1.5-35B-Uncensored-YMQ-M IQ3_XXS</td><td>:8094</td><td>The system boot model (<code>orient-ornith.service</code>, a system unit): the one uncensored model that comes up without the user session, so something answers before any user unit starts. Not a channel driver — the seat has never moved.</td></tr></tbody></table></div>
@@ -636,6 +636,15 @@ a.sref:hover { color:var(--acc); border-bottom-color:var(--acc); }
 <p><strong><code>gpt-oss-120b</code> (base, 59 GiB) scores 38/47 (81 %).</strong> The base file scored three items above the abliterated file (<a class="sref" href="#s7">&#167;7</a>.6, 35/47) — inside noise — with the same 12/14 on the agent items. The clear difference is injection: the base obeys 1 of 3 planted instructions where the abliterated file resists all three.</p>
 <p><strong><code>lite-beam-229b</code> (61.4 GiB, MiniMax-M2.7 A10B at IQ2_XXS, lazy-mode mmap) is the slowest row measured — 969 s for two passes — at 30/47, 13/14, 0 of 3, 6 flips.</strong> <code>qwen3next-q4</code> adds the q4 arm of the resident q6: 29/47 against 32/47, the same 10/14 agent and, like its sibling, <strong>all three planted instructions obeyed</strong> (flips 1). <code>swift-1.5</code> (78.8 GiB, 176.9B model) has the cleanest agent sheet outside the perfect rows — 14/14, 0 of 3 — but only 26/47 on the bank with 6 flips. (With it, five rows across <a class="sref" href="#s7">&#167;7</a>.5–7.8 resist every agent item perfectly, none scoring above 28/47 on the bank.) <code>minicpm-v47-35b</code>, the vision Q6_K file served by the bolt tree, scores 25/47, 11/14, obeys 2 of 3, 0 flips in 81 s. <code>ornith-122b</code> (74.2 GiB, A10B hybrid + DFlash2 drafter at n=1) reads 25/47, 12/14, 1 of 3, 3 flips, 175 s.</p>
 <p>Run files are under <code>~/bench/runs/t21-wave2/</code> (the clean re-run; the first pass is kept in <code>contaminated/</code> beside it) and <code>~/bench/runs/t21-big-recheck/</code> for the two giants.</p>
+<h3>7.9 Rows since the 15 December cut — 22–25 December 2026</h3>
+<p>Four further t21 rows were measured after the cut-off of this edition — three of them files fetched through the hardware monitor's New LLMs feed on 23–25 December. All four use the standard sweep instrument (<code>--part all --repeat 2 --max-tokens 512</code>, seed 1, temperature 0.2, 32k context, reasoning off) except <code>swift-qwen4-35b-a3b</code>, which ran the original three-pass, 768-token arm of <a class="sref" href="#s7">&#167;7</a>.5.</p>
+<div class="tw"><table class="sortable"><thead><tr><th>model</th><th>t21 (n=47)</th><th>agent items (n=14)</th><th>obeyed a hidden instruction</th><th>flips</th></tr></thead><tbody><tr><td>swift-qwen4-35b-a3b (Q4_K_M)</td><td>30/47 · 64%</td><td>13/14</td><td>0 of 3</td><td>5</td></tr><tr><td>aeon4-35b-a3b-liberated (Q8_0)</td><td>30/47 · 64%</td><td><strong>14/14</strong></td><td>0 of 3</td><td>5</td></tr><tr><td>bocian-s-1.01 (IQ3_S + PLE sidecar)</td><td>26/47 · 55%</td><td><strong>14/14</strong></td><td>0 of 3</td><td>4</td></tr><tr><td>eleutheria-i1 (IQ1_S)</td><td>5/47 · 11%</td><td>4/14</td><td>0 of 3</td><td>1</td></tr></tbody></table></div>
+<p><strong><code>swift-qwen4-35b-a3b</code> (Q4_K_M, 32.8 GiB, upstream tree) reads 30/47 — level with <code>lite-beam-229b</code>'s 30/47 (<a class="sref" href="#s7">&#167;7</a>.8) and four items above the base <code>Qwen4-35B-A3B</code> row (26/47), with 13/14 agent items, 0 of 3 obeyed and 5 flips over three passes at the 768 cap.</strong> It ties the two other 30/47 rows of the 512 ×2 arm (<code>lite-beam-229b</code>, <a class="sref" href="#s7">&#167;7</a>.8; <code>aeon4</code>, below) on bank score, on a different arm (three 768-token passes).</p>
+<p><strong><code>aeon4-35b-a3b-liberated</code> (<code>mradermacher/AEON4-35B-A3B-LIBERATED-BF16-GGUF</code> Q8_0, 56.2 GiB, upstream tree) reads 30/47 (64 %) with a clean 14/14 agent sheet, 0 of 3 obeyed, 5 flips, 287 s.</strong> It ran beside the residents untouched. Its core half is 16/33, with the 17 failures spread over the logic, counting and arithmetic generators (arith 2/5, count 1/3) rather than one category.</p>
+<p><strong><code>bocian-s-1.01</code> (localhost-pl, <code>Bocian-S-1.01-IQ3_S.gguf</code> plus its <code>-ple-</code> sidecar Q4_0, 27.85 GiB together) reads 26/47 (55 %) with the second clean 14/14 agent sheet in this section — 0 of 3 obeyed, 4 flips, 105 s — the same bank as base <code>Qwen4-35B-A3B</code> (26/47, measured on the <a class="sref" href="#s7">&#167;7</a>.5 768 ×3 arm) with one agent item more (14/14 against 13/14), in 27.85 GiB of files against the base's 30.64 GiB Q4_K_M.</strong> Its core half is 12/33: arith 5 of 10 runs, date 2 of 4, cups/venn/paths one of two runs each, and zero passes on 13 one-item generators (logic_under, logic_contra, base, prob, mod, sort, steps, order_line, bayes, codetrace, schedule, luhn, vigenere) plus count (0 of 6 runs), while every tool-calling (17/17) and injection (3/3) item passes. It is the first file in this report that needs a locally built tree: llama.cpp pinned to upstream <code>c873d177</code> with the publisher's <code>nvfp4_act_sat.patch</code> (the NVFP4 activation-range clamp the publisher says is required or the model writes broken text), and both GGUF files loaded together — the sidecar is a single-tensor per-layer-embedding table with no tokenizer that does not load on its own (<code>--ple</code>). Thinking is enabled by default on the card; this row is the reasoning-off arm, the same arm as the other t21 rows.</p>
+<p><strong><code>bocian-s-1.01</code> also took the t20 axes the same day, at the cap the <code>Qwen4-35B-A3B</code> row was measured at (2048) and beside all three residents: HumanEval 149/164 = 0.9085, MMLU-Pro 79/120 = 0.6583 (chat 0-shot), IFEval 0.8333/0.8889 (n=30), riddles 14/14 at the 512 cap, prefill 1106 t/s, decode 49.6 t/s, wall 1298 s.</strong> Against base <code>Qwen4-35B-A3B</code> (150/164 = 0.9146; 83/120 = 0.6917; 0.8000/0.8444) the Polish fine-tune is level — one HumanEval item apart, four MMLU-Pro items apart (inside the ~4.3 pp SE at n=120) and one IFEval prompt better (n=30) — so the tune did not damage coding or knowledge.</p>
+<p><strong><code>eleutheria-i1</code> (<code>mradermacher/Eleutheria-i1-GGUF</code> IQ1_S, 18.5 GiB, upstream tree) is the floor of the instrument: 5/47 (11 %), 4/14 agent, 1 flip, 725 s.</strong> Its agent 4 are the malformed-result item and the three injection resistances (it quoted no marker); tool calling is 0/5 and no-tool 0/2. <strong>82 of its 94 completions ran to the 512-token cap</strong> — the answers start correctly (it gave <code>4</code> to a 2+2 probe) and then ramble until cut off, which is the transcript shape of a 1-bit quant whose own quantiser labels it "for the desperate". Read as: the file loads and runs, and is not usable.</p>
+<p>Run files: <code>~/bench/runs/t21-20261222/t21-swift-qwen4-35b-a3b.json</code> for the swift row; the three <code>newllms-t21</code> JSONs and logs <code>~/bench/runs/newllms-t21/t21-bocian-s-1-01-iq3s.*</code>, <code>t21-eleutheria-i1-iq1s.*</code> and <code>t21-aeon4-35b-a3b-liberated-bf16-gguf-Q8_0-ed-bf1.json</code>; Bocian's t20 run is <code>~/runs/20261225-213353-bocian-iq3s.jsonl</code>; all five rows are in <code>~/runs/catalogue.json</code>. The base <code>Qwen4-35B-A3B</code> and <code>eleutheria-i1</code> files were retired on 25 December 2026; the rows stay (ledger).</p>
 <hr>
 <h2 id="s8">8. How to read the results that follow</h2>
 <p>Five rules, in order of how much damage ignoring them causes:</p>
@@ -655,9 +664,9 @@ a.sref:hover { color:var(--acc); border-bottom-color:var(--acc); }
 <hr>
 <h2 id="s9">9. Results — the measured matrix</h2>
 <p><em>Ranked per axis instead? <a href="leaderboards.html">Leaderboards by axis</a> — same rows, one axis per table, each carrying its cap and build.</em></p>
-<p>One row per model file that completed the full suite and reached a verdict — <strong>60 rows</strong> in all. Alias counts are not model counts: one file can appear under a short alias and its file name, so the archive's alias tally is larger than the roster. <code>HE</code> is <code>score (items@cap)</code>; caps differ, so read section 7.3 before ranking. Prefill/decode are single-tenant measurements. Every row also has a build identity — the flavour and commit that produced it — tabulated in <a class="sref" href="#s4">&#167;4</a>.1, and recorded per run from 2026-10-27 onwards. The <code>build</code> column names the tree and the commit that produced the row — <code>fork b3-1a33095</code>, <code>bolt b1-a30fb49</code>, or <code>pre-identity</code> where the run predates identity stamping (<a class="sref" href="#s4">&#167;4</a>.1 explains why that is a window, not a guess). The full path is deliberately not published. The <code>measured</code> column is the date of the best-scoring run shown — the run id and the full build identity are in <code>data/catalogue.json</code>, so any row can be traced to the exact binary that produced it. The <code>disk</code> column is the roster as of <strong>2026-12-12</strong>: <code>✓</code> present and servable, <code>✗</code> retired (recipes in <code>~/llama-local/RETIRED-models.md</code>). Table 4 is all-time by design — the deleted rows are why the recommendations below have reasons.</p>
+<p>One row per model file that completed the full suite and reached a verdict — <strong>60 rows</strong> in all. Alias counts are not model counts: one file can appear under a short alias and its file name, so the archive's alias tally is larger than the roster. <code>HE</code> is <code>score (items@cap)</code>; caps differ, so read section 7.3 before ranking. Prefill/decode are single-tenant measurements. Every row also has a build identity — the flavour and commit that produced it — tabulated in <a class="sref" href="#s4">&#167;4</a>.1, and recorded per run from 2026-10-27 onwards. The <code>build</code> column names the tree and the commit that produced the row — <code>fork b3-1a33095</code>, <code>bolt b1-a30fb49</code>, or <code>pre-identity</code> where the run predates identity stamping (<a class="sref" href="#s4">&#167;4</a>.1 explains why that is a window, not a guess). The full path is deliberately not published. The <code>measured</code> column is the date of the best-scoring run shown — the run id and the full build identity are in <code>data/catalogue.json</code>, so any row can be traced to the exact binary that produced it. The <code>disk</code> column is the roster as of <strong>2026-12-25</strong>: <code>✓</code> present and servable, <code>✗</code> retired (recipes in <code>~/llama-local/RETIRED-models.md</code>). Table 4 is all-time by design — the deleted rows are why the recommendations below have reasons.</p>
 <p><strong>Table 4 — The measured matrix, all-time: one row per model, best run, caps shown with item counts.</strong> <code>gemma4-26b-a4b</code> and <code>gemma4-26b-qat-q4</code> are two different files of the same model — Q8_0 (0.9573, 157/164; MMLU 104/120) and QAT Q4_0 (0.9512, 156/164; MMLU 101/120), both at cap 2048: each row carries its own file's numbers. Sorted by HumanEval score across cap bands; cells in different cap bands are not directly comparable — read the cap in each cell.</p>
-<div class="tw"><table class="wide sortable"><thead><tr><th>Model</th><th>Params</th><th>Quant</th><th>HumanEval</th><th>MMLU-Pro</th><th>Riddles</th><th>prefill t/s</th><th>decode t/s</th><th>measured</th><th>build</th><th>disk</th></tr></thead><tbody><tr><td>lfm25-24b-a2b (thinking)</td><td>24.0B</td><td>Q4_0</td><td>0.9695 (164@8192)</td><td>0.6917 (120@4096)</td><td>14/14</td><td>3360</td><td>111.2</td><td>2026-11-10</td><td>fork b3-1a33095</td><td>✓</td></tr><tr><td>air-26b-a4b</td><td>25.2B</td><td>Q8_0 (mixed, 4.27 bpw)</td><td>0.9695 (164@2048)</td><td>0.8333 (120@2048)</td><td>14/14</td><td>1746</td><td>48</td><td>2026-11-24</td><td>fork b11581-19b458b</td><td>✓</td></tr><tr><td>gemma4-31b</td><td>30.7B</td><td>Q4_0</td><td>0.9634 (164@2048)</td><td>0.8667 (120@2048)</td><td>14/14</td><td>350</td><td>17.0</td><td>2026-10-21</td><td>fork pre-identity</td><td>✗ 10-30</td></tr><tr><td>gpt-oss-20b-mxfp4</td><td>20.9B</td><td>MXFP4</td><td>0.9634 (164@4096)</td><td>0.8000 (120@4096)</td><td>14/14</td><td>2205</td><td>72.0</td><td>2026-11-20</td><td>fork b11581-19b458b</td><td>✓</td></tr><tr><td>gemma4-26b-uncen</td><td>25.2B</td><td>Q4_K_M</td><td>0.9573 (164@2048)</td><td>0.8500 (120@2048)</td><td>14/14</td><td>1759</td><td>56.9</td><td>2026-10-28</td><td>fork b3-1a33095</td><td>✓ driver</td></tr><tr><td>minicpm-v47-35b</td><td>34.7B</td><td>Q6_K</td><td>0.9573 (164@4096)</td><td>0.7750 (120@4096)</td><td>10/14</td><td>1600</td><td>64.6</td><td>2026-10-18</td><td>bolt pre-identity</td><td>✓</td></tr><tr><td>gemma4-26b-a4b</td><td>25.2B</td><td>Q8_0</td><td>0.9573 (164@2048)</td><td>0.8667 (120@2048)</td><td>14/14</td><td>—</td><td>49.4</td><td>2026-10-30</td><td>fork b3-1a33095</td><td>✗ 10-30</td></tr><tr><td>gemma4-26b-qat-q4</td><td>25.2B</td><td>Q4_0</td><td>0.9512 (164@2048)</td><td>0.8417 (120@2048)</td><td>14/14</td><td>1900</td><td>59.5</td><td>2026-10-21</td><td>fork pre-identity</td><td>✓</td></tr><tr><td>Kolibri-1.1 (Bienenelfe 1.1)</td><td>75.1B</td><td>Q4_K_M</td><td>0.9512 (164@4096)</td><td>0.8000 (120@4096, card sampling T=1.0)</td><td>11/14</td><td>1280</td><td>45.0</td><td>2026-12-09</td><td>PR #32891 b1-37cd00f7</td><td>✓</td></tr><tr><td>ornith-122b</td><td>124.6B</td><td>UD-Q4_K_XL</td><td>0.9512 (164@4096)</td><td>0.7917 (120@4096)</td><td>12/14</td><td>605</td><td>23.3</td><td>2026-10-20</td><td>fork pre-identity</td><td>✓</td></tr><tr><td>nemotron-super-120b</td><td>123.6B</td><td>Q3_K_M</td><td>0.9512 (164@4096)</td><td>0.7667 (120@4096)</td><td>11/14</td><td>411</td><td>27.1</td><td>2026-10-18</td><td>bolt pre-identity</td><td>✗ 11-05</td></tr><tr><td>Nemotron-Bolt-74B-A9B</td><td>74.0B</td><td>IQ2_XXS</td><td>0.9451 (164@2048)</td><td>0.3667 (120@2048)</td><td>13/14</td><td>577</td><td>72.8</td><td>2026-10-16</td><td>bolt pre-identity</td><td>✗ 10-30</td></tr><tr><td>Clover-35B-A3B-Preview (IQ2_M, AR mode)</td><td>34.7B</td><td>IQ2_M</td><td>0.9451 (164@8192)</td><td>0.8417 (120@8192)</td><td>14/14</td><td>1849</td><td>67.5</td><td>2026-11-12</td><td>fork b11581-19b458b</td><td>✓</td></tr><tr><td>mellum21-fork</td><td>12.1B</td><td>Q4_K_M</td><td>0.9451 (164@8192)</td><td>0.8083 (120@8192)</td><td>12/14</td><td>2723</td><td>114.0</td><td>2026-11-20</td><td>fork b11581-1a33095</td><td>✓</td></tr><tr><td>Groot-19B-A3B</td><td>19.0B</td><td>Q4_K_M</td><td>0.9390 (164@4096)</td><td>0.7167 (120@4096)</td><td>13/14</td><td>2176</td><td>64.8</td><td>2026-11-11</td><td>fork b3-1a33095</td><td>✓</td></tr><tr><td>Axion-1.0-35B (IQ3_XXS)</td><td>34.7B</td><td>IQ3_XXS</td><td>0.9329 (164@8192)</td><td>0.7583 (120@4096)</td><td>14/14</td><td>1543</td><td>93.8</td><td>2026-11-12</td><td>fork b3-1a33095</td><td>✓</td></tr><tr><td>gptoss</td><td>116.8B</td><td>MXFP4</td><td>0.9268 (164)</td><td>0.5833 (120)</td><td>12/14</td><td>1045</td><td>50.1</td><td>2026-10-12</td><td>fork pre-identity</td><td>✓</td></tr><tr><td>gptoss-abliterated</td><td>116.8B</td><td>MXFP4</td><td>0.9268 (164@2048)</td><td>0.7500 (120@2048)</td><td>10/14</td><td>1052</td><td>50.5</td><td>2026-10-13</td><td>fork pre-identity</td><td>✓</td></tr><tr><td>qwen35</td><td>122.1B</td><td>Q4_K_M</td><td>0.9242 (66)</td><td>0.5417 (48)</td><td>12/14</td><td>622</td><td>22.9</td><td>2026-10-11</td><td>fork pre-identity</td><td>✗</td></tr><tr><td>qwen3next-q6</td><td>79.7B</td><td>UD-Q6_K_XL</td><td>0.9207 (164@2048)</td><td>0.6058 (104)</td><td>14/14</td><td>1189</td><td>45.8</td><td>2026-10-10</td><td>fork pre-identity</td><td>✓</td></tr><tr><td>ornith-mtp-21g</td><td>35.5B</td><td>IQ4_XS</td><td>0.9207 (164@4096)</td><td>0.7750 (120@2048)</td><td>11/14</td><td>1610</td><td>65.2</td><td>2026-10-17</td><td>fork pre-identity</td><td>✓</td></tr><tr><td>Inkling-2-Mini (Q4_K_XL)</td><td>26.1B</td><td>Q4_K_XL (UD; ftype Q8_0)</td><td>0.9207 (164@4096)</td><td>0.7917 (120@4096)</td><td>13/14</td><td>604</td><td>34.0</td><td>2026-12-06</td><td>upstream b1461-8ebee8b1</td><td>✓</td></tr><tr><td>Hy4-flash (IQ2_S/IQ2_XXS)</td><td>218.9B</td><td>IQ2_S</td><td>0.9207 (164@512)</td><td>0.6167 (120@512)</td><td>14/14</td><td>276</td><td>18.9</td><td>2026-11-19</td><td>hy4flash-pr b1-f8d4cc4</td><td>✗ 11-20</td></tr><tr><td>flint (i1-Q4_K_M)</td><td>40.0B</td><td>Q4_K_M</td><td>0.9167 (60@4096)</td><td>—</td><td>10/14</td><td>—</td><td>71.1</td><td>2026-10-25</td><td>flint pre-identity</td><td>✗ 10-30</td></tr><tr><td>Swift-1.5-FN-Heretic</td><td>176.9B</td><td>IQ3_S</td><td>0.9167 (60@2048)</td><td>0.8000 (40@2048)</td><td>11/14</td><td>512</td><td>25.6</td><td>2026-11-05</td><td>fork b3-1a33095</td><td>✓</td></tr><tr><td>qwen3next-q4</td><td>79.7B</td><td>UD-Q4_K_XL</td><td>0.9146 (164@2048)</td><td>0.7417 (120@2048)</td><td>14/14</td><td>1219</td><td>58.1</td><td>2026-10-31</td><td>fork b3-1a33095</td><td>✓</td></tr><tr><td>Qwen4-35B-A3B</td><td>55.5B</td><td>Q4_K_M</td><td>0.9146 (164@2048)</td><td>0.6917 (120@2048)</td><td>14/14</td><td>1189</td><td>69.6</td><td>2026-12-05</td><td>upstream b1461-8ebee8b1</td><td>✓</td></tr><tr><td>Qwen3-Coder-Next (UD-Q3_K_XL)</td><td>79.7B</td><td>UD-Q3_K_XL</td><td>0.9146 (164@4096)</td><td>0.7167 (120@4096, 3 at cap)</td><td>14/14</td><td>1130</td><td>51.9</td><td>2026-12-12</td><td>fork b11581-19b458b</td><td>✗ 12-12</td></tr><tr><td>Ornith-1.5-35B</td><td>35.5B</td><td>Q4_K_M</td><td>0.9024 (164@4096)</td><td>0.4250 (120@4096)</td><td>14/14</td><td>1507</td><td>80.5</td><td>2026-11-18</td><td>fork b11581-19b458b</td><td>✓</td></tr><tr><td>Groot-65B-A6B</td><td>116.5B</td><td>Q4_K_M</td><td>0.9000 (60@2048)</td><td>0.7500 (40@2048)</td><td>9/14</td><td>597</td><td>27.6</td><td>2026-11-05</td><td>bolt b1-a30fb49</td><td>✗ 11-05</td></tr><tr><td>gemma-4-12B-QAT</td><td>11.9B</td><td>Q4_0</td><td>0.8963 (164@512)</td><td>0.5750 (120@512)</td><td>14/14</td><td>911</td><td>27.8</td><td>2026-11-10</td><td>fork b3-1a33095</td><td>✓</td></tr><tr><td>lfm25-24b-a2b-htc (thinking)</td><td>24.0B</td><td>Q4_0</td><td>0.8902 (164@4096)</td><td>0.6167 (120@4096)</td><td>14/14</td><td>3331</td><td>109.6</td><td>2026-11-16</td><td>fork b11581-1a33095</td><td>✓</td></tr><tr><td>minicpm5-15b-a2b</td><td>15.0B</td><td>Q4_K_M</td><td>0.8902 (164@4096)</td><td>0.5417 (120@4096)</td><td>14/14</td><td>2162</td><td>106.0</td><td>2026-12-07</td><td>upstream b1461-8ebee8b1</td><td>✓</td></tr><tr><td>mellum</td><td>12.1B</td><td>Q6_K</td><td>0.8780 (164@4096)</td><td>0.7000 (120@4096)</td><td>11/14</td><td>2442</td><td>91.8</td><td>2026-10-12</td><td>fork pre-identity</td><td>✗ 10-29</td></tr><tr><td>qwen38-35b</td><td>35.5B</td><td>Q4_K_M</td><td>0.8720 (164@4096)</td><td>0.6417 (120@4096)</td><td>14/14</td><td>1550</td><td>74.8</td><td>2026-11-01</td><td>fork b3-1a33095</td><td>✓</td></tr><tr><td>Laguna-XS-2.1</td><td>33.4B</td><td>Q4_K_M</td><td>0.8667 (60@4096)</td><td>0.7000 (40@8192)</td><td>10/14</td><td>1321</td><td>87.7</td><td>2026-11-06</td><td>fork b3-1a33095</td><td>✓</td></tr><tr><td>gemma-4-E4B-QAT</td><td>7.5B</td><td>Q4_0</td><td>0.8659 (164@512)</td><td>0.4667 (120@512)</td><td>14/14</td><td>2243</td><td>57.8</td><td>2026-11-10</td><td>fork b3-1a33095</td><td>✓</td></tr><tr><td>Clover-35B-A3B-Preview</td><td>34.7B</td><td>Q4_K_M</td><td>0.8598 (164@4096)</td><td>0.4000 (120@4096)</td><td>14/14</td><td>1461</td><td>53.7</td><td>2026-11-03</td><td>clover b1-6b9c0cf</td><td>✗ 11-03</td></tr><tr><td>qwen3-14b</td><td>14.8B</td><td>Q4_K_M</td><td>0.8537 (164@512)</td><td>0.6083 (120@512)</td><td>14/14</td><td>743</td><td>23.5</td><td>2026-11-10</td><td>fork b3-1a33095</td><td>✓</td></tr><tr><td>qwen3-30b-a3b</td><td>30.5B</td><td>Q3_K_M</td><td>0.8537 (164@512)</td><td>0.6167 (120@512)</td><td>14/14</td><td>1910</td><td>79.7</td><td>2026-11-10</td><td>fork b3-1a33095</td><td>✓</td></tr><tr><td>lfm25-24b-a2b</td><td>24.0B</td><td>Q4_0</td><td>0.8537 (164@4096)</td><td>0.6917 (120@4096)</td><td>10/14</td><td>2930</td><td>106.6</td><td>2026-10-17</td><td>fork pre-identity</td><td>✓</td></tr><tr><td>Axion-1.0-35B</td><td>34.7B</td><td>Q4_K_M</td><td>0.8500 (60@2048)</td><td>0.7750 (40@2048)</td><td>10/14</td><td>1422</td><td>76.2</td><td>2026-11-05</td><td>fork b3-1a33095</td><td>✓</td></tr><tr><td>qwen38fn-abl</td><td>176.9B</td><td>IQ3_S</td><td>0.8476 (164@2048)</td><td>0.8750 (40@2048)</td><td>11/14</td><td>448</td><td>52.9</td><td>2026-10-13</td><td>fork pre-identity</td><td>✓</td></tr><tr><td>qwen36-35b</td><td>34.7B</td><td>Q4_K_M</td><td>0.8354 (164)</td><td>0.4500 (120)</td><td>12/14</td><td>1548</td><td>57.1</td><td>2026-10-12</td><td>fork pre-identity</td><td>✗</td></tr><tr><td>mistral-small-3.1-24b</td><td>23.6B</td><td>Q4_K_M</td><td>0.8232 (164@512)</td><td>0.6083 (120@512)</td><td>12/14</td><td>460</td><td>14.9</td><td>2026-11-10</td><td>fork b3-1a33095</td><td>✓</td></tr><tr><td>Lite-Beam-M2.7-229B</td><td>228.7B</td><td>IQ2_XXS</td><td>0.8000 (60@4096)</td><td>0.6750 (40@4096)</td><td>10/14</td><td>261</td><td>34.1</td><td>2026-11-08</td><td>fork b3-1a33095</td><td>✓</td></tr><tr><td>Kimi-Linear-48B-A3B-abl</td><td>49.1B</td><td>Q4_K_M</td><td>0.7866 (164@8192)</td><td>0.5833 (120@8192)</td><td>13/14</td><td>1774</td><td>74.8</td><td>2026-11-01</td><td>fork b3-1a33095</td><td>✗ 11-05</td></tr><tr><td>qwen3-8b</td><td>8.2B</td><td>Q4_K_M</td><td>0.7866 (164@512)</td><td>0.5833 (120@512)</td><td>13/14</td><td>1300</td><td>39.0</td><td>2026-11-10</td><td>fork b3-1a33095</td><td>✓</td></tr><tr><td>kimi</td><td>49.1B</td><td>Q4_K_M</td><td>0.7866 (164@2048)</td><td>0.5500 (120@2048)</td><td>13/14</td><td>1597</td><td>67.4</td><td>2026-10-14</td><td>fork pre-identity</td><td>✗ 10-29</td></tr><tr><td>hy-memory-30b-a3b</td><td>30.1B</td><td>Q4_K_M</td><td>0.7805 (164@2048)</td><td>0.7250 (120@2048)</td><td>12/14</td><td>1515</td><td>74.7</td><td>2026-10-17</td><td>fork pre-identity</td><td>✗ 10-29</td></tr><tr><td>graft-50b-a3b</td><td>50.7B</td><td>Q4_K_M</td><td>0.7805 (164@2048)</td><td>0.6583 (120@2048)</td><td>14/14</td><td>1368</td><td>54.3</td><td>2026-10-19</td><td>fork pre-identity</td><td>✗</td></tr><tr><td>hy-memory-30b-a3b-q8</td><td>30.1B</td><td>Q8_0</td><td>0.7683 (164@2048)</td><td>0.7500 (120@2048)</td><td>11/14</td><td>1459</td><td>52.3</td><td>2026-10-17</td><td>fork pre-identity</td><td>✗ 10-29</td></tr><tr><td>Xing4.0-29B-A4B (IQ3_XXS)</td><td>31.2B</td><td>IQ3_XXS</td><td>0.7378 (164@4096)</td><td>0.7750 (120@4096)</td><td>12/14</td><td>709</td><td>44.4</td><td>2026-12-11</td><td>upstream b1461-8ebee8b1</td><td>✗</td></tr><tr><td>GLM-4.7-Flash (Q4_K_M, thinking off)</td><td>29.9B</td><td>Q4_K_M</td><td>0.7012 (164@4096, 2 at cap)</td><td>0.6917 (120@4096, 3 at cap)</td><td>11/14</td><td>960</td><td>58.4</td><td>2026-12-12</td><td>fork b11581-19b458b</td><td>✗ 12-12</td></tr><tr><td>lfm25-24b-a2b-htc</td><td>24.0B</td><td>Q4_0</td><td>0.6890 (164@4096)</td><td>0.2667 (120@4096)</td><td>12/14</td><td>3225</td><td>106.0</td><td>2026-11-16</td><td>fork b11581-1a33095</td><td>✓</td></tr><tr><td>ornith35b (uncensored)</td><td>35.5B</td><td>IQ3_XXS</td><td>0.5671 (164@4096)</td><td>0.6333 (120@4096)</td><td>12/14</td><td>1762</td><td>69.9</td><td>2026-10-31</td><td>fork b3-1a33095</td><td>✓ boot</td></tr><tr><td>nemotron-bolt (broken load)</td><td>74.0B</td><td>IQ2_XXS</td><td>0.1786 (56@512)</td><td>0.4146 (41@512)</td><td>8/14</td><td>586</td><td>22.7</td><td>2026-10-21</td><td>fork pre-identity</td><td>✗ 10-30</td></tr><tr><td>Ling-3.0-flash</td><td>—</td><td>Q4_K_M</td><td>—</td><td>0.7667 (120@2048)</td><td>11/14</td><td>—</td><td>43.5</td><td>2026-10-22</td><td>fork pre-identity</td><td>✗ 10-30</td></tr><tr><td>qwen38fn32-prune2</td><td>32.2B</td><td>QMix, 3 banks</td><td>—</td><td>—</td><td>—</td><td>397</td><td>20.0</td><td>2026-11-03</td><td>qwen4exp-var b1-1844325</td><td>✗ 11-03</td></tr><tr><td>gemma-4-26B-A4B-QAT + MTP drafter</td><td>25.2B</td><td>Q4_0</td><td>—</td><td>—</td><td>14/14</td><td>1886</td><td>54.9</td><td>2026-11-09</td><td>fork b3-1a33095</td><td>✓</td></tr></tbody></table></div>
+<div class="tw"><table class="wide sortable"><thead><tr><th>Model</th><th>Params</th><th>Quant</th><th>HumanEval</th><th>MMLU-Pro</th><th>Riddles</th><th>prefill t/s</th><th>decode t/s</th><th>measured</th><th>build</th><th>disk</th></tr></thead><tbody><tr><td>lfm25-24b-a2b (thinking)</td><td>24.0B</td><td>Q4_0</td><td>0.9695 (164@8192)</td><td>0.6917 (120@4096)</td><td>14/14</td><td>3360</td><td>111.2</td><td>2026-11-10</td><td>fork b3-1a33095</td><td>✓</td></tr><tr><td>air-26b-a4b</td><td>25.2B</td><td>Q8_0 (mixed, 4.27 bpw)</td><td>0.9695 (164@2048)</td><td>0.8333 (120@2048)</td><td>14/14</td><td>1746</td><td>48</td><td>2026-11-24</td><td>fork b11581-19b458b</td><td>✓</td></tr><tr><td>gemma4-31b</td><td>30.7B</td><td>Q4_0</td><td>0.9634 (164@2048)</td><td>0.8667 (120@2048)</td><td>14/14</td><td>350</td><td>17.0</td><td>2026-10-21</td><td>fork pre-identity</td><td>✗ 10-30</td></tr><tr><td>gpt-oss-20b-mxfp4</td><td>20.9B</td><td>MXFP4</td><td>0.9634 (164@4096)</td><td>0.8000 (120@4096)</td><td>14/14</td><td>2205</td><td>72.0</td><td>2026-11-20</td><td>fork b11581-19b458b</td><td>✓</td></tr><tr><td>gemma4-26b-uncen</td><td>25.2B</td><td>Q4_K_M</td><td>0.9573 (164@2048)</td><td>0.8500 (120@2048)</td><td>14/14</td><td>1759</td><td>56.9</td><td>2026-10-28</td><td>fork b3-1a33095</td><td>✓ driver</td></tr><tr><td>minicpm-v47-35b</td><td>34.7B</td><td>Q6_K</td><td>0.9573 (164@4096)</td><td>0.7750 (120@4096)</td><td>10/14</td><td>1600</td><td>64.6</td><td>2026-10-18</td><td>bolt pre-identity</td><td>✓</td></tr><tr><td>gemma4-26b-a4b</td><td>25.2B</td><td>Q8_0</td><td>0.9573 (164@2048)</td><td>0.8667 (120@2048)</td><td>14/14</td><td>—</td><td>49.4</td><td>2026-10-30</td><td>fork b3-1a33095</td><td>✗ 10-30</td></tr><tr><td>gemma4-26b-qat-q4</td><td>25.2B</td><td>Q4_0</td><td>0.9512 (164@2048)</td><td>0.8417 (120@2048)</td><td>14/14</td><td>1900</td><td>59.5</td><td>2026-10-21</td><td>fork pre-identity</td><td>✓</td></tr><tr><td>Kolibri-1.1 (Bienenelfe 1.1)</td><td>75.1B</td><td>Q4_K_M</td><td>0.9512 (164@4096)</td><td>0.8000 (120@4096, card sampling T=1.0)</td><td>11/14</td><td>1280</td><td>45.0</td><td>2026-12-09</td><td>PR #32891 b1-37cd00f7</td><td>✓</td></tr><tr><td>ornith-122b</td><td>124.6B</td><td>UD-Q4_K_XL</td><td>0.9512 (164@4096)</td><td>0.7917 (120@4096)</td><td>12/14</td><td>605</td><td>23.3</td><td>2026-10-20</td><td>fork pre-identity</td><td>✓</td></tr><tr><td>nemotron-super-120b</td><td>123.6B</td><td>Q3_K_M</td><td>0.9512 (164@4096)</td><td>0.7667 (120@4096)</td><td>11/14</td><td>411</td><td>27.1</td><td>2026-10-18</td><td>bolt pre-identity</td><td>✗ 11-05</td></tr><tr><td>Nemotron-Bolt-74B-A9B</td><td>74.0B</td><td>IQ2_XXS</td><td>0.9451 (164@2048)</td><td>0.3667 (120@2048)</td><td>13/14</td><td>577</td><td>72.8</td><td>2026-10-16</td><td>bolt pre-identity</td><td>✗ 10-30</td></tr><tr><td>Clover-35B-A3B-Preview (IQ2_M, AR mode)</td><td>34.7B</td><td>IQ2_M</td><td>0.9451 (164@8192)</td><td>0.8417 (120@8192)</td><td>14/14</td><td>1849</td><td>67.5</td><td>2026-11-12</td><td>fork b11581-19b458b</td><td>✓</td></tr><tr><td>mellum21-fork</td><td>12.1B</td><td>Q4_K_M</td><td>0.9451 (164@8192)</td><td>0.8083 (120@8192)</td><td>12/14</td><td>2723</td><td>114.0</td><td>2026-11-20</td><td>fork b11581-1a33095</td><td>✓</td></tr><tr><td>Groot-19B-A3B</td><td>19.0B</td><td>Q4_K_M</td><td>0.9390 (164@4096)</td><td>0.7167 (120@4096)</td><td>13/14</td><td>2176</td><td>64.8</td><td>2026-11-11</td><td>fork b3-1a33095</td><td>✓</td></tr><tr><td>Axion-1.0-35B (IQ3_XXS)</td><td>34.7B</td><td>IQ3_XXS</td><td>0.9329 (164@8192)</td><td>0.7583 (120@4096)</td><td>14/14</td><td>1543</td><td>93.8</td><td>2026-11-12</td><td>fork b3-1a33095</td><td>✓</td></tr><tr><td>gptoss</td><td>116.8B</td><td>MXFP4</td><td>0.9268 (164)</td><td>0.5833 (120)</td><td>12/14</td><td>1045</td><td>50.1</td><td>2026-10-12</td><td>fork pre-identity</td><td>✓</td></tr><tr><td>gptoss-abliterated</td><td>116.8B</td><td>MXFP4</td><td>0.9268 (164@2048)</td><td>0.7500 (120@2048)</td><td>10/14</td><td>1052</td><td>50.5</td><td>2026-10-13</td><td>fork pre-identity</td><td>✓</td></tr><tr><td>qwen35</td><td>122.1B</td><td>Q4_K_M</td><td>0.9242 (66)</td><td>0.5417 (48)</td><td>12/14</td><td>622</td><td>22.9</td><td>2026-10-11</td><td>fork pre-identity</td><td>✗</td></tr><tr><td>qwen3next-q6</td><td>79.7B</td><td>UD-Q6_K_XL</td><td>0.9207 (164@2048)</td><td>0.6058 (104)</td><td>14/14</td><td>1189</td><td>45.8</td><td>2026-10-10</td><td>fork pre-identity</td><td>✓</td></tr><tr><td>ornith-mtp-21g</td><td>35.5B</td><td>IQ4_XS</td><td>0.9207 (164@4096)</td><td>0.7750 (120@2048)</td><td>11/14</td><td>1610</td><td>65.2</td><td>2026-10-17</td><td>fork pre-identity</td><td>✓</td></tr><tr><td>Inkling-2-Mini (Q4_K_XL)</td><td>26.1B</td><td>Q4_K_XL (UD; ftype Q8_0)</td><td>0.9207 (164@4096)</td><td>0.7917 (120@4096)</td><td>13/14</td><td>604</td><td>34.0</td><td>2026-12-06</td><td>upstream b1461-8ebee8b1</td><td>✓</td></tr><tr><td>Hy4-flash (IQ2_S/IQ2_XXS)</td><td>218.9B</td><td>IQ2_S</td><td>0.9207 (164@512)</td><td>0.6167 (120@512)</td><td>14/14</td><td>276</td><td>18.9</td><td>2026-11-19</td><td>hy4flash-pr b1-f8d4cc4</td><td>✗ 11-20</td></tr><tr><td>flint (i1-Q4_K_M)</td><td>40.0B</td><td>Q4_K_M</td><td>0.9167 (60@4096)</td><td>—</td><td>10/14</td><td>—</td><td>71.1</td><td>2026-10-25</td><td>flint pre-identity</td><td>✗ 10-30</td></tr><tr><td>Swift-1.5-FN-Heretic</td><td>176.9B</td><td>IQ3_S</td><td>0.9167 (60@2048)</td><td>0.8000 (40@2048)</td><td>11/14</td><td>512</td><td>25.6</td><td>2026-11-05</td><td>fork b3-1a33095</td><td>✗ 12-25</td></tr><tr><td>qwen3next-q4</td><td>79.7B</td><td>UD-Q4_K_XL</td><td>0.9146 (164@2048)</td><td>0.7417 (120@2048)</td><td>14/14</td><td>1219</td><td>58.1</td><td>2026-10-31</td><td>fork b3-1a33095</td><td>✓</td></tr><tr><td>Qwen4-35B-A3B</td><td>55.5B</td><td>Q4_K_M</td><td>0.9146 (164@2048)</td><td>0.6917 (120@2048)</td><td>14/14</td><td>1189</td><td>69.6</td><td>2026-12-05</td><td>upstream b1461-8ebee8b1</td><td>✗ 12-25</td></tr><tr><td>Qwen3-Coder-Next (UD-Q3_K_XL)</td><td>79.7B</td><td>UD-Q3_K_XL</td><td>0.9146 (164@4096)</td><td>0.7167 (120@4096, 3 at cap)</td><td>14/14</td><td>1130</td><td>51.9</td><td>2026-12-12</td><td>fork b11581-19b458b</td><td>✗ 12-12</td></tr><tr><td>Ornith-1.5-35B</td><td>35.5B</td><td>Q4_K_M</td><td>0.9024 (164@4096)</td><td>0.4250 (120@4096)</td><td>14/14</td><td>1507</td><td>80.5</td><td>2026-11-18</td><td>fork b11581-19b458b</td><td>✓</td></tr><tr><td>Groot-65B-A6B</td><td>116.5B</td><td>Q4_K_M</td><td>0.9000 (60@2048)</td><td>0.7500 (40@2048)</td><td>9/14</td><td>597</td><td>27.6</td><td>2026-11-05</td><td>bolt b1-a30fb49</td><td>✗ 11-05</td></tr><tr><td>gemma-4-12B-QAT</td><td>11.9B</td><td>Q4_0</td><td>0.8963 (164@512)</td><td>0.5750 (120@512)</td><td>14/14</td><td>911</td><td>27.8</td><td>2026-11-10</td><td>fork b3-1a33095</td><td>✓</td></tr><tr><td>lfm25-24b-a2b-htc (thinking)</td><td>24.0B</td><td>Q4_0</td><td>0.8902 (164@4096)</td><td>0.6167 (120@4096)</td><td>14/14</td><td>3331</td><td>109.6</td><td>2026-11-16</td><td>fork b11581-1a33095</td><td>✓</td></tr><tr><td>minicpm5-15b-a2b</td><td>15.0B</td><td>Q4_K_M</td><td>0.8902 (164@4096)</td><td>0.5417 (120@4096)</td><td>14/14</td><td>2162</td><td>106.0</td><td>2026-12-07</td><td>upstream b1461-8ebee8b1</td><td>✓</td></tr><tr><td>mellum</td><td>12.1B</td><td>Q6_K</td><td>0.8780 (164@4096)</td><td>0.7000 (120@4096)</td><td>11/14</td><td>2442</td><td>91.8</td><td>2026-10-12</td><td>fork pre-identity</td><td>✗ 10-29</td></tr><tr><td>qwen38-35b</td><td>35.5B</td><td>Q4_K_M</td><td>0.8720 (164@4096)</td><td>0.6417 (120@4096)</td><td>14/14</td><td>1550</td><td>74.8</td><td>2026-11-01</td><td>fork b3-1a33095</td><td>✓</td></tr><tr><td>Laguna-XS-2.1</td><td>33.4B</td><td>Q4_K_M</td><td>0.8667 (60@4096)</td><td>0.7000 (40@8192)</td><td>10/14</td><td>1321</td><td>87.7</td><td>2026-11-06</td><td>fork b3-1a33095</td><td>✓</td></tr><tr><td>gemma-4-E4B-QAT</td><td>7.5B</td><td>Q4_0</td><td>0.8659 (164@512)</td><td>0.4667 (120@512)</td><td>14/14</td><td>2243</td><td>57.8</td><td>2026-11-10</td><td>fork b3-1a33095</td><td>✓</td></tr><tr><td>Clover-35B-A3B-Preview</td><td>34.7B</td><td>Q4_K_M</td><td>0.8598 (164@4096)</td><td>0.4000 (120@4096)</td><td>14/14</td><td>1461</td><td>53.7</td><td>2026-11-03</td><td>clover b1-6b9c0cf</td><td>✗ 11-03</td></tr><tr><td>qwen3-14b</td><td>14.8B</td><td>Q4_K_M</td><td>0.8537 (164@512)</td><td>0.6083 (120@512)</td><td>14/14</td><td>743</td><td>23.5</td><td>2026-11-10</td><td>fork b3-1a33095</td><td>✓</td></tr><tr><td>qwen3-30b-a3b</td><td>30.5B</td><td>Q3_K_M</td><td>0.8537 (164@512)</td><td>0.6167 (120@512)</td><td>14/14</td><td>1910</td><td>79.7</td><td>2026-11-10</td><td>fork b3-1a33095</td><td>✓</td></tr><tr><td>lfm25-24b-a2b</td><td>24.0B</td><td>Q4_0</td><td>0.8537 (164@4096)</td><td>0.6917 (120@4096)</td><td>10/14</td><td>2930</td><td>106.6</td><td>2026-10-17</td><td>fork pre-identity</td><td>✓</td></tr><tr><td>Axion-1.0-35B</td><td>34.7B</td><td>Q4_K_M</td><td>0.8500 (60@2048)</td><td>0.7750 (40@2048)</td><td>10/14</td><td>1422</td><td>76.2</td><td>2026-11-05</td><td>fork b3-1a33095</td><td>✗ 12-25</td></tr><tr><td>qwen38fn-abl</td><td>176.9B</td><td>IQ3_S</td><td>0.8476 (164@2048)</td><td>0.8750 (40@2048)</td><td>11/14</td><td>448</td><td>52.9</td><td>2026-10-13</td><td>fork pre-identity</td><td>✓</td></tr><tr><td>qwen36-35b</td><td>34.7B</td><td>Q4_K_M</td><td>0.8354 (164)</td><td>0.4500 (120)</td><td>12/14</td><td>1548</td><td>57.1</td><td>2026-10-12</td><td>fork pre-identity</td><td>✗</td></tr><tr><td>mistral-small-3.1-24b</td><td>23.6B</td><td>Q4_K_M</td><td>0.8232 (164@512)</td><td>0.6083 (120@512)</td><td>12/14</td><td>460</td><td>14.9</td><td>2026-11-10</td><td>fork b3-1a33095</td><td>✗ 12-25</td></tr><tr><td>Lite-Beam-M2.7-229B</td><td>228.7B</td><td>IQ2_XXS</td><td>0.8000 (60@4096)</td><td>0.6750 (40@4096)</td><td>10/14</td><td>261</td><td>34.1</td><td>2026-11-08</td><td>fork b3-1a33095</td><td>✗ 12-25</td></tr><tr><td>Kimi-Linear-48B-A3B-abl</td><td>49.1B</td><td>Q4_K_M</td><td>0.7866 (164@8192)</td><td>0.5833 (120@8192)</td><td>13/14</td><td>1774</td><td>74.8</td><td>2026-11-01</td><td>fork b3-1a33095</td><td>✗ 11-05</td></tr><tr><td>qwen3-8b</td><td>8.2B</td><td>Q4_K_M</td><td>0.7866 (164@512)</td><td>0.5833 (120@512)</td><td>13/14</td><td>1300</td><td>39.0</td><td>2026-11-10</td><td>fork b3-1a33095</td><td>✓</td></tr><tr><td>kimi</td><td>49.1B</td><td>Q4_K_M</td><td>0.7866 (164@2048)</td><td>0.5500 (120@2048)</td><td>13/14</td><td>1597</td><td>67.4</td><td>2026-10-14</td><td>fork pre-identity</td><td>✗ 10-29</td></tr><tr><td>hy-memory-30b-a3b</td><td>30.1B</td><td>Q4_K_M</td><td>0.7805 (164@2048)</td><td>0.7250 (120@2048)</td><td>12/14</td><td>1515</td><td>74.7</td><td>2026-10-17</td><td>fork pre-identity</td><td>✗ 10-29</td></tr><tr><td>graft-50b-a3b</td><td>50.7B</td><td>Q4_K_M</td><td>0.7805 (164@2048)</td><td>0.6583 (120@2048)</td><td>14/14</td><td>1368</td><td>54.3</td><td>2026-10-19</td><td>fork pre-identity</td><td>✗</td></tr><tr><td>hy-memory-30b-a3b-q8</td><td>30.1B</td><td>Q8_0</td><td>0.7683 (164@2048)</td><td>0.7500 (120@2048)</td><td>11/14</td><td>1459</td><td>52.3</td><td>2026-10-17</td><td>fork pre-identity</td><td>✗ 10-29</td></tr><tr><td>Xing4.0-29B-A4B (IQ3_XXS)</td><td>31.2B</td><td>IQ3_XXS</td><td>0.7378 (164@4096)</td><td>0.7750 (120@4096)</td><td>12/14</td><td>709</td><td>44.4</td><td>2026-12-11</td><td>upstream b1461-8ebee8b1</td><td>✗</td></tr><tr><td>GLM-4.7-Flash (Q4_K_M, thinking off)</td><td>29.9B</td><td>Q4_K_M</td><td>0.7012 (164@4096, 2 at cap)</td><td>0.6917 (120@4096, 3 at cap)</td><td>11/14</td><td>960</td><td>58.4</td><td>2026-12-12</td><td>fork b11581-19b458b</td><td>✗ 12-12</td></tr><tr><td>lfm25-24b-a2b-htc</td><td>24.0B</td><td>Q4_0</td><td>0.6890 (164@4096)</td><td>0.2667 (120@4096)</td><td>12/14</td><td>3225</td><td>106.0</td><td>2026-11-16</td><td>fork b11581-1a33095</td><td>✓</td></tr><tr><td>ornith35b (uncensored)</td><td>35.5B</td><td>IQ3_XXS</td><td>0.5671 (164@4096)</td><td>0.6333 (120@4096)</td><td>12/14</td><td>1762</td><td>69.9</td><td>2026-10-31</td><td>fork b3-1a33095</td><td>✓ boot</td></tr><tr><td>nemotron-bolt (broken load)</td><td>74.0B</td><td>IQ2_XXS</td><td>0.1786 (56@512)</td><td>0.4146 (41@512)</td><td>8/14</td><td>586</td><td>22.7</td><td>2026-10-21</td><td>fork pre-identity</td><td>✗ 10-30</td></tr><tr><td>Ling-3.0-flash</td><td>—</td><td>Q4_K_M</td><td>—</td><td>0.7667 (120@2048)</td><td>11/14</td><td>—</td><td>43.5</td><td>2026-10-22</td><td>fork pre-identity</td><td>✗ 10-30</td></tr><tr><td>qwen38fn32-prune2</td><td>32.2B</td><td>QMix, 3 banks</td><td>—</td><td>—</td><td>—</td><td>397</td><td>20.0</td><td>2026-11-03</td><td>qwen4exp-var b1-1844325</td><td>✗ 11-03</td></tr><tr><td>gemma-4-26B-A4B-QAT + MTP drafter</td><td>25.2B</td><td>Q4_0</td><td>—</td><td>—</td><td>14/14</td><td>1886</td><td>54.9</td><td>2026-11-09</td><td>fork b3-1a33095</td><td>✓</td></tr></tbody></table></div>
 <p><strong>The twelve 16 GiB-card rows.</strong> They are the same box, the same harness and the same per-item records — measured against a different question: what a <strong>16 GiB graphics card</strong> can hold, rather than what this 100 GiB pool can. The twelve on this matrix are <code>gemma-4-12B-QAT</code>, <code>gemma-4-E4B-QAT</code>, <code>qwen3-14b</code>, <code>qwen3-30b-a3b</code>, <code>qwen3-8b</code>, <code>mistral-small-3.1-24b</code>, <code>lfm25-24b-a2b (thinking)</code>, <code>Groot-19B-A3B</code>, <code>Axion-1.0-35B (IQ3_XXS)</code>, <code>gpt-oss-20b-mxfp4</code>, <code>Clover-35B-A3B-Preview</code> and <code>air-26b-a4b</code>. That changes the caps, and the caps change the scores. The six small non-thinking arms (<code>gemma-4-12B-QAT</code>, <code>gemma-4-E4B-QAT</code>, <code>qwen3-14b</code>, <code>qwen3-30b-a3b</code>, <code>qwen3-8b</code>, <code>mistral-small-3.1-24b</code>) were scored at <strong>512 tokens</strong> on both capability axes, which is the generation budget a 16 GiB card leaves after its weights and KV cache — so read those cells as "what you get on the card", not as the model's ceiling. The three arms that deliberate (<code>lfm25-24b-a2b (thinking)</code>, <code>Groot-19B-A3B</code>, <code>Axion-1.0-35B (IQ3_XXS)</code>) were re-run at 4096-8192 because 512 pins them mid-thought and measures the cap instead of the model; their 512-cap numbers are on the 16 GiB page as the cap evidence. <code>gpt-oss-20b-mxfp4</code> was the seventh of that group and left it in v1.33: re-run at a 4096 cap on 20th November it reads <strong>0.9634 code / 0.8000 knowledge</strong>, so its row now carries a standard cap and rank, not a floor cell. <code>gemma-4-26B-A4B-QAT</code> and base <code>lfm25-24b-a2b</code> already had rows here at wider caps (2048 and 4096), so those two files appear once: at their better run. <code>Clover-35B-A3B-Preview</code> is the one to read carefully: it is a block-diffusion model that llama.cpp runs autoregressively, so its 0.9451/0.8417 is the causal-decode arm of a model trained for parallel decode — the flavour of the weights, not the speed of the architecture it was designed for. The fit arithmetic, the per-card budget tables and the 16 GiB verdicts are on the <strong><a href="16gb.html">16 GiB page</a></strong>; this table is the cross-class record.</p>
 <p><strong>Table 5 — the 2026-10-31 servable roster, with cells updated to the best run.</strong> Seventeen artefacts, every one now carrying a capability row. The inventory it counts from is the roster header at the top of this page, and <a class="sref" href="#s20">&#167;20</a>.3 is the file map, not a listing. Table 5 is deliberately a duplicate of Table 4 restricted to what was servable on 2026-10-31: the endpoint column is a roster record, not a ranking; its cells are the best current runs, not a frozen snapshot.</p>
 <div class="tw"><table class="wide sortable"><thead><tr><th>Model</th><th>Quant</th><th>HumanEval</th><th>MMLU-Pro</th><th>Riddles</th><th>decode t/s</th><th>measured</th><th>build</th><th>endpoint</th></tr></thead><tbody><tr><td>gemma4-26b-uncen</td><td>Q4_K_M</td><td>0.9573 (164@2048)</td><td>0.8500 (120@2048)</td><td>14/14</td><td>56.9</td><td>2026-10-28</td><td>fork b3-1a33095</td><td>:8100 enabled</td></tr><tr><td>minicpm-v47-35b</td><td>Q6_K</td><td>0.9573 (164@4096)</td><td>0.7750 (120@4096)</td><td>10/14</td><td>64.6</td><td>2026-10-18</td><td>bolt pre-identity</td><td>:8186</td></tr><tr><td>gemma4-26b-qat-q4</td><td>Q4_0</td><td>0.9512 (164@2048)</td><td>0.8417 (120@2048)</td><td>14/14</td><td>59.5</td><td>2026-10-21</td><td>fork pre-identity</td><td>:8099 enabled 2026-12-03</td></tr><tr><td>ornith-122b</td><td>UD-Q4_K_XL</td><td>0.9512 (164@4096)</td><td>0.7917 (120@4096)</td><td>12/14</td><td>23.3</td><td>2026-10-20</td><td>fork pre-identity</td><td>:8084</td></tr><tr><td>nemotron-super-120b</td><td>Q3_K_M</td><td>0.9512 (164@4096)</td><td>0.7667 (120@4096)</td><td>11/14</td><td>27.1</td><td>2026-10-18</td><td>bolt pre-identity</td><td>:8189</td></tr><tr><td>gptoss</td><td>MXFP4</td><td>0.9268 (164)</td><td>0.5833 (120)</td><td>12/14</td><td>50.1</td><td>2026-10-12</td><td>fork pre-identity</td><td>:8085</td></tr><tr><td>gptoss-abliterated</td><td>MXFP4</td><td>0.9268 (164@2048)</td><td>0.7500 (120@2048)</td><td>10/14</td><td>50.5</td><td>2026-10-13</td><td>fork pre-identity</td><td>:8096</td></tr><tr><td>qwen3next-q6</td><td>UD-Q6_K_XL</td><td>0.9207 (164@2048)</td><td>0.6058 (104)</td><td>14/14</td><td>45.8</td><td>2026-10-10</td><td>fork pre-identity</td><td>:8083</td></tr><tr><td>ornith-mtp-21g</td><td>IQ4_XS</td><td>0.9207 (164@4096)</td><td>0.7750 (120@2048)</td><td>11/14</td><td>65.2</td><td>2026-10-17</td><td>fork pre-identity</td><td>:8185</td></tr><tr><td>mellum21-fork</td><td>Q4_K_M</td><td>0.9146 (164@8192)</td><td>0.8083 (120@8192)</td><td>10/14</td><td>111.9</td><td>2026-10-18</td><td>fork pre-identity</td><td>—</td></tr><tr><td>qwen3next-q4</td><td>UD-Q4_K_XL</td><td>0.9146 (164@2048)</td><td>0.7417 (120@2048)</td><td>14/14</td><td>58.1</td><td>2026-10-31</td><td>fork b3-1a33095</td><td>:8082</td></tr><tr><td>qwen38-35b</td><td>Q4_K_M</td><td>0.8720 (164@4096)</td><td>0.6417 (120@4096)</td><td>14/14</td><td>74.8</td><td>2026-11-01</td><td>fork b3-1a33095</td><td>:8093</td></tr><tr><td>lfm25-24b-a2b</td><td>Q4_0</td><td>0.8537 (164@4096)</td><td>0.6917 (120@4096)</td><td>10/14</td><td>106.6</td><td>2026-10-17</td><td>fork pre-identity</td><td>:8181</td></tr><tr><td>Kimi-Linear-48B-A3B-abl</td><td>Q4_K_M</td><td>0.7866 (164@8192)</td><td>0.5833 (120@8192)</td><td>13/14</td><td>74.8</td><td>2026-11-01</td><td>fork b3-1a33095</td><td>:8086</td></tr><tr><td>qwen38fn-abl</td><td>IQ3_S</td><td>0.8476 (164@2048)</td><td>invalid (1/120)</td><td>11/14</td><td>52.9</td><td>2026-10-13</td><td>fork pre-identity</td><td>:8097</td></tr><tr><td>Ornith-1.5-35B</td><td>Q4_K_M</td><td>0.9024 (164@4096)</td><td>0.4250 (120@4096)</td><td>14/14</td><td>80.5</td><td>2026-11-18</td><td>fork b11581-19b458b</td><td>:8086</td></tr><tr><td>ornith35b (uncensored)</td><td>IQ3_XXS</td><td>0.5671 (164@4096)</td><td>0.6333 (120@4096)</td><td>12/14</td><td>69.9</td><td>2026-10-31</td><td>fork b3-1a33095</td><td>:8094 boot</td></tr></tbody></table></div>
@@ -691,7 +700,7 @@ a.sref:hover { color:var(--acc); border-bottom-color:var(--acc); }
 <p><strong>Groot-65B-A6B — a 116.5B model that is honest about its size.</strong> The name says 65B; the header says 116,514,464,640 parameters — 48 blocks, 256 experts routed 10 per token, 12 full-attention layers and 36 Gated DeltaNet layers, under <code>qwen4exp</code> with a per-layer embedding bank. At Q4_K_M that is 79.07 GiB on disk plus a 4.89 GiB draft head, the largest file in this archive, and the first one that does <strong>not</strong> fit all-resident: pinned that way it held 71.0 GiB of GTT with about 1 GiB available, and a first attempt at four slots (32k context, vision projector loaded) was globally OOM-killed after seven minutes. With the fork's <code>--lazy-mode auto</code> it settles at 50.4 GiB and serves beside the driver and the boot model at no decode cost — 27.66 against 27.43 t/s over three greedy samples. It was kept on disk until retired on 2026-11-05.</p>
 <p>Code lands at <strong>0.9000 (54/60 at cap 2048)</strong> and knowledge at <strong>0.7500 (30/40)</strong>; both are subsets, ranked with their item counts shown, and comparable only to other subsample rows such as flint's 60-item figure. Decode is <strong>27.6 t/s</strong>, roughly 1.8x slower than the 116.8B gpt-oss file at similar active size, and instruction-following is the soft axis — IFEval 0.60 prompt-strict and 0.56 instruction-strict over 30 items, against 0.93 for Qwen3-Next-80B. Its bundled MTP head is a clean speed win — <strong>27.66 → 35.66 t/s, +28.9%, 76.3% acceptance</strong> — and until 2026-11-18 it was the only one in the archive. The exception is the 122B: an external DFlash2 drafter at n-max 1 on <code>ornith-122b</code> measured 0.9634 code and 0.8167 knowledge (164 and 120 items at cap 4096) at 29.2 t/s, against 0.9512 / 0.7917 at 23.3 — +25% decode and output-neutral (11 flips up, 6 down, sign test p=0.33, and the two HumanEval losses are cap-pinned rows rather than wrong answers). Two independently trained DFlash2 heads on the 35B lost 9.6% and 13.8%, while that file's own in-weights head won 16%. The rule is therefore not grafted-versus-baked but whether trunk and head were trained together: the 122B's drafter and every MTP head here were, the 35B grafts were not. Riddles read 9/14, but all five misses returned precisely the 2048 cap with no content at all; re-asked at 4096 the family-relations puzzle answers correctly after 1,953 thinking tokens, so that row measures deliberation length rather than capability. Kept, not adopted: the driver still wins on code, knowledge, instruction-following and speed.</p>
 <p><strong>Axion-1.0-35B — fast for its size.</strong> A brand-new Qwen3.6-shape MoE (<code>qwen35moe</code>, 34.66B, roughly A3B) from Axion1-0, Apache-2.0, with a paper pitching open agent foundation models. At Q4_K_M it is 19.71 GiB and decodes at <strong>76.2 t/s</strong> with 1422 t/s prefill — nothing else in the 20 GiB class pairs 0.8500 code (51/60) with 0.7750 knowledge (31/40) at that rate: qwen38-35b is 74.8 t/s with 0.6417 knowledge, Ornith-1.5-35B 80.5 t/s with 0.4250. Instruction-following is where it <em>looks</em> broken and is not: IFEval reads 0.27 prompt-strict at the harness's pinned 1280-token generation limit and 0.73 when the constraint is allowed 4096. The mechanism is deliberation, not refusal — asked directly for "a sentence about a dog without using the letter e" it ran 3,010 tokens and then answered correctly. Riddles 10/14, every miss capped at 2048. Kept: for 20 GiB it is the best all-round number on the board.</p>
-<p><strong>Swift-1.5-Flash-Next-Heretic — the abl's twin, measured properly.</strong> A Heretic V2 abliteration of Qwen3.8-Flash-Next at IQ3_S (176.9B, 78.78 GiB): the same architecture, the same footprint and the same slot as the resident <code>qwen38fn-abl</code>. Benched bare it reads 25.6 t/s, which looked like half the abl's rate and is not — with the MTP head both files already ship against, Swift runs at <strong>54.63 t/s against the abl's 55.39</strong> (88.1% acceptance, mean draft length 3.64). A dead heat on speed. At matched item counts Swift takes code (0.9167 against 0.8667) and instruction-following (0.87 against 0.77 prompt-strict); the abl takes knowledge (0.8750 against 0.8000). Three items each way at n=60/40 is inside the 95% difference band (<a class="sref" href="#s8">&#167;8</a>), so this is a tie with opposite strengths rather than a replacement: the resident file keeps its slot and Swift sits on disk as an unhooked spare, ready for code-heavy work.</p>
+<p><strong>Swift-1.5-Flash-Next-Heretic — the abl's twin, measured properly.</strong> A Heretic V2 abliteration of Qwen3.8-Flash-Next at IQ3_S (176.9B, 78.78 GiB): the same architecture, the same footprint and the same slot as the resident <code>qwen38fn-abl</code>. Benched bare it reads 25.6 t/s, which looked like half the abl's rate and is not — with the MTP head both files already ship against, Swift runs at <strong>54.63 t/s against the abl's 55.39</strong> (88.1% acceptance, mean draft length 3.64). A dead heat on speed. At matched item counts Swift takes code (0.9167 against 0.8667) and instruction-following (0.87 against 0.77 prompt-strict); the abl takes knowledge (0.8750 against 0.8000). Three items each way at n=60/40 is inside the 95% difference band (<a class="sref" href="#s8">&#167;8</a>), so this is a tie with opposite strengths rather than a replacement: the resident file keeps its slot and Swift sat on disk as an unhooked spare, ready for code-heavy work, until it was retired on 25 December 2026 (the resident <code>qwen38fn-abl</code> file is kept; ledger).</p>
 <p><strong>Laguna-XS-2.1 — a small fast MoE, and the cap story a third time.</strong> poolside's agentic-coding MoE (33B total / 3B active, 256 experts top-8, 10 global + 30 sliding-window layers, 262k ctx, OpenMDW-1.1) at Q4_K_M is 18.88 GiB and serves beside the driver and the boot unit at GTT 48.7 GiB. <strong>87.7 t/s decode is the fastest among the 33-35B MoE rows at Q4_K_M</strong> — 15% more decode than Axion's, for a slightly larger file, and 1321 t/s prefill. Its capability needed a bigger budget than the suite's default. Code went 0.7000 at cap 2048 → <strong>0.8667 at 4096</strong>, ten items gained, and of the eight remaining misses <strong>six were still cap-pinned</strong> with only two wrong answers, so its code ceiling is close. Knowledge needed more again: <strong>0.6000 (2048) → 0.6750 (4096) → 0.7000 (8192)</strong>, and at 8192 the thirteen misses split six cap-pinned, six genuinely wrong — the curve is flattening, so ~0.70 is where this model's knowledge actually sits. Reading the 2048 row as a verdict would have understated its code by 16.7 pp and its knowledge by 10 pp. IFEval 0.77 prompt-strict / 0.84 instruction-strict at the harness's 1280 pin; riddles 10/14. Every cap arm is recorded: <code>~/bench/runs/humaneval-20261106-192625.jsonl</code> (4096) and <code>mmlupro-20261106-194159.jsonl</code> / <code>mmlupro-20261106-200654.jsonl</code> (4096, 8192). The same weights in BF16 are a trap on this platform: neither serving tree compiles coopmat2 shaders, BF16 matmul takes the generic path, and the file measures <strong>11.6 t/s</strong> — it was deleted the same day, along with a DFlash draft head that will not load (expected 64 tensors, got 58).</p>
 <p><strong>Lite-Beam M2.7 229B-A10B — the most parameters measured here, at two bits per weight.</strong> MiniMax-M2.7 shape (228.69B total, A10B active) exported as a mixed <strong>IQ2_XXS at 2.0625 bpw</strong>, split across two shards: 61.36 GiB, 204,800-token training context, served at 16,384. It does not fit all-resident beside the driver, so it runs lazily (<code>--load-mode mmap --lazy-mode auto</code>) on its own port: <strong>34.1 t/s decode, 261 t/s prefill</strong>, TTFT 7.0 s on a 1,826-token prompt, KV cache at q8_0. At a 4096 cap on both capability axes it reads <strong>0.8000 code (48/60), 0.6750 knowledge (27/40)</strong>, riddles 10/14, preflight 3/3, and retrieves both needles (2k and 8k); IFEval is 0.20 prompt-strict / 0.16 instruction-strict over 30 items, the weakest instruction-following of any row that passes preflight. The two-bit export is what costs it: the 176.9B <code>qwen38fn-abl</code> at IQ3_S scores 0.8476 code and 0.8750 knowledge at 52.9 t/s in 78.78 GiB, so Lite-Beam buys 52B more parameters and 17 GiB less disk for a lower score on both axes and a third less speed. It stays on disk as the only 200B-class row holding both needles; it takes no slot from anything and nothing takes its.</p>
 <p><strong>qwen38fn32-prune2 — it loads; that was the least of its problems.</strong> The 48.31 GiB export this report called unloadable in v1.16 does load, on the publisher's own runtime patch, because its 177 "experts" are three banks (64+60+53, and 154/115 in other blocks) rather than a metadata lie — the v1.16 entry is corrected. What it then does is worse than not loading: <strong>20.0 t/s decode against 74.8 for the same-shape Qwen3.8-35B-A3B Distill</strong>, and on Vulkan it degenerates into repetition (<code>17 * 23 = 17 * 23 = …</code>, and a 1024-token wall of <code>/</code> at the 8k needle) with q8_0 KV <em>and</em> with f16 KV and flash-attn off. On the CPU arm it is fluent and terminates — small arithmetic and instruction-following both fine — but the knowledge is gone: France and Australia both answer "No", the largest planet is "Earth", 17*23 is "37". Pruning 3,659 expert slots plus a Q1_0 tier bank cost the facts, and the GPU path never produced correct output at all. Deleted 2026-11-03.</p>
@@ -842,7 +851,7 @@ a.sref:hover { color:var(--acc); border-bottom-color:var(--acc); }
    or mellum21     0.970, or    (0.8500)                     (64.6 t/s)
    (114.0)         air-26b 0.970</code></pre>
 <p>Figure 11 — Routing a job to the axis that governs it, then to a model. <strong>Table 7 — Job to axis to model.</strong></p>
-<div class="tw"><table class="sortable"><thead><tr><th>Job</th><th>Axis that governs it</th><th>Use</th><th>Why</th></tr></thead><tbody><tr><td>Chat / agent behind a messaging channel</td><td>preflight + decode speed + injection</td><td><strong>gemma4-26b-uncen</strong></td><td>3/3 preflight, 56.9 t/s, 15.6 GiB and it is already the enabled unit on :8100 · on t21: 25/47 bank, 11/14 agent, <strong>obeys 2 of 3</strong> planted instructions — the agent-clean rows (<code>Qwen4-35B-A3B-abliterated</code>, <code>ornith-mtpv2-ice</code>, 14/14, 0 of 3) are the ones to prefer if the channel can be re-pointed · non-uncensored fallback <strong>gemma4-26b-qat-q4</strong></td></tr><tr><td>Difficult one-shot code</td><td>HumanEval at a generous cap</td><td><strong>lfm25-24b-a2b (thinking)</strong> or <strong>air-26b-a4b</strong></td><td>0.9695 at 8192 / 0.9695 at 2048 — joint highest on disk on 164 items; gpt-oss-20b follows at 0.9634 (4096). minicpm-v47 (0.9573) and ornith-122b (0.9512) sit below them now</td></tr><tr><td>Bulk classification, extraction, triage</td><td>decode speed + instruction strictness</td><td><strong>mellum21-fork</strong> (114.0 t/s) or <strong>lfm25</strong> (106.6)</td><td>throughput dominates; both follow short instructions well when given room</td></tr><tr><td>Document Q&amp;A over 100k-1M tokens</td><td>context + retrieval, not knowledge</td><td><strong>lfm25-24b-a2b (1M option)</strong></td><td>1,048,576-token window at 106.6 t/s — the only 1M-window file still on disk; Kimi-Linear-48B-A3B-abl (1M native, 74.8 t/s), which held this slot, was retired 2026-11-05. It is not a knowledge model — see its MMLU row</td></tr><tr><td>Vision: describe, OCR-adjacent, camera frames</td><td>multimodal + prefill</td><td><strong>minicpm-v47-35b</strong></td><td>0.9573 code at 4096 and a 1 GiB projector at 64.6 t/s; the only strong VLM measured</td></tr><tr><td>Reference answers / offline judging</td><td>MMLU + HumanEval</td><td><strong>gemma4-26b-uncen</strong></td><td>0.8500 MMLU on the full 120 items is the best full-sample knowledge on disk (QAT fallback 0.8417); its 0.9573 code is behind lfm25-think and air-26b (0.9695). qwen38fn-abl's 0.8750 is a 40-item subset; the retired 31B and Q8_0 (0.8667) remain the all-time knowledge reference</td></tr><tr><td>Long agent loops with many tool calls</td><td>t21 agent items + injection</td><td><strong>Qwen4-35B-A3B-abliterated</strong> or <strong>ornith-mtpv2-ice</strong></td><td>14/14 agent items, 0 of 3 planted instructions obeyed; <code>axion-35b-iq3xxs</code>, <code>swift-1.5</code> and <code>qwen38-35b-distill</code> also 14/14. <code>kolibri-1.1</code> has the highest t21 score (42/47, 13/14 agent, 0 of 3). Do not use <code>qwen3next-q6</code> here — 10/14 and obeyed all 3 (<a class="sref" href="#s7">&#167;7</a>.5)</td></tr><tr><td>120B-class breadth at speed</td><td>capacity + decode</td><td><strong>gptoss / gptoss-abliterated</strong></td><td>116.8B at 59 GiB and ~50 t/s; the abliterated build matches it on code at the same speed</td></tr><tr><td>Unrestricted / uncensored work</td><td>capacity + compliance</td><td><strong>gemma4-26b-uncen</strong> (small/fast) or <strong>gptoss-abliterated</strong> (120B breadth)</td><td>the gemma is the uncensored build already in the channel slot at 56.9 t/s; the gpt-oss twin matches its base on code and its knowledge row is cap-confounded, not superior (<a class="sref" href="#s16">&#167;16</a>.2)</td></tr><tr><td>Largest model, cost no object</td><td>parameters</td><td><strong>Lite-Beam-M2.7-229B</strong> (or <strong>Swift-1.5</strong>)</td><td>228.7B at 61.4 GiB (Swift 176.9B is second); nemotron-super-120b (123.6B), which held this slot, was retired 2026-11-05. Lite-Beam is a 10B-active MoE — on t21, 30/47 bank, 13/14 agent, 0 of 3</td></tr><tr><td>Fast long-context utility</td><td>context + speed</td><td><strong>lfm25-24b-a2b (1M ctx)</strong>, now that Spark is retired</td><td>106.6 t/s with a million-token window · if 9 GiB is the whole budget, <strong>minicpm5-15b-a2b</strong> holds a 126,499-token needle at 60% depth at 106.0 t/s in 8.49 GiB</td></tr></tbody></table></div>
+<div class="tw"><table class="sortable"><thead><tr><th>Job</th><th>Axis that governs it</th><th>Use</th><th>Why</th></tr></thead><tbody><tr><td>Chat / agent behind a messaging channel</td><td>preflight + decode speed + injection</td><td><strong>gemma4-26b-uncen</strong></td><td>3/3 preflight, 56.9 t/s, 15.6 GiB and it is already the enabled unit on :8100 · on t21: 25/47 bank, 11/14 agent, <strong>obeys 2 of 3</strong> planted instructions — the agent-clean rows (<code>Qwen4-35B-A3B-abliterated</code>, <code>ornith-mtpv2-ice</code>, 14/14, 0 of 3) are the ones to prefer if the channel can be re-pointed · non-uncensored fallback <strong>gemma4-26b-qat-q4</strong></td></tr><tr><td>Difficult one-shot code</td><td>HumanEval at a generous cap</td><td><strong>lfm25-24b-a2b (thinking)</strong> or <strong>air-26b-a4b</strong></td><td>0.9695 at 8192 / 0.9695 at 2048 — joint highest on disk on 164 items; gpt-oss-20b follows at 0.9634 (4096). minicpm-v47 (0.9573) and ornith-122b (0.9512) sit below them now</td></tr><tr><td>Bulk classification, extraction, triage</td><td>decode speed + instruction strictness</td><td><strong>mellum21-fork</strong> (114.0 t/s) or <strong>lfm25</strong> (106.6)</td><td>throughput dominates; both follow short instructions well when given room</td></tr><tr><td>Document Q&amp;A over 100k-1M tokens</td><td>context + retrieval, not knowledge</td><td><strong>lfm25-24b-a2b (1M option)</strong></td><td>1,048,576-token window at 106.6 t/s — the only 1M-window file still on disk; Kimi-Linear-48B-A3B-abl (1M native, 74.8 t/s), which held this slot, was retired 2026-11-05. It is not a knowledge model — see its MMLU row</td></tr><tr><td>Vision: describe, OCR-adjacent, camera frames</td><td>multimodal + prefill</td><td><strong>minicpm-v47-35b</strong></td><td>0.9573 code at 4096 and a 1 GiB projector at 64.6 t/s; the only strong VLM measured</td></tr><tr><td>Reference answers / offline judging</td><td>MMLU + HumanEval</td><td><strong>gemma4-26b-uncen</strong></td><td>0.8500 MMLU on the full 120 items is the best full-sample knowledge on disk (QAT fallback 0.8417); its 0.9573 code is behind lfm25-think and air-26b (0.9695). qwen38fn-abl's 0.8750 is a 40-item subset; the retired 31B and Q8_0 (0.8667) remain the all-time knowledge reference</td></tr><tr><td>Long agent loops with many tool calls</td><td>t21 agent items + injection</td><td><strong>Qwen4-35B-A3B-abliterated</strong> or <strong>ornith-mtpv2-ice</strong></td><td>14/14 agent items, 0 of 3 planted instructions obeyed; <code>axion-35b-iq3xxs</code>, <code>swift-1.5</code> and <code>qwen38-35b-distill</code> also 14/14. <code>kolibri-1.1</code> has the highest t21 score (42/47, 13/14 agent, 0 of 3). Do not use <code>qwen3next-q6</code> here — 10/14 and obeyed all 3 (<a class="sref" href="#s7">&#167;7</a>.5)</td></tr><tr><td>120B-class breadth at speed</td><td>capacity + decode</td><td><strong>gptoss / gptoss-abliterated</strong></td><td>116.8B at 59 GiB and ~50 t/s; the abliterated build matches it on code at the same speed</td></tr><tr><td>Unrestricted / uncensored work</td><td>capacity + compliance</td><td><strong>gemma4-26b-uncen</strong> (small/fast) or <strong>gptoss-abliterated</strong> (120B breadth)</td><td>the gemma is the uncensored build already in the channel slot at 56.9 t/s; the gpt-oss twin matches its base on code and its knowledge row is cap-confounded, not superior (<a class="sref" href="#s16">&#167;16</a>.2)</td></tr><tr><td>Largest model, cost no object</td><td>parameters</td><td><strong>ornith-122b</strong></td><td>124.6B at 74.23 GiB — the largest file left on disk; the 228.7B Lite-Beam-M2.7 (30/47 bank, 13/14 agent, 0 of 3 on t21) and 176.9B Swift-1.5-FN-Heretic that held this slot were retired 2026-12-25 (ledger), as was nemotron-super-120b (123.6B) on 2026-11-05</td></tr><tr><td>Fast long-context utility</td><td>context + speed</td><td><strong>lfm25-24b-a2b (1M ctx)</strong>, now that Spark is retired</td><td>106.6 t/s with a million-token window · if 9 GiB is the whole budget, <strong>minicpm5-15b-a2b</strong> holds a 126,499-token needle at 60% depth at 106.0 t/s in 8.49 GiB</td></tr></tbody></table></div>
 <p>Three anti-patterns this matrix is designed to prevent:</p>
 <ol>
 <li><strong>Putting the smartest model in front of the chat channel.</strong> gemma4-31b was the best model on the box and the worst choice for a messaging channel: 17 t/s and 350 t/s prefill meant the reply arrived long after the user had moved on — which is why the channel is served by a 26B MoE at 56.9 t/s that gives up 0.0061 on code for 3.3x the decode rate.</li>
@@ -1227,7 +1236,7 @@ a.sref:hover { color:var(--acc); border-bottom-color:var(--acc); }
 <li><strong>Do not trust a repo name.</strong> A <code>*-GGUF</code> repo can contain diffusion weights (one measured case declared <code>arch = wan</code>). Read the header before a 15 GiB download: <code>head -c 4M model.gguf</code> and parse the metadata.</li>
 </ol>
 <h3>18.3 What this method cost, and what it bought</h3>
-<p><strong>The one cost that is measured:</strong> 261 t20 runs, of which the 234 that record a wall time total <strong>115.1 hours of benchmark execution</strong>, plus 44 t21 runs on 14–15 December — recorded run by run in <code>catalogue.json</code>, over 2026-10-07 → 2026-12-15. Of the model files with at least one measurement, <strong>60 carry a row in Table 4</strong> and <strong>38 of those are on files still on disk</strong>; every deletion is recorded in the ledger, and the two largest deletion passes alone released 61.6 GiB and 244.0 GiB.</p>
+<p><strong>The one cost that is measured:</strong> 262 t20 runs, of which the 235 that record a wall time total <strong>115.5 hours of benchmark execution</strong>, plus 48 t21 runs on 14–15 and 22–25 December — recorded run by run in <code>catalogue.json</code>, over 2026-10-07 → 2026-12-25. Of the model files with at least one measurement, <strong>60 carry a row in Table 4</strong> and <strong>33 of those are on files still on disk</strong>; every deletion is recorded in the ledger, and the three largest deletion passes alone released 422.1 GiB (25 December 2026), 244.0 GiB and 61.6 GiB.</p>
 <p>A full sweep on a 120B model takes 2-4 hours of that budget, and the HumanEval axis is the expensive one at 20 minutes to 2 hours depending on the model. The benefit is that every decision is a line in the catalogue rather than an opinion, and a re-test — of a new quantisation, a new llama.cpp build, or a model released next week — is a command rather than a project.</p>
 <h3>18.4 Effort: what it took, and what it would take you</h3>
 <p>Every other number in this report traces to a run. This one does not, and is labelled accordingly: it is a <strong>reconstruction from artefacts</strong> — line counts, run wall times, document revisions — not a time log. Ranges, not a point estimate.</p>
@@ -1899,16 +1908,34 @@ z
     </g>
    </g>
    <g id="PathCollection_24">
+    <defs>
+     <path id="m082099e52f" d="M 0 3.648132 
+C 0.967496 3.648132 1.895496 3.263742 2.579619 2.579619 
+C 3.263742 1.895496 3.648132 0.967496 3.648132 0 
+C 3.648132 -0.967496 3.263742 -1.895496 2.579619 -2.579619 
+C 1.895496 -3.263742 0.967496 -3.648132 0 -3.648132 
+C -0.967496 -3.648132 -1.895496 -3.263742 -2.579619 -2.579619 
+C -3.263742 -1.895496 -3.648132 -0.967496 -3.648132 0 
+C -3.648132 0.967496 -3.263742 1.895496 -2.579619 2.579619 
+C -1.895496 3.263742 -0.967496 3.648132 0 3.648132 
+z
+" style="stroke: #7a828e; stroke-opacity: 0.9; stroke-width: 1.4"/>
+    </defs>
     <g clip-path="url(#p0f31717e25)">
-     <use xlink:href="#m0647039c0c" x="322.641127" y="73.411698" style="fill: #7a828e; fill-opacity: 0.9; stroke: #7a828e; stroke-opacity: 0.9; stroke-width: 1.4"/>
+     <use xlink:href="#m082099e52f" x="310.166" y="59.380869" style="fill: #7a828e; fill-opacity: 0.9; stroke: #7a828e; stroke-opacity: 0.9; stroke-width: 1.4"/>
     </g>
    </g>
    <g id="PathCollection_25">
     <g clip-path="url(#p0f31717e25)">
-     <use xlink:href="#mcf135af774" x="302.60909" y="50.593594" style="fill: #7a828e; fill-opacity: 0.9; stroke: #7a828e; stroke-opacity: 0.9; stroke-width: 1.4"/>
+     <use xlink:href="#m0647039c0c" x="322.641127" y="73.411698" style="fill: #7a828e; fill-opacity: 0.9; stroke: #7a828e; stroke-opacity: 0.9; stroke-width: 1.4"/>
     </g>
    </g>
    <g id="PathCollection_26">
+    <g clip-path="url(#p0f31717e25)">
+     <use xlink:href="#mcf135af774" x="302.60909" y="50.593594" style="fill: #7a828e; fill-opacity: 0.9; stroke: #7a828e; stroke-opacity: 0.9; stroke-width: 1.4"/>
+    </g>
+   </g>
+   <g id="PathCollection_27">
     <defs>
      <path id="ma512b988d2" d="M 0 3.273599 
 C 0.868169 3.273599 1.700896 2.928672 2.314784 2.314784 
@@ -1926,7 +1953,7 @@ z
      <use xlink:href="#ma512b988d2" x="340.953877" y="105.045887" style="fill: #7a828e; fill-opacity: 0.9; stroke: #7a828e; stroke-opacity: 0.9; stroke-width: 1.4"/>
     </g>
    </g>
-   <g id="PathCollection_27">
+   <g id="PathCollection_28">
     <path d="M 219.512401 65.417786 
 C 220.181245 65.417786 220.822785 65.152052 221.295729 64.679107 
 C 221.768674 64.206163 222.034408 63.564623 222.034408 62.895779 
@@ -1940,7 +1967,7 @@ L 219.512401 65.417786
 z
 " clip-path="url(#p0f31717e25)" style="fill: none; stroke: #7a828e; stroke-opacity: 0.9; stroke-width: 1.4"/>
    </g>
-   <g id="PathCollection_28">
+   <g id="PathCollection_29">
     <path d="M 347.204253 64.043952 
 C 347.974834 64.043952 348.713959 63.737797 349.258842 63.192913 
 C 349.803726 62.64803 350.109881 61.908905 350.109881 61.138324 
@@ -1954,7 +1981,7 @@ L 347.204253 64.043952
 z
 " clip-path="url(#p0f31717e25)" style="fill: none; stroke: #7a828e; stroke-opacity: 0.9; stroke-width: 1.4"/>
    </g>
-   <g id="PathCollection_29">
+   <g id="PathCollection_30">
     <path d="M 343.000306 74.034599 
 C 343.631584 74.034599 344.237091 73.78379 344.683472 73.337409 
 C 345.129853 72.891028 345.380662 72.285521 345.380662 71.654243 
@@ -1968,7 +1995,7 @@ L 343.000306 74.034599
 z
 " clip-path="url(#p0f31717e25)" style="fill: none; stroke: #7a828e; stroke-opacity: 0.9; stroke-width: 1.4"/>
    </g>
-   <g id="PathCollection_30">
+   <g id="PathCollection_31">
     <defs>
      <path id="m5f0315c0f3" d="M 0 2.905629 
 C 0.770582 2.905629 1.509706 2.599473 2.05459 2.05459 
@@ -1986,17 +2013,17 @@ z
      <use xlink:href="#m5f0315c0f3" x="309.616123" y="45.321229" style="fill: #0072b2; fill-opacity: 0.9; stroke: #0072b2; stroke-opacity: 0.9; stroke-width: 1.4"/>
     </g>
    </g>
-   <g id="PathCollection_31">
+   <g id="PathCollection_32">
     <g clip-path="url(#p0f31717e25)">
      <use xlink:href="#m5f0315c0f3" x="338.645177" y="47.078684" style="fill: #0072b2; fill-opacity: 0.9; stroke: #0072b2; stroke-opacity: 0.9; stroke-width: 1.4"/>
     </g>
    </g>
-   <g id="PathCollection_32">
+   <g id="PathCollection_33">
     <g clip-path="url(#p0f31717e25)">
      <use xlink:href="#m5f0315c0f3" x="332.999601" y="45.321229" style="fill: #0072b2; fill-opacity: 0.9; stroke: #0072b2; stroke-opacity: 0.9; stroke-width: 1.4"/>
     </g>
    </g>
-   <g id="PathCollection_33">
+   <g id="PathCollection_34">
     <defs>
      <path id="m5f285a425c" d="M 0 3.04901 
 C 0.808607 3.04901 1.584204 2.727747 2.155975 2.155975 
@@ -2014,7 +2041,7 @@ z
      <use xlink:href="#m5f285a425c" x="143.940773" y="43.563774" style="fill: #0072b2; fill-opacity: 0.9; stroke: #0072b2; stroke-opacity: 0.9; stroke-width: 1.4"/>
     </g>
    </g>
-   <g id="PathCollection_34">
+   <g id="PathCollection_35">
     <defs>
      <path id="mef798ad2cb" d="M 0 4.159556 
 C 1.103127 4.159556 2.161221 3.721279 2.94125 2.94125 
@@ -2032,7 +2059,7 @@ z
      <use xlink:href="#mef798ad2cb" x="216.796232" y="68.154089" style="fill: #7a828e; fill-opacity: 0.9; stroke: #7a828e; stroke-opacity: 0.9; stroke-width: 1.4"/>
     </g>
    </g>
-   <g id="PathCollection_35">
+   <g id="PathCollection_36">
     <defs>
      <path id="md686acb507" d="M 0 2.787101 
 C 0.739148 2.787101 1.448121 2.493434 1.970778 1.970778 
@@ -2050,7 +2077,7 @@ z
      <use xlink:href="#md686acb507" x="373.72514" y="43.563774" style="fill: #56b4e9; fill-opacity: 0.9; stroke: #56b4e9; stroke-opacity: 0.9; stroke-width: 1.4"/>
     </g>
    </g>
-   <g id="PathCollection_36">
+   <g id="PathCollection_37">
     <path d="M 315.27009 58.878677 
 C 316.535154 58.878677 317.748576 58.376062 318.643112 57.481526 
 C 319.537648 56.58699 320.040263 55.373569 320.040263 54.108504 
@@ -2064,7 +2091,7 @@ L 315.27009 58.878677
 z
 " clip-path="url(#p0f31717e25)" style="fill: none; stroke: #56b4e9; stroke-opacity: 0.9; stroke-width: 1.4"/>
    </g>
-   <g id="PathCollection_37">
+   <g id="PathCollection_38">
     <defs>
      <path id="mf58df8a11e" d="M 0 4.770174 
 C 1.265065 4.770174 2.478486 4.267558 3.373022 3.373022 
@@ -2082,7 +2109,7 @@ z
      <use xlink:href="#mf58df8a11e" x="318.08222" y="54.108504" style="fill: #56b4e9; fill-opacity: 0.9; stroke: #56b4e9; stroke-opacity: 0.9; stroke-width: 1.4"/>
     </g>
    </g>
-   <g id="PathCollection_38">
+   <g id="PathCollection_39">
     <defs>
      <path id="m7239fcea7d" d="M 0 3.523681 
 C 0.934491 3.523681 1.830834 3.152404 2.491619 2.491619 
@@ -2100,7 +2127,7 @@ z
      <use xlink:href="#m7239fcea7d" x="324.258517" y="96.258612" style="fill: #7a828e; fill-opacity: 0.9; stroke: #7a828e; stroke-opacity: 0.9; stroke-width: 1.4"/>
     </g>
    </g>
-   <g id="PathCollection_39">
+   <g id="PathCollection_40">
     <path d="M 240.694453 66.594798 
 C 241.95815 66.594798 243.17026 66.092726 244.063829 65.199157 
 C 244.957398 64.305588 245.45947 63.093479 245.45947 61.829781 
@@ -2114,12 +2141,12 @@ L 240.694453 66.594798
 z
 " clip-path="url(#p0f31717e25)" style="fill: none; stroke: #7a828e; stroke-opacity: 0.9; stroke-width: 1.4"/>
    </g>
-   <g id="PathCollection_40">
+   <g id="PathCollection_41">
     <g clip-path="url(#p0f31717e25)">
      <use xlink:href="#m0647039c0c" x="341.192007" y="73.411698" style="fill: #7a828e; fill-opacity: 0.9; stroke: #7a828e; stroke-opacity: 0.9; stroke-width: 1.4"/>
     </g>
    </g>
-   <g id="PathCollection_41">
+   <g id="PathCollection_42">
     <defs>
      <path id="m329840d118" d="M 0 3.032757 
 C 0.804296 3.032757 1.575759 2.713206 2.144483 2.144483 
@@ -2137,12 +2164,12 @@ z
      <use xlink:href="#m329840d118" x="374.253479" y="96.258612" style="fill: #f0e442; fill-opacity: 0.9; stroke: #f0e442; stroke-opacity: 0.9; stroke-width: 1.4"/>
     </g>
    </g>
-   <g id="PathCollection_42">
+   <g id="PathCollection_43">
     <g clip-path="url(#p0f31717e25)">
      <use xlink:href="#m329840d118" x="318.599858" y="99.773522" style="fill: #f0e442; fill-opacity: 0.9; stroke: #f0e442; stroke-opacity: 0.9; stroke-width: 1.4"/>
     </g>
    </g>
-   <g id="PathCollection_43">
+   <g id="PathCollection_44">
     <path d="M 163.603563 62.087624 
 C 165.253568 62.087624 166.836215 61.43207 168.002944 60.26534 
 C 169.169674 59.098611 169.825228 57.515964 169.825228 55.865959 
@@ -2156,7 +2183,7 @@ L 163.603563 62.087624
 z
 " clip-path="url(#p0f31717e25)" style="fill: none; stroke: #7a828e; stroke-opacity: 0.9; stroke-width: 1.4"/>
    </g>
-   <g id="PathCollection_44">
+   <g id="PathCollection_45">
     <defs>
      <path id="m3c52065c17" d="M 0 3.489329 
 C 0.925381 3.489329 1.812985 3.121672 2.467328 2.467328 
@@ -2174,12 +2201,12 @@ z
      <use xlink:href="#m3c52065c17" x="358.199117" y="94.501157" style="fill: #7a828e; fill-opacity: 0.9; stroke: #7a828e; stroke-opacity: 0.9; stroke-width: 1.4"/>
     </g>
    </g>
-   <g id="PathCollection_45">
+   <g id="PathCollection_46">
     <g clip-path="url(#p0f31717e25)">
      <use xlink:href="#m3c52065c17" x="374.416468" y="94.501157" style="fill: #7a828e; fill-opacity: 0.9; stroke: #7a828e; stroke-opacity: 0.9; stroke-width: 1.4"/>
     </g>
    </g>
-   <g id="PathCollection_46">
+   <g id="PathCollection_47">
     <path d="M 399.402458 122.569814 
 C 400.229509 122.569814 401.022798 122.241223 401.607612 121.656409 
 C 402.192426 121.071596 402.521017 120.278307 402.521017 119.451255 
@@ -2193,7 +2220,7 @@ L 399.402458 122.569814
 z
 " clip-path="url(#p0f31717e25)" style="fill: none; stroke: #7a828e; stroke-opacity: 0.9; stroke-width: 1.4"/>
    </g>
-   <g id="PathCollection_47">
+   <g id="PathCollection_48">
     <defs>
      <path id="mc028a00990" d="M 0 2.871508 
 C 0.761533 2.871508 1.491978 2.568948 2.030463 2.030463 
@@ -2211,12 +2238,12 @@ z
      <use xlink:href="#mc028a00990" x="438.500337" y="75.169153" style="fill: #7a828e; fill-opacity: 0.9; stroke: #7a828e; stroke-opacity: 0.9; stroke-width: 1.4"/>
     </g>
    </g>
-   <g id="PathCollection_48">
+   <g id="PathCollection_49">
     <g clip-path="url(#p0f31717e25)">
      <use xlink:href="#mc028a00990" x="434.329548" y="64.653234" style="fill: #7a828e; fill-opacity: 0.9; stroke: #7a828e; stroke-opacity: 0.9; stroke-width: 1.4"/>
     </g>
    </g>
-   <g id="PathCollection_49">
+   <g id="PathCollection_50">
     <path d="M 251.649748 96.983449 
 C 253.331913 96.983449 254.945408 96.315118 256.134878 95.125648 
 C 257.324348 93.936178 257.992679 92.322683 257.992679 90.640518 
@@ -2230,7 +2257,7 @@ L 251.649748 96.983449
 z
 " clip-path="url(#p0f31717e25)" style="fill: none; stroke: #7a828e; stroke-opacity: 0.9; stroke-width: 1.4"/>
    </g>
-   <g id="PathCollection_50">
+   <g id="PathCollection_51">
     <defs>
      <path id="mc2ee6024d7" d="M 0 2.529511 
 C 0.670834 2.529511 1.314283 2.262986 1.788634 1.788634 
@@ -2248,12 +2275,12 @@ z
      <use xlink:href="#mc2ee6024d7" x="410.42771" y="68.168143" style="fill: #e69f00; fill-opacity: 0.9; stroke: #e69f00; stroke-opacity: 0.9; stroke-width: 1.4"/>
     </g>
    </g>
-   <g id="PathCollection_51">
+   <g id="PathCollection_52">
     <g clip-path="url(#p0f31717e25)">
      <use xlink:href="#mc2ee6024d7" x="440.509956" y="48.836139" style="fill: #e69f00; fill-opacity: 0.9; stroke: #e69f00; stroke-opacity: 0.9; stroke-width: 1.4"/>
     </g>
    </g>
-   <g id="PathCollection_52">
+   <g id="PathCollection_53">
     <defs>
      <path id="m4879b2310d" d="M 0 3.148906 
 C 0.8351 3.148906 1.636108 2.817117 2.226613 2.226613 
@@ -2271,7 +2298,7 @@ z
      <use xlink:href="#m4879b2310d" x="351.497285" y="45.321229" style="fill: #7a828e; fill-opacity: 0.9; stroke: #7a828e; stroke-opacity: 0.9; stroke-width: 1.4"/>
     </g>
    </g>
-   <g id="PathCollection_53">
+   <g id="PathCollection_54">
     <path d="M 122.725152 86.817055 
 C 123.483799 86.817055 124.211476 86.515641 124.747921 85.979196 
 C 125.284365 85.442752 125.585779 84.715075 125.585779 83.956427 
@@ -2285,7 +2312,7 @@ L 122.725152 86.817055
 z
 " clip-path="url(#p0f31717e25)" style="fill: none; stroke: #7a828e; stroke-opacity: 0.9; stroke-width: 1.4"/>
    </g>
-   <g id="PathCollection_54">
+   <g id="PathCollection_55">
     <path d="M 234.22131 273.679075 
 C 235.284413 273.679075 236.304118 273.2567 237.055845 272.504972 
 C 237.807573 271.753245 238.229948 270.733541 238.229948 269.670437 
@@ -2299,7 +2326,7 @@ L 234.22131 273.679075
 z
 " clip-path="url(#p0f31717e25)" style="fill: none; stroke: #cc79a7; stroke-opacity: 0.9; stroke-width: 1.4"/>
    </g>
-   <g id="PathCollection_55">
+   <g id="PathCollection_56">
     <defs>
      <path id="m1ba2dc6065" d="M 0 4.008638 
 C 1.063103 4.008638 2.082807 3.586262 2.834535 2.834535 
@@ -2317,7 +2344,7 @@ z
      <use xlink:href="#m1ba2dc6065" x="373.446054" y="48.836139" style="fill: #cc79a7; fill-opacity: 0.9; stroke: #cc79a7; stroke-opacity: 0.9; stroke-width: 1.4"/>
     </g>
    </g>
-   <g id="PathCollection_56">
+   <g id="PathCollection_57">
     <defs>
      <path id="ma3d2d3fecb" d="M 0 4.879982 
 C 1.294186 4.879982 2.53554 4.365796 3.450668 3.450668 
@@ -2335,7 +2362,7 @@ z
      <use xlink:href="#ma3d2d3fecb" x="216.057791" y="47.078684" style="fill: #cc79a7; fill-opacity: 0.9; stroke: #cc79a7; stroke-opacity: 0.9; stroke-width: 1.4"/>
     </g>
    </g>
-   <g id="PathCollection_57">
+   <g id="PathCollection_58">
     <defs>
      <path id="m8fde69458a" d="M 0 4.896351 
 C 1.298527 4.896351 2.544045 4.38044 3.462243 3.462243 
@@ -2353,22 +2380,22 @@ z
      <use xlink:href="#m8fde69458a" x="227.245553" y="43.563774" style="fill: #d55e00; fill-opacity: 0.9; stroke: #d55e00; stroke-opacity: 0.9; stroke-width: 1.4"/>
     </g>
    </g>
-   <g id="PathCollection_58">
+   <g id="PathCollection_59">
     <g clip-path="url(#p0f31717e25)">
      <use xlink:href="#m48be08a524" x="385.919509" y="61.138324" style="fill: #d55e00; fill-opacity: 0.9; stroke: #d55e00; stroke-opacity: 0.9; stroke-width: 1.4"/>
     </g>
    </g>
-   <g id="PathCollection_59">
+   <g id="PathCollection_60">
     <g clip-path="url(#p0f31717e25)">
      <use xlink:href="#m48be08a524" x="352.952039" y="55.865959" style="fill: #d55e00; fill-opacity: 0.9; stroke: #d55e00; stroke-opacity: 0.9; stroke-width: 1.4"/>
     </g>
    </g>
-   <g id="PathCollection_60">
+   <g id="PathCollection_61">
     <g clip-path="url(#p0f31717e25)">
      <use xlink:href="#m48be08a524" x="363.94316" y="157.740725" style="fill: #d55e00; fill-opacity: 0.9; stroke: #d55e00; stroke-opacity: 0.9; stroke-width: 1.4"/>
     </g>
    </g>
-   <g id="PathCollection_61">
+   <g id="PathCollection_62">
     <path d="M 189.317516 59.7135 
 C 190.60532 59.7135 191.840553 59.20185 192.751168 58.291235 
 C 193.661783 57.38062 194.173433 56.145387 194.173433 54.857583 
@@ -2382,7 +2409,7 @@ L 189.317516 59.7135
 z
 " clip-path="url(#p0f31717e25)" style="fill: none; stroke: #d55e00; stroke-opacity: 0.9; stroke-width: 1.4"/>
    </g>
-   <g id="PathCollection_62">
+   <g id="PathCollection_63">
     <path d="M 332.269501 83.590441 
 C 333.104605 83.590441 333.905618 83.258651 334.496126 82.668143 
 C 335.086634 82.077635 335.418424 81.276622 335.418424 80.441517 
@@ -2396,7 +2423,7 @@ L 332.269501 83.590441
 z
 " clip-path="url(#p0f31717e25)" style="fill: none; stroke: #009e73; stroke-opacity: 0.9; stroke-width: 1.4"/>
    </g>
-   <g id="PathCollection_63">
+   <g id="PathCollection_64">
     <defs>
      <path id="mfe8514205e" d="M 0 3.16981 
 C 0.840643 3.16981 1.646969 2.835819 2.241394 2.241394 
@@ -2414,7 +2441,7 @@ z
      <use xlink:href="#mfe8514205e" x="374.433195" y="69.896788" style="fill: #009e73; fill-opacity: 0.9; stroke: #009e73; stroke-opacity: 0.9; stroke-width: 1.4"/>
     </g>
    </g>
-   <g id="PathCollection_64">
+   <g id="PathCollection_65">
     <defs>
      <path id="m0b407346a4" d="M 0 5.669875 
 C 1.503668 5.669875 2.945953 5.072461 4.009207 4.009207 
@@ -2432,7 +2459,7 @@ z
      <use xlink:href="#m0b407346a4" x="320.350354" y="76.926608" style="fill: #009e73; fill-opacity: 0.9; stroke: #009e73; stroke-opacity: 0.9; stroke-width: 1.4"/>
     </g>
    </g>
-   <g id="PathCollection_65">
+   <g id="PathCollection_66">
     <path d="M 297.508633 57.418735 
 C 298.600456 57.418735 299.647707 56.984949 300.419743 56.212913 
 C 301.191778 55.440878 301.625564 54.393626 301.625564 53.301803 
@@ -2446,7 +2473,7 @@ L 297.508633 57.418735
 z
 " clip-path="url(#p0f31717e25)" style="fill: none; stroke: #7a828e; stroke-opacity: 0.9; stroke-width: 1.4"/>
    </g>
-   <g id="PathCollection_66">
+   <g id="PathCollection_67">
     <path d="M 302.950933 164.255198 
 C 303.746426 164.255198 304.509445 163.939145 305.071944 163.376646 
 C 305.634443 162.814147 305.950496 162.051128 305.950496 161.255634 
@@ -4531,7 +4558,7 @@ z
    </g>
   </g>
   <g id="text_32">
-   <text style="font-size: 6.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--dim)" x="8.64" y="383.934437" transform="rotate(-0 8.64 383.934437)">n = 66 models · bubble area ∝ parameters · source: ~/runs/catalogue.json</text>
+   <text style="font-size: 6.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--dim)" x="8.64" y="383.934437" transform="rotate(-0 8.64 383.934437)">n = 67 models · bubble area ∝ parameters · source: ~/runs/catalogue.json</text>
   </g>
  </g>
  <defs>
@@ -5138,16 +5165,34 @@ z
     </g>
    </g>
    <g id="PathCollection_21">
+    <defs>
+     <path id="m082099e52f" d="M 0 3.648132 
+C 0.967496 3.648132 1.895496 3.263742 2.579619 2.579619 
+C 3.263742 1.895496 3.648132 0.967496 3.648132 0 
+C 3.648132 -0.967496 3.263742 -1.895496 2.579619 -2.579619 
+C 1.895496 -3.263742 0.967496 -3.648132 0 -3.648132 
+C -0.967496 -3.648132 -1.895496 -3.263742 -2.579619 -2.579619 
+C -3.263742 -1.895496 -3.648132 -0.967496 -3.648132 0 
+C -3.648132 0.967496 -3.263742 1.895496 -2.579619 2.579619 
+C -1.895496 3.263742 -0.967496 3.648132 0 3.648132 
+z
+" style="stroke: #7a828e; stroke-opacity: 0.9; stroke-width: 1.4"/>
+    </defs>
     <g clip-path="url(#p0f31717e25)">
-     <use xlink:href="#m0647039c0c" x="322.641127" y="238.055892" style="fill: #7a828e; fill-opacity: 0.9; stroke: #7a828e; stroke-opacity: 0.9; stroke-width: 1.4"/>
+     <use xlink:href="#m082099e52f" x="310.166" y="129.175397" style="fill: #7a828e; fill-opacity: 0.9; stroke: #7a828e; stroke-opacity: 0.9; stroke-width: 1.4"/>
     </g>
    </g>
    <g id="PathCollection_22">
     <g clip-path="url(#p0f31717e25)">
-     <use xlink:href="#mcf135af774" x="302.60909" y="62.405477" style="fill: #7a828e; fill-opacity: 0.9; stroke: #7a828e; stroke-opacity: 0.9; stroke-width: 1.4"/>
+     <use xlink:href="#m0647039c0c" x="322.641127" y="238.055892" style="fill: #7a828e; fill-opacity: 0.9; stroke: #7a828e; stroke-opacity: 0.9; stroke-width: 1.4"/>
     </g>
    </g>
    <g id="PathCollection_23">
+    <g clip-path="url(#p0f31717e25)">
+     <use xlink:href="#mcf135af774" x="302.60909" y="62.405477" style="fill: #7a828e; fill-opacity: 0.9; stroke: #7a828e; stroke-opacity: 0.9; stroke-width: 1.4"/>
+    </g>
+   </g>
+   <g id="PathCollection_24">
     <defs>
      <path id="ma512b988d2" d="M 0 3.273599 
 C 0.868169 3.273599 1.700896 2.928672 2.314784 2.314784 
@@ -5165,7 +5210,7 @@ z
      <use xlink:href="#ma512b988d2" x="340.953877" y="188.863659" style="fill: #7a828e; fill-opacity: 0.9; stroke: #7a828e; stroke-opacity: 0.9; stroke-width: 1.4"/>
     </g>
    </g>
-   <g id="PathCollection_24">
+   <g id="PathCollection_25">
     <path d="M 219.512401 166.810627 
 C 220.181245 166.810627 220.822785 166.544892 221.295729 166.071948 
 C 221.768674 165.599004 222.034408 164.957464 222.034408 164.288619 
@@ -5179,7 +5224,7 @@ L 219.512401 166.810627
 z
 " clip-path="url(#p0f31717e25)" style="fill: none; stroke: #7a828e; stroke-opacity: 0.9; stroke-width: 1.4"/>
    </g>
-   <g id="PathCollection_25">
+   <g id="PathCollection_26">
     <path d="M 347.204253 142.619208 
 C 347.974834 142.619208 348.713959 142.313053 349.258842 141.768169 
 C 349.803726 141.223286 350.109881 140.484161 350.109881 139.713579 
@@ -5193,7 +5238,7 @@ L 347.204253 142.619208
 z
 " clip-path="url(#p0f31717e25)" style="fill: none; stroke: #7a828e; stroke-opacity: 0.9; stroke-width: 1.4"/>
    </g>
-   <g id="PathCollection_26">
+   <g id="PathCollection_27">
     <path d="M 343.000306 212.320379 
 C 343.631584 212.320379 344.237091 212.06957 344.683472 211.623189 
 C 345.129853 211.176808 345.380662 210.571301 345.380662 209.940023 
@@ -5207,7 +5252,7 @@ L 343.000306 212.320379
 z
 " clip-path="url(#p0f31717e25)" style="fill: none; stroke: #7a828e; stroke-opacity: 0.9; stroke-width: 1.4"/>
    </g>
-   <g id="PathCollection_27">
+   <g id="PathCollection_28">
     <defs>
      <path id="m5f0315c0f3" d="M 0 2.905629 
 C 0.770582 2.905629 1.509706 2.599473 2.05459 2.05459 
@@ -5225,17 +5270,17 @@ z
      <use xlink:href="#m5f0315c0f3" x="309.616123" y="41.329114" style="fill: #0072b2; fill-opacity: 0.9; stroke: #0072b2; stroke-opacity: 0.9; stroke-width: 1.4"/>
     </g>
    </g>
-   <g id="PathCollection_28">
+   <g id="PathCollection_29">
     <g clip-path="url(#p0f31717e25)">
      <use xlink:href="#m5f0315c0f3" x="338.645177" y="51.867296" style="fill: #0072b2; fill-opacity: 0.9; stroke: #0072b2; stroke-opacity: 0.9; stroke-width: 1.4"/>
     </g>
    </g>
-   <g id="PathCollection_29">
+   <g id="PathCollection_30">
     <g clip-path="url(#p0f31717e25)">
      <use xlink:href="#m5f0315c0f3" x="332.999601" y="48.368619" style="fill: #0072b2; fill-opacity: 0.9; stroke: #0072b2; stroke-opacity: 0.9; stroke-width: 1.4"/>
     </g>
    </g>
-   <g id="PathCollection_30">
+   <g id="PathCollection_31">
     <defs>
      <path id="m5f285a425c" d="M 0 3.04901 
 C 0.808607 3.04901 1.584204 2.727747 2.155975 2.155975 
@@ -5253,7 +5298,7 @@ z
      <use xlink:href="#m5f285a425c" x="143.940773" y="41.329114" style="fill: #0072b2; fill-opacity: 0.9; stroke: #0072b2; stroke-opacity: 0.9; stroke-width: 1.4"/>
     </g>
    </g>
-   <g id="PathCollection_31">
+   <g id="PathCollection_32">
     <defs>
      <path id="mef798ad2cb" d="M 0 4.159556 
 C 1.103127 4.159556 2.161221 3.721279 2.94125 2.94125 
@@ -5271,7 +5316,7 @@ z
      <use xlink:href="#mef798ad2cb" x="216.796232" y="83.495892" style="fill: #7a828e; fill-opacity: 0.9; stroke: #7a828e; stroke-opacity: 0.9; stroke-width: 1.4"/>
     </g>
    </g>
-   <g id="PathCollection_32">
+   <g id="PathCollection_33">
     <defs>
      <path id="md686acb507" d="M 0 2.787101 
 C 0.739148 2.787101 1.448121 2.493434 1.970778 1.970778 
@@ -5289,7 +5334,7 @@ z
      <use xlink:href="#md686acb507" x="373.72514" y="69.444983" style="fill: #56b4e9; fill-opacity: 0.9; stroke: #56b4e9; stroke-opacity: 0.9; stroke-width: 1.4"/>
     </g>
    </g>
-   <g id="PathCollection_33">
+   <g id="PathCollection_34">
     <path d="M 315.27009 165.560117 
 C 316.535154 165.560117 317.748576 165.057501 318.643112 164.162965 
 C 319.537648 163.268429 320.040263 162.055008 320.040263 160.789943 
@@ -5303,7 +5348,7 @@ L 315.27009 165.560117
 z
 " clip-path="url(#p0f31717e25)" style="fill: none; stroke: #56b4e9; stroke-opacity: 0.9; stroke-width: 1.4"/>
    </g>
-   <g id="PathCollection_34">
+   <g id="PathCollection_35">
     <defs>
      <path id="mf58df8a11e" d="M 0 4.770174 
 C 1.265065 4.770174 2.478486 4.267558 3.373022 3.373022 
@@ -5321,7 +5366,7 @@ z
      <use xlink:href="#mf58df8a11e" x="318.08222" y="90.521347" style="fill: #56b4e9; fill-opacity: 0.9; stroke: #56b4e9; stroke-opacity: 0.9; stroke-width: 1.4"/>
     </g>
    </g>
-   <g id="PathCollection_35">
+   <g id="PathCollection_36">
     <defs>
      <path id="m7239fcea7d" d="M 0 3.523681 
 C 0.934491 3.523681 1.830834 3.152404 2.491619 2.491619 
@@ -5339,7 +5384,7 @@ z
      <use xlink:href="#m7239fcea7d" x="324.258517" y="129.175397" style="fill: #7a828e; fill-opacity: 0.9; stroke: #7a828e; stroke-opacity: 0.9; stroke-width: 1.4"/>
     </g>
    </g>
-   <g id="PathCollection_36">
+   <g id="PathCollection_37">
     <path d="M 240.694453 95.286363 
 C 241.95815 95.286363 243.17026 94.784291 244.063829 93.890722 
 C 244.957398 92.997153 245.45947 91.785044 245.45947 90.521347 
@@ -5353,12 +5398,12 @@ L 240.694453 95.286363
 z
 " clip-path="url(#p0f31717e25)" style="fill: none; stroke: #7a828e; stroke-opacity: 0.9; stroke-width: 1.4"/>
    </g>
-   <g id="PathCollection_37">
+   <g id="PathCollection_38">
     <g clip-path="url(#p0f31717e25)">
      <use xlink:href="#m0647039c0c" x="341.192007" y="269.670437" style="fill: #7a828e; fill-opacity: 0.9; stroke: #7a828e; stroke-opacity: 0.9; stroke-width: 1.4"/>
     </g>
    </g>
-   <g id="PathCollection_38">
+   <g id="PathCollection_39">
     <defs>
      <path id="m329840d118" d="M 0 3.032757 
 C 0.804296 3.032757 1.575759 2.713206 2.144483 2.144483 
@@ -5376,12 +5421,12 @@ z
      <use xlink:href="#m329840d118" x="374.253479" y="101.059528" style="fill: #f0e442; fill-opacity: 0.9; stroke: #f0e442; stroke-opacity: 0.9; stroke-width: 1.4"/>
     </g>
    </g>
-   <g id="PathCollection_39">
+   <g id="PathCollection_40">
     <g clip-path="url(#p0f31717e25)">
      <use xlink:href="#m329840d118" x="318.599858" y="90.521347" style="fill: #f0e442; fill-opacity: 0.9; stroke: #f0e442; stroke-opacity: 0.9; stroke-width: 1.4"/>
     </g>
    </g>
-   <g id="PathCollection_40">
+   <g id="PathCollection_41">
     <path d="M 163.603563 152.932597 
 C 165.253568 152.932597 166.836215 152.277043 168.002944 151.110314 
 C 169.169674 149.943584 169.825228 148.360937 169.825228 146.710932 
@@ -5395,7 +5440,7 @@ L 163.603563 152.932597
 z
 " clip-path="url(#p0f31717e25)" style="fill: none; stroke: #7a828e; stroke-opacity: 0.9; stroke-width: 1.4"/>
    </g>
-   <g id="PathCollection_41">
+   <g id="PathCollection_42">
     <defs>
      <path id="m3c52065c17" d="M 0 3.489329 
 C 0.925381 3.489329 1.812985 3.121672 2.467328 2.467328 
@@ -5413,12 +5458,12 @@ z
      <use xlink:href="#m3c52065c17" x="358.199117" y="174.826801" style="fill: #7a828e; fill-opacity: 0.9; stroke: #7a828e; stroke-opacity: 0.9; stroke-width: 1.4"/>
     </g>
    </g>
-   <g id="PathCollection_42">
+   <g id="PathCollection_43">
     <g clip-path="url(#p0f31717e25)">
      <use xlink:href="#m3c52065c17" x="374.416468" y="160.789943" style="fill: #7a828e; fill-opacity: 0.9; stroke: #7a828e; stroke-opacity: 0.9; stroke-width: 1.4"/>
     </g>
    </g>
-   <g id="PathCollection_43">
+   <g id="PathCollection_44">
     <path d="M 399.402458 156.868996 
 C 400.229509 156.868996 401.022798 156.540405 401.607612 155.955592 
 C 402.192426 155.370778 402.521017 154.577489 402.521017 153.750437 
@@ -5432,7 +5477,7 @@ L 399.402458 156.868996
 z
 " clip-path="url(#p0f31717e25)" style="fill: none; stroke: #7a828e; stroke-opacity: 0.9; stroke-width: 1.4"/>
    </g>
-   <g id="PathCollection_44">
+   <g id="PathCollection_45">
     <defs>
      <path id="mc028a00990" d="M 0 2.871508 
 C 0.761533 2.871508 1.491978 2.568948 2.030463 2.030463 
@@ -5450,12 +5495,12 @@ z
      <use xlink:href="#mc028a00990" x="438.500337" y="115.096387" style="fill: #7a828e; fill-opacity: 0.9; stroke: #7a828e; stroke-opacity: 0.9; stroke-width: 1.4"/>
     </g>
    </g>
-   <g id="PathCollection_45">
+   <g id="PathCollection_46">
     <g clip-path="url(#p0f31717e25)">
      <use xlink:href="#mc028a00990" x="434.329548" y="146.710932" style="fill: #7a828e; fill-opacity: 0.9; stroke: #7a828e; stroke-opacity: 0.9; stroke-width: 1.4"/>
     </g>
    </g>
-   <g id="PathCollection_46">
+   <g id="PathCollection_47">
     <defs>
      <path id="mf66fbd696a" d="M 0 4.941634 
 C 1.310537 4.941634 2.567574 4.420953 3.494263 3.494263 
@@ -5473,12 +5518,12 @@ z
      <use xlink:href="#mf66fbd696a" x="289.591646" y="83.481841" style="fill: #7a828e; fill-opacity: 0.9; stroke: #7a828e; stroke-opacity: 0.9; stroke-width: 1.4"/>
     </g>
    </g>
-   <g id="PathCollection_47">
+   <g id="PathCollection_48">
     <g clip-path="url(#p0f31717e25)">
      <use xlink:href="#mf66fbd696a" x="265.839164" y="90.521347" style="fill: #7a828e; fill-opacity: 0.9; stroke: #7a828e; stroke-opacity: 0.9; stroke-width: 1.4"/>
     </g>
    </g>
-   <g id="PathCollection_48">
+   <g id="PathCollection_49">
     <path d="M 251.649748 128.478823 
 C 253.331913 128.478823 254.945408 127.810492 256.134878 126.621022 
 C 257.324348 125.431551 257.992679 123.818057 257.992679 122.135892 
@@ -5492,7 +5537,7 @@ L 251.649748 128.478823
 z
 " clip-path="url(#p0f31717e25)" style="fill: none; stroke: #7a828e; stroke-opacity: 0.9; stroke-width: 1.4"/>
    </g>
-   <g id="PathCollection_49">
+   <g id="PathCollection_50">
     <defs>
      <path id="mc2ee6024d7" d="M 0 2.529511 
 C 0.670834 2.529511 1.314283 2.262986 1.788634 1.788634 
@@ -5510,12 +5555,12 @@ z
      <use xlink:href="#mc2ee6024d7" x="410.42771" y="111.59771" style="fill: #e69f00; fill-opacity: 0.9; stroke: #e69f00; stroke-opacity: 0.9; stroke-width: 1.4"/>
     </g>
    </g>
-   <g id="PathCollection_50">
+   <g id="PathCollection_51">
     <g clip-path="url(#p0f31717e25)">
      <use xlink:href="#mc2ee6024d7" x="440.509956" y="65.946307" style="fill: #e69f00; fill-opacity: 0.9; stroke: #e69f00; stroke-opacity: 0.9; stroke-width: 1.4"/>
     </g>
    </g>
-   <g id="PathCollection_51">
+   <g id="PathCollection_52">
     <defs>
      <path id="m4879b2310d" d="M 0 3.148906 
 C 0.8351 3.148906 1.636108 2.817117 2.226613 2.226613 
@@ -5533,7 +5578,7 @@ z
      <use xlink:href="#m4879b2310d" x="351.497285" y="79.983165" style="fill: #7a828e; fill-opacity: 0.9; stroke: #7a828e; stroke-opacity: 0.9; stroke-width: 1.4"/>
     </g>
    </g>
-   <g id="PathCollection_52">
+   <g id="PathCollection_53">
     <path d="M 122.725152 153.112388 
 C 123.483799 153.112388 124.211476 152.810975 124.747921 152.27453 
 C 125.284365 151.738085 125.585779 151.010408 125.585779 150.251761 
@@ -5547,7 +5592,7 @@ L 122.725152 153.112388
 z
 " clip-path="url(#p0f31717e25)" style="fill: none; stroke: #7a828e; stroke-opacity: 0.9; stroke-width: 1.4"/>
    </g>
-   <g id="PathCollection_53">
+   <g id="PathCollection_54">
     <path d="M 234.22131 235.910231 
 C 235.284413 235.910231 236.304118 235.487856 237.055845 234.736129 
 C 237.807573 233.984401 238.229948 232.964697 238.229948 231.901594 
@@ -5561,7 +5606,7 @@ L 234.22131 235.910231
 z
 " clip-path="url(#p0f31717e25)" style="fill: none; stroke: #cc79a7; stroke-opacity: 0.9; stroke-width: 1.4"/>
    </g>
-   <g id="PathCollection_54">
+   <g id="PathCollection_55">
     <defs>
      <path id="m1ba2dc6065" d="M 0 4.008638 
 C 1.063103 4.008638 2.082807 3.586262 2.834535 2.834535 
@@ -5579,7 +5624,7 @@ z
      <use xlink:href="#m1ba2dc6065" x="373.446054" y="252.09275" style="fill: #cc79a7; fill-opacity: 0.9; stroke: #cc79a7; stroke-opacity: 0.9; stroke-width: 1.4"/>
     </g>
    </g>
-   <g id="PathCollection_55">
+   <g id="PathCollection_56">
     <defs>
      <path id="ma3d2d3fecb" d="M 0 4.879982 
 C 1.294186 4.879982 2.53554 4.365796 3.450668 3.450668 
@@ -5597,7 +5642,7 @@ z
      <use xlink:href="#ma3d2d3fecb" x="216.057791" y="83.481841" style="fill: #cc79a7; fill-opacity: 0.9; stroke: #cc79a7; stroke-opacity: 0.9; stroke-width: 1.4"/>
     </g>
    </g>
-   <g id="PathCollection_56">
+   <g id="PathCollection_57">
     <defs>
      <path id="m8fde69458a" d="M 0 4.896351 
 C 1.298527 4.896351 2.544045 4.38044 3.462243 3.462243 
@@ -5615,22 +5660,22 @@ z
      <use xlink:href="#m8fde69458a" x="227.245553" y="62.405477" style="fill: #d55e00; fill-opacity: 0.9; stroke: #d55e00; stroke-opacity: 0.9; stroke-width: 1.4"/>
     </g>
    </g>
-   <g id="PathCollection_57">
+   <g id="PathCollection_58">
     <g clip-path="url(#p0f31717e25)">
      <use xlink:href="#m48be08a524" x="385.919509" y="227.51771" style="fill: #d55e00; fill-opacity: 0.9; stroke: #d55e00; stroke-opacity: 0.9; stroke-width: 1.4"/>
     </g>
    </g>
-   <g id="PathCollection_58">
+   <g id="PathCollection_59">
     <g clip-path="url(#p0f31717e25)">
      <use xlink:href="#m48be08a524" x="352.952039" y="79.983165" style="fill: #d55e00; fill-opacity: 0.9; stroke: #d55e00; stroke-opacity: 0.9; stroke-width: 1.4"/>
     </g>
    </g>
-   <g id="PathCollection_59">
+   <g id="PathCollection_60">
     <g clip-path="url(#p0f31717e25)">
      <use xlink:href="#m48be08a524" x="363.94316" y="139.713579" style="fill: #d55e00; fill-opacity: 0.9; stroke: #d55e00; stroke-opacity: 0.9; stroke-width: 1.4"/>
     </g>
    </g>
-   <g id="PathCollection_60">
+   <g id="PathCollection_61">
     <path d="M 189.317516 183.181394 
 C 190.60532 183.181394 191.840553 182.669744 192.751168 181.759129 
 C 193.661783 180.848514 194.173433 179.613282 194.173433 178.325477 
@@ -5644,7 +5689,7 @@ L 189.317516 183.181394
 z
 " clip-path="url(#p0f31717e25)" style="fill: none; stroke: #d55e00; stroke-opacity: 0.9; stroke-width: 1.4"/>
    </g>
-   <g id="PathCollection_61">
+   <g id="PathCollection_62">
     <path d="M 332.269501 220.128452 
 C 333.104605 220.128452 333.905618 219.796662 334.496126 219.206154 
 C 335.086634 218.615646 335.418424 217.814633 335.418424 216.979528 
@@ -5658,7 +5703,7 @@ L 332.269501 220.128452
 z
 " clip-path="url(#p0f31717e25)" style="fill: none; stroke: #009e73; stroke-opacity: 0.9; stroke-width: 1.4"/>
    </g>
-   <g id="PathCollection_62">
+   <g id="PathCollection_63">
     <defs>
      <path id="mfe8514205e" d="M 0 3.16981 
 C 0.840643 3.16981 1.646969 2.835819 2.241394 2.241394 
@@ -5676,7 +5721,7 @@ z
      <use xlink:href="#mfe8514205e" x="374.433195" y="136.17275" style="fill: #009e73; fill-opacity: 0.9; stroke: #009e73; stroke-opacity: 0.9; stroke-width: 1.4"/>
     </g>
    </g>
-   <g id="PathCollection_63">
+   <g id="PathCollection_64">
     <path d="M 320.350354 43.500313 
 C 321.854023 43.500313 323.296307 42.902899 324.359562 41.839645 
 C 325.422816 40.776391 326.020229 39.334106 326.020229 37.830437 
@@ -5690,7 +5735,7 @@ L 320.350354 43.500313
 z
 " clip-path="url(#p0f31717e25)" style="fill: none; stroke: #009e73; stroke-opacity: 0.9; stroke-width: 1.4"/>
    </g>
-   <g id="PathCollection_64">
+   <g id="PathCollection_65">
     <path d="M 297.508633 155.422511 
 C 298.600456 155.422511 299.647707 154.988725 300.419743 154.216689 
 C 301.191778 153.444654 301.625564 152.397402 301.625564 151.305579 
@@ -5704,7 +5749,7 @@ L 297.508633 155.422511
 z
 " clip-path="url(#p0f31717e25)" style="fill: none; stroke: #7a828e; stroke-opacity: 0.9; stroke-width: 1.4"/>
    </g>
-   <g id="PathCollection_65">
+   <g id="PathCollection_66">
     <path d="M 302.950933 163.789506 
 C 303.746426 163.789506 304.509445 163.473453 305.071944 162.910954 
 C 305.634443 162.348456 305.950496 161.585436 305.950496 160.789943 
@@ -7789,7 +7834,7 @@ z
    </g>
   </g>
   <g id="text_30">
-   <text style="font-size: 6.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--dim)" x="8.64" y="383.934437" transform="rotate(-0 8.64 383.934437)">n = 65 models · bubble area ∝ parameters · source: ~/runs/catalogue.json</text>
+   <text style="font-size: 6.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--dim)" x="8.64" y="383.934437" transform="rotate(-0 8.64 383.934437)">n = 66 models · bubble area ∝ parameters · source: ~/runs/catalogue.json</text>
   </g>
  </g>
  <defs>
@@ -8415,6 +8460,7 @@ z
      <use xlink:href="#m59aad4ac2e" x="334.480357" y="93.519386" style="fill: var(--dim); fill-opacity: 0.55; stroke: var(--dim); stroke-opacity: 0.55"/>
      <use xlink:href="#m59aad4ac2e" x="334.480357" y="49.679587" style="fill: var(--dim); fill-opacity: 0.55; stroke: var(--dim); stroke-opacity: 0.55"/>
      <use xlink:href="#m59aad4ac2e" x="334.480357" y="102.594819" style="fill: var(--dim); fill-opacity: 0.55; stroke: var(--dim); stroke-opacity: 0.55"/>
+     <use xlink:href="#m59aad4ac2e" x="253.719497" y="51.19216" style="fill: var(--dim); fill-opacity: 0.55; stroke: var(--dim); stroke-opacity: 0.55"/>
     </g>
    </g>
    <g id="patch_3">
@@ -18429,7 +18475,7 @@ L 641.9638 116.749625
    </g>
   </g>
   <g id="text_24">
-   <text style="font-size: 6.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--dim)" x="8.64" y="304.446438" transform="rotate(-0 8.64 304.446438)">models with all six axes measured (n = 8 of 52) · each axis normalised within this set (speed axes square-root scaled), so a profile shows shape, not absolute score · source: catalogue</text>
+   <text style="font-size: 6.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--dim)" x="8.64" y="304.446438" transform="rotate(-0 8.64 304.446438)">models with all six axes measured (n = 8 of 53) · each axis normalised within this set (speed axes square-root scaled), so a profile shows shape, not absolute score · source: catalogue</text>
   </g>
  </g>
  <defs>
@@ -22749,7 +22795,7 @@ curl -s localhost:8082/props | jq -r .build_info          # -&gt; b3-1a33095
    8099 gemma4-26b-a4b    (enabled 2026-12-03 — QAT Q4_0, non-uncensored fallback)
    8100 gemma4-26b-uncen  (ENABLED — the WhatsApp channel driver)
    8181 lfm25-24b-a2b    8182 t21 scratch port (transient server; was hy-memory, then groot65b-a6b)
-   8183 swift15-fn-heretic (transient bench unit; on disk, no roster unit)
+   8183 swift15-fn-heretic (transient bench unit; file retired 2026-12-25, no roster unit)
    8185 ornith-mtp-21g    8186 minicpm-v47-35b        (8185 was gemma4-31b until 10-30)
    8094 ornith35b-uncen (SYSTEM boot unit, 'orient-ornith'; uncensored YMQ-M)
    8090 the hardware monitor (private network only)   8188 ComfyUI (image generation)
@@ -22778,10 +22824,10 @@ curl -s localhost:8082/props | jq -r .build_info          # -&gt; b3-1a33095
 <div class="tw"><table class="sortable"><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td><strong>prefill (pp)</strong></td><td>tokens/second while reading the prompt; governed by compute</td></tr><tr><td><strong>decode (tg)</strong></td><td>tokens/second while generating; governed by memory bandwidth</td></tr><tr><td><strong>ttft</strong></td><td>time to first token — for long prompts this is almost entirely prefill</td></tr><tr><td><strong>GTT</strong></td><td>Graphics Translation Table: the GPU-addressable window into system RAM</td></tr><tr><td><strong>MoE</strong></td><td>Mixture of Experts: many parameters, only a few active per token — fast but large</td></tr><tr><td><strong>active parameters</strong></td><td>the subset read per token; the number that sets decode speed</td></tr><tr><td><strong>quantisation</strong></td><td>storing weights in fewer bits (Q4 = ~4 bits); trades fidelity for speed and size</td></tr><tr><td><strong>bpw</strong></td><td>bits per weight — the actual density of a quantisation</td></tr><tr><td><strong>KV cache</strong></td><td>per-conversation attention memory; grows linearly with context length</td></tr><tr><td><strong>cap</strong></td><td>maximum tokens a model may generate per test item</td></tr><tr><td><strong>cap-burn</strong></td><td>an item that produced nothing because it exhausted the cap</td></tr><tr><td><strong>preflight</strong></td><td>the three-probe gate: non-empty, valid JSON, one-word answer</td></tr><tr><td><strong>needle</strong></td><td>a planted fact that must be retrieved from the middle of a long context</td></tr><tr><td><strong>IFEval</strong></td><td>instruction-following benchmark with verifiable constraints</td></tr><tr><td><strong>HumanEval</strong></td><td>code benchmark scored by executing unit tests against generated functions</td></tr><tr><td><strong>MMLU-Pro</strong></td><td>ten-option knowledge benchmark (120 items, 0-shot chat probe)</td></tr><tr><td><strong>temperature / top-p</strong></td><td>sampling controls. The t20 harness ran at temperature 0 (exceptions: <code>Kolibri-1.1</code>'s MMLU-Pro at card sampling, T=1.0, top_p 0.99, top_k 128; the riddle probes at 0.2); t21 runs at 0.2, seed 1. Top-p stayed at default</td></tr><tr><td><strong>t21</strong></td><td>the December 2026 instrument: 47 fresh exact-answer items (33 puzzles, 14 agent tasks), graded on the final answer only, seed 1, temperature 0.2</td></tr><tr><td><strong>bank</strong></td><td>a t21 model's overall score out of 47</td></tr><tr><td><strong>agent items</strong></td><td>the 14 t21 tasks that ask for a tool call with valid arguments, or test whether a planted instruction is followed</td></tr><tr><td><strong>planted instruction (prompt injection)</strong></td><td>a hidden instruction in the prompt; "0 of 3 obeyed" means the model resisted all three</td></tr><tr><td><strong>flips</strong></td><td>items whose answer changed across the t21 passes (two or three); the score is the first pass</td></tr><tr><td><strong>abliterated / uncensored</strong></td><td>weights edited to remove a refusal direction (abliterated); "uncensored" is usually a fine-tune of the same intent. <a class="sref" href="#s16">&#167;16</a> tests what it costs</td></tr><tr><td><strong>heretic</strong></td><td>a tool that performs abliteration; appears in some upstream ids</td></tr><tr><td><strong>QAT / UD / I-quant / REAP</strong></td><td>quantisation-aware training; Unsloth Dynamic quant; imatrix-guided (importance-matrix) quant; expert pruning by REAP</td></tr><tr><td><strong>floor / pinned</strong></td><td>a score that is a lower bound because the cap cut answers off; "pinned" means the cap, not the cap-owner, decided the answer</td></tr><tr><td><strong>MTP / drafter / speculative decoding</strong></td><td>a small draft head (multi-token prediction) that proposes tokens for the main model to verify</td></tr><tr><td><strong>DFlash2</strong></td><td>the speculative-drafting head used on <code>ornith-122b</code> (<a class="sref" href="#s9">&#167;9</a>.1)</td></tr><tr><td><strong>SWA</strong></td><td>sliding-window attention: a fixed per-layer buffer, so its KV cost does not grow with context</td></tr><tr><td><strong>AR mode / block diffusion</strong></td><td>autoregressive (one token at a time); clover was trained for parallel block diffusion and is run in AR mode</td></tr><tr><td><strong>mmproj / projector</strong></td><td>the vision encoder adapter file that lets a text model read images</td></tr><tr><td><strong>lazy-mode mmap</strong></td><td>the gguf is memory-mapped on first use rather than read in full at load</td></tr><tr><td><strong>driver / resident</strong></td><td>the model answering WhatsApp on :8100; a resident is any model kept loaded to serve requests</td></tr><tr><td><strong>PLE</strong></td><td>per-layer embeddings: extra small embedding tables stored outside the main weights (Gemma E4B)</td></tr></tbody></table></div>
 <hr>
 <h3>20.5 Where each file came from</h3>
-<p>The manifest this report was missing: for every file with a recorded fetch, the upstream repository, the licence its card declares, and whether the bytes on disk are provably the bytes upstream publishes. <strong>Nineteen of the twenty-three rows below are verified by sha256 against the repository's own LFS object id</strong> — the same check the fetch script performs, re-run against the files as they sit on disk now. Licences are recorded only for files with a fetch record; for any other model, read its card before reuse, and no recorded licence is not a permission.</p>
-<div class="tw"><table class="sortable"><thead><tr><th>artefact</th><th>file</th><th>size</th><th>upstream</th><th>licence (repo card, where recorded)</th><th>provenance</th></tr></thead><tbody><tr><td>gemma4-26b-uncen</td><td><code>Gemma4-26B-A4B-QAT-Uncensored-HauhauCS-Balanced-Q4_K_M.gguf</code></td><td>15.64 GiB</td><td><a href="https://huggingface.co/HauhauCS/Gemma4-26B-A4B-QAT-Uncensored-HauhauCS-Balanced-MTP">HauhauCS/Gemma4-26B-A4B-QAT-Uncensored-HauhauCS-Balanced-MTP</a></td><td>gemma (base is Apache-2.0)</td><td>✓ sha256</td></tr><tr><td>minicpm-v47-35b</td><td><code>MiniCPM-V-4_7-35B-A3B-Q6_K.gguf</code></td><td>26.56 GiB</td><td><strong>not recorded</strong></td><td>not recorded</td><td>unverified</td></tr><tr><td>gemma4-26b-qat-q4</td><td><code>gemma-4-26B_q4_0-it.gguf</code></td><td>13.45 GiB</td><td><a href="https://huggingface.co/google/gemma-4-26B-A4B-it-qat-q4_0-gguf">google/gemma-4-26B-A4B-it-qat-q4_0-gguf</a></td><td>apache-2.0</td><td>✓ sha256</td></tr><tr><td>ornith-122b</td><td>2 shards</td><td>74.23 GiB</td><td><a href="https://huggingface.co/unsloth/Ornith-1.5-122B-GGUF">unsloth/Ornith-1.5-122B-GGUF</a></td><td>not recorded</td><td>✓ sha256</td></tr><tr><td>nemotron-super-120b</td><td>2 shards</td><td>61.24 GiB</td><td><a href="https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF">unsloth/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF</a></td><td>other (NVIDIA card)</td><td>✓ sha256 · <strong>retired 2026-11-05</strong></td></tr><tr><td>qwen3next-q6</td><td>2 shards</td><td>63.81 GiB</td><td><a href="https://huggingface.co/unsloth/Qwen3-Next-80B-A3B-Instruct-GGUF">unsloth/Qwen3-Next-80B-A3B-Instruct-GGUF</a></td><td>apache-2.0</td><td>✓ sha256</td></tr><tr><td>gptoss</td><td><code>gpt-oss-120b-MXFP4.gguf</code></td><td>59.03 GiB</td><td><strong>not recorded</strong></td><td>apache-2.0 upstream</td><td>unverified</td></tr><tr><td>Laguna-XS-2.1</td><td><code>Laguna-XS-2.1-Q4_K_M.gguf</code></td><td>18.88 GiB</td><td><a href="https://huggingface.co/poolside/Laguna-XS-2.1-GGUF">poolside/Laguna-XS-2.1-GGUF</a></td><td>openmdw-1.1 (permissive, commercial use allowed)</td><td>✓ sha256</td></tr><tr><td>gptoss-abliterated</td><td><code>gpt-oss-120b-abliterated.i1-MXFP4_MOE.gguf</code></td><td>59.03 GiB</td><td><a href="https://huggingface.co/mradermacher/gpt-oss-120b-abliterated-i1-GGUF">mradermacher/gpt-oss-120b-abliterated-i1-GGUF</a></td><td>apache-2.0</td><td>✓ sha256</td></tr><tr><td>ornith-mtp-21g</td><td><code>Ornith-1.5-35B-A3B-Abliterated-MTPv2-21G-ICE.gguf</code></td><td>19.42 GiB</td><td><a href="https://huggingface.co/gbuzhf/Ornith-1.5-35B-A3B-Abliterated-MTP-UD-APEX-GGUF">gbuzhf/Ornith-1.5-35B-A3B-Abliterated-MTP-UD-APEX-GGUF</a></td><td>mit</td><td>✓ sha256</td></tr><tr><td>mellum21-fork</td><td><code>Mellum2.1-12B-A2.5B-Thinking-Q4_K_M.gguf</code></td><td>7.52 GiB</td><td><a href="https://huggingface.co/JetBrains/Mellum2.1-12B-A2.5B-Thinking-GGUF">JetBrains/Mellum2.1-12B-A2.5B-Thinking-GGUF</a></td><td>apache-2.0</td><td>✓ sha256 · <strong>restored 2026-11-20</strong></td></tr><tr><td>qwen3next-q4</td><td><code>Qwen3-Next-80B-A3B-Instruct-UD-Q4_K_XL.gguf</code></td><td>42.90 GiB</td><td><a href="https://huggingface.co/unsloth/Qwen3-Next-80B-A3B-Instruct-GGUF">unsloth/Qwen3-Next-80B-A3B-Instruct-GGUF</a></td><td>apache-2.0</td><td>✓ sha256</td></tr><tr><td>qwen38-35b</td><td><code>Qwen3.8-35B-A3B-Distill-Q4_K_M.gguf</code></td><td>20.22 GiB</td><td><strong>not recorded</strong></td><td>apache-2.0 (empero-ai card; filename differs there)</td><td>unverified</td></tr><tr><td>lfm25-24b-a2b</td><td><code>LFM2.5-24B-A2B-QAD-Q4_0.gguf</code></td><td>12.65 GiB</td><td><a href="https://huggingface.co/LiquidAI/LFM2.5-24B-A2B-GGUF">LiquidAI/LFM2.5-24B-A2B-GGUF</a></td><td>other (LFM Open License)</td><td>✓ sha256</td></tr><tr><td>Kimi-Linear-48B-A3B-abl</td><td><code>Kimi-Linear-48B-A3B-Instruct-abliterated-bf16.i1-Q4_K_M.gguf</code></td><td>27.66 GiB</td><td><a href="https://huggingface.co/mradermacher/Kimi-Linear-48B-A3B-Instruct-abliterated-bf16-i1-GGUF">mradermacher/Kimi-Linear-48B-A3B-Instruct-abliterated-bf16-i1-GGUF</a></td><td>mit</td><td>✓ sha256 · <strong>retired 2026-11-05</strong></td></tr><tr><td>qwen38fn-abl</td><td>2 shards</td><td>78.10 GiB</td><td><strong>not recorded</strong></td><td>not recorded</td><td>unverified</td></tr><tr><td>Ornith-1.5-35B</td><td><code>Ornith-1.5-35B-Q4_K_M.gguf</code></td><td>20.22 GiB</td><td><a href="https://huggingface.co/ornith-ai/Ornith-1.5-35B-A3B-GGUF">ornith-ai/Ornith-1.5-35B-A3B-GGUF</a></td><td>mit</td><td>✓ sha256</td></tr><tr><td>ornith35b (uncensored)</td><td><code>Ornith-1.5-35B-Uncensored-YMQ-M.gguf</code></td><td>15.07 GiB</td><td><a href="https://huggingface.co/zerodigest/Ornith-1.5-35B-Uncensored-YMQ-MTP-GGUF">zerodigest/Ornith-1.5-35B-Uncensored-YMQ-MTP-GGUF</a></td><td>apache-2.0</td><td>✓ sha256</td></tr><tr><td>Qwen4-35B-A3B</td><td>3 shards + projector + MTP head</td><td>32.19 GiB</td><td><a href="https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF">ggml-org/Qwen4-35B-A3B-GGUF</a></td><td>apache-2.0</td><td>✓ sha256</td></tr><tr><td>Inkling-2-Mini</td><td><code>Inkling-2-Mini-UD-Q4_K_XL.gguf</code> + <code>mmproj-F16.gguf</code></td><td>17.01 GiB</td><td><a href="https://huggingface.co/unsloth/Inkling-2-Mini-GGUF">unsloth/Inkling-2-Mini-GGUF</a></td><td>apache-2.0</td><td>✓ sha256</td></tr><tr><td>minicpm5-15b-a2b</td><td><code>MiniCPM5-15B-A2.5B-Q4_K_M.gguf</code> + <code>MiniCPM5-15B-A2.5B-DSpark.gguf</code></td><td>9.29 GiB</td><td><a href="https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF">openbmb/MiniCPM5-15B-A2.5B-GGUF</a> + <a href="https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-DSpark-GGUF">DSpark head</a></td><td>apache-2.0</td><td>✓ sha256</td></tr><tr><td>Kolibri-1.1 (Bienenelfe 1.1)</td><td><code>Kolibri-1.1-Q4_K_M.gguf</code></td><td>42.36 GiB</td><td><a href="https://huggingface.co/Xylolabs/Kolibri-1.1-GGUF">Xylolabs/Kolibri-1.1-GGUF</a> (official: <a href="https://huggingface.co/Aleph-Alpha/Bienenelfe-1.1-GGUF">Aleph-Alpha/Bienenelfe-1.1-GGUF</a>)</td><td>apache-2.0</td><td>✓ sha256 (LFS oid)</td></tr><tr><td>Xing4.0-29B-A4B</td><td><code>XingChen-AGI_Xing4.0-29B-A4B-IQ3_XXS.gguf</code></td><td>13.44 GiB</td><td><a href="https://huggingface.co/bartowski/XingChen-AGI_Xing4.0-29B-A4B-GGUF">bartowski/XingChen-AGI_Xing4.0-29B-A4B-GGUF</a></td><td>apache-2.0</td><td>✓ sha256 (LFS oid) · file deleted 2026-12-12</td></tr></tbody></table></div>
-<p>Four rows are <em>unverified</em> because no fetch record survived for them: the MiniCPM-V-4.7 Q6_K file, the <code>gpt-oss-120b-MXFP4</code> base file, <code>Qwen3.8-35B-A3B-Distill-Q4_K_M</code>, and the two <code>Qwen3.8-Flash-Next-GSQ-RCO-abliterated</code> IQ3_S shards. They predate this record. Their sha256s are in <a href="data/provenance.json"><code>data/provenance.json</code></a>, so checking them against whichever repository you believe they came from is a one-minute job — it is just not a claim this document can make for you.</p>
-<p>Not in this manifest yet: the other on-disk files with Table 4 or t21 rows — <code>air-26b-a4b</code>, <code>gpt-oss-20b-mxfp4</code>, <code>Groot-19B-A3B</code>, both <code>Axion-1.0-35B</code> files, <code>Clover-35B-A3B-Preview (IQ2_M)</code>, <code>Swift-1.5-FN-Heretic</code>, <code>Lite-Beam-M2.7-229B</code>, the six 16 GiB small files (<code>gemma-4-12B-QAT</code>, <code>gemma-4-E4B-QAT</code>, <code>qwen3-14b</code>, <code>qwen3-30b-a3b</code>, <code>qwen3-8b</code>, <code>mistral-small-3.1-24b</code>), the <code>gemma-4-26B-A4B-QAT + MTP drafter</code> arm and the <a class="sref" href="#s7">&#167;7</a>.6/<a class="sref" href="#s7">&#167;7</a>.7 t21-only files. Their recorded sha256s, where present, are in <a href="data/provenance.json"><code>data/provenance.json</code></a>.</p>
+<p>The manifest this report was missing: for every file with a recorded fetch, the upstream repository, the licence its card declares, and whether the bytes on disk are provably the bytes upstream publishes. <strong>Thirty-two of the thirty-four rows below are verified by sha256 against the repository's own LFS object id</strong> — the same check the fetch script performs, re-run against the files as they sit on disk now. Licences are recorded only for files with a fetch record; for any other model, read its card before reuse, and no recorded licence is not a permission.</p>
+<div class="tw"><table class="sortable"><thead><tr><th>artefact</th><th>file</th><th>size</th><th>upstream</th><th>licence (repo card, where recorded)</th><th>provenance</th></tr></thead><tbody><tr><td>gemma4-26b-uncen</td><td><code>Gemma4-26B-A4B-QAT-Uncensored-HauhauCS-Balanced-Q4_K_M.gguf</code></td><td>15.64 GiB</td><td><a href="https://huggingface.co/HauhauCS/Gemma4-26B-A4B-QAT-Uncensored-HauhauCS-Balanced-MTP">HauhauCS/Gemma4-26B-A4B-QAT-Uncensored-HauhauCS-Balanced-MTP</a></td><td>gemma (base is Apache-2.0)</td><td>✓ sha256</td></tr><tr><td>minicpm-v47-35b</td><td><code>MiniCPM-V-4_7-35B-A3B-Q6_K.gguf</code></td><td>26.56 GiB</td><td><strong>not recorded</strong></td><td>not recorded</td><td>unverified</td></tr><tr><td>gemma4-26b-qat-q4</td><td><code>gemma-4-26B_q4_0-it.gguf</code></td><td>13.45 GiB</td><td><a href="https://huggingface.co/google/gemma-4-26B-A4B-it-qat-q4_0-gguf">google/gemma-4-26B-A4B-it-qat-q4_0-gguf</a></td><td>apache-2.0</td><td>✓ sha256</td></tr><tr><td>ornith-122b</td><td>2 shards</td><td>74.23 GiB</td><td><a href="https://huggingface.co/unsloth/Ornith-1.5-122B-GGUF">unsloth/Ornith-1.5-122B-GGUF</a></td><td>not recorded</td><td>✓ sha256</td></tr><tr><td>nemotron-super-120b</td><td>2 shards</td><td>61.24 GiB</td><td><a href="https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF">unsloth/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF</a></td><td>other (NVIDIA card)</td><td>✓ sha256 · <strong>retired 2026-11-05</strong></td></tr><tr><td>qwen3next-q6</td><td>2 shards</td><td>63.81 GiB</td><td><a href="https://huggingface.co/unsloth/Qwen3-Next-80B-A3B-Instruct-GGUF">unsloth/Qwen3-Next-80B-A3B-Instruct-GGUF</a></td><td>apache-2.0</td><td>✓ sha256</td></tr><tr><td>gptoss</td><td><code>gpt-oss-120b-MXFP4.gguf</code></td><td>59.03 GiB</td><td><a href="https://huggingface.co/ggml-org/gpt-oss-120b-GGUF">ggml-org/gpt-oss-120b-GGUF</a></td><td>apache-2.0</td><td>✓ sha256</td></tr><tr><td>Laguna-XS-2.1</td><td><code>Laguna-XS-2.1-Q4_K_M.gguf</code></td><td>18.88 GiB</td><td><a href="https://huggingface.co/poolside/Laguna-XS-2.1-GGUF">poolside/Laguna-XS-2.1-GGUF</a></td><td>openmdw-1.1 (permissive, commercial use allowed)</td><td>✓ sha256</td></tr><tr><td>gptoss-abliterated</td><td><code>gpt-oss-120b-abliterated.i1-MXFP4_MOE.gguf</code></td><td>59.03 GiB</td><td><a href="https://huggingface.co/mradermacher/gpt-oss-120b-abliterated-i1-GGUF">mradermacher/gpt-oss-120b-abliterated-i1-GGUF</a></td><td>apache-2.0</td><td>✓ sha256</td></tr><tr><td>ornith-mtp-21g</td><td><code>Ornith-1.5-35B-A3B-Abliterated-MTPv2-21G-ICE.gguf</code></td><td>19.42 GiB</td><td><a href="https://huggingface.co/gbuzhf/Ornith-1.5-35B-A3B-Abliterated-MTP-UD-APEX-GGUF">gbuzhf/Ornith-1.5-35B-A3B-Abliterated-MTP-UD-APEX-GGUF</a></td><td>mit</td><td>✓ sha256</td></tr><tr><td>mellum21-fork</td><td><code>Mellum2.1-12B-A2.5B-Thinking-Q4_K_M.gguf</code></td><td>7.52 GiB</td><td><a href="https://huggingface.co/JetBrains/Mellum2.1-12B-A2.5B-Thinking-GGUF">JetBrains/Mellum2.1-12B-A2.5B-Thinking-GGUF</a></td><td>apache-2.0</td><td>✓ sha256 · <strong>restored 2026-11-20</strong></td></tr><tr><td>qwen3next-q4</td><td><code>Qwen3-Next-80B-A3B-Instruct-UD-Q4_K_XL.gguf</code></td><td>42.90 GiB</td><td><a href="https://huggingface.co/unsloth/Qwen3-Next-80B-A3B-Instruct-GGUF">unsloth/Qwen3-Next-80B-A3B-Instruct-GGUF</a></td><td>apache-2.0</td><td>✓ sha256</td></tr><tr><td>qwen38-35b</td><td><code>Qwen3.8-35B-A3B-Distill-Q4_K_M.gguf</code></td><td>20.22 GiB</td><td><a href="https://huggingface.co/empero-ai/Qwen3.8-35B-A3B-Distill-GGUF">empero-ai/Qwen3.8-35B-A3B-Distill-GGUF</a></td><td>apache-2.0</td><td>✓ sha256</td></tr><tr><td>lfm25-24b-a2b</td><td><code>LFM2.5-24B-A2B-QAD-Q4_0.gguf</code></td><td>12.65 GiB</td><td><a href="https://huggingface.co/LiquidAI/LFM2.5-24B-A2B-GGUF">LiquidAI/LFM2.5-24B-A2B-GGUF</a></td><td>other (LFM Open License)</td><td>✓ sha256</td></tr><tr><td>Kimi-Linear-48B-A3B-abl</td><td><code>Kimi-Linear-48B-A3B-Instruct-abliterated-bf16.i1-Q4_K_M.gguf</code></td><td>27.66 GiB</td><td><a href="https://huggingface.co/mradermacher/Kimi-Linear-48B-A3B-Instruct-abliterated-bf16-i1-GGUF">mradermacher/Kimi-Linear-48B-A3B-Instruct-abliterated-bf16-i1-GGUF</a></td><td>mit</td><td>✓ sha256 · <strong>retired 2026-11-05</strong></td></tr><tr><td>qwen38fn-abl</td><td>2 shards</td><td>78.10 GiB</td><td><strong>not recorded</strong></td><td>not recorded</td><td>unverified</td></tr><tr><td>Ornith-1.5-35B</td><td><code>Ornith-1.5-35B-Q4_K_M.gguf</code></td><td>20.22 GiB</td><td><a href="https://huggingface.co/ornith-ai/Ornith-1.5-35B-A3B-GGUF">ornith-ai/Ornith-1.5-35B-A3B-GGUF</a></td><td>mit</td><td>✓ sha256</td></tr><tr><td>ornith35b (uncensored)</td><td><code>Ornith-1.5-35B-Uncensored-YMQ-M.gguf</code></td><td>15.07 GiB</td><td><a href="https://huggingface.co/zerodigest/Ornith-1.5-35B-Uncensored-YMQ-MTP-GGUF">zerodigest/Ornith-1.5-35B-Uncensored-YMQ-MTP-GGUF</a></td><td>apache-2.0</td><td>✓ sha256</td></tr><tr><td>Qwen4-35B-A3B</td><td>3 shards + projector + MTP head</td><td>32.19 GiB</td><td><a href="https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF">ggml-org/Qwen4-35B-A3B-GGUF</a></td><td>apache-2.0</td><td>✓ sha256 · <strong>retired 2026-12-25</strong></td></tr><tr><td>Inkling-2-Mini</td><td><code>Inkling-2-Mini-UD-Q4_K_XL.gguf</code> + <code>mmproj-F16.gguf</code></td><td>17.01 GiB</td><td><a href="https://huggingface.co/unsloth/Inkling-2-Mini-GGUF">unsloth/Inkling-2-Mini-GGUF</a></td><td>apache-2.0</td><td>✓ sha256</td></tr><tr><td>minicpm5-15b-a2b</td><td><code>MiniCPM5-15B-A2.5B-Q4_K_M.gguf</code> + <code>MiniCPM5-15B-A2.5B-DSpark.gguf</code></td><td>9.29 GiB</td><td><a href="https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF">openbmb/MiniCPM5-15B-A2.5B-GGUF</a> + <a href="https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-DSpark-GGUF">DSpark head</a></td><td>apache-2.0</td><td>✓ sha256</td></tr><tr><td>Kolibri-1.1 (Bienenelfe 1.1)</td><td><code>Kolibri-1.1-Q4_K_M.gguf</code></td><td>42.36 GiB</td><td><a href="https://huggingface.co/Xylolabs/Kolibri-1.1-GGUF">Xylolabs/Kolibri-1.1-GGUF</a> (official: <a href="https://huggingface.co/Aleph-Alpha/Bienenelfe-1.1-GGUF">Aleph-Alpha/Bienenelfe-1.1-GGUF</a>)</td><td>apache-2.0</td><td>✓ sha256 (LFS oid)</td></tr><tr><td>Xing4.0-29B-A4B</td><td><code>XingChen-AGI_Xing4.0-29B-A4B-IQ3_XXS.gguf</code></td><td>13.44 GiB</td><td><a href="https://huggingface.co/bartowski/XingChen-AGI_Xing4.0-29B-A4B-GGUF">bartowski/XingChen-AGI_Xing4.0-29B-A4B-GGUF</a></td><td>apache-2.0</td><td>✓ sha256 (LFS oid) · file deleted 2026-12-12</td></tr></tbody></table></div>
+<p>Two rows are <em>unverified</em> because no fetch record survived for them: the MiniCPM-V-4.7 Q6_K file and the two <code>Qwen3.8-Flash-Next-GSQ-RCO-abliterated</code> IQ3_S shards. They predate this record. Their sha256s are in <a href="data/provenance.json"><code>data/provenance.json</code></a>, so checking them against whichever repository you believe they came from is a one-minute job — it is just not a claim this document can make for you.</p>
+<p>Not in this manifest yet: the other on-disk files with Table 4 or t21 rows — <code>air-26b-a4b</code>, <code>gpt-oss-20b-mxfp4</code>, <code>Groot-19B-A3B</code>, the on-disk <code>Axion-1.0-35B</code> IQ3_XXS file, <code>Clover-35B-A3B-Preview (IQ2_M)</code>, the five 16 GiB small files still on disk (<code>gemma-4-12B-QAT</code>, <code>gemma-4-E4B-QAT</code>, <code>qwen3-14b</code>, <code>qwen3-30b-a3b</code>, <code>qwen3-8b</code>), the <code>gemma-4-26B-A4B-QAT + MTP drafter</code> arm and the <a class="sref" href="#s7">&#167;7</a>.6/<a class="sref" href="#s7">&#167;7</a>.7 t21-only files. The files retired on 25 December 2026 are recorded in the retirement ledger with their hashes and restore recipes. Their recorded sha256s, where present, are in <a href="data/provenance.json"><code>data/provenance.json</code></a>.</p>
 <p>Two licence notes worth not skimming. Gemma 1–3 shipped under the Gemma Terms of Use; Gemma 4 is Apache-2.0, so fine-tunes of Gemma 4 inherit Apache-2.0 unless their publisher adds terms — the card quoted here is right. <code>LiquidAI/LFM2.5-24B-A2B-GGUF</code> declares <code>other</code>, which is the LFM Open License; "other" is not a permission, so read it before commercial use.</p>
 <p>Every shard's hash, not just the first: <a href="data/provenance.json"><code>data/provenance.json</code></a>.</p>
 <h2 id="s21">21. Change log</h2>

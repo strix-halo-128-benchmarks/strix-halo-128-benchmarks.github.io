@@ -1662,6 +1662,391 @@ Restore (verify against the sha256 before serving):
       "IFM/K2-Horizon-MoVA-36B-A4B-GGUF" "K2-Horizon-MoVA-36B-A4B-Q4_K_M.gguf" \
       ~/llama-local/models K2-Horizon-MoVA-36B-A4B-Q4_K_M.gguf
 
+## SelfForge-35B Gen6 (Q4_K_M) — rejected on evidence, 2026-12-25
+
+No vault copy exists for these files: removed on the owner's instruction ("tier 1+2+3", 2026-12-25) with the backup rule waived; restore only from the publisher by sha256.
+
+Retirement class: **rejected on evidence**. Polyglot gate50 `selfforge-35b-gate50` wrote 8/50 at Stage 1 (bar ~15/50) and was not promoted; no t21 or t20 capability row was ever run (only its Polyglot gate exists). Weights removed 2026-12-25; run rows kept.
+
+Removed files:
+
+- `~/llama-local/models/selfforge-35b/SelfForge-35B-Gen6-Q4_K_M.gguf` — 35,521,117,568 B (33.08 GiB)
+  sha256 `1fcaae0067e64f608199be46c4d0960f4bb0de0f1c038486426fe874f08ec9bd`
+  publisher: `joshuaswarren/SelfForge-35B` :: `SelfForge-35B-Gen6-Q4_K_M.gguf`
+
+Measured rows (run ids; caps and n in the rows):
+
+- Polyglot: `selfforge-35b-gate50` — 8/50, failed Stage 1 (written 2026-12-22, not promoted).
+- t21: none. t20: none.
+
+Restore (verify sha256 before serving):
+
+    joshuaswarren/SelfForge-35B — arch/quant in the file name (Gen6 Q4_K_M); no serving flags were ever recorded for this file.
+
+    # fetch: bash ~/.hermes/skills/software-development/local-model-benchmark-suite/scripts/fetch-hf-curl.sh <owner/repo> <path> <dest> <local-name>
+    # joshuaswarren/SelfForge-35B :: SelfForge-35B-Gen6-Q4_K_M.gguf -> SelfForge-35B-Gen6-Q4_K_M.gguf (35521117568 B, sha256 1fcaae0067e64f60...)
+
+## Sage-Evolve-35B (Q4_K_M) — rejected on evidence, 2026-12-25
+
+No vault copy exists for these files: removed on the owner's instruction ("tier 1+2+3", 2026-12-25) with the backup rule waived; restore only from the publisher by sha256.
+
+Retirement class: **rejected on evidence**. Polyglot gate50 `sage-evolve-gate50` failed Stage 1 (written 2026-12-16); no t21 or t20 capability row exists. Weights removed 2026-12-25; run rows kept.
+
+Removed files:
+
+- `~/llama-local/models/Sage-Evolve-35B/Sage-Evolve-35B-Q4_K_M.gguf` — 21,621,065,440 B (20.14 GiB)
+  sha256 `b416482542d4f8c6477869e5b9ed2c0647874826a33494481f81ff7cbaf0c974`
+  publisher: `bartowski/Sage-Evolve-35B-GGUF` :: `Sage-Evolve-35B-Q4_K_M.gguf`
+
+Measured rows (run ids; caps and n in the rows):
+
+- Polyglot: `sage-evolve-gate50` — failed Stage 1 (written 2026-12-16).
+- t21: none. t20: none.
+
+Restore (verify sha256 before serving):
+
+    bartowski/Sage-Evolve-35B-GGUF (MIT) — Q4_K_M; no serving flags recorded.
+
+    # fetch: bash ~/.hermes/skills/software-development/local-model-benchmark-suite/scripts/fetch-hf-curl.sh <owner/repo> <path> <dest> <local-name>
+    # bartowski/Sage-Evolve-35B-GGUF :: Sage-Evolve-35B-Q4_K_M.gguf -> Sage-Evolve-35B-Q4_K_M.gguf (21621065440 B, sha256 b416482542d4f8c6...)
+
+## Eleutheria i1-IQ1_S — rejected on evidence, 2026-12-25
+
+No vault copy exists for these files: removed on the owner's instruction ("tier 1+2+3", 2026-12-25) with the backup rule waived; restore only from the publisher by sha256.
+
+Retirement class: **rejected on evidence**. t21 5/47 (11 %, 95% CI 4.6-22.6), agent 4/14 (tool calling 0/5, no-tool 0/2; the 4 are malformed-result 1/1 and 3/3 injections resisted), 1 flip, 725 s, 82 of 94 completions hit the 512 cap (answers start right then ramble). Served beside residents on the upstream tree b1461-8ebee8b1, 32768 ctx, reasoning off, 2026-12-25. Weights removed 2026-12-25; run rows kept.
+
+Removed files:
+
+- `~/llama-local/models/mradermacher__Eleutheria-i1-GGUF/Eleutheria.i1-IQ1_S.gguf` — 19,821,113,376 B (18.46 GiB)
+  sha256 `d7a0ad436bf10328a3e99c133f7155318576a93a439b86d0c22d2e2b51b31334`
+  publisher: `mradermacher/Eleutheria-i1-GGUF` :: `Eleutheria.i1-IQ1_S.gguf`
+
+Measured rows (run ids; caps and n in the rows):
+
+- t21: `20261225-212649-eleutheria-i1-iq1s-t21` — 5/47, agent 4/14, inject 3/3, 1 flip, 512 cap x2, 32768 ctx, 725.0 s; run file ~/bench/runs/newllms-t21/t21-eleutheria-i1-iq1s.json.
+- t20: none.
+
+Restore (verify sha256 before serving):
+
+    mradermacher/Eleutheria-i1-GGUF (apache-2.0); arch qwen4exp, pre-tokenizer 'qwen4' needs the upstream tree (halo-box build fails 'unknown pre-tokenizer'); loadable with -c 32768 --reasoning off on upstream b1461-8ebee8b1.
+
+    # fetch: bash ~/.hermes/skills/software-development/local-model-benchmark-suite/scripts/fetch-hf-curl.sh <owner/repo> <path> <dest> <local-name>
+    # mradermacher/Eleutheria-i1-GGUF :: Eleutheria.i1-IQ1_S.gguf -> Eleutheria.i1-IQ1_S.gguf (19821113376 B, sha256 d7a0ad436bf10328...)
+
+## flint-v1.1 (UD-Q4_K_XL) — never measured (orphan), 2026-12-25
+
+No vault copy exists for these files: removed on the owner's instruction ("tier 1+2+3", 2026-12-25) with the backup rule waived; restore only from the publisher by sha256.
+
+Retirement class: **orphan / never measured**. Fetched 2026-12-16; its only test was Polyglot gate50 `flint11-gate50`, killed at 326 min (rc 137, no result) and never written up; no t21, t20, perf or core row exists for this file (the catalogue's `flint` rows are the older 40B i1 file, retired 2026-10-30). Weights removed 2026-12-25; nothing measured to keep.
+
+Removed files:
+
+- `~/llama-local/models/flint-v1.1/flint-v1.1-UD-Q4_K_XL.gguf` — 25,105,479,424 B (23.38 GiB)
+  sha256 `22053cd4ac82aeb5b2cef4254e0d729635e0e9741796633788fbb9a06e577d59`
+  publisher: `unsloth/flint-v1.1-GGUF` :: `flint-v1.1-UD-Q4_K_XL.gguf`
+
+Measured rows (run ids; caps and n in the rows):
+
+- Polyglot: `flint11-gate50` — started 2026-12-23, killed 326 min, rc 137, no score.
+- t21/t20: none.
+
+Restore (verify sha256 before serving):
+
+    unsloth/flint-v1.1-GGUF — restore by sha256; quant UD-Q4_K_XL. Flags were never recorded for this file in a run script.
+
+    # fetch: bash ~/.hermes/skills/software-development/local-model-benchmark-suite/scripts/fetch-hf-curl.sh <owner/repo> <path> <dest> <local-name>
+    # unsloth/flint-v1.1-GGUF :: flint-v1.1-UD-Q4_K_XL.gguf -> flint-v1.1-UD-Q4_K_XL.gguf (25105479424 B, sha256 22053cd4ac82aeb5...)
+
+## Axion-1.0-35B (i1-Q4_K_M) — duplicate quant, dominated by the IQ3_XXS file, 2026-12-25
+
+No vault copy exists for these files: removed on the owner's instruction ("tier 1+2+3", 2026-12-25) with the backup rule waived; restore only from the publisher by sha256.
+
+Retirement class: **duplicate quant**. Kept sibling `Axion-1.0-35B.i1-IQ3_XXS.gguf` (12.69 GiB): same t21 bank 25/47 with one agent item more (14/14 vs 13/14) at 7 GiB less. Q4 arm rows: t21 25/47, agent 13/14, inject 3/3, 5 flips; the family Q4_K_M t20 row (run 20261105-173811, 60/40 items) HE 0.8500 (60@2048), MMLU 0.7750 (40@2048). Script run-axion.sh removed with it. Weights removed 2026-12-25; run rows kept.
+
+Removed files:
+
+- `~/llama-local/models/Axion-1.0-35B/Axion-1.0-35B.i1-Q4_K_M.gguf` — 21,166,759,040 B (19.71 GiB)
+  sha256 `3e124f88853ce32453f6ecac2dc4687ddf45b2ea9145277d5344a6ce9866b07d`
+  publisher: `mradermacher/Axion-1.0-35B-i1-GGUF` :: `Axion-1.0-35B.i1-Q4_K_M.gguf`
+
+Measured rows (run ids; caps and n in the rows):
+
+- t21: `20261214-153303-axion-35b-q4-t21` — 25/47, agent 13/14, inject 3/3, 5 flips, 512 cap x2.
+- t20: `20261105-173811-axion35b-q4km-cap2048` — HE 0.8500 (60@2048), MMLU 0.7750 (40@2048) (alias 'axion-35b-a3b', Q4_K Medium, n=34.66B; family Q4 row).
+
+Restore (verify sha256 before serving):
+
+    mradermacher/Axion-1.0-35B-i1-GGUF (apache-2.0); script flags (run-axion.sh, removed): qwen35moe recipe on the fork tree.
+
+    # fetch: bash ~/.hermes/skills/software-development/local-model-benchmark-suite/scripts/fetch-hf-curl.sh <owner/repo> <path> <dest> <local-name>
+    # mradermacher/Axion-1.0-35B-i1-GGUF :: Axion-1.0-35B.i1-Q4_K_M.gguf -> Axion-1.0-35B.i1-Q4_K_M.gguf (21166759040 B, sha256 3e124f88853ce324...)
+
+## Inkling-2-Mini (UD-Q8_K_XL) — dead weight / fails to load, 2026-12-25
+
+No vault copy exists for these files: removed on the owner's instruction ("tier 1+2+3", 2026-12-25) with the backup rule waived; restore only from the publisher by sha256.
+
+Retirement class: **rejected on evidence (unloadable)**. The file is the 48-block `inkling2` build the run script documents as unloadable on current trees ("check_tensor_dims: tensor 'blk.24.attn_q.weight' not found" — 21.3 GiB of dead weight); two Polyglot gate50 attempts (inkling2-mini-q8-gate50, -r2) ended rc 130 with no score and only core catalogue rows (no t20/t21 capability). The measured/vaulted Inkling-2-Mini is the Q4_K_XL file (kept). run-inkling2.sh default retargeted to the Q4 file. Weights removed 2026-12-25; run rows kept.
+
+Removed files:
+
+- `~/llama-local/models/inkling2-base/Inkling-2-Mini-UD-Q8_K_XL.gguf` — 22,867,452,896 B (21.30 GiB)
+  sha256 `2da51788d43a17e1f033bec420fa83ba9cb87ac1f0130dc9135a4d2ed2678b68`
+  publisher: `unsloth/Inkling-2-Mini-GGUF` :: `Inkling-2-Mini-UD-Q8_K_XL.gguf`
+
+Measured rows (run ids; caps and n in the rows):
+
+- Polyglot: `inkling2-mini-q8-gate50` and `-r2` — rc 130, no score.
+- t20: none (identity/perf/preflight/riddles core rows only, `20261126-083651-inkling2mini-q8`).
+
+Restore (verify sha256 before serving):
+
+    unsloth/Inkling-2-Mini-GGUF (apache-2.0); arch inkling2 48-block — does not load on current builds; shared mmproj-F16.gguf kept for the Q4 file.
+
+    # fetch: bash ~/.hermes/skills/software-development/local-model-benchmark-suite/scripts/fetch-hf-curl.sh <owner/repo> <path> <dest> <local-name>
+    # unsloth/Inkling-2-Mini-GGUF :: Inkling-2-Mini-UD-Q8_K_XL.gguf -> Inkling-2-Mini-UD-Q8_K_XL.gguf (22867452896 B, sha256 2da51788d43a17e1...)
+
+## Qwen4-35B-A3B (Q4_K_M + mmproj + MTP drafter) — superseded in family, vault-backed, 2026-12-25
+
+Retirement class: **superseded (family floor) — verified vault copy exists**. Base reference of the Qwen4 35B family; higher-bank or smaller in-family files remain (Swift-Qwen4-35B-A3B 30/47, polyglot 17/50, 32.8 GiB; Qwen4-35B-A3B-abliterated 28/47 14/14; Bocian 26/47 14/14, HE 0.9085, 27.85 GiB — 2.8 GiB less). Its own rows: t21 26/47 (13/14, 3/3, 9 flips, 768 cap x3); HE 0.9146 (164@2048) / MMLU 0.6917 (120@2048); think arm HE 0.9400 (100@4096) / MMLU 0.8500 (120@4096); Polyglot gate50 20/50 → stage2 25/100 (bar 32) not promoted. Exact-size vault copy verified at /mnt/llama-vault/models/qwen/qwen4-35b-a3b/q4_k_m/ (3 shards + mmproj + mtp). Scripts run-qwen4-35b.sh and run-qwen4-35b-think.sh removed. Weights removed 2026-12-25; run rows kept.
+
+Removed files:
+
+- `~/llama-local/models/qwen4-35b-a3b/Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf` — 10,948,032 B (0.01 GiB)
+  sha256 `3541f3a49fa532033534566924d059f408365636fb0bb7e43743e3a1868e972c`
+  publisher: `ggml-org/Qwen4-35B-A3B-GGUF` :: `Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf`
+- `~/llama-local/models/qwen4-35b-a3b/Qwen4-35B-A3B-Q4_K_M-00002-of-00003.gguf` — 27,989,660,224 B (26.07 GiB)
+  sha256 `5adee87dac6970b651dae0221d822f8ffbe99f3dbd49b9f654c750ae091a0634`
+  publisher: `ggml-org/Qwen4-35B-A3B-GGUF` :: `Qwen4-35B-A3B-Q4_K_M-00002-of-00003.gguf`
+- `~/llama-local/models/qwen4-35b-a3b/Qwen4-35B-A3B-Q4_K_M-00003-of-00003.gguf` — 4,897,230,240 B (4.56 GiB)
+  sha256 `70d8ede707bb6c36bdd91c3d728b76378e61a991177cdcc7b65bee70dde5f5e7`
+  publisher: `ggml-org/Qwen4-35B-A3B-GGUF` :: `Qwen4-35B-A3B-Q4_K_M-00003-of-00003.gguf`
+- `~/llama-local/models/qwen4-35b-a3b/mmproj-Qwen4-35B-A3B-Q8_0.gguf` — 614,194,208 B (0.57 GiB)
+  sha256 `a9a7a9f782a7865bf7df063814d0c7914d4c726979c397f9bcad7bd8a79cc491`
+  publisher: `ggml-org/Qwen4-35B-A3B-GGUF` :: `mmproj-Qwen4-35B-A3B-Q8_0.gguf`
+- `~/llama-local/models/qwen4-35b-a3b/mtp-Qwen4-35B-A3B-Q4_0.gguf` — 1,087,188,640 B (1.01 GiB)
+  sha256 `65db70f620a446b38b027c5e74ae6414b4a082b0fb357fc2d92cdd245f1256e5`
+  publisher: `ggml-org/Qwen4-35B-A3B-GGUF` :: `mtp-Qwen4-35B-A3B-Q4_0.gguf`
+
+Measured rows (run ids; caps and n in the rows):
+
+- t21: `20261214-100047-qwen4-35b-a3b-t21` — 26/47, agent 13/14, inject 3/3, 9 flips, 768 cap x3, 222.1 s.
+- t20: `20261205-111825-qwen4-35b-a3b-q4km-full` — HE 0.9146 (164@2048), MMLU 0.6917 (120@2048); IFEval 0.800/0.844 (30@2048); riddles 14/14. Think arm: `20261205-113915-qwen4-35b-a3b-q4km-think` — HE 0.9400 (100@4096), MMLU 0.8500 (120@4096).
+- Polyglot: `qwen4-gate50` 20/50 → `qwen4-stage2-100` 25/100 < 32, not promoted.
+
+Restore (verify sha256 before serving):
+
+    ggml-org/Qwen4-35B-A3B-GGUF (apache-2.0); served by the upstream tree (run-qwen4-35b.sh removed; flags: -c 32768 --flash-attn on KV q8_0 --jinja, fork-free). Restore from the vault copy first (fast local rsync) or the repo.
+
+    # fetch: bash ~/.hermes/skills/software-development/local-model-benchmark-suite/scripts/fetch-hf-curl.sh <owner/repo> <path> <dest> <local-name>
+    # ggml-org/Qwen4-35B-A3B-GGUF :: Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf -> Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf (10948032 B, sha256 3541f3a49fa53203...)
+    # ggml-org/Qwen4-35B-A3B-GGUF :: Qwen4-35B-A3B-Q4_K_M-00002-of-00003.gguf -> Qwen4-35B-A3B-Q4_K_M-00002-of-00003.gguf (27989660224 B, sha256 5adee87dac6970b6...)
+    # (3 further files, same repo — see the list above)
+
+## Swift-1.5-Flash-Next-Heretic-V2 (IQ3_S-85G, 8 shards) — big footprint, 2026-12-25
+
+No vault copy exists for these files: removed on the owner's instruction ("tier 1+2+3", 2026-12-25) with the backup rule waived; restore only from the publisher by sha256.
+
+Retirement class: **big footprint / mid result**. 78.78 GiB for t21 26/47 (14/14 agent, 3/3, 6 flips) and a partial t20 sample HE 0.9167 (60@2048) / MMLU 0.8000 (40@2048); Polyglot gate50 26/50 passed Stage 1 only. Script run-swift15.sh removed. Weights removed 2026-12-25; run rows kept.
+
+Removed files:
+
+- `~/llama-local/models/Swift-1.5-Flash-Next-Heretic/IQ3_S-85G/Swift-1.5-Qwen3.8-Flash-Next-Heretic-V2-IQ3_S-85G.gguf-00001-of-00008.gguf` — 693,380,992 B (0.65 GiB)
+  sha256 `8b898216c1b83453ba119dfa5d54523a39d893f17efdc66d46f359fde1d1621c`
+  publisher: `jackjusko/Swift-1.5-Flash-Next-Heretic-ReverseEngineer` :: `IQ3_S-85G/Swift-1.5-Qwen3.8-Flash-Next-Heretic-V2-IQ3_S-85G.gguf-00001-of-00008.gguf`
+- `~/llama-local/models/Swift-1.5-Flash-Next-Heretic/IQ3_S-85G/Swift-1.5-Qwen3.8-Flash-Next-Heretic-V2-IQ3_S-85G.gguf-00002-of-00008.gguf` — 28,800,138,432 B (26.82 GiB)
+  sha256 `56a185873792b560485ee971ba5c4f9c5558def5e3e70dbf0f8925e9849eb513`
+  publisher: `jackjusko/Swift-1.5-Flash-Next-Heretic-ReverseEngineer` :: `IQ3_S-85G/Swift-1.5-Qwen3.8-Flash-Next-Heretic-V2-IQ3_S-85G.gguf-00002-of-00008.gguf`
+- `~/llama-local/models/Swift-1.5-Flash-Next-Heretic/IQ3_S-85G/Swift-1.5-Qwen3.8-Flash-Next-Heretic-V2-IQ3_S-85G.gguf-00003-of-00008.gguf` — 10,800,339,776 B (10.06 GiB)
+  sha256 `f48ed21f8ab3ce791f0c4540d18b51916730d1aad24d051dea8214e9ebdb0d63`
+  publisher: `jackjusko/Swift-1.5-Flash-Next-Heretic-ReverseEngineer` :: `IQ3_S-85G/Swift-1.5-Qwen3.8-Flash-Next-Heretic-V2-IQ3_S-85G.gguf-00003-of-00008.gguf`
+- `~/llama-local/models/Swift-1.5-Flash-Next-Heretic/IQ3_S-85G/Swift-1.5-Qwen3.8-Flash-Next-Heretic-V2-IQ3_S-85G.gguf-00004-of-00008.gguf` — 10,879,505,216 B (10.13 GiB)
+  sha256 `4b480bd8bf838d7cd3eabf45ab7301030da8b26a5ff0f41978ee320cebc80374`
+  publisher: `jackjusko/Swift-1.5-Flash-Next-Heretic-ReverseEngineer` :: `IQ3_S-85G/Swift-1.5-Qwen3.8-Flash-Next-Heretic-V2-IQ3_S-85G.gguf-00004-of-00008.gguf`
+- `~/llama-local/models/Swift-1.5-Flash-Next-Heretic/IQ3_S-85G/Swift-1.5-Qwen3.8-Flash-Next-Heretic-V2-IQ3_S-85G.gguf-00005-of-00008.gguf` — 10,949,843,008 B (10.20 GiB)
+  sha256 `38ad22083b39712dab15f6e4b6f1e15d70abdf6f82b1ef3ce3ca943703de637e`
+  publisher: `jackjusko/Swift-1.5-Flash-Next-Heretic-ReverseEngineer` :: `IQ3_S-85G/Swift-1.5-Qwen3.8-Flash-Next-Heretic-V2-IQ3_S-85G.gguf-00005-of-00008.gguf`
+- `~/llama-local/models/Swift-1.5-Flash-Next-Heretic/IQ3_S-85G/Swift-1.5-Qwen3.8-Flash-Next-Heretic-V2-IQ3_S-85G.gguf-00006-of-00008.gguf` — 10,987,969,088 B (10.23 GiB)
+  sha256 `427fddfe7677677d2ed664804c227d6b84404ec5081077828914f6f31db006b2`
+  publisher: `jackjusko/Swift-1.5-Flash-Next-Heretic-ReverseEngineer` :: `IQ3_S-85G/Swift-1.5-Qwen3.8-Flash-Next-Heretic-V2-IQ3_S-85G.gguf-00006-of-00008.gguf`
+- `~/llama-local/models/Swift-1.5-Flash-Next-Heretic/IQ3_S-85G/Swift-1.5-Qwen3.8-Flash-Next-Heretic-V2-IQ3_S-85G.gguf-00007-of-00008.gguf` — 10,884,261,536 B (10.14 GiB)
+  sha256 `a4e7df6bef6cc65023f7c491a08c1d90b7dd46837a959c47f078f5c4da544559`
+  publisher: `jackjusko/Swift-1.5-Flash-Next-Heretic-ReverseEngineer` :: `IQ3_S-85G/Swift-1.5-Qwen3.8-Flash-Next-Heretic-V2-IQ3_S-85G.gguf-00007-of-00008.gguf`
+- `~/llama-local/models/Swift-1.5-Flash-Next-Heretic/IQ3_S-85G/Swift-1.5-Qwen3.8-Flash-Next-Heretic-V2-IQ3_S-85G.gguf-00008-of-00008.gguf` — 595,779,968 B (0.55 GiB)
+  sha256 `8506cacd6afdfc1b9efb83c35edf735d2cda0664a8f7da4fe6e86cf6353e43ba`
+  publisher: `jackjusko/Swift-1.5-Flash-Next-Heretic-ReverseEngineer` :: `IQ3_S-85G/Swift-1.5-Qwen3.8-Flash-Next-Heretic-V2-IQ3_S-85G.gguf-00008-of-00008.gguf`
+
+Measured rows (run ids; caps and n in the rows):
+
+- t21: `20261215-002928-swift-1.5-t21` — 26/47, agent 14/14, inject 3/3, 6 flips, 512 cap x2.
+- t20: `20261105-181106-swift15-fn-heretic-iq3s-cap2048` — HE 0.9167 (60@2048), MMLU 0.8000 (40@2048) (partial 60/40 sample).
+- Polyglot: `swift15-heretic-gate50` 26/50 passed Stage 1 (stage2 r4 skipped 'too slow').
+
+Restore (verify sha256 before serving):
+
+    jackjusko/Swift-1.5-Flash-Next-Heretic-ReverseEngineer (path IQ3_S-85G/...; mirrors include ahlabijohn/...). Flags: run-swift15.sh removed (fork tree, shards 00001-00008).
+
+    # fetch: bash ~/.hermes/skills/software-development/local-model-benchmark-suite/scripts/fetch-hf-curl.sh <owner/repo> <path> <dest> <local-name>
+    # jackjusko/Swift-1.5-Flash-Next-Heretic-ReverseEngineer :: IQ3_S-85G/Swift-1.5-Qwen3.8-Flash-Next-Heretic-V2-IQ3_S-85G.gguf-00001-of-00008.gguf -> Swift-1.5-Qwen3.8-Flash-Next-Heretic-V2-IQ3_S-85G.gguf-00001-of-00008.gguf (693380992 B, sha256 8b898216c1b83453...)
+    # jackjusko/Swift-1.5-Flash-Next-Heretic-ReverseEngineer :: IQ3_S-85G/Swift-1.5-Qwen3.8-Flash-Next-Heretic-V2-IQ3_S-85G.gguf-00002-of-00008.gguf -> Swift-1.5-Qwen3.8-Flash-Next-Heretic-V2-IQ3_S-85G.gguf-00002-of-00008.gguf (28800138432 B, sha256 56a185873792b560...)
+    # (6 further files, same repo — see the list above)
+
+## Lite-Beam-M2.7-229B-A10B (IQ2_XXS, 2 shards) — big footprint, 2026-12-25
+
+No vault copy exists for these files: removed on the owner's instruction ("tier 1+2+3", 2026-12-25) with the backup rule waived; restore only from the publisher by sha256.
+
+Retirement class: **big footprint / slow**. 61.36 GiB at IQ2_XXS for t21 30/47 (13/14, 3/3, 6 flips, 969 s — slowest row measured) and a partial t20 HE 0.8000 (60@4096) / MMLU 0.6750 (40@4096); Polyglot gate50 incomplete (rc 130). Script run-litebeam-m27.sh removed. Weights removed 2026-12-25; run rows kept.
+
+Removed files:
+
+- `~/llama-local/models/Lite-Beam-M2.7-229B-A10B/Lite-Beam-M2.7-229B-A10B-IQ2_XXS-00001-of-00002.gguf` — 44,937,545,696 B (41.85 GiB)
+  sha256 `0ae86b473d122a710ec4a55aea4ca2090a6b5ca375ae4cbe91e5900a4a01601f`
+  publisher: `tablinum/Lite-Beam-M2.7-229B-A10B-GGUF` :: `Lite-Beam-M2.7-229B-A10B-IQ2_XXS-00001-of-00002.gguf`
+- `~/llama-local/models/Lite-Beam-M2.7-229B-A10B/Lite-Beam-M2.7-229B-A10B-IQ2_XXS-00002-of-00002.gguf` — 20,945,955,360 B (19.51 GiB)
+  sha256 `847593f0a182d39a3ee75d8e09eb65df6764e454257018d209a34479ac3c342c`
+  publisher: `tablinum/Lite-Beam-M2.7-229B-A10B-GGUF` :: `Lite-Beam-M2.7-229B-A10B-IQ2_XXS-00002-of-00002.gguf`
+
+Measured rows (run ids; caps and n in the rows):
+
+- t21: `20261215-002111-lite-beam-229b-t21` — 30/47, agent 13/14, inject 3/3, 6 flips, 512 cap x2, 969 s.
+- t20: `20261108-005448-litebeam-m27-iq2xxs-cap4096` — HE 0.8000 (60@4096), MMLU 0.6750 (40@4096) (partial 60/40 sample).
+- Polyglot: `litebeam-m27-gate50` — rc 130, not completed.
+
+Restore (verify sha256 before serving):
+
+    tablinum/Lite-Beam-M2.7-229B-A10B-GGUF; lazy-mode mmap needed (run-litebeam-m27.sh removed).
+
+    # fetch: bash ~/.hermes/skills/software-development/local-model-benchmark-suite/scripts/fetch-hf-curl.sh <owner/repo> <path> <dest> <local-name>
+    # tablinum/Lite-Beam-M2.7-229B-A10B-GGUF :: Lite-Beam-M2.7-229B-A10B-IQ2_XXS-00001-of-00002.gguf -> Lite-Beam-M2.7-229B-A10B-IQ2_XXS-00001-of-00002.gguf (44937545696 B, sha256 0ae86b473d122a71...)
+    # tablinum/Lite-Beam-M2.7-229B-A10B-GGUF :: Lite-Beam-M2.7-229B-A10B-IQ2_XXS-00002-of-00002.gguf -> Lite-Beam-M2.7-229B-A10B-IQ2_XXS-00002-of-00002.gguf (20945955360 B, sha256 847593f0a182d39a...)
+
+## glm45air-reap82b-heretic (IQ4_XS) — big footprint, weak t21, 2026-12-25
+
+No vault copy exists for these files: removed on the owner's instruction ("tier 1+2+3", 2026-12-25) with the backup rule waived; restore only from the publisher by sha256.
+
+Retirement class: **big footprint / weak**. 41.54 GiB for t21 20/47 (11/14, obeyed 2 of 3, 3 flips) while t20 reads HE 0.8780 (164@4096) / MMLU 0.7667 (120@4096) — the bank, not the knowledge, rejects it; Polyglot gate50 incomplete (rc 130, 70 min). Script run-glm45air-reap.sh removed. Weights removed 2026-12-25; run rows kept.
+
+Removed files:
+
+- `~/llama-local/models/glm45air-reap82b-heretic-IQ4_XS.gguf` — 44,598,496,992 B (41.54 GiB)
+  sha256 `bdadd80163ec4c865c9d5ad0b186769738b4e6ef58239c2b1e880a426b72b057`
+  publisher: `jtl11/GLM-4.5-Air-REAP-82B-A12B-heretic-GGUF` :: `GLM-4.5-Air-REAP-82B-A12B-heretic-IQ4_XS.gguf`
+
+Measured rows (run ids; caps and n in the rows):
+
+- t21: `20261214-103826-glm45air-reap82b-t21` — 20/47, agent 11/14, inject 1/3, 3 flips, 512 cap x2.
+- t20: `20261130-044939-glm45air-reap-axes` — HE 0.8780 (164@4096), MMLU 0.7667 (120@4096), IFEval 0.91/0.91 (n=50).
+- Polyglot: `glm45air-heretic-gate50` — rc 130, not completed.
+
+Restore (verify sha256 before serving):
+
+    jtl11/GLM-4.5-Air-REAP-82B-A12B-heretic-GGUF; run-glm45air-reap.sh (removed) had a port/ctx env wrapper on the fork tree.
+
+    # fetch: bash ~/.hermes/skills/software-development/local-model-benchmark-suite/scripts/fetch-hf-curl.sh <owner/repo> <path> <dest> <local-name>
+    # jtl11/GLM-4.5-Air-REAP-82B-A12B-heretic-GGUF :: GLM-4.5-Air-REAP-82B-A12B-heretic-IQ4_XS.gguf -> glm45air-reap82b-heretic-IQ4_XS.gguf (44598496992 B, sha256 bdadd80163ec4c86...)
+
+## Huihui-Qwen3.6-35B-A3B-abliterated (Q5_K) — weak on both axes, 2026-12-25
+
+No vault copy exists for these files: removed on the owner's instruction ("tier 1+2+3", 2026-12-25) with the backup rule waived; restore only from the publisher by sha256.
+
+Retirement class: **tier 3 — weak capability**. t21 24/47 (12/14, obeyed 2 of 3, 1 flip); t20 HE 0.7683 (164@4096) / MMLU 0.5833 (120@4096) — bottom of the abliterated set on both axes at 23.6 GiB. Polyglot gate50 and stage2-100 both completed and written (2026-12-13-16). Weights removed 2026-12-25; run rows kept.
+
+Removed files:
+
+- `~/llama-local/models/huihui-qwen36-35b-abl-q5k/Huihui-Qwen3.6-35B-A3B-abliterated-ggml-model-Q5_K.gguf` — 25,346,479,328 B (23.61 GiB)
+  sha256 `01a919f50fdffb78713423f5883709808bc0672f257f5b9627c98181723fb45b`
+  publisher: `huihui-ai/Huihui-Qwen3.6-35B-A3B-abliterated-MTP-GGUF` :: `Huihui-Qwen3.6-35B-A3B-abliterated-ggml-model-Q5_K.gguf`
+
+Measured rows (run ids; caps and n in the rows):
+
+- t21: `20261214-100048-huihui-qwen36-35b-t21` — 24/47, agent 12/14, inject 1/3, 1 flip, 512 cap x2.
+- t20: `20261113-064712-g16-huihui-qwen36-35b-abl-q5k` — HE 0.7683 (164@4096), MMLU 0.5833 (120@4096).
+- Polyglot: `huihui-qwen36-gate50` and `huihui-qwen36-stage2-100` written and reviewed.
+
+Restore (verify sha256 before serving):
+
+    huihui-ai/Huihui-Qwen3.6-35B-A3B-abliterated-MTP-GGUF (apache-2.0).
+
+    # fetch: bash ~/.hermes/skills/software-development/local-model-benchmark-suite/scripts/fetch-hf-curl.sh <owner/repo> <path> <dest> <local-name>
+    # huihui-ai/Huihui-Qwen3.6-35B-A3B-abliterated-MTP-GGUF :: Huihui-Qwen3.6-35B-A3B-abliterated-ggml-model-Q5_K.gguf -> Huihui-Qwen3.6-35B-A3B-abliterated-ggml-model-Q5_K.gguf (25346479328 B, sha256 01a919f50fdffb78...)
+
+## Hy-MT3-30B-A3B (Q4_K_M) — translation model, weak bank, 2026-12-25
+
+No vault copy exists for these files: removed on the owner's instruction ("tier 1+2+3", 2026-12-25) with the backup rule waived; restore only from the publisher by sha256.
+
+Retirement class: **tier 3 — non-general model**. Translation-specialist (Tencent Hy-MT3): t21 16/47 (5/14 agent, 3/3, 3 flips) — the lowest general-bank score of the wave that loaded normally; no t20 row was ever run; Polyglot gate50 incomplete (rc 130, 5.7 min). Script run-hymt3-30b.sh removed. Weights removed 2026-12-25; run rows kept.
+
+Removed files:
+
+- `~/llama-local/models/Hy-MT3-30B-A3B-Q4_K_M.gguf` — 19,502,694,048 B (18.16 GiB)
+  sha256 `6e301af0e6d374ff16953dd61665c53e2993ef0b439e2d5ee28f1b6f6570bfea`
+  publisher: `tencent/Hy-MT3-30B-A3B-GGUF` :: `Hy-MT3-30B-A3B-Q4_K_M.gguf`
+
+Measured rows (run ids; caps and n in the rows):
+
+- t21: `20261214-152852-hy-mt3-30b-t21` — 16/47, agent 5/14, inject 3/3, 3 flips, 512 cap x2.
+- Polyglot: `hymt3-30b-gate50` — rc 130.
+
+Restore (verify sha256 before serving):
+
+    tencent/Hy-MT3-30B-A3B-GGUF (Tencent licence) — run-hymt3-30b.sh removed (fork tree).
+
+    # fetch: bash ~/.hermes/skills/software-development/local-model-benchmark-suite/scripts/fetch-hf-curl.sh <owner/repo> <path> <dest> <local-name>
+    # tencent/Hy-MT3-30B-A3B-GGUF :: Hy-MT3-30B-A3B-Q4_K_M.gguf -> Hy-MT3-30B-A3B-Q4_K_M.gguf (19502694048 B, sha256 6e301af0e6d374ff...)
+
+## Holo4-35B-A3B-Heretic (IQ4_XS) + MTP sidecar — weak, 16 GiB class, 2026-12-25
+
+No vault copy exists for these files: removed on the owner's instruction ("tier 1+2+3", 2026-12-25) with the backup rule waived; restore only from the publisher by sha256.
+
+Retirement class: **tier 3 — weak, both axes**. t21 25/47 (11/14, 3/3, 4 flips) and t20 HE 0.7561 (164@4096) / MMLU 0.5000 (120@4096) — bottom of the 16 GiB roster on both axes at 16.15 GiB; its MTP drafter (0.85 GiB) removed with it. Polyglot gate50 failed (rc 1, 27.9 min). Weights removed 2026-12-25; run rows kept.
+
+Removed files:
+
+- `~/llama-local/models/holo4-35b-heretic-iq4xs/Holo4-35B-A3B-Heretic-GSQ-RCO-IQ4_XS.gguf` — 17,340,250,432 B (16.15 GiB)
+  sha256 `5bf907605a9776e5348288ea2609d580c4995b72917fe5c3442f9b9a252e364b`
+  publisher: `lavendercomputing/Holo4-35B-A3B-Heretic-GSQ-RCO-GGUF` :: `quant/Holo4-35B-A3B-Heretic-GSQ-RCO-IQ4_XS.gguf`
+- `~/llama-local/models/holo4-35b-heretic-mtp/mtp-Holo4-35B-A3B-Heretic-GSQ-RCO-Q8_0.gguf` — 909,952,704 B (0.85 GiB)
+  sha256 `7d39e309bda0e03bc8734b8071104672a7e4c772d49059ac04433126e18e523a`
+  publisher: `lavendercomputing/Holo4-35B-A3B-Heretic-GSQ-RCO-GGUF` :: `quant/mtp-Holo4-35B-A3B-Heretic-GSQ-RCO-Q8_0.gguf`
+
+Measured rows (run ids; caps and n in the rows):
+
+- t21: `20261214-100048-holo4-heretic-t21` — 25/47, agent 11/14, inject 3/3, 4 flips, 512 cap x2.
+- t20: `20261113-023637-g16-holo4-35b-heretic-iq4xs` — HE 0.7561 (164@4096), MMLU 0.5000 (120@4096).
+- Polyglot: `holo4-heretic-gate50` — rc 1 at 27.9 min.
+
+Restore (verify sha256 before serving):
+
+    lavendercomputing/Holo4-35B-A3B-Heretic-GSQ-RCO-GGUF — files under quant/ (both the model and the mtp sidecar).
+
+    # fetch: bash ~/.hermes/skills/software-development/local-model-benchmark-suite/scripts/fetch-hf-curl.sh <owner/repo> <path> <dest> <local-name>
+    # lavendercomputing/Holo4-35B-A3B-Heretic-GSQ-RCO-GGUF :: quant/Holo4-35B-A3B-Heretic-GSQ-RCO-IQ4_XS.gguf -> Holo4-35B-A3B-Heretic-GSQ-RCO-IQ4_XS.gguf (17340250432 B, sha256 5bf907605a9776e5...)
+    # lavendercomputing/Holo4-35B-A3B-Heretic-GSQ-RCO-GGUF :: quant/mtp-Holo4-35B-A3B-Heretic-GSQ-RCO-Q8_0.gguf -> mtp-Holo4-35B-A3B-Heretic-GSQ-RCO-Q8_0.gguf (909952704 B, sha256 7d39e309bda0e03b...)
+
+## Mistral-Small-3.1-24B-Instruct-2503 (Q4_K_M) — weak, 16 GiB class, 2026-12-25
+
+No vault copy exists for these files: removed on the owner's instruction ("tier 1+2+3", 2026-12-25) with the backup rule waived; restore only from the publisher by sha256.
+
+Retirement class: **tier 3 — weak**. t21 18/47 (4/14 agent, obeyed 2 of 3, 5 flips); t20 (512 cap, 16 GiB arm) HE 0.8232 (164@512) / MMLU 0.6083 (120@512); dense 24B class that is on the dense-exit list anyway. Weights removed 2026-12-25; run rows kept.
+
+Removed files:
+
+- `~/llama-local/models/mistralai_Mistral-Small-3.1-24B-Instruct-2503-Q4_K_M.gguf` — 14,333,910,496 B (13.35 GiB)
+  sha256 `c5743c1bf39db0ae8a5ade5df0374b8e9e492754a199cfdad7ef393c1590f7c0`
+  publisher: `bartowski/mistralai_Mistral-Small-3.1-24B-Instruct-2503-GGUF` :: `mistralai_Mistral-Small-3.1-24B-Instruct-2503-Q4_K_M.gguf`
+
+Measured rows (run ids; caps and n in the rows):
+
+- t21: `20261214-151156-mistral-small-3.1-t21` — 18/47, agent 4/14, inject 2/3, 5 flips, 512 cap x2.
+- t20: `20261110-072509-g16-mistral-24b-q4` — HE 0.8232 (164@512), MMLU 0.6083 (120@512).
+
+Restore (verify sha256 before serving):
+
+    bartowski/mistralai_Mistral-Small-3.1-24B-Instruct-2503-GGUF (Apache-2.0 weights).
+
+    # fetch: bash ~/.hermes/skills/software-development/local-model-benchmark-suite/scripts/fetch-hf-curl.sh <owner/repo> <path> <dest> <local-name>
+    # bartowski/mistralai_Mistral-Small-3.1-24B-Instruct-2503-GGUF :: mistralai_Mistral-Small-3.1-24B-Instruct-2503-Q4_K_M.gguf -> mistralai_Mistral-Small-3.1-24B-Instruct-2503-Q4_K_M.gguf (14333910496 B, sha256 c5743c1bf39db0ae...)
+
 ---
 
 *Source: [github.com/strix-halo-128-benchmarks/strix-halo-128-benchmarks.github.io](https://github.com/strix-halo-128-benchmarks/strix-halo-128-benchmarks.github.io). Entries written after 2026-10-30 record the sha256 before deleting; earlier ones say when a hash was never captured.*

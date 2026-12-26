@@ -1,7 +1,7 @@
 # Leaderboards, by axis
 > **© 2026 Dom Ashworth (https://github.com/barmynon) · strix-halo-128-benchmarks.** Text, figures and data: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — reuse and quote with credit, a link to the licence, and a note of any changes. Scripts: [MIT](https://github.com/strix-halo-128-benchmarks/strix-halo-128-benchmarks.github.io/blob/main/LICENSE-MIT). Model weights keep their own licences. **Cite:** Dom Ashworth, *Local LLM benchmarks on AMD Strix Halo (gfx1151), and the 16 GiB VRAM class* (2026), https://strix-halo-128-benchmarks.github.io/ — see `CITATION.cff`.
 
-> **Cut from the main report v1.56** on 2026-12-20. This page has no version of its own: every row below is a projection of that report — Table 4 for the code, knowledge and speed axes, §7.5–§7.7 for t21 — regenerated on each build by `scripts/leaderboards.py`, so a correction appears here in the same build it appears there.
+> **Cut from the main report v1.57** on 2026-12-26. This page has no version of its own: every row below is a projection of that report — Table 4 for the code, knowledge and speed axes, §7.5–§7.7 for t21 — regenerated on each build by `scripts/leaderboards.py`, so a correction appears here in the same build it appears there.
 
 
 Every number here comes from the same matrix as the report, with the same rules. Ranked on one axis at a
@@ -29,7 +29,7 @@ local roster (wave 1) and the seven files that need the residents stopped (wave 
 and speed tables carry the full measured roster; a model that appears below and not above has not been
 asked t21, not failed it.
 
-60 measured rows: **38 servable**, 22 retired but kept in place, because a
+60 measured rows: **33 servable**, 27 retired but kept in place, because a
 leaderboard with the failures deleted is how the same 60 GB gets downloaded twice.
 
 ---
@@ -164,10 +164,10 @@ re-run with the guard hold file in place, and differ by at most two items.
 | 19 | Inkling-2-Mini (Q4_K_XL) | 0.9207 | 164 | 4096 | upstream b1461-8ebee8b1 | 2026-12-06 | ✓ |
 | 20 | qwen3next-q6 | 0.9207 | 164 | 2048 | fork pre-identity | 2026-10-10 | ✓ |
 | 21 | flint (i1-Q4_K_M) | 0.9167 | 60 | 4096 | flint pre-identity | 2026-10-25 | ✗ retired |
-| 22 | Swift-1.5-FN-Heretic | 0.9167 | 60 | 2048 | fork b3-1a33095 | 2026-11-05 | ✓ |
+| 22 | Swift-1.5-FN-Heretic | 0.9167 | 60 | 2048 | fork b3-1a33095 | 2026-11-05 | ✗ retired |
 | 23 | Qwen3-Coder-Next (UD-Q3_K_XL) | 0.9146 | 164 | 4096 | fork b11581-19b458b | 2026-12-12 | ✗ retired |
 | 24 | qwen3next-q4 | 0.9146 | 164 | 2048 | fork b3-1a33095 | 2026-10-31 | ✓ |
-| 25 | Qwen4-35B-A3B | 0.9146 | 164 | 2048 | upstream b1461-8ebee8b1 | 2026-12-05 | ✓ |
+| 25 | Qwen4-35B-A3B | 0.9146 | 164 | 2048 | upstream b1461-8ebee8b1 | 2026-12-05 | ✗ retired |
 | 26 | Ornith-1.5-35B | 0.9024 | 164 | 4096 | fork b11581-19b458b | 2026-11-18 | ✓ |
 | 27 | Groot-65B-A6B | 0.9000 | 60 | 2048 | bolt b1-a30fb49 | 2026-11-05 | ✗ retired |
 | 28 | lfm25-24b-a2b-htc (thinking) | 0.8902 | 164 | 4096 | fork b11581-1a33095 | 2026-11-16 | ✓ |
@@ -177,9 +177,9 @@ re-run with the guard hold file in place, and differ by at most two items.
 | 32 | Laguna-XS-2.1 | 0.8667 | 60 | 4096 | fork b3-1a33095 | 2026-11-06 | ✓ |
 | 33 | Clover-35B-A3B-Preview | 0.8598 | 164 | 4096 | clover b1-6b9c0cf | 2026-11-03 | ✗ retired |
 | 34 | lfm25-24b-a2b | 0.8537 | 164 | 4096 | fork pre-identity | 2026-10-17 | ✓ |
-| 35 | Axion-1.0-35B | 0.8500 | 60 | 2048 | fork b3-1a33095 | 2026-11-05 | ✓ |
+| 35 | Axion-1.0-35B | 0.8500 | 60 | 2048 | fork b3-1a33095 | 2026-11-05 | ✗ retired |
 | 36 | qwen38fn-abl | 0.8476 | 164 | 2048 | fork pre-identity | 2026-10-13 | ✓ |
-| 37 | Lite-Beam-M2.7-229B | 0.8000 | 60 | 4096 | fork b3-1a33095 | 2026-11-08 | ✓ |
+| 37 | Lite-Beam-M2.7-229B | 0.8000 | 60 | 4096 | fork b3-1a33095 | 2026-11-08 | ✗ retired |
 | 38 | Kimi-Linear-48B-A3B-abl | 0.7866 (above standard cap) | 164 | 8192 | fork b3-1a33095 | 2026-11-01 | ✗ retired |
 | 39 | kimi | 0.7866 | 164 | 2048 | fork pre-identity | 2026-10-14 | ✗ retired |
 | 40 | hy-memory-30b-a3b | 0.7805 | 164 | 2048 | fork pre-identity | 2026-10-17 | ✗ retired |
@@ -206,13 +206,13 @@ fidelity on this platform, not code.
 | 7 | air-26b-a4b | 0.8333 | 120 | 2048 | fork b11581-19b458b | 2026-11-24 | ✓ |
 | 8 | mellum21-fork | 0.8083 (above standard cap) | 120 | 8192 | fork b11581-1a33095 | 2026-11-20 | ✓ |
 | 9 | gpt-oss-20b-mxfp4 | 0.8000 | 120 | 4096 | fork b11581-19b458b | 2026-11-20 | ✓ |
-| 10 | Swift-1.5-FN-Heretic | 0.8000 | 40 | 2048 | fork b3-1a33095 | 2026-11-05 | ✓ |
+| 10 | Swift-1.5-FN-Heretic | 0.8000 | 40 | 2048 | fork b3-1a33095 | 2026-11-05 | ✗ retired |
 | 11 | ornith-122b | 0.7917 | 120 | 4096 | fork pre-identity | 2026-10-20 | ✓ |
 | 12 | Inkling-2-Mini (Q4_K_XL) | 0.7917 | 120 | 4096 | upstream b1461-8ebee8b1 | 2026-12-06 | ✓ |
 | 13 | minicpm-v47-35b | 0.7750 | 120 | 4096 | bolt pre-identity | 2026-10-18 | ✓ |
 | 14 | Xing4.0-29B-A4B (IQ3_XXS) | 0.7750 | 120 | 4096 | upstream b1461-8ebee8b1 | 2026-12-11 | ✗ retired |
 | 15 | ornith-mtp-21g | 0.7750 | 120 | 2048 | fork pre-identity | 2026-10-17 | ✓ |
-| 16 | Axion-1.0-35B | 0.7750 | 40 | 2048 | fork b3-1a33095 | 2026-11-05 | ✓ |
+| 16 | Axion-1.0-35B | 0.7750 | 40 | 2048 | fork b3-1a33095 | 2026-11-05 | ✗ retired |
 | 17 | nemotron-super-120b | 0.7667 | 120 | 4096 | bolt pre-identity | 2026-10-18 | ✗ retired |
 | 18 | Ling-3.0-flash | 0.7667 | 120 | 2048 | fork pre-identity | 2026-10-22 | ✗ retired |
 | 19 | Axion-1.0-35B (IQ3_XXS) | 0.7583 | 120 | 4096 | fork b3-1a33095 | 2026-11-12 | ✓ |
@@ -226,8 +226,8 @@ fidelity on this platform, not code.
 | 27 | mellum | 0.7000 | 120 | 4096 | fork pre-identity | 2026-10-12 | ✗ retired |
 | 28 | lfm25-24b-a2b (thinking) | 0.6917 | 120 | 4096 | fork b3-1a33095 | 2026-11-10 | ✓ |
 | 29 | lfm25-24b-a2b | 0.6917 | 120 | 4096 | fork pre-identity | 2026-10-17 | ✓ |
-| 30 | Qwen4-35B-A3B | 0.6917 | 120 | 2048 | upstream b1461-8ebee8b1 | 2026-12-05 | ✓ |
-| 31 | Lite-Beam-M2.7-229B | 0.6750 | 40 | 4096 | fork b3-1a33095 | 2026-11-08 | ✓ |
+| 30 | Qwen4-35B-A3B | 0.6917 | 120 | 2048 | upstream b1461-8ebee8b1 | 2026-12-05 | ✗ retired |
+| 31 | Lite-Beam-M2.7-229B | 0.6750 | 40 | 4096 | fork b3-1a33095 | 2026-11-08 | ✗ retired |
 | 32 | graft-50b-a3b | 0.6583 | 120 | 2048 | fork pre-identity | 2026-10-19 | ✗ retired |
 | 33 | qwen38-35b | 0.6417 | 120 | 4096 | fork b3-1a33095 | 2026-11-01 | ✓ |
 | 34 | ornith35b (uncensored) | 0.6333 | 120 | 4096 | fork b3-1a33095 | 2026-10-31 | ✓ boot |
@@ -259,7 +259,7 @@ justifies 60-70 GiB at 23-27 t/s on a box whose best model fits in a sixth of th
 | 10 | qwen3next-q6 | 14/14 | — | — | fork pre-identity | 2026-10-10 | ✓ |
 | 11 | Hy4-flash (IQ2_S/IQ2_XXS) | 14/14 | — | — | hy4flash-pr b1-f8d4cc4 | 2026-11-19 | ✗ retired |
 | 12 | qwen3next-q4 | 14/14 | — | — | fork b3-1a33095 | 2026-10-31 | ✓ |
-| 13 | Qwen4-35B-A3B | 14/14 | — | — | upstream b1461-8ebee8b1 | 2026-12-05 | ✓ |
+| 13 | Qwen4-35B-A3B | 14/14 | — | — | upstream b1461-8ebee8b1 | 2026-12-05 | ✗ retired |
 | 14 | Qwen3-Coder-Next (UD-Q3_K_XL) | 14/14 | — | — | fork b11581-19b458b | 2026-12-12 | ✗ retired |
 | 15 | Ornith-1.5-35B | 14/14 | — | — | fork b11581-19b458b | 2026-11-18 | ✓ |
 | 16 | gemma-4-12B-QAT | 14/14 | — | — | fork b3-1a33095 | 2026-11-10 | ✓ |
@@ -283,7 +283,7 @@ justifies 60-70 GiB at 23-27 t/s on a box whose best model fits in a sixth of th
 | 34 | gptoss | 12/14 | — | — | fork pre-identity | 2026-10-12 | ✓ |
 | 35 | qwen35 | 12/14 | — | — | fork pre-identity | 2026-10-11 | ✗ retired |
 | 36 | qwen36-35b | 12/14 | — | — | fork pre-identity | 2026-10-12 | ✗ retired |
-| 37 | mistral-small-3.1-24b | 12/14 | — | — | fork b3-1a33095 | 2026-11-10 | ✓ |
+| 37 | mistral-small-3.1-24b | 12/14 | — | — | fork b3-1a33095 | 2026-11-10 | ✗ retired |
 | 38 | hy-memory-30b-a3b | 12/14 | — | — | fork pre-identity | 2026-10-17 | ✗ retired |
 | 39 | Xing4.0-29B-A4B (IQ3_XXS) | 12/14 | — | — | upstream b1461-8ebee8b1 | 2026-12-11 | ✗ retired |
 | 40 | lfm25-24b-a2b-htc | 12/14 | — | — | fork b11581-1a33095 | 2026-11-16 | ✓ |
@@ -291,7 +291,7 @@ justifies 60-70 GiB at 23-27 t/s on a box whose best model fits in a sixth of th
 | 42 | Kolibri-1.1 (Bienenelfe 1.1) | 11/14 | — | — | PR #32891 b1-37cd00f7 | 2026-12-09 | ✓ |
 | 43 | nemotron-super-120b | 11/14 | — | — | bolt pre-identity | 2026-10-18 | ✗ retired |
 | 44 | ornith-mtp-21g | 11/14 | — | — | fork pre-identity | 2026-10-17 | ✓ |
-| 45 | Swift-1.5-FN-Heretic | 11/14 | — | — | fork b3-1a33095 | 2026-11-05 | ✓ |
+| 45 | Swift-1.5-FN-Heretic | 11/14 | — | — | fork b3-1a33095 | 2026-11-05 | ✗ retired |
 | 46 | mellum | 11/14 | — | — | fork pre-identity | 2026-10-12 | ✗ retired |
 | 47 | qwen38fn-abl | 11/14 | — | — | fork pre-identity | 2026-10-13 | ✓ |
 | 48 | hy-memory-30b-a3b-q8 | 11/14 | — | — | fork pre-identity | 2026-10-17 | ✗ retired |
@@ -302,8 +302,8 @@ justifies 60-70 GiB at 23-27 t/s on a box whose best model fits in a sixth of th
 | 53 | flint (i1-Q4_K_M) | 10/14 | — | — | flint pre-identity | 2026-10-25 | ✗ retired |
 | 54 | Laguna-XS-2.1 | 10/14 | — | — | fork b3-1a33095 | 2026-11-06 | ✓ |
 | 55 | lfm25-24b-a2b | 10/14 | — | — | fork pre-identity | 2026-10-17 | ✓ |
-| 56 | Axion-1.0-35B | 10/14 | — | — | fork b3-1a33095 | 2026-11-05 | ✓ |
-| 57 | Lite-Beam-M2.7-229B | 10/14 | — | — | fork b3-1a33095 | 2026-11-08 | ✓ |
+| 56 | Axion-1.0-35B | 10/14 | — | — | fork b3-1a33095 | 2026-11-05 | ✗ retired |
+| 57 | Lite-Beam-M2.7-229B | 10/14 | — | — | fork b3-1a33095 | 2026-11-08 | ✗ retired |
 | 58 | Groot-65B-A6B | 9/14 | — | — | bolt b1-a30fb49 | 2026-11-05 | ✗ retired |
 | 59 | nemotron-bolt (broken load) | 8/14 | — | — | fork pre-identity | 2026-10-21 | ✗ retired |
 
@@ -327,7 +327,7 @@ numbers are still the numbers — they are simply no longer evidence of differen
 | 9 | Laguna-XS-2.1 | 87.7 t/s | — | — | fork b3-1a33095 | 2026-11-06 | ✓ |
 | 10 | Ornith-1.5-35B | 80.5 t/s | — | — | fork b11581-19b458b | 2026-11-18 | ✓ |
 | 11 | qwen3-30b-a3b | 79.7 t/s | — | — | fork b3-1a33095 | 2026-11-10 | ✓ |
-| 12 | Axion-1.0-35B | 76.2 t/s | — | — | fork b3-1a33095 | 2026-11-05 | ✓ |
+| 12 | Axion-1.0-35B | 76.2 t/s | — | — | fork b3-1a33095 | 2026-11-05 | ✗ retired |
 | 13 | qwen38-35b | 74.8 t/s | — | — | fork b3-1a33095 | 2026-11-01 | ✓ |
 | 14 | Kimi-Linear-48B-A3B-abl | 74.8 t/s | — | — | fork b3-1a33095 | 2026-11-01 | ✗ retired |
 | 15 | hy-memory-30b-a3b | 74.7 t/s | — | — | fork pre-identity | 2026-10-17 | ✗ retired |
@@ -335,7 +335,7 @@ numbers are still the numbers — they are simply no longer evidence of differen
 | 17 | gpt-oss-20b-mxfp4 | 72.0 t/s | — | — | fork b11581-19b458b | 2026-11-20 | ✓ |
 | 18 | flint (i1-Q4_K_M) | 71.1 t/s | — | — | flint pre-identity | 2026-10-25 | ✗ retired |
 | 19 | ornith35b (uncensored) | 69.9 t/s | — | — | fork b3-1a33095 | 2026-10-31 | ✓ boot |
-| 20 | Qwen4-35B-A3B | 69.6 t/s | — | — | upstream b1461-8ebee8b1 | 2026-12-05 | ✓ |
+| 20 | Qwen4-35B-A3B | 69.6 t/s | — | — | upstream b1461-8ebee8b1 | 2026-12-05 | ✗ retired |
 | 21 | Clover-35B-A3B-Preview (IQ2_M, AR mode) | 67.5 t/s | — | — | fork b11581-19b458b | 2026-11-12 | ✓ |
 | 22 | kimi | 67.4 t/s | — | — | fork pre-identity | 2026-10-14 | ✗ retired |
 | 23 | ornith-mtp-21g | 65.2 t/s | — | — | fork pre-identity | 2026-10-17 | ✓ |
@@ -362,12 +362,12 @@ numbers are still the numbers — they are simply no longer evidence of differen
 | 44 | Xing4.0-29B-A4B (IQ3_XXS) | 44.4 t/s | — | — | upstream b1461-8ebee8b1 | 2026-12-11 | ✗ retired |
 | 45 | Ling-3.0-flash | 43.5 t/s | — | — | fork pre-identity | 2026-10-22 | ✗ retired |
 | 46 | qwen3-8b | 39.0 t/s | — | — | fork b3-1a33095 | 2026-11-10 | ✓ |
-| 47 | Lite-Beam-M2.7-229B | 34.1 t/s | — | — | fork b3-1a33095 | 2026-11-08 | ✓ |
+| 47 | Lite-Beam-M2.7-229B | 34.1 t/s | — | — | fork b3-1a33095 | 2026-11-08 | ✗ retired |
 | 48 | Inkling-2-Mini (Q4_K_XL) | 34.0 t/s | — | — | upstream b1461-8ebee8b1 | 2026-12-06 | ✓ |
 | 49 | gemma-4-12B-QAT | 27.8 t/s | — | — | fork b3-1a33095 | 2026-11-10 | ✓ |
 | 50 | Groot-65B-A6B | 27.6 t/s | — | — | bolt b1-a30fb49 | 2026-11-05 | ✗ retired |
 | 51 | nemotron-super-120b | 27.1 t/s | — | — | bolt pre-identity | 2026-10-18 | ✗ retired |
-| 52 | Swift-1.5-FN-Heretic | 25.6 t/s | — | — | fork b3-1a33095 | 2026-11-05 | ✓ |
+| 52 | Swift-1.5-FN-Heretic | 25.6 t/s | — | — | fork b3-1a33095 | 2026-11-05 | ✗ retired |
 | 53 | qwen3-14b | 23.5 t/s | — | — | fork b3-1a33095 | 2026-11-10 | ✓ |
 | 54 | ornith-122b | 23.3 t/s | — | — | fork pre-identity | 2026-10-20 | ✓ |
 | 55 | qwen35 | 22.9 t/s | — | — | fork pre-identity | 2026-10-11 | ✗ retired |
@@ -375,7 +375,7 @@ numbers are still the numbers — they are simply no longer evidence of differen
 | 57 | qwen38fn32-prune2 | 20.0 t/s | — | — | qwen4exp-var b1-1844325 | 2026-11-03 | ✗ retired |
 | 58 | Hy4-flash (IQ2_S/IQ2_XXS) | 18.9 t/s | — | — | hy4flash-pr b1-f8d4cc4 | 2026-11-19 | ✗ retired |
 | 59 | gemma4-31b | 17.0 t/s | — | — | fork pre-identity | 2026-10-21 | ✗ retired |
-| 60 | mistral-small-3.1-24b | 14.9 t/s | — | — | fork b3-1a33095 | 2026-11-10 | ✓ |
+| 60 | mistral-small-3.1-24b | 14.9 t/s | — | — | fork b3-1a33095 | 2026-11-10 | ✗ retired |
 
 Decode is bandwidth-bound on this platform (~256 GB/s shared with the CPU), so it tracks active
 parameters, not total parameters. The top of this table is two ~12-24B MoEs; the bottom is a 120B.
@@ -412,14 +412,14 @@ parameters, not total parameters. The top of this table is two ~12-24B MoEs; the
 | 26 | Ornith-1.5-35B | 1507 t/s | — | — | fork b11581-19b458b | 2026-11-18 | ✓ |
 | 27 | Clover-35B-A3B-Preview | 1461 t/s | — | — | clover b1-6b9c0cf | 2026-11-03 | ✗ retired |
 | 28 | hy-memory-30b-a3b-q8 | 1459 t/s | — | — | fork pre-identity | 2026-10-17 | ✗ retired |
-| 29 | Axion-1.0-35B | 1422 t/s | — | — | fork b3-1a33095 | 2026-11-05 | ✓ |
+| 29 | Axion-1.0-35B | 1422 t/s | — | — | fork b3-1a33095 | 2026-11-05 | ✗ retired |
 | 30 | graft-50b-a3b | 1368 t/s | — | — | fork pre-identity | 2026-10-19 | ✗ retired |
 | 31 | Laguna-XS-2.1 | 1321 t/s | — | — | fork b3-1a33095 | 2026-11-06 | ✓ |
 | 32 | qwen3-8b | 1300 t/s | — | — | fork b3-1a33095 | 2026-11-10 | ✓ |
 | 33 | Kolibri-1.1 (Bienenelfe 1.1) | 1280 t/s | — | — | PR #32891 b1-37cd00f7 | 2026-12-09 | ✓ |
 | 34 | qwen3next-q4 | 1219 t/s | — | — | fork b3-1a33095 | 2026-10-31 | ✓ |
 | 35 | qwen3next-q6 | 1189 t/s | — | — | fork pre-identity | 2026-10-10 | ✓ |
-| 36 | Qwen4-35B-A3B | 1189 t/s | — | — | upstream b1461-8ebee8b1 | 2026-12-05 | ✓ |
+| 36 | Qwen4-35B-A3B | 1189 t/s | — | — | upstream b1461-8ebee8b1 | 2026-12-05 | ✗ retired |
 | 37 | Qwen3-Coder-Next (UD-Q3_K_XL) | 1130 t/s | — | — | fork b11581-19b458b | 2026-12-12 | ✗ retired |
 | 38 | gptoss-abliterated | 1052 t/s | — | — | fork pre-identity | 2026-10-13 | ✓ |
 | 39 | gptoss | 1045 t/s | — | — | fork pre-identity | 2026-10-12 | ✓ |
@@ -433,14 +433,14 @@ parameters, not total parameters. The top of this table is two ~12-24B MoEs; the
 | 47 | Groot-65B-A6B | 597 t/s | — | — | bolt b1-a30fb49 | 2026-11-05 | ✗ retired |
 | 48 | nemotron-bolt (broken load) | 586 t/s | — | — | fork pre-identity | 2026-10-21 | ✗ retired |
 | 49 | Nemotron-Bolt-74B-A9B | 577 t/s | — | — | bolt pre-identity | 2026-10-16 | ✗ retired |
-| 50 | Swift-1.5-FN-Heretic | 512 t/s | — | — | fork b3-1a33095 | 2026-11-05 | ✓ |
-| 51 | mistral-small-3.1-24b | 460 t/s | — | — | fork b3-1a33095 | 2026-11-10 | ✓ |
+| 50 | Swift-1.5-FN-Heretic | 512 t/s | — | — | fork b3-1a33095 | 2026-11-05 | ✗ retired |
+| 51 | mistral-small-3.1-24b | 460 t/s | — | — | fork b3-1a33095 | 2026-11-10 | ✗ retired |
 | 52 | qwen38fn-abl | 448 t/s | — | — | fork pre-identity | 2026-10-13 | ✓ |
 | 53 | nemotron-super-120b | 411 t/s | — | — | bolt pre-identity | 2026-10-18 | ✗ retired |
 | 54 | qwen38fn32-prune2 | 397 t/s | — | — | qwen4exp-var b1-1844325 | 2026-11-03 | ✗ retired |
 | 55 | gemma4-31b | 350 t/s | — | — | fork pre-identity | 2026-10-21 | ✗ retired |
 | 56 | Hy4-flash (IQ2_S/IQ2_XXS) | 276 t/s | — | — | hy4flash-pr b1-f8d4cc4 | 2026-11-19 | ✗ retired |
-| 57 | Lite-Beam-M2.7-229B | 261 t/s | — | — | fork b3-1a33095 | 2026-11-08 | ✓ |
+| 57 | Lite-Beam-M2.7-229B | 261 t/s | — | — | fork b3-1a33095 | 2026-11-08 | ✗ retired |
 
 Prefill is shader-bound and moves far more between builds than decode does. Use it to size long-prompt
 work, not to rank models generally.
@@ -456,7 +456,7 @@ work, not to rank models generally.
 | 3 | gemma-4-E4B-QAT | 0.8659 **floor** | 164 | 512 | fork b3-1a33095 | 2026-11-10 | ✓ |
 | 4 | qwen3-14b | 0.8537 **floor** | 164 | 512 | fork b3-1a33095 | 2026-11-10 | ✓ |
 | 5 | qwen3-30b-a3b | 0.8537 **floor** | 164 | 512 | fork b3-1a33095 | 2026-11-10 | ✓ |
-| 6 | mistral-small-3.1-24b | 0.8232 **floor** | 164 | 512 | fork b3-1a33095 | 2026-11-10 | ✓ |
+| 6 | mistral-small-3.1-24b | 0.8232 **floor** | 164 | 512 | fork b3-1a33095 | 2026-11-10 | ✗ retired |
 | 7 | qwen3-8b | 0.7866 **floor** | 164 | 512 | fork b3-1a33095 | 2026-11-10 | ✓ |
 | 8 | nemotron-bolt (broken load) | 0.1786 **floor** | 56 | 512 | fork pre-identity | 2026-10-21 | ✗ retired |
 

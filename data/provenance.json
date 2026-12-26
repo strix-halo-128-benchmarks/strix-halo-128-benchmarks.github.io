@@ -1,446 +1,536 @@
 {
-  "gemma4-26b-uncen": {
-    "repository": "HauhauCS/Gemma4-26B-A4B-QAT-Uncensored-HauhauCS-Balanced-MTP",
-    "license": "gemma",
-    "files": [
-      {
-        "file": "Gemma4-26B-A4B-QAT-Uncensored-HauhauCS-Balanced-Q4_K_M.gguf",
-        "bytes": 16796015520,
-        "sha256": "3c13133469e431312fffb8b1d9c85ae42199e6bb5746ea1da84e8ddf2097d73c",
-        "verified": true
-      }
-    ],
+ "AEON4-35B-A3B-LIBERATED-BF16.Q8_0": {
+  "dest_root": "models",
+  "fetched_utc": "2026-12-23T19:04:30Z",
+  "files": [
+   {
+    "bytes": 60329739616,
+    "file": "AEON4-35B-A3B-LIBERATED-BF16.Q8_0.gguf",
+    "path_in_repo": "AEON4-35B-A3B-LIBERATED-BF16.Q8_0.gguf",
+    "sha256": "17074ded36fa354f0348aa9bac5c738b9a6e70575f7f420dc9bb50cc7ff507a6",
     "verified": true
-  },
-  "minicpm-v47-35b": {
-    "repository": null,
-    "license": null,
-    "files": [
-      {
-        "file": "MiniCPM-V-4_7-35B-A3B-Q6_K.gguf",
-        "bytes": 28513556640,
-        "sha256": "fcbe98ad681730bc66828591c34761c2c266d54d4ffe7c0ae35e54e3ee7b4343",
-        "verified": false
-      }
-    ],
+   }
+  ],
+  "job_id": "20261223T184355Z-mradermacher-aeon4-35b-a3b-liberated-bf1",
+  "license": "apache-2.0",
+  "quant": "Q8_0",
+  "repository": "mradermacher/AEON4-35B-A3B-LIBERATED-BF16-GGUF",
+  "revision": "33789fe6879e52c21f5cf167cc3eec21eb5d6f6e",
+  "verified": true
+ },
+ "Bocian-S-1.01-ple-Q4_0": {
+  "dest_root": "models",
+  "fetched_utc": "2026-12-25T20:46:15Z",
+  "files": [
+   {
+    "bytes": 11520261280,
+    "file": "Bocian-S-1.01-ple-Q4_0.gguf",
+    "path_in_repo": "Bocian-S-1.01-ple-Q4_0.gguf",
+    "sha256": "3e56a392cb12c86e0601d1cd69a513ac6ead5d809f7a009faf66a2a4f9cbb620",
+    "verified": true
+   }
+  ],
+  "job_id": "20261225T204253Z-localhost-pl-bocian-35b-a3b-gguf",
+  "license": "apache-2.0",
+  "quant": "Q4_0",
+  "repository": "localhost-pl/Bocian-35B-A3B-GGUF",
+  "revision": "466ffc85b366de71c636e6f2493065564a0b77ae",
+  "verified": true
+ },
+ "Eleutheria.i1-IQ1_S": {
+  "dest_root": "models",
+  "fetched_utc": "2026-12-24T21:19:43Z",
+  "files": [
+   {
+    "bytes": 19821113376,
+    "file": "Eleutheria.i1-IQ1_S.gguf",
+    "path_in_repo": "Eleutheria.i1-IQ1_S.gguf",
+    "sha256": "d7a0ad436bf10328a3e99c133f7155318576a93a439b86d0c22d2e2b51b31334",
+    "verified": true
+   }
+  ],
+  "job_id": "20261224T211239Z-mradermacher-eleutheria-i1-gguf",
+  "license": "apache-2.0",
+  "quant": "IQ1_S",
+  "repository": "mradermacher/Eleutheria-i1-GGUF",
+  "revision": "94f31b9ae3981393a4b56ed399c5abdd78479c96",
+  "verified": true
+ },
+ "Kimi-Linear-48B-A3B-abl": {
+  "files": [
+   {
+    "bytes": 29702759968,
+    "file": "Kimi-Linear-48B-A3B-Instruct-abliterated-bf16.i1-Q4_K_M.gguf",
+    "sha256": "ad4eca4c37c688e9d03aaf4558ddb869bd7740bc02423451be6d33e9502cde80",
+    "verified": true
+   }
+  ],
+  "license": "mit",
+  "repository": "mradermacher/Kimi-Linear-48B-A3B-Instruct-abliterated-bf16-i1-GGUF",
+  "verified": true
+ },
+ "Laguna-XS-2.1": {
+  "files": [
+   {
+    "bytes": 20274300032,
+    "file": "Laguna-XS-2.1-Q4_K_M.gguf",
+    "sha256": "1ac7079101fca5a6df8c5a7523a3c30ea7d1c0e4b1258090e7d6d4039287f6cb",
+    "verified": true
+   }
+  ],
+  "license": "openmdw-1.1",
+  "repository": "poolside/Laguna-XS-2.1-GGUF",
+  "verified": true
+ },
+ "Ornith-1.5-35B": {
+  "files": [
+   {
+    "bytes": 21713463040,
+    "file": "Ornith-1.5-35B-Q4_K_M.gguf",
+    "sha256": "42739874cc2ccfdb8523b23fbe52e29b2a7555c8176737ca9ca0b5d59859d41f",
+    "verified": true
+   }
+  ],
+  "license": "mit",
+  "repository": "ornith-ai/Ornith-1.5-35B-A3B-GGUF",
+  "verified": true
+ },
+ "Xing4.0-29B-A4B": {
+  "files": [
+   {
+    "bytes": 14433573824,
+    "file": "XingChen-AGI_Xing4.0-29B-A4B-IQ3_XXS.gguf",
+    "sha256": "2a2414d294a0c510e632a103c8916a05d24416a413fc313ade6d0be45f76614c",
+    "verified": true
+   }
+  ],
+  "license": "apache-2.0",
+  "repository": "bartowski/XingChen-AGI_Xing4.0-29B-A4B-GGUF",
+  "verified": true
+ },
+ "clover-35b": {
+  "files": [
+   {
+    "bytes": 13233806240,
+    "file": "Diffuspace_Clover-35B-A3B-Preview-IQ2_M.gguf",
+    "sha256": "ffc48ec329bcc9dd750c1ee352ff93ca85b0a4c16d35ba371c26ac667ab47e4f",
+    "verified": true
+   }
+  ],
+  "license": "apache-2.0",
+  "repository": "bartowski/Diffuspace_Clover-35B-A3B-Preview-GGUF",
+  "verified": true
+ },
+ "gemma4-26b-qat-q4": {
+  "files": [
+   {
+    "bytes": 14439363584,
+    "file": "gemma-4-26B_q4_0-it.gguf",
+    "sha256": "3eca3b8f6d7baf218a7dd6bba5fb59a56ee25fe2d567b6f5f589b4f697eca51d",
+    "verified": true
+   }
+  ],
+  "license": "apache-2.0 (card) \u2014 Gemma Terms upstream",
+  "repository": "google/gemma-4-26B-A4B-it-qat-q4_0-gguf",
+  "verified": true
+ },
+ "gemma4-26b-uncen": {
+  "files": [
+   {
+    "bytes": 16796015520,
+    "file": "Gemma4-26B-A4B-QAT-Uncensored-HauhauCS-Balanced-Q4_K_M.gguf",
+    "sha256": "3c13133469e431312fffb8b1d9c85ae42199e6bb5746ea1da84e8ddf2097d73c",
+    "verified": true
+   }
+  ],
+  "license": "gemma",
+  "repository": "HauhauCS/Gemma4-26B-A4B-QAT-Uncensored-HauhauCS-Balanced-MTP",
+  "verified": true
+ },
+ "gptoss": {
+  "files": [
+   {
+    "bytes": 63387346208,
+    "file": "gpt-oss-120b-MXFP4.gguf",
+    "sha256": "582bd40f6886200101f4c4ed9f25f3fe80cc14c86e9e2b37746cd8904a0c622d",
+    "verified": true
+   }
+  ],
+  "license": "apache-2.0",
+  "repository": "ggml-org/gpt-oss-120b-GGUF",
+  "verified": true
+ },
+ "gptoss-abliterated": {
+  "files": [
+   {
+    "bytes": 63387347520,
+    "file": "gpt-oss-120b-abliterated.i1-MXFP4_MOE.gguf",
+    "sha256": "9dc37877319b6fc2fbcdd4603e8e73af09326cfbe3acb2062218a954a480ae1b",
+    "verified": true
+   }
+  ],
+  "license": "apache-2.0",
+  "repository": "mradermacher/gpt-oss-120b-abliterated-i1-GGUF",
+  "verified": true
+ },
+ "groot-19b": {
+  "files": [
+   {
+    "bytes": 12484339584,
+    "file": "GrootTeam_Groot-19B-A3B-261023-Q4_K_M.gguf",
+    "sha256": "c941e12a231b40b8fb9f6ad7f6601878d72db39c2c62aefb185fbe5c7d0c2e29",
+    "verified": true
+   }
+  ],
+  "license": "apache-2.0",
+  "repository": "bartowski/GrootTeam_Groot-19B-A3B-261023-GGUF",
+  "verified": true
+ },
+ "inkling2-mini": {
+  "files": [
+   {
+    "bytes": 17629760736,
+    "file": "Inkling-2-Mini-UD-Q4_K_XL.gguf",
+    "sha256": "e64276656f072e9b2197a61723667cbdb71da66a716ffd966e572c21088f3cd3",
+    "verified": true
+   },
+   {
+    "bytes": 639348160,
+    "file": "mmproj-F16.gguf",
+    "sha256": "3bff75ffeb2d6e0371ba7bd42e30d26a7d98aea681fa44b03b5a20891cfa2c5f",
+    "verified": true
+   }
+  ],
+  "license": "apache-2.0",
+  "repository": "unsloth/Inkling-2-Mini-GGUF",
+  "verified": true
+ },
+ "inkling2-mini-q8": {
+  "files": [
+   {
+    "bytes": 22867452896,
+    "file": "Inkling-2-Mini-UD-Q8_K_XL.gguf",
+    "sha256": "2da51788d43a17e1f033bec420fa83ba9cb87ac1f0130dc9135a4d2ed2678b68",
+    "verified": true
+   }
+  ],
+  "license": "apache-2.0",
+  "repository": "unsloth/Inkling-2-Mini-GGUF",
+  "verified": true
+ },
+ "kolibri-1.1": {
+  "files": [
+   {
+    "bytes": 45482271392,
+    "file": "Kolibri-1.1-Q4_K_M.gguf",
+    "sha256": "956680144a2ccaaaf92fe4850d46e70387a5f1ae4f97554d96a09412fecc74a4",
+    "verified": true
+   }
+  ],
+  "license": "apache-2.0",
+  "repository": "Xylolabs/Kolibri-1.1-GGUF",
+  "verified": true
+ },
+ "lfm25-24b-a2b": {
+  "files": [
+   {
+    "bytes": 13578190880,
+    "file": "LFM2.5-24B-A2B-QAD-Q4_0.gguf",
+    "sha256": "d1c03f73ecaf61017d70419eec9e5dc0b05d50ae26c23d522829b934fbabf8a5",
+    "verified": true
+   }
+  ],
+  "license": "other (LFM Open License)",
+  "repository": "LiquidAI/LFM2.5-24B-A2B-GGUF",
+  "verified": true
+ },
+ "lfm25-24b-a2b-unc-heretic": {
+  "files": [
+   {
+    "bytes": 13578190880,
+    "file": "LFM2.5-24B-A2B-Uncensored-Heretic-QAD-Q4_0.gguf",
+    "sha256": "9094a225a54f8d6334cc28eedb84d9cdfd2011b27a26ed17603c2ff4643d3933",
+    "verified": true
+   }
+  ],
+  "license": "other (lfm1.0)",
+  "repository": "OS-Software/LFM2.5-24B-A2B-Uncensored-Heretic-GGUF",
+  "verified": true
+ },
+ "mellum21-fork": {
+  "files": [
+   {
+    "bytes": 8071295264,
+    "file": "Mellum2.1-12B-A2.5B-Thinking-Q4_K_M.gguf",
+    "sha256": "ecc4d5b8107fc219e23c494b2d107552137637b6c6002ee713e0ba8af7fa2755",
+    "verified": true
+   }
+  ],
+  "license": "apache-2.0",
+  "repository": "JetBrains/Mellum2.1-12B-A2.5B-Thinking-GGUF",
+  "verified": true
+ },
+ "minicpm-v47-35b": {
+  "files": [
+   {
+    "bytes": 28513556640,
+    "file": "MiniCPM-V-4_7-35B-A3B-Q6_K.gguf",
+    "sha256": "fcbe98ad681730bc66828591c34761c2c266d54d4ffe7c0ae35e54e3ee7b4343",
     "verified": false
-  },
-  "gemma4-26b-qat-q4": {
-    "repository": "google/gemma-4-26B-A4B-it-qat-q4_0-gguf",
-    "license": "apache-2.0 (card) \u2014 Gemma Terms upstream",
-    "files": [
-      {
-        "file": "gemma-4-26B_q4_0-it.gguf",
-        "bytes": 14439363584,
-        "sha256": "3eca3b8f6d7baf218a7dd6bba5fb59a56ee25fe2d567b6f5f589b4f697eca51d",
-        "verified": true
-      }
-    ],
+   }
+  ],
+  "license": null,
+  "repository": null,
+  "verified": false
+ },
+ "minicpm5-15b-a2b": {
+  "files": [
+   {
+    "bytes": 9115883936,
+    "file": "MiniCPM5-15B-A2.5B-Q4_K_M.gguf",
+    "sha256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
     "verified": true
-  },
-  "ornith-122b": {
-    "repository": "unsloth/Ornith-1.5-122B-GGUF",
-    "license": "mit",
-    "files": [
-      {
-        "file": "UD-Q4_K_XL/Ornith-1.5-122B-UD-Q4_K_XL-00001-of-00003.gguf",
-        "bytes": 10942929,
-        "sha256": "7159d31a6a6ce5528500b490880383844c3c9b21fcdaad94e66c9e65233ff359",
-        "verified": true
-      },
-      {
-        "file": "UD-Q4_K_XL/Ornith-1.5-122B-UD-Q4_K_XL-00002-of-00003.gguf",
-        "bytes": 49971099680,
-        "sha256": "e66952128394bb4c75554c7e10a12a8b63dd1c7f049d876a02885a946e30c1c3",
-        "verified": true
-      },
-      {
-        "file": "UD-Q4_K_XL/Ornith-1.5-122B-UD-Q4_K_XL-00003-of-00003.gguf",
-        "bytes": 29731729056,
-        "sha256": "21325ec18a9e3210eeffada0fc327a25a79171918f1d04f8f0a06b61866ac9ba",
-        "verified": true
-      }
-    ],
+   },
+   {
+    "bytes": 862445472,
+    "file": "MiniCPM5-15B-A2.5B-DSpark.gguf",
+    "sha256": "13841d58795d722acfe260b30f8ef2bcd7dfa83709309287d399bb7ecd46df9e",
     "verified": true
-  },
-  "nemotron-super-120b": {
-    "repository": "unsloth/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF",
-    "license": "other (NVIDIA card)",
-    "files": [
-      {
-        "file": "UD-Q3_K_XL/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-UD-Q3_K_XL-00003-of-00003.gguf",
-        "bytes": 16528375872,
-        "sha256": "c2245a2faa51dc1aabcb6b58b7c311bc06ebada10345057e106ac94fcfcef8ce",
-        "verified": true
-      },
-      {
-        "file": "UD-Q3_K_XL/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-UD-Q3_K_XL-00002-of-00003.gguf",
-        "bytes": 49225290592,
-        "sha256": "94827cf22f98854a68127fd4a18cca136951d1181bba8c21a7d9dcd6d3c68674",
-        "verified": true
-      }
-    ],
+   }
+  ],
+  "license": "apache-2.0",
+  "repository": "openbmb/MiniCPM5-15B-A2.5B-GGUF",
+  "verified": true
+ },
+ "nemotron-super-120b": {
+  "files": [
+   {
+    "bytes": 16528375872,
+    "file": "UD-Q3_K_XL/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-UD-Q3_K_XL-00003-of-00003.gguf",
+    "sha256": "c2245a2faa51dc1aabcb6b58b7c311bc06ebada10345057e106ac94fcfcef8ce",
     "verified": true
-  },
-  "qwen3next-q6": {
-    "repository": "unsloth/Qwen3-Next-80B-A3B-Instruct-GGUF",
-    "license": "apache-2.0",
-    "files": [
-      {
-        "file": "Qwen3-Next-80B-A3B-Instruct-UD-Q6_K_XL-00002-of-00002.gguf",
-        "bytes": 18759949632,
-        "sha256": "5f6b8c96feeeb2fecdd2b0b7cf62c45bec91c50fdd0afdcf479a580a2999bc0d",
-        "verified": true
-      },
-      {
-        "file": "Qwen3-Next-80B-A3B-Instruct-UD-Q6_K_XL-00001-of-00002.gguf",
-        "bytes": 49757402784,
-        "sha256": "8c946c012b0f7acbd3f0311bfb56e6bd5f9de4ebe9896a1ab5959169bbd5d0b4",
-        "verified": true
-      }
-    ],
+   },
+   {
+    "bytes": 49225290592,
+    "file": "UD-Q3_K_XL/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-UD-Q3_K_XL-00002-of-00003.gguf",
+    "sha256": "94827cf22f98854a68127fd4a18cca136951d1181bba8c21a7d9dcd6d3c68674",
     "verified": true
-  },
-  "gptoss": {
-    "repository": "ggml-org/gpt-oss-120b-GGUF",
-    "license": "apache-2.0",
-    "files": [
-      {
-        "file": "gpt-oss-120b-MXFP4.gguf",
-        "bytes": 63387346208,
-        "sha256": "582bd40f6886200101f4c4ed9f25f3fe80cc14c86e9e2b37746cd8904a0c622d",
-        "verified": true
-      }
-    ],
+   }
+  ],
+  "license": "other (NVIDIA card)",
+  "repository": "unsloth/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF",
+  "verified": true
+ },
+ "ornith-122b": {
+  "files": [
+   {
+    "bytes": 10942929,
+    "file": "UD-Q4_K_XL/Ornith-1.5-122B-UD-Q4_K_XL-00001-of-00003.gguf",
+    "sha256": "7159d31a6a6ce5528500b490880383844c3c9b21fcdaad94e66c9e65233ff359",
     "verified": true
-  },
-  "gptoss-abliterated": {
-    "repository": "mradermacher/gpt-oss-120b-abliterated-i1-GGUF",
-    "license": "apache-2.0",
-    "files": [
-      {
-        "file": "gpt-oss-120b-abliterated.i1-MXFP4_MOE.gguf",
-        "bytes": 63387347520,
-        "sha256": "9dc37877319b6fc2fbcdd4603e8e73af09326cfbe3acb2062218a954a480ae1b",
-        "verified": true
-      }
-    ],
+   },
+   {
+    "bytes": 49971099680,
+    "file": "UD-Q4_K_XL/Ornith-1.5-122B-UD-Q4_K_XL-00002-of-00003.gguf",
+    "sha256": "e66952128394bb4c75554c7e10a12a8b63dd1c7f049d876a02885a946e30c1c3",
     "verified": true
-  },
-  "ornith-mtp-21g": {
-    "repository": "gbuzhf/Ornith-1.5-35B-A3B-Abliterated-MTP-UD-APEX-GGUF",
-    "license": "mit",
-    "files": [
-      {
-        "file": "Ornith-1.5-35B-A3B-Abliterated-MTPv2-21G-ICE.gguf",
-        "bytes": 20848395968,
-        "sha256": "421659e69912db240e245d95baf6d1650978287e577483ab2251c0def1a3c4ae",
-        "verified": true
-      }
-    ],
+   },
+   {
+    "bytes": 29731729056,
+    "file": "UD-Q4_K_XL/Ornith-1.5-122B-UD-Q4_K_XL-00003-of-00003.gguf",
+    "sha256": "21325ec18a9e3210eeffada0fc327a25a79171918f1d04f8f0a06b61866ac9ba",
     "verified": true
-  },
-  "mellum21-fork": {
-    "repository": "JetBrains/Mellum2.1-12B-A2.5B-Thinking-GGUF",
-    "license": "apache-2.0",
-    "files": [
-      {
-        "file": "Mellum2.1-12B-A2.5B-Thinking-Q4_K_M.gguf",
-        "bytes": 8071295264,
-        "sha256": "ecc4d5b8107fc219e23c494b2d107552137637b6c6002ee713e0ba8af7fa2755",
-        "verified": true
-      }
-    ],
+   }
+  ],
+  "license": "mit",
+  "repository": "unsloth/Ornith-1.5-122B-GGUF",
+  "verified": true
+ },
+ "ornith-mtp-21g": {
+  "files": [
+   {
+    "bytes": 20848395968,
+    "file": "Ornith-1.5-35B-A3B-Abliterated-MTPv2-21G-ICE.gguf",
+    "sha256": "421659e69912db240e245d95baf6d1650978287e577483ab2251c0def1a3c4ae",
     "verified": true
-  },
-  "qwen3next-q4": {
-    "repository": "unsloth/Qwen3-Next-80B-A3B-Instruct-GGUF",
-    "license": "apache-2.0",
-    "files": [
-      {
-        "file": "Qwen3-Next-80B-A3B-Instruct-UD-Q4_K_XL.gguf",
-        "bytes": 46067137312,
-        "sha256": "49e554f954afbfc9f627b8be236adf16c1e51d8e5ecaa0e65ac8ede4e2c41a56",
-        "verified": true
-      }
-    ],
+   }
+  ],
+  "license": "mit",
+  "repository": "gbuzhf/Ornith-1.5-35B-A3B-Abliterated-MTP-UD-APEX-GGUF",
+  "verified": true
+ },
+ "ornith15-35b-abl-iq3m": {
+  "files": [
+   {
+    "bytes": 13891471456,
+    "file": "Ornith-1.5-35B-A3B-abliterated-GSQ-RCO-IQ3_M.gguf",
+    "sha256": "f8336690eb49c4e0f799a260934996b672fb4c1f0927a8036216fecb5c777618",
     "verified": true
-  },
-  "qwen38-35b": {
-    "repository": "empero-ai/Qwen3.8-35B-A3B-Distill-GGUF",
-    "license": "apache-2.0",
-    "files": [
-      {
-        "file": "Qwen3.8-35B-A3B-Distill-Q4_K_M.gguf",
-        "bytes": 21713462944,
-        "sha256": "196103269085bc54c9b8f49ed21e9f53e1b56b465e8b796c6d8e31e06f63cfa5",
-        "verified": true
-      }
-    ],
-    "verified": true,
-    "upstream_file": "Qwen3.8-35B-A3B-Q4_K_M.gguf"
-  },
-  "lfm25-24b-a2b": {
-    "repository": "LiquidAI/LFM2.5-24B-A2B-GGUF",
-    "license": "other (LFM Open License)",
-    "files": [
-      {
-        "file": "LFM2.5-24B-A2B-QAD-Q4_0.gguf",
-        "bytes": 13578190880,
-        "sha256": "d1c03f73ecaf61017d70419eec9e5dc0b05d50ae26c23d522829b934fbabf8a5",
-        "verified": true
-      }
-    ],
+   }
+  ],
+  "license": "mit",
+  "repository": "motchii709/Ornith-1.5-35B-A3B-abliterated-GSQ-RCO-IQ3_M-GGUF",
+  "verified": true
+ },
+ "ornith35b (uncensored)": {
+  "files": [
+   {
+    "bytes": 16177047904,
+    "file": "Ornith-1.5-35B-Uncensored-YMQ-M.gguf",
+    "sha256": "468eb97c17d10ba6f78d7273d5ed8a49f5de3893768ff7a27c07d9845741de4b",
     "verified": true
-  },
-  "Kimi-Linear-48B-A3B-abl": {
-    "repository": "mradermacher/Kimi-Linear-48B-A3B-Instruct-abliterated-bf16-i1-GGUF",
-    "license": "mit",
-    "files": [
-      {
-        "file": "Kimi-Linear-48B-A3B-Instruct-abliterated-bf16.i1-Q4_K_M.gguf",
-        "bytes": 29702759968,
-        "sha256": "ad4eca4c37c688e9d03aaf4558ddb869bd7740bc02423451be6d33e9502cde80",
-        "verified": true
-      }
-    ],
+   }
+  ],
+  "license": "apache-2.0",
+  "repository": "zerodigest/Ornith-1.5-35B-Uncensored-YMQ-MTP-GGUF",
+  "verified": true
+ },
+ "qwen38-35b": {
+  "files": [
+   {
+    "bytes": 21713462944,
+    "file": "Qwen3.8-35B-A3B-Distill-Q4_K_M.gguf",
+    "sha256": "196103269085bc54c9b8f49ed21e9f53e1b56b465e8b796c6d8e31e06f63cfa5",
     "verified": true
-  },
-  "qwen38fn-abl": {
-    "repository": null,
-    "license": null,
-    "files": [
-      {
-        "file": "IQ3_S/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-IQ3_S-00001-of-00002.gguf",
-        "bytes": 55063448064,
-        "sha256": "40f369eca301ec6ea318dbb671b3132c26a2f0b89aa5458a7051b33215ee296c",
-        "verified": false
-      },
-      {
-        "file": "IQ3_S/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-IQ3_S-00002-of-00002.gguf",
-        "bytes": 28800138432,
-        "sha256": "316b46f3a2dbd68c900f43136ab9449f9dcc3725dfd8c794847c204bc161e113",
-        "verified": false
-      }
-    ],
+   }
+  ],
+  "license": "apache-2.0",
+  "repository": "empero-ai/Qwen3.8-35B-A3B-Distill-GGUF",
+  "upstream_file": "Qwen3.8-35B-A3B-Q4_K_M.gguf",
+  "verified": true
+ },
+ "qwen38fn-abl": {
+  "files": [
+   {
+    "bytes": 55063448064,
+    "file": "IQ3_S/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-IQ3_S-00001-of-00002.gguf",
+    "sha256": "40f369eca301ec6ea318dbb671b3132c26a2f0b89aa5458a7051b33215ee296c",
     "verified": false
-  },
-  "Ornith-1.5-35B": {
-    "repository": "ornith-ai/Ornith-1.5-35B-A3B-GGUF",
-    "license": "mit",
-    "files": [
-      {
-        "file": "Ornith-1.5-35B-Q4_K_M.gguf",
-        "bytes": 21713463040,
-        "sha256": "42739874cc2ccfdb8523b23fbe52e29b2a7555c8176737ca9ca0b5d59859d41f",
-        "verified": true
-      }
-    ],
+   },
+   {
+    "bytes": 28800138432,
+    "file": "IQ3_S/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-IQ3_S-00002-of-00002.gguf",
+    "sha256": "316b46f3a2dbd68c900f43136ab9449f9dcc3725dfd8c794847c204bc161e113",
+    "verified": false
+   }
+  ],
+  "license": null,
+  "repository": null,
+  "verified": false
+ },
+ "qwen3next-q4": {
+  "files": [
+   {
+    "bytes": 46067137312,
+    "file": "Qwen3-Next-80B-A3B-Instruct-UD-Q4_K_XL.gguf",
+    "sha256": "49e554f954afbfc9f627b8be236adf16c1e51d8e5ecaa0e65ac8ede4e2c41a56",
     "verified": true
-  },
-  "ornith35b (uncensored)": {
-    "repository": "zerodigest/Ornith-1.5-35B-Uncensored-YMQ-MTP-GGUF",
-    "license": "apache-2.0",
-    "files": [
-      {
-        "file": "Ornith-1.5-35B-Uncensored-YMQ-M.gguf",
-        "bytes": 16177047904,
-        "sha256": "468eb97c17d10ba6f78d7273d5ed8a49f5de3893768ff7a27c07d9845741de4b",
-        "verified": true
-      }
-    ],
+   }
+  ],
+  "license": "apache-2.0",
+  "repository": "unsloth/Qwen3-Next-80B-A3B-Instruct-GGUF",
+  "verified": true
+ },
+ "qwen3next-q6": {
+  "files": [
+   {
+    "bytes": 18759949632,
+    "file": "Qwen3-Next-80B-A3B-Instruct-UD-Q6_K_XL-00002-of-00002.gguf",
+    "sha256": "5f6b8c96feeeb2fecdd2b0b7cf62c45bec91c50fdd0afdcf479a580a2999bc0d",
     "verified": true
-  },
-  "qwen4-35b-a3b": {
-    "repository": "ggml-org/Qwen4-35B-A3B-GGUF",
-    "license": "apache-2.0",
-    "files": [
-      {
-        "file": "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
-        "bytes": 10948032,
-        "sha256": "3541f3a49fa532033534566924d059f408365636fb0bb7e43743e3a1868e972c",
-        "verified": true
-      },
-      {
-        "file": "Qwen4-35B-A3B-Q4_K_M-00002-of-00003.gguf",
-        "bytes": 27989660224,
-        "sha256": "5adee87dac6970b651dae0221d822f8ffbe99f3dbd49b9f654c750ae091a0634",
-        "verified": true
-      },
-      {
-        "file": "Qwen4-35B-A3B-Q4_K_M-00003-of-00003.gguf",
-        "bytes": 4897230240,
-        "sha256": "70d8ede707bb6c36bdd91c3d728b76378e61a991177cdcc7b65bee70dde5f5e7",
-        "verified": true
-      },
-      {
-        "file": "mmproj-Qwen4-35B-A3B-Q8_0.gguf",
-        "bytes": 614194208,
-        "sha256": "a9a7a9f782a7865bf7df063814d0c7914d4c726979c397f9bcad7bd8a79cc491",
-        "verified": true
-      },
-      {
-        "file": "mtp-Qwen4-35B-A3B-Q4_0.gguf",
-        "bytes": 1087188640,
-        "sha256": "65db70f620a446b38b027c5e74ae6414b4a082b0fb357fc2d92cdd245f1256e5",
-        "verified": true
-      }
-    ],
+   },
+   {
+    "bytes": 49757402784,
+    "file": "Qwen3-Next-80B-A3B-Instruct-UD-Q6_K_XL-00001-of-00002.gguf",
+    "sha256": "8c946c012b0f7acbd3f0311bfb56e6bd5f9de4ebe9896a1ab5959169bbd5d0b4",
     "verified": true
-  },
-  "inkling2-mini": {
-    "repository": "unsloth/Inkling-2-Mini-GGUF",
-    "license": "apache-2.0",
-    "files": [
-      {
-        "file": "Inkling-2-Mini-UD-Q4_K_XL.gguf",
-        "bytes": 17629760736,
-        "sha256": "e64276656f072e9b2197a61723667cbdb71da66a716ffd966e572c21088f3cd3",
-        "verified": true
-      },
-      {
-        "file": "mmproj-F16.gguf",
-        "bytes": 639348160,
-        "sha256": "3bff75ffeb2d6e0371ba7bd42e30d26a7d98aea681fa44b03b5a20891cfa2c5f",
-        "verified": true
-      }
-    ],
+   }
+  ],
+  "license": "apache-2.0",
+  "repository": "unsloth/Qwen3-Next-80B-A3B-Instruct-GGUF",
+  "verified": true
+ },
+ "qwen4-35b-a3b": {
+  "files": [
+   {
+    "bytes": 10948032,
+    "file": "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+    "sha256": "3541f3a49fa532033534566924d059f408365636fb0bb7e43743e3a1868e972c",
     "verified": true
-  },
-  "Laguna-XS-2.1": {
-    "repository": "poolside/Laguna-XS-2.1-GGUF",
-    "license": "openmdw-1.1",
-    "files": [
-      {
-        "file": "Laguna-XS-2.1-Q4_K_M.gguf",
-        "bytes": 20274300032,
-        "sha256": "1ac7079101fca5a6df8c5a7523a3c30ea7d1c0e4b1258090e7d6d4039287f6cb",
-        "verified": true
-      }
-    ],
+   },
+   {
+    "bytes": 27989660224,
+    "file": "Qwen4-35B-A3B-Q4_K_M-00002-of-00003.gguf",
+    "sha256": "5adee87dac6970b651dae0221d822f8ffbe99f3dbd49b9f654c750ae091a0634",
     "verified": true
-  },
-  "minicpm5-15b-a2b": {
-    "repository": "openbmb/MiniCPM5-15B-A2.5B-GGUF",
-    "license": "apache-2.0",
-    "files": [
-      {
-        "file": "MiniCPM5-15B-A2.5B-Q4_K_M.gguf",
-        "bytes": 9115883936,
-        "sha256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
-        "verified": true
-      },
-      {
-        "file": "MiniCPM5-15B-A2.5B-DSpark.gguf",
-        "bytes": 862445472,
-        "sha256": "13841d58795d722acfe260b30f8ef2bcd7dfa83709309287d399bb7ecd46df9e",
-        "verified": true
-      }
-    ],
+   },
+   {
+    "bytes": 4897230240,
+    "file": "Qwen4-35B-A3B-Q4_K_M-00003-of-00003.gguf",
+    "sha256": "70d8ede707bb6c36bdd91c3d728b76378e61a991177cdcc7b65bee70dde5f5e7",
     "verified": true
-  },
-  "Xing4.0-29B-A4B": {
-    "repository": "bartowski/XingChen-AGI_Xing4.0-29B-A4B-GGUF",
-    "license": "apache-2.0",
-    "files": [
-      {
-        "file": "XingChen-AGI_Xing4.0-29B-A4B-IQ3_XXS.gguf",
-        "bytes": 14433573824,
-        "sha256": "2a2414d294a0c510e632a103c8916a05d24416a413fc313ade6d0be45f76614c",
-        "verified": true
-      }
-    ],
+   },
+   {
+    "bytes": 614194208,
+    "file": "mmproj-Qwen4-35B-A3B-Q8_0.gguf",
+    "sha256": "a9a7a9f782a7865bf7df063814d0c7914d4c726979c397f9bcad7bd8a79cc491",
     "verified": true
-  },
-  "kolibri-1.1": {
-    "repository": "Xylolabs/Kolibri-1.1-GGUF",
-    "license": "apache-2.0",
-    "files": [
-      {
-        "file": "Kolibri-1.1-Q4_K_M.gguf",
-        "bytes": 45482271392,
-        "sha256": "956680144a2ccaaaf92fe4850d46e70387a5f1ae4f97554d96a09412fecc74a4",
-        "verified": true
-      }
-    ],
+   },
+   {
+    "bytes": 1087188640,
+    "file": "mtp-Qwen4-35B-A3B-Q4_0.gguf",
+    "sha256": "65db70f620a446b38b027c5e74ae6414b4a082b0fb357fc2d92cdd245f1256e5",
     "verified": true
-  },
-  "sage-evolve-35b": {
-    "repository": "bartowski/Sage-Evolve-35B-GGUF",
-    "license": "mit",
-    "files": [
-      {
-        "file": "Sage-Evolve-35B-Q4_K_M.gguf",
-        "bytes": 21621065440,
-        "sha256": "b416482542d4f8c6477869e5b9ed2c0647874826a33494481f81ff7cbaf0c974",
-        "verified": true
-      }
-    ],
+   }
+  ],
+  "license": "apache-2.0",
+  "repository": "ggml-org/Qwen4-35B-A3B-GGUF",
+  "verified": true
+ },
+ "sage-evolve-35b": {
+  "files": [
+   {
+    "bytes": 21621065440,
+    "file": "Sage-Evolve-35B-Q4_K_M.gguf",
+    "sha256": "b416482542d4f8c6477869e5b9ed2c0647874826a33494481f81ff7cbaf0c974",
     "verified": true
-  },
-  "lfm25-24b-a2b-unc-heretic": {
-    "repository": "OS-Software/LFM2.5-24B-A2B-Uncensored-Heretic-GGUF",
-    "license": "other (lfm1.0)",
-    "files": [
-      {
-        "file": "LFM2.5-24B-A2B-Uncensored-Heretic-QAD-Q4_0.gguf",
-        "bytes": 13578190880,
-        "sha256": "9094a225a54f8d6334cc28eedb84d9cdfd2011b27a26ed17603c2ff4643d3933",
-        "verified": true
-      }
-    ],
+   }
+  ],
+  "license": "mit",
+  "repository": "bartowski/Sage-Evolve-35B-GGUF",
+  "verified": true
+ },
+ "selfforge-35b": {
+  "base_model": "Qwen/Qwen4-35B-A3B",
+  "files": [
+   {
+    "bytes": 35521117568,
+    "file": "SelfForge-35B-Gen6-Q4_K_M.gguf",
+    "sha256": "1fcaae0067e64f608199be46c4d0960f4bb0de0f1c038486426fe874f08ec9bd",
     "verified": true
-  },
-  "ornith15-35b-abl-iq3m": {
-    "repository": "motchii709/Ornith-1.5-35B-A3B-abliterated-GSQ-RCO-IQ3_M-GGUF",
-    "license": "mit",
-    "files": [
-      {
-        "file": "Ornith-1.5-35B-A3B-abliterated-GSQ-RCO-IQ3_M.gguf",
-        "bytes": 13891471456,
-        "sha256": "f8336690eb49c4e0f799a260934996b672fb4c1f0927a8036216fecb5c777618",
-        "verified": true
-      }
-    ],
+   }
+  ],
+  "license": "apache-2.0",
+  "repository": "joshuaswarren/SelfForge-35B",
+  "verified": true
+ },
+ "swift-qwen4-35b-a3b": {
+  "files": [
+   {
+    "bytes": 23664328672,
+    "file": "Swift-Qwen4-35B-A3B-Q4_K_M-00001-of-00002.gguf",
+    "sha256": "0ff258f1acaa79f95d713c1e2b9fdb20bbe8d149ec5928cb4d30a5882916961a",
     "verified": true
-  },
-  "inkling2-mini-q8": {
-    "repository": "unsloth/Inkling-2-Mini-GGUF",
-    "license": "apache-2.0",
-    "files": [
-      {
-        "file": "Inkling-2-Mini-UD-Q8_K_XL.gguf",
-        "bytes": 22867452896,
-        "sha256": "2da51788d43a17e1f033bec420fa83ba9cb87ac1f0130dc9135a4d2ed2678b68",
-        "verified": true
-      }
-    ],
+   },
+   {
+    "bytes": 11520258240,
+    "file": "Swift-Qwen4-35B-A3B-Q4_K_M-00002-of-00002.gguf",
+    "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4",
     "verified": true
-  },
-  "clover-35b": {
-    "repository": "bartowski/Diffuspace_Clover-35B-A3B-Preview-GGUF",
-    "license": "apache-2.0",
-    "files": [
-      {
-        "file": "Diffuspace_Clover-35B-A3B-Preview-IQ2_M.gguf",
-        "bytes": 13233806240,
-        "sha256": "ffc48ec329bcc9dd750c1ee352ff93ca85b0a4c16d35ba371c26ac667ab47e4f",
-        "verified": true
-      }
-    ],
-    "verified": true
-  },
-  "groot-19b": {
-    "repository": "bartowski/GrootTeam_Groot-19B-A3B-261023-GGUF",
-    "license": "apache-2.0",
-    "files": [
-      {
-        "file": "GrootTeam_Groot-19B-A3B-261023-Q4_K_M.gguf",
-        "bytes": 12484339584,
-        "sha256": "c941e12a231b40b8fb9f6ad7f6601878d72db39c2c62aefb185fbe5c7d0c2e29",
-        "verified": true
-      }
-    ],
-    "verified": true
-  }
+   }
+  ],
+  "license": "apache-2.0",
+  "repository": "ukisai/Swift-Qwen4-35B-A3B-GGUF",
+  "verified": true
+ }
 }

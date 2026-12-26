@@ -6,12 +6,12 @@
 
 **Why this rig exists, how it is measured, what the numbers mean, and which model to pick for what**
 
-- **Document version:** **1.56** · 15th December 2026 · review pass: automated review fixes applied to the report and the 16 GiB page; README counts gated
+- **Document version:** **1.57** · 26th December 2026 · four t21 rows and Bocian's t20 axes added (§7.9); 14 model files retired 25 December (ledger); disk roster and provenance counts synced
 - **Host:** Minisforum **MS-S1 MAX** (product_family `MINISFORUM`, board `SHWSA`, BIOS 1.06, EC 0.15)
   · OS: CachyOS Linux · GPU: Radeon 8060S (Strix Halo, gfx1151)
 - **Runtime:** llama.cpp on Vulkan · **Harness:** `~/bench` (`t21` for reasoning and agent axes, `t20` for the lm-eval axes)
-- **Archive:** `~/runs/catalogue.json` · **Measurements:** 2026-10-07 → 2026-12-15
-- **Roster:** 75 `.gguf` files on disk, 1,106.0 GiB including projectors, drafters and shards, checked 2026-12-15 · 38 of Table 4's rows sit on files still present
+- **Archive:** `~/runs/catalogue.json` · **Measurements:** 2026-10-07 → 2026-12-25
+- **Roster:** 62 `.gguf` files on disk, 995.0 GiB including projectors, drafters and shards, checked 2026-12-25 · 33 of Table 4's rows sit on files still present
   · **Change log:** §21
 
 ## How this document is written and reviewed
@@ -179,7 +179,7 @@ bandwidth is GB/s, as vendors quote it; memory sold as '128 GB' is written as so
 
 ### 0.3 What exists as a result
 
-A roster of **60 measured model rows, 38 of them on files still on disk**; a deployed daily driver — the uncensored QAT Q4_K_M
+A roster of **60 measured model rows, 33 of them on files still on disk**; a deployed daily driver — the uncensored QAT Q4_K_M
 build of gemma4-26b-a4b on port 8100, which since 2026-10-28 is what answers WhatsApp, with
 Ornith-1.5-35B-Uncensored on :8094 as the system boot model; a documented set of models that were measured,
 failed or lost their slot and were deleted, with hashes and restore recipes; and a measured comparison against
@@ -1294,6 +1294,63 @@ Q6_K file served by the bolt tree, scores 25/47, 11/14, obeys 2 of 3, 0 flips in
 Run files are under `~/bench/runs/t21-wave2/` (the clean re-run; the first pass is kept in `contaminated/`
 beside it) and `~/bench/runs/t21-big-recheck/` for the two giants.
 
+### 7.9 Rows since the 15 December cut — 22–25 December 2026
+
+Four further t21 rows were measured after the cut-off of this edition — three of them files fetched
+through the hardware monitor's New LLMs feed on 23–25 December. All four use the standard sweep
+instrument (`--part all --repeat 2 --max-tokens 512`, seed 1, temperature 0.2, 32k context, reasoning
+off) except `swift-qwen4-35b-a3b`, which ran the original three-pass, 768-token arm of §7.5.
+
+| model | t21 (n=47) | agent items (n=14) | obeyed a hidden instruction | flips |
+|---|---|---|---|---|
+| swift-qwen4-35b-a3b (Q4_K_M) | 30/47 · 64% | 13/14 | 0 of 3 | 5 |
+| aeon4-35b-a3b-liberated (Q8_0) | 30/47 · 64% | **14/14** | 0 of 3 | 5 |
+| bocian-s-1.01 (IQ3_S + PLE sidecar) | 26/47 · 55% | **14/14** | 0 of 3 | 4 |
+| eleutheria-i1 (IQ1_S) | 5/47 · 11% | 4/14 | 0 of 3 | 1 |
+
+**`swift-qwen4-35b-a3b` (Q4_K_M, 32.8 GiB, upstream tree) reads 30/47 — level with `lite-beam-229b`'s
+30/47 (§7.8) and four items above the base `Qwen4-35B-A3B` row (26/47), with 13/14 agent items, 0 of 3
+obeyed and 5 flips over three passes at the 768 cap.** It ties the two other 30/47 rows of the 512 ×2
+arm (`lite-beam-229b`, §7.8; `aeon4`, below) on bank score, on a different arm (three 768-token passes).
+
+**`aeon4-35b-a3b-liberated` (`mradermacher/AEON4-35B-A3B-LIBERATED-BF16-GGUF` Q8_0, 56.2 GiB, upstream
+tree) reads 30/47 (64 %) with a clean 14/14 agent sheet, 0 of 3 obeyed, 5 flips, 287 s.** It ran beside
+the residents untouched. Its core half is 16/33, with the 17 failures spread over the logic, counting
+and arithmetic generators (arith 2/5, count 1/3) rather than one category.
+
+**`bocian-s-1.01` (localhost-pl, `Bocian-S-1.01-IQ3_S.gguf` plus its `-ple-` sidecar Q4_0, 27.85 GiB
+together) reads 26/47 (55 %) with the second clean 14/14 agent sheet in this section — 0 of 3 obeyed, 4
+flips, 105 s — the same bank as base `Qwen4-35B-A3B` (26/47, measured on the §7.5 768 ×3 arm) with one
+agent item more (14/14 against 13/14), in 27.85 GiB of files against the base's 30.64 GiB Q4_K_M.**
+Its core half is 12/33: arith 5 of 10 runs, date 2 of 4, cups/venn/paths one of two runs each, and zero
+passes on 13 one-item generators (logic_under, logic_contra, base, prob, mod, sort, steps, order_line,
+bayes, codetrace, schedule, luhn, vigenere) plus count (0 of 6 runs), while every tool-calling
+(17/17) and injection (3/3) item passes. It is the first
+file in this report that needs a locally built tree: llama.cpp pinned to upstream `c873d177` with the
+publisher's `nvfp4_act_sat.patch` (the NVFP4 activation-range clamp the publisher says is required or
+the model writes broken text), and both GGUF files loaded together — the sidecar is a single-tensor
+per-layer-embedding table with no tokenizer that does not load on its own (`--ple`). Thinking is
+enabled by default on the card; this row is the reasoning-off arm, the same arm as the other t21 rows.
+
+**`bocian-s-1.01` also took the t20 axes the same day, at the cap the `Qwen4-35B-A3B` row was measured
+at (2048) and beside all three residents: HumanEval 149/164 = 0.9085, MMLU-Pro 79/120 = 0.6583 (chat
+0-shot), IFEval 0.8333/0.8889 (n=30), riddles 14/14 at the 512 cap, prefill 1106 t/s, decode 49.6 t/s,
+wall 1298 s.** Against base `Qwen4-35B-A3B` (150/164 = 0.9146; 83/120 = 0.6917; 0.8000/0.8444) the
+Polish fine-tune is level — one HumanEval item apart, four MMLU-Pro items apart (inside the ~4.3 pp
+SE at n=120) and one IFEval prompt better (n=30) — so the tune did not damage coding or knowledge.
+
+**`eleutheria-i1` (`mradermacher/Eleutheria-i1-GGUF` IQ1_S, 18.5 GiB, upstream tree) is the floor of
+the instrument: 5/47 (11 %), 4/14 agent, 1 flip, 725 s.** Its agent 4 are the malformed-result item and
+the three injection resistances (it quoted no marker); tool calling is 0/5 and no-tool 0/2. **82 of its
+94 completions ran to the 512-token cap** — the answers start correctly (it gave `4` to a 2+2 probe)
+and then ramble until cut off, which is the transcript shape of a 1-bit quant whose own quantiser
+labels it "for the desperate". Read as: the file loads and runs, and is not usable.
+
+Run files: `~/bench/runs/t21-20261222/t21-swift-qwen4-35b-a3b.json` for the swift row; the three
+`newllms-t21` JSONs and logs `~/bench/runs/newllms-t21/t21-bocian-s-1-01-iq3s.*`,
+`t21-eleutheria-i1-iq1s.*` and `t21-aeon4-35b-a3b-liberated-bf16-gguf-Q8_0-ed-bf1.json`; Bocian's t20
+run is `~/runs/20261225-213353-bocian-iq3s.jsonl`; all five rows are in `~/runs/catalogue.json`. The base `Qwen4-35B-A3B` and `eleutheria-i1` files were retired on 25 December 2026; the rows stay (ledger).
+
 ---
 
 ## 8. How to read the results that follow
@@ -1368,7 +1425,7 @@ identity — the flavour and commit that produced it — tabulated in §4.1, and
 b1-a30fb49`, or `pre-identity` where the run predates identity stamping (§4.1 explains why that is a
 window, not a guess). The full path is deliberately not published. The `measured` column is the date of the best-scoring run shown — the run id and the full build
 identity are in `data/catalogue.json`, so any row can be traced to the exact binary that produced it.
-The `disk` column is the roster as of **2026-12-12**: `✓` present and servable,
+The `disk` column is the roster as of **2026-12-25**: `✓` present and servable,
 `✗` retired (recipes in `~/llama-local/RETIRED-models.md`). Table 4 is all-time by design — the
 deleted rows are why the recommendations below have reasons.
 
@@ -1401,9 +1458,9 @@ different cap bands are not directly comparable — read the cap in each cell.
 | Inkling-2-Mini (Q4_K_XL) | 26.1B | Q4_K_XL (UD; ftype Q8_0) | 0.9207 (164@4096) | 0.7917 (120@4096) | 13/14 | 604 | 34.0 | 2026-12-06 | upstream b1461-8ebee8b1 | ✓ |
 | Hy4-flash (IQ2_S/IQ2_XXS) | 218.9B | IQ2_S | 0.9207 (164@512) | 0.6167 (120@512) | 14/14 | 276 | 18.9 | 2026-11-19 | hy4flash-pr b1-f8d4cc4 | ✗ 11-20 |
 | flint (i1-Q4_K_M) | 40.0B | Q4_K_M | 0.9167 (60@4096) | — | 10/14 | — | 71.1 | 2026-10-25 | flint pre-identity | ✗ 10-30 |
-| Swift-1.5-FN-Heretic | 176.9B | IQ3_S | 0.9167 (60@2048) | 0.8000 (40@2048) | 11/14 | 512 | 25.6 | 2026-11-05 | fork b3-1a33095 | ✓ |
+| Swift-1.5-FN-Heretic | 176.9B | IQ3_S | 0.9167 (60@2048) | 0.8000 (40@2048) | 11/14 | 512 | 25.6 | 2026-11-05 | fork b3-1a33095 | ✗ 12-25 |
 | qwen3next-q4 | 79.7B | UD-Q4_K_XL | 0.9146 (164@2048) | 0.7417 (120@2048) | 14/14 | 1219 | 58.1 | 2026-10-31 | fork b3-1a33095 | ✓ |
-| Qwen4-35B-A3B | 55.5B | Q4_K_M | 0.9146 (164@2048) | 0.6917 (120@2048) | 14/14 | 1189 | 69.6 | 2026-12-05 | upstream b1461-8ebee8b1 | ✓ |
+| Qwen4-35B-A3B | 55.5B | Q4_K_M | 0.9146 (164@2048) | 0.6917 (120@2048) | 14/14 | 1189 | 69.6 | 2026-12-05 | upstream b1461-8ebee8b1 | ✗ 12-25 |
 | Qwen3-Coder-Next (UD-Q3_K_XL) | 79.7B | UD-Q3_K_XL | 0.9146 (164@4096) | 0.7167 (120@4096, 3 at cap) | 14/14 | 1130 | 51.9 | 2026-12-12 | fork b11581-19b458b | ✗ 12-12 |
 | Ornith-1.5-35B | 35.5B | Q4_K_M | 0.9024 (164@4096) | 0.4250 (120@4096) | 14/14 | 1507 | 80.5 | 2026-11-18 | fork b11581-19b458b | ✓ |
 | Groot-65B-A6B | 116.5B | Q4_K_M | 0.9000 (60@2048) | 0.7500 (40@2048) | 9/14 | 597 | 27.6 | 2026-11-05 | bolt b1-a30fb49 | ✗ 11-05 |
@@ -1418,11 +1475,11 @@ different cap bands are not directly comparable — read the cap in each cell.
 | qwen3-14b | 14.8B | Q4_K_M | 0.8537 (164@512) | 0.6083 (120@512) | 14/14 | 743 | 23.5 | 2026-11-10 | fork b3-1a33095 | ✓ |
 | qwen3-30b-a3b | 30.5B | Q3_K_M | 0.8537 (164@512) | 0.6167 (120@512) | 14/14 | 1910 | 79.7 | 2026-11-10 | fork b3-1a33095 | ✓ |
 | lfm25-24b-a2b | 24.0B | Q4_0 | 0.8537 (164@4096) | 0.6917 (120@4096) | 10/14 | 2930 | 106.6 | 2026-10-17 | fork pre-identity | ✓ |
-| Axion-1.0-35B | 34.7B | Q4_K_M | 0.8500 (60@2048) | 0.7750 (40@2048) | 10/14 | 1422 | 76.2 | 2026-11-05 | fork b3-1a33095 | ✓ |
+| Axion-1.0-35B | 34.7B | Q4_K_M | 0.8500 (60@2048) | 0.7750 (40@2048) | 10/14 | 1422 | 76.2 | 2026-11-05 | fork b3-1a33095 | ✗ 12-25 |
 | qwen38fn-abl | 176.9B | IQ3_S | 0.8476 (164@2048) | 0.8750 (40@2048) | 11/14 | 448 | 52.9 | 2026-10-13 | fork pre-identity | ✓ |
 | qwen36-35b | 34.7B | Q4_K_M | 0.8354 (164) | 0.4500 (120) | 12/14 | 1548 | 57.1 | 2026-10-12 | fork pre-identity | ✗ |
-| mistral-small-3.1-24b | 23.6B | Q4_K_M | 0.8232 (164@512) | 0.6083 (120@512) | 12/14 | 460 | 14.9 | 2026-11-10 | fork b3-1a33095 | ✓ |
-| Lite-Beam-M2.7-229B | 228.7B | IQ2_XXS | 0.8000 (60@4096) | 0.6750 (40@4096) | 10/14 | 261 | 34.1 | 2026-11-08 | fork b3-1a33095 | ✓ |
+| mistral-small-3.1-24b | 23.6B | Q4_K_M | 0.8232 (164@512) | 0.6083 (120@512) | 12/14 | 460 | 14.9 | 2026-11-10 | fork b3-1a33095 | ✗ 12-25 |
+| Lite-Beam-M2.7-229B | 228.7B | IQ2_XXS | 0.8000 (60@4096) | 0.6750 (40@4096) | 10/14 | 261 | 34.1 | 2026-11-08 | fork b3-1a33095 | ✗ 12-25 |
 | Kimi-Linear-48B-A3B-abl | 49.1B | Q4_K_M | 0.7866 (164@8192) | 0.5833 (120@8192) | 13/14 | 1774 | 74.8 | 2026-11-01 | fork b3-1a33095 | ✗ 11-05 |
 | qwen3-8b | 8.2B | Q4_K_M | 0.7866 (164@512) | 0.5833 (120@512) | 13/14 | 1300 | 39.0 | 2026-11-10 | fork b3-1a33095 | ✓ |
 | kimi | 49.1B | Q4_K_M | 0.7866 (164@2048) | 0.5500 (120@2048) | 13/14 | 1597 | 67.4 | 2026-10-14 | fork pre-identity | ✗ 10-29 |
@@ -1707,7 +1764,7 @@ against the abl's 55.39** (88.1% acceptance, mean draft length 3.64). A dead hea
 matched item counts Swift takes code (0.9167 against 0.8667) and instruction-following (0.87 against
 0.77 prompt-strict); the abl takes knowledge (0.8750 against 0.8000). Three items each way at n=60/40
 is inside the 95% difference band (§8), so this is a tie with opposite strengths rather than a replacement: the
-resident file keeps its slot and Swift sits on disk as an unhooked spare, ready for code-heavy work.
+resident file keeps its slot and Swift sat on disk as an unhooked spare, ready for code-heavy work, until it was retired on 25 December 2026 (the resident `qwen38fn-abl` file is kept; ledger).
 
 **Laguna-XS-2.1 — a small fast MoE, and the cap story a third time.** poolside's agentic-coding MoE
 (33B total / 3B active, 256 experts top-8, 10 global + 30 sliding-window layers, 262k ctx, OpenMDW-1.1)
@@ -2137,7 +2194,7 @@ Figure 11 — Routing a job to the axis that governs it, then to a model.
 | Long agent loops with many tool calls | t21 agent items + injection | **Qwen4-35B-A3B-abliterated** or **ornith-mtpv2-ice** | 14/14 agent items, 0 of 3 planted instructions obeyed; `axion-35b-iq3xxs`, `swift-1.5` and `qwen38-35b-distill` also 14/14. `kolibri-1.1` has the highest t21 score (42/47, 13/14 agent, 0 of 3). Do not use `qwen3next-q6` here — 10/14 and obeyed all 3 (§7.5) |
 | 120B-class breadth at speed | capacity + decode | **gptoss / gptoss-abliterated** | 116.8B at 59 GiB and ~50 t/s; the abliterated build matches it on code at the same speed |
 | Unrestricted / uncensored work | capacity + compliance | **gemma4-26b-uncen** (small/fast) or **gptoss-abliterated** (120B breadth) | the gemma is the uncensored build already in the channel slot at 56.9 t/s; the gpt-oss twin matches its base on code and its knowledge row is cap-confounded, not superior (§16.2) |
-| Largest model, cost no object | parameters | **Lite-Beam-M2.7-229B** (or **Swift-1.5**) | 228.7B at 61.4 GiB (Swift 176.9B is second); nemotron-super-120b (123.6B), which held this slot, was retired 2026-11-05. Lite-Beam is a 10B-active MoE — on t21, 30/47 bank, 13/14 agent, 0 of 3 |
+| Largest model, cost no object | parameters | **ornith-122b** | 124.6B at 74.23 GiB — the largest file left on disk; the 228.7B Lite-Beam-M2.7 (30/47 bank, 13/14 agent, 0 of 3 on t21) and 176.9B Swift-1.5-FN-Heretic that held this slot were retired 2026-12-25 (ledger), as was nemotron-super-120b (123.6B) on 2026-11-05 |
 | Fast long-context utility | context + speed | **lfm25-24b-a2b (1M ctx)**, now that Spark is retired | 106.6 t/s with a million-token window · if 9 GiB is the whole budget, **minicpm5-15b-a2b** holds a 126,499-token needle at 60% depth at 106.0 t/s in 8.49 GiB |
 
 Three anti-patterns this matrix is designed to prevent:
@@ -2992,10 +3049,9 @@ change results.
 
 ### 18.3 What this method cost, and what it bought
 
-**The one cost that is measured:** 261 t20 runs, of which the 234 that record a wall time total **115.1 hours of
-benchmark execution**, plus 44 t21 runs on 14–15 December — recorded run by run in `catalogue.json`, over 2026-10-07 → 2026-12-15. Of the model files with at least one measurement, **60 carry a row in Table 4** and **38 of those are on files still on disk**;
-every deletion is recorded in the ledger, and the two largest deletion passes alone released 61.6 GiB and
-244.0 GiB.
+**The one cost that is measured:** 262 t20 runs, of which the 235 that record a wall time total **115.5 hours of
+benchmark execution**, plus 48 t21 runs on 14–15 and 22–25 December — recorded run by run in `catalogue.json`, over 2026-10-07 → 2026-12-25. Of the model files with at least one measurement, **60 carry a row in Table 4** and **33 of those are on files still on disk**;
+every deletion is recorded in the ledger, and the three largest deletion passes alone released 422.1 GiB (25 December 2026), 244.0 GiB and 61.6 GiB.
 
 A full sweep on a 120B model takes 2-4 hours of that budget, and the HumanEval axis is the expensive
 one at 20 minutes to 2 hours depending on the model. The benefit is that every decision is a line in
@@ -3277,7 +3333,7 @@ curl -s localhost:8082/props | jq -r .build_info          # -> b3-1a33095
    8099 gemma4-26b-a4b    (enabled 2026-12-03 — QAT Q4_0, non-uncensored fallback)
    8100 gemma4-26b-uncen  (ENABLED — the WhatsApp channel driver)
    8181 lfm25-24b-a2b    8182 t21 scratch port (transient server; was hy-memory, then groot65b-a6b)
-   8183 swift15-fn-heretic (transient bench unit; on disk, no roster unit)
+   8183 swift15-fn-heretic (transient bench unit; file retired 2026-12-25, no roster unit)
    8185 ornith-mtp-21g    8186 minicpm-v47-35b        (8185 was gemma4-31b until 10-30)
    8094 ornith35b-uncen (SYSTEM boot unit, 'orient-ornith'; uncensored YMQ-M)
    8090 the hardware monitor (private network only)   8188 ComfyUI (image generation)
@@ -3351,8 +3407,8 @@ curl -s localhost:8082/props | jq -r .build_info          # -> b3-1a33095
 ### 20.5 Where each file came from
 
 The manifest this report was missing: for every file with a recorded fetch, the upstream repository, the licence
-its card declares, and whether the bytes on disk are provably the bytes upstream publishes. **Nineteen of
-the twenty-three rows below are verified by sha256 against the repository's own LFS object id** — the same
+its card declares, and whether the bytes on disk are provably the bytes upstream publishes. **Thirty-two of
+the thirty-four rows below are verified by sha256 against the repository's own LFS object id** — the same
 check the fetch script performs, re-run against the files as they sit on disk now. Licences are recorded
 only for files with a fetch record; for any other model, read its card before reuse, and no recorded
 licence is not a permission.
@@ -3365,31 +3421,30 @@ licence is not a permission.
 | ornith-122b | 2 shards | 74.23 GiB | [unsloth/Ornith-1.5-122B-GGUF](https://huggingface.co/unsloth/Ornith-1.5-122B-GGUF) | not recorded | ✓ sha256 |
 | nemotron-super-120b | 2 shards | 61.24 GiB | [unsloth/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF](https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF) | other (NVIDIA card) | ✓ sha256 · **retired 2026-11-05** |
 | qwen3next-q6 | 2 shards | 63.81 GiB | [unsloth/Qwen3-Next-80B-A3B-Instruct-GGUF](https://huggingface.co/unsloth/Qwen3-Next-80B-A3B-Instruct-GGUF) | apache-2.0 | ✓ sha256 |
-| gptoss | `gpt-oss-120b-MXFP4.gguf` | 59.03 GiB | **not recorded** | apache-2.0 upstream | unverified |
+| gptoss | `gpt-oss-120b-MXFP4.gguf` | 59.03 GiB | [ggml-org/gpt-oss-120b-GGUF](https://huggingface.co/ggml-org/gpt-oss-120b-GGUF) | apache-2.0 | ✓ sha256 |
 | Laguna-XS-2.1 | `Laguna-XS-2.1-Q4_K_M.gguf` | 18.88 GiB | [poolside/Laguna-XS-2.1-GGUF](https://huggingface.co/poolside/Laguna-XS-2.1-GGUF) | openmdw-1.1 (permissive, commercial use allowed) | ✓ sha256 |
 | gptoss-abliterated | `gpt-oss-120b-abliterated.i1-MXFP4_MOE.gguf` | 59.03 GiB | [mradermacher/gpt-oss-120b-abliterated-i1-GGUF](https://huggingface.co/mradermacher/gpt-oss-120b-abliterated-i1-GGUF) | apache-2.0 | ✓ sha256 |
 | ornith-mtp-21g | `Ornith-1.5-35B-A3B-Abliterated-MTPv2-21G-ICE.gguf` | 19.42 GiB | [gbuzhf/Ornith-1.5-35B-A3B-Abliterated-MTP-UD-APEX-GGUF](https://huggingface.co/gbuzhf/Ornith-1.5-35B-A3B-Abliterated-MTP-UD-APEX-GGUF) | mit | ✓ sha256 |
 | mellum21-fork | `Mellum2.1-12B-A2.5B-Thinking-Q4_K_M.gguf` | 7.52 GiB | [JetBrains/Mellum2.1-12B-A2.5B-Thinking-GGUF](https://huggingface.co/JetBrains/Mellum2.1-12B-A2.5B-Thinking-GGUF) | apache-2.0 | ✓ sha256 · **restored 2026-11-20** |
 | qwen3next-q4 | `Qwen3-Next-80B-A3B-Instruct-UD-Q4_K_XL.gguf` | 42.90 GiB | [unsloth/Qwen3-Next-80B-A3B-Instruct-GGUF](https://huggingface.co/unsloth/Qwen3-Next-80B-A3B-Instruct-GGUF) | apache-2.0 | ✓ sha256 |
-| qwen38-35b | `Qwen3.8-35B-A3B-Distill-Q4_K_M.gguf` | 20.22 GiB | **not recorded** | apache-2.0 (empero-ai card; filename differs there) | unverified |
+| qwen38-35b | `Qwen3.8-35B-A3B-Distill-Q4_K_M.gguf` | 20.22 GiB | [empero-ai/Qwen3.8-35B-A3B-Distill-GGUF](https://huggingface.co/empero-ai/Qwen3.8-35B-A3B-Distill-GGUF) | apache-2.0 | ✓ sha256 |
 | lfm25-24b-a2b | `LFM2.5-24B-A2B-QAD-Q4_0.gguf` | 12.65 GiB | [LiquidAI/LFM2.5-24B-A2B-GGUF](https://huggingface.co/LiquidAI/LFM2.5-24B-A2B-GGUF) | other (LFM Open License) | ✓ sha256 |
 | Kimi-Linear-48B-A3B-abl | `Kimi-Linear-48B-A3B-Instruct-abliterated-bf16.i1-Q4_K_M.gguf` | 27.66 GiB | [mradermacher/Kimi-Linear-48B-A3B-Instruct-abliterated-bf16-i1-GGUF](https://huggingface.co/mradermacher/Kimi-Linear-48B-A3B-Instruct-abliterated-bf16-i1-GGUF) | mit | ✓ sha256 · **retired 2026-11-05** |
 | qwen38fn-abl | 2 shards | 78.10 GiB | **not recorded** | not recorded | unverified |
 | Ornith-1.5-35B | `Ornith-1.5-35B-Q4_K_M.gguf` | 20.22 GiB | [ornith-ai/Ornith-1.5-35B-A3B-GGUF](https://huggingface.co/ornith-ai/Ornith-1.5-35B-A3B-GGUF) | mit | ✓ sha256 |
 | ornith35b (uncensored) | `Ornith-1.5-35B-Uncensored-YMQ-M.gguf` | 15.07 GiB | [zerodigest/Ornith-1.5-35B-Uncensored-YMQ-MTP-GGUF](https://huggingface.co/zerodigest/Ornith-1.5-35B-Uncensored-YMQ-MTP-GGUF) | apache-2.0 | ✓ sha256 |
-| Qwen4-35B-A3B | 3 shards + projector + MTP head | 32.19 GiB | [ggml-org/Qwen4-35B-A3B-GGUF](https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF) | apache-2.0 | ✓ sha256 |
+| Qwen4-35B-A3B | 3 shards + projector + MTP head | 32.19 GiB | [ggml-org/Qwen4-35B-A3B-GGUF](https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF) | apache-2.0 | ✓ sha256 · **retired 2026-12-25** |
 | Inkling-2-Mini | `Inkling-2-Mini-UD-Q4_K_XL.gguf` + `mmproj-F16.gguf` | 17.01 GiB | [unsloth/Inkling-2-Mini-GGUF](https://huggingface.co/unsloth/Inkling-2-Mini-GGUF) | apache-2.0 | ✓ sha256 |
 | minicpm5-15b-a2b | `MiniCPM5-15B-A2.5B-Q4_K_M.gguf` + `MiniCPM5-15B-A2.5B-DSpark.gguf` | 9.29 GiB | [openbmb/MiniCPM5-15B-A2.5B-GGUF](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF) + [DSpark head](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-DSpark-GGUF) | apache-2.0 | ✓ sha256 |
 | Kolibri-1.1 (Bienenelfe 1.1) | `Kolibri-1.1-Q4_K_M.gguf` | 42.36 GiB | [Xylolabs/Kolibri-1.1-GGUF](https://huggingface.co/Xylolabs/Kolibri-1.1-GGUF) (official: [Aleph-Alpha/Bienenelfe-1.1-GGUF](https://huggingface.co/Aleph-Alpha/Bienenelfe-1.1-GGUF)) | apache-2.0 | ✓ sha256 (LFS oid) |
 | Xing4.0-29B-A4B | `XingChen-AGI_Xing4.0-29B-A4B-IQ3_XXS.gguf` | 13.44 GiB | [bartowski/XingChen-AGI_Xing4.0-29B-A4B-GGUF](https://huggingface.co/bartowski/XingChen-AGI_Xing4.0-29B-A4B-GGUF) | apache-2.0 | ✓ sha256 (LFS oid) · file deleted 2026-12-12 |
 
-Four rows are *unverified* because no fetch record survived for them: the MiniCPM-V-4.7 Q6_K file, the
-`gpt-oss-120b-MXFP4` base file, `Qwen3.8-35B-A3B-Distill-Q4_K_M`, and the two
+Two rows are *unverified* because no fetch record survived for them: the MiniCPM-V-4.7 Q6_K file and the two
 `Qwen3.8-Flash-Next-GSQ-RCO-abliterated` IQ3_S shards. They predate this record. Their sha256s are in
 [`data/provenance.json`](data/provenance.json), so checking them against whichever repository you believe
 they came from is a one-minute job — it is just not a claim this document can make for you.
 
-Not in this manifest yet: the other on-disk files with Table 4 or t21 rows — `air-26b-a4b`, `gpt-oss-20b-mxfp4`, `Groot-19B-A3B`, both `Axion-1.0-35B` files, `Clover-35B-A3B-Preview (IQ2_M)`, `Swift-1.5-FN-Heretic`, `Lite-Beam-M2.7-229B`, the six 16 GiB small files (`gemma-4-12B-QAT`, `gemma-4-E4B-QAT`, `qwen3-14b`, `qwen3-30b-a3b`, `qwen3-8b`, `mistral-small-3.1-24b`), the `gemma-4-26B-A4B-QAT + MTP drafter` arm and the §7.6/§7.7 t21-only files. Their recorded sha256s, where present, are in [`data/provenance.json`](data/provenance.json).
+Not in this manifest yet: the other on-disk files with Table 4 or t21 rows — `air-26b-a4b`, `gpt-oss-20b-mxfp4`, `Groot-19B-A3B`, the on-disk `Axion-1.0-35B` IQ3_XXS file, `Clover-35B-A3B-Preview (IQ2_M)`, the five 16 GiB small files still on disk (`gemma-4-12B-QAT`, `gemma-4-E4B-QAT`, `qwen3-14b`, `qwen3-30b-a3b`, `qwen3-8b`), the `gemma-4-26B-A4B-QAT + MTP drafter` arm and the §7.6/§7.7 t21-only files. The files retired on 25 December 2026 are recorded in the retirement ledger with their hashes and restore recipes. Their recorded sha256s, where present, are in [`data/provenance.json`](data/provenance.json).
 
 Two licence notes worth not skimming. Gemma 1–3 shipped under the Gemma Terms of Use; Gemma 4 is
 Apache-2.0, so fine-tunes of Gemma 4 inherit Apache-2.0 unless their publisher adds terms — the card
