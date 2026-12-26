@@ -2047,6 +2047,34 @@ Restore (verify sha256 before serving):
     # fetch: bash ~/.hermes/skills/software-development/local-model-benchmark-suite/scripts/fetch-hf-curl.sh <owner/repo> <path> <dest> <local-name>
     # bartowski/mistralai_Mistral-Small-3.1-24B-Instruct-2503-GGUF :: mistralai_Mistral-Small-3.1-24B-Instruct-2503-Q4_K_M.gguf -> mistralai_Mistral-Small-3.1-24B-Instruct-2503-Q4_K_M.gguf (14333910496 B, sha256 c5743c1bf39db0ae...)
 
+## Nemotron-Labs-Cascade-3-30B-A3B (Q4_K_M) — tier-3 reject, 2026-12-26
+
+No vault copy exists for these files: removed on the owner's instruction ("do 1", 2026-12-26) with the backup rule waived; restore only from the publisher by sha256.
+
+Retirement class: **tier 3 — weak**. First candidate of the 2026-12-26 sweep, fetched 2026-12-26 15:35Z by the New LLMs "Get and test" job `20261226T152832Z-bartowski-nemotron-labs-cascade-3-30b-a3`. t21 **16/47** (agent 8/14, inject 3/3, 3 flips, 0 truncations at the 512 cap — score valid), tg median 64.8 t/s, pp 1714 t/s; ties Hy-MT3 (16/47) at the bottom of the wave (kept 30B-class rows 25-30/47). Gate50 never run (rejected on t21; the posttest chain had aborted on a false-negative 'tekken' pretokenizer guard, fixed 2026-12-26 in newllms_posttest.py). Weights removed 2026-12-26; run rows kept.
+
+Removed files:
+
+- `~/llama-local/models/bartowski__Nemotron-Labs-Cascade-3-30B-A3B-GGUF/Nemotron-Labs-Cascade-3-30B-A3B-Q4_K_M.gguf` — 24,725,747,968 B (23.03 GiB)
+  sha256 `03a38c83897fe361cd2f30dd0e53c86dcbe76049191f590ef5c2ab279415501a`
+  publisher: `bartowski/Nemotron-Labs-Cascade-3-30B-A3B-GGUF` (rev c7f1d2f6a84bee199e8f31f2d7ae92b308beb1f5) :: `Nemotron-Labs-Cascade-3-30B-A3B-Q4_K_M.gguf`
+- `~/llama-local/run-cascade3.sh` (bench script; no unit, no port, no switch case — served once as transient `bench-cascade3` on :8086)
+- `~/llama-local/cascade3-bench.log`
+
+Measured rows:
+
+- t21: `20261226-153754-newllms-nemotron-labs-cascade-3-30b-a3b-gguf-Q4_K_M-t21` — 16/47 (CI 0.22-0.48), agent 8/14, inject 3/3, 3 flips (#1 logic_under, #37 tool_select_docs, #38 tool_select_sql); raw `~/bench/runs/newllms-t21/t21-nemotron-labs-cascade-3-30b-a3b-gguf-Q4_K_M-30b-a3.json`.
+- gate50: never run. t20 HE/MMLU: never run.
+
+Restore (verify sha256 before serving):
+
+    bartowski/Nemotron-Labs-Cascade-3-30B-A3B-GGUF (OpenMDW-1.1 weights; base nvidia/Nemotron-Labs-Cascade-3-30B-A3B, 2026-12-18).
+
+    # fetch: bash ~/.hermes/skills/software-development/local-model-benchmark-suite/scripts/fetch-hf-curl.sh <owner/repo> <path> <dest> <local-name>
+    # bartowski/Nemotron-Labs-Cascade-3-30B-A3B-GGUF :: Nemotron-Labs-Cascade-3-30B-A3B-Q4_K_M.gguf -> Nemotron-Labs-Cascade-3-30B-A3B-Q4_K_M.gguf (24725747968 B, sha256 03a38c83897fe361...)
+
+Arch `nemotron_h_moe` (52 blocks, 128 experts top-6 + 1 shared, 1M ctx), loads on the fork build 11581 / upstream-llama.cpp build 1461 with no build; ctx 32768, q8_0 KV, --flash-attn on, --jinja, --reasoning off. Note: `tokenizer.ggml.pre = tekken`; with --reasoning off the template renders the instruct branch (`<think></think>`), no think leak. Full note: the `nemotron-cascade3-30b-a3b` reference note in the local llama.cpp skill (same host notes, withheld here).
+
 ---
 
 *Source: [github.com/strix-halo-128-benchmarks/strix-halo-128-benchmarks.github.io](https://github.com/strix-halo-128-benchmarks/strix-halo-128-benchmarks.github.io). Entries written after 2026-10-30 record the sha256 before deleting; earlier ones say when a hash was never captured.*

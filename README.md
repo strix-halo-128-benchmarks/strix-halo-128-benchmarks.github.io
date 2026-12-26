@@ -15,8 +15,10 @@ NVMe, zram swap), on llama.cpp/Vulkan.
 - **[16 GiB of VRAM: local LLMs](https://strix-halo-128-benchmarks.github.io/16gb.html)** — a second, separate question:
   which models fit a 16 GiB graphics card, what they score there, what the KV cache costs at each context,
   and how the answer changes between a unified APU, a discrete card and Apple Silicon.
+- **[The Aider Polyglot instrument](https://strix-halo-128-benchmarks.github.io/polyglot.html)** — the repo-editing
+  coding-agent axis: exercise sets, staged gates, scoring and limits.
 
-Two documents:
+The pages:
 
 | Page | What it is |
 |---|---|
@@ -25,10 +27,12 @@ Two documents:
   on the same host, with fit arithmetic, KV/context budgets, a quantisation ladder and a three-platform
   comparison |
 | [retired.html](retired.html) | the retirement ledger — every deleted model with the reason, the measured scores that justified it, file sizes, sha256s, upstream repo and the flags that worked, so any deletion can be reversed or re-tested |
+| [polyglot.html](polyglot.html) | the Aider Polyglot repo-editing instrument — harness, exercise sets (GATE-50, STAGE2-100, SUBSET-90, FULL), staged gates, scoring rules and limits; run records in [`data/polyglot.json`](data/polyglot.json) |
 
 Every number in the report comes from a run recorded in [`data/catalogue.json`](data/catalogue.json):
-310 rows across 134 model aliases, 2026-10-07 → 2026-12-25. Retired models keep their rows there too;
-the retirement dates, sizes and hashes are in the [retirement ledger](retired.html).
+312 rows across 136 model aliases, 2026-10-07 → 2026-12-26. Retired models keep their rows there too;
+the retirement dates, sizes and hashes are in the [retirement ledger](retired.html). The Aider Polyglot
+repo-editing axis (§20) keeps its run records separately in [`data/polyglot.json`](data/polyglot.json).
 
 ## Why this exists
 
@@ -79,7 +83,7 @@ it compares close scores. Not affiliated with AMD, llama.cpp, or any model vendo
 
 ## Cost
 
-310 measured rows, of which the 235 that record a wall time total **115.5 hours of benchmark execution** —
+312 measured rows, of which the 235 that record a wall time total **115.5 hours of benchmark execution** —
 that figure is exact, from the archive.
 Building the report around them was an estimated 220–320 hours, of which 40–60 needed a person;
 reproducing the numbers elsewhere is roughly 40–60 hours now that the harness and tools are public

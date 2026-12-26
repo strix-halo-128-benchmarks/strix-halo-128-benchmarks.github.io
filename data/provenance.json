@@ -82,6 +82,51 @@
   "repository": "poolside/Laguna-XS-2.1-GGUF",
   "verified": true
  },
+ "NemoChonk-Nano-95B-A7B-Preview-UD-Q4_K_XL": {
+  "dest_root": "models",
+  "fetched_utc": "2026-12-26T18:05:50Z",
+  "files": [
+   {
+    "bytes": 49524185280,
+    "file": "NemoChonk-Nano-95B-A7B-Preview-UD-Q4_K_XL-00001-of-00002.gguf",
+    "path_in_repo": "UD-Q4_K_XL/NemoChonk-Nano-95B-A7B-Preview-UD-Q4_K_XL-00001-of-00002.gguf",
+    "sha256": "acaa1922b5c5ec587179a7781ae1d144a985b7929406e9a21c4d59dc0a594c8d",
+    "verified": true
+   },
+   {
+    "bytes": 3858659584,
+    "file": "NemoChonk-Nano-95B-A7B-Preview-UD-Q4_K_XL-00002-of-00002.gguf",
+    "path_in_repo": "UD-Q4_K_XL/NemoChonk-Nano-95B-A7B-Preview-UD-Q4_K_XL-00002-of-00002.gguf",
+    "sha256": "c874ab8b2eac25887ac94889ef1bf966f91945e35f107f020d1f1b84b94ff5c4",
+    "verified": true
+   }
+  ],
+  "license": "other (mistral-5-ecosystem-open-weight-license)",
+  "note": "manual fetch 2026-12-26 (repo was deferred out of the New LLMs snapshot; Get-and-test unavailable); fetch-hf-curl.sh, sha256 verified vs lfs.oid",
+  "quant": "UD-Q4_K_XL",
+  "repository": "unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF",
+  "revision": "230bd63684ec5070de38c6feecec8ce2767de429",
+  "verified": true
+ },
+ "Nemotron-Labs-Cascade-3-30B-A3B-Q4_K_M": {
+  "dest_root": "models",
+  "fetched_utc": "2026-12-26T15:35:56Z",
+  "files": [
+   {
+    "bytes": 24725747968,
+    "file": "Nemotron-Labs-Cascade-3-30B-A3B-Q4_K_M.gguf",
+    "path_in_repo": "Nemotron-Labs-Cascade-3-30B-A3B-Q4_K_M.gguf",
+    "sha256": "03a38c83897fe361cd2f30dd0e53c86dcbe76049191f590ef5c2ab279415501a",
+    "verified": true
+   }
+  ],
+  "job_id": "20261226T152832Z-bartowski-nemotron-labs-cascade-3-30b-a3",
+  "license": "other",
+  "quant": "Q4_K_M",
+  "repository": "bartowski/Nemotron-Labs-Cascade-3-30B-A3B-GGUF",
+  "revision": "c7f1d2f6a84bee199e8f31f2d7ae92b308beb1f5",
+  "verified": true
+ },
  "Ornith-1.5-35B": {
   "files": [
    {

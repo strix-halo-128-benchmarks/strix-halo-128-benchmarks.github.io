@@ -26,6 +26,8 @@ echo "== 2. figures from the catalogue (needs matplotlib, hence $PY)"
 (cd "$DOCS" && "$PY" charts.py)
 echo "== 2b. figures for the 16 GiB page (same archive, same conventions)"
 (cd "$DOCS" && "$PY" charts16.py)
+echo "== 2c. the Aider Polyglot figure (per-case results, reviewed allowlists)"
+(cd "$DOCS" && "$PY" polyglot_charts.py)
 
 echo "== 3. sanitised report"
 mkdir -p "$REPO/charts" "$REPO/data"
@@ -41,7 +43,9 @@ for a, b in (("`mss1-max`", "the reference host"),
     txt = txt.replace(a, b)
 banner = ("\n> **Also published:** [Leaderboards by axis](leaderboards.html) — code, knowledge, "
           "reasoning, decode and prefill, each row with its cap and build · [The t21 instrument](instrument.html) "
-          "— what each test asks, how it is graded, and what it cannot measure · [Retired models — what was "
+          "— what each test asks, how it is graded, and what it cannot measure · [The Aider Polyglot repo-editing "
+          "instrument](polyglot.html) — the coding-agent axis: exercise sets, staged gates and scoring · "
+          "[Retired models — what was "
           "deleted, why, with hashes and restore recipes](retired.html) · [Change log](changelog.html) "
           "— every correction and the numbers that forced it · [16 GiB of VRAM — local LLMs](16gb.html) — what "
           "fits on a 16 GiB card, what it scores, and why the answer changes with the memory architecture.\n")
@@ -176,6 +180,33 @@ print(f"   {len(txt)} bytes")
 PY
 leakcheck "$REPO/instrument.md"
 
+echo "== 3f. the Aider Polyglot instrument page (its own document: repo-editing axis)"
+python3 - "$DOCS/polyglot-instrument.md" "$REPO/polyglot-instrument.md" <<'PY'
+import sys
+src, dst = sys.argv[1], sys.argv[2]
+txt = open(src, encoding="utf-8").read()
+for a, b in (("`mss1-max`", "the reference host"), ("mss1-max-hwinfo", "the hardware monitor"),
+             ("/home/dom", "~")):
+    txt = txt.replace(a, b)
+banner = ("\n> **Part of the local LLM report:** [results and the model matrix](index.html) · "
+          "[leaderboards by axis](leaderboards.html) · [change log](changelog.html). This page "
+          "documents the Aider Polyglot repo-editing instrument — what is asked, how it is scored, "
+          "and what it cannot measure. Run records: [data/polyglot.json](data/polyglot.json).\n")
+if "**Part of the local LLM report:**" not in txt:
+    i = txt.find("\n", txt.find("# "))
+    txt = txt[:i] + banner + txt[i:]
+footer = ("\n---\n\n*Source, data and build scripts: "
+          "[github.com/strix-halo-128-benchmarks/strix-halo-128-benchmarks.github.io]"
+          "(https://github.com/strix-halo-128-benchmarks/strix-halo-128-benchmarks.github.io). "
+          "Run records: `data/polyglot.json`. Harness: Aider Polyglot repo editing, whole edit format, "
+          "two attempts, 32K context.*\n")
+if "Source, data and build scripts" not in txt:
+    txt = txt.rstrip("\n") + "\n" + footer
+open(dst, "w", encoding="utf-8").write(txt)
+print(f"   {len(txt)} bytes")
+PY
+leakcheck "$REPO/polyglot-instrument.md"
+
 echo "== 4. figures into the repo"
 cp "$DOCS"/charts/*.svg "$REPO/charts/"
 
@@ -197,7 +228,7 @@ foot = ("\n\n*Licence and citation: © 2026 Dom Ashworth (github.com/barmynon), 
         "https://strix-halo-128-benchmarks.github.io/. Benchmarks belong to their authors (HumanEval MIT; "
         "MMLU-Pro MIT; IFEval Apache-2.0); the t21 items are this project's own and CC BY 4.0.*\n")
 for name in ("strix-halo-llm-testing.md", "retired-models.md", "changelog.md",
-             "leaderboards.md", "16gb-vram.md", "instrument.md"):
+             "leaderboards.md", "16gb-vram.md", "instrument.md", "polyglot-instrument.md"):
     p = os.path.join(repo, name)
     if not os.path.exists(p):
         continue
@@ -234,6 +265,9 @@ DESC="Measured capability and throughput for local LLMs on AMD Strix Halo (gfx11
 "$PY" "$DOCS/md2html.py" "$REPO/instrument.md" "$REPO/instrument.html" \
       "The t21 instrument — what each local-LLM test asks and how it is graded" \
       "The test instrument behind the Strix Halo local-LLM benchmarks: 47 generated items across puzzles, structured reasoning, tool calling and prompt injection, the four design rules, deterministic mutation-tested graders, the three-pass noise floor, and the limits of what 47 items can tell you."
+"$PY" "$DOCS/md2html.py" "$REPO/polyglot-instrument.md" "$REPO/polyglot.html" \
+      "The Aider Polyglot instrument — repo editing, scored and bounded" \
+      "The repo-editing test instrument behind the Strix Halo local-LLM benchmarks: Aider Polyglot with the whole edit format and two attempts, the GATE-50 / STAGE2-100 / SUBSET-90 / FULL exercise sets, the staged gates, per-language test runners, the run-record schema and the limits of what the axis can tell you."
 
 # Visit counter: GoatCounter (cookie-free, no personal data, daily-deduplicated visitor hash on their side).
 # Adds the tracker script to every page head and a read-only counter at the end of each page body.
@@ -254,7 +288,7 @@ body = ("<div class=\"visit-counter\" style=\"margin-top:2em;font-size:0.9em;col
         ".then(function(d){document.getElementById('vc-count').textContent=d.count_unique||d.count})"
         ".catch(function(){e.style.display='none'})})();</script>\n")
 for name in ("index.html", "16gb.html", "leaderboards.html", "instrument.html",
-             "changelog.html", "retired.html"):
+             "polyglot.html", "changelog.html", "retired.html"):
     p = os.path.join(repo, name)
     if not os.path.exists(p):
         continue
@@ -278,7 +312,7 @@ Allow: /
 Sitemap: ${PUBLIC_URL}/sitemap.xml
 ROBOTS
 printf '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' > "$REPO/sitemap.xml"
-for page in "" "leaderboards.html" "retired.html" "changelog.html" "16gb.html" "instrument.html"; do
+for page in "" "leaderboards.html" "retired.html" "changelog.html" "16gb.html" "instrument.html" "polyglot.html"; do
   printf '  <url><loc>%s/%s</loc><lastmod>%s</lastmod></url>\n' "$PUBLIC_URL" "$page" "$(date +%F)" >> "$REPO/sitemap.xml"
 done
 printf '</urlset>\n' >> "$REPO/sitemap.xml"
@@ -308,6 +342,17 @@ json.dump(out, open(sys.argv[2], "w"), indent=1)
 print(f"   {len(out)} rows")
 PY
 
+echo "== 6b. Polyglot run records (separate data file, never merged into the catalogue)"
+cp "$DOCS/polyglot.json" "$REPO/data/polyglot.json"
+python3 - "$REPO/data/polyglot.json" <<'PY'
+import json, sys
+d = json.load(open(sys.argv[1]))
+ids = [r["run_id"] for r in d["runs"]]
+assert len(ids) == len(set(ids)), "duplicate polyglot run_id"
+print(f"   data/polyglot.json: {len(ids)} runs")
+PY
+leakcheck "$REPO/data/polyglot.json"
+
 echo "== 7. gate"
 # README counts are derived from the catalogue, never hand-maintained.
 python3 - "$REPO/README.md" "$REPO/data/catalogue.json" <<'PY'
@@ -336,6 +381,11 @@ grep -q '16gb.html'        "$REPO/index.html"    || { echo "FAIL: report does no
 grep -q 'instrument.html'  "$REPO/index.html"    || { echo "FAIL: report does not link the instrument page"; exit 1; }
 grep -q 'index.html'       "$REPO/instrument.html" || { echo "FAIL: instrument page does not link the report"; exit 1; }
 test "$(grep -c "<table" "$REPO/instrument.html")" -ge 5 || { echo "FAIL: instrument page should carry its tables"; exit 1; }
+grep -q 'polyglot.html'    "$REPO/index.html"       || { echo "FAIL: report does not link the Polyglot instrument page"; exit 1; }
+grep -q 'index.html'       "$REPO/polyglot.html"   || { echo "FAIL: Polyglot instrument page does not link the report"; exit 1; }
+test "$(grep -c "<table" "$REPO/polyglot.html")" -ge 5 || { echo "FAIL: Polyglot instrument page should carry its tables"; exit 1; }
+grep -q 'Polyglot pass@2 by evaluation set' "$REPO/index.html" || { echo "FAIL: report lost the Polyglot figure"; exit 1; }
+grep -q 'data/polyglot.json' "$REPO/polyglot.html" || { echo "FAIL: Polyglot page does not point at its data"; exit 1; }
 grep -q 'index.html'       "$REPO/16gb.html"     || { echo "FAIL: 16 GiB page does not link the report"; exit 1; }
 test "$(grep -c '<svg' "$REPO/16gb.html")" -ge 6 || { echo "FAIL: 16 GiB page should inline 6 figures"; exit 1; }
 ! grep -q 'missing figure' "$REPO/16gb.html"     || { echo "FAIL: 16 GiB page has an unresolved figure"; exit 1; }
@@ -346,7 +396,7 @@ python3 "$REPO/scripts/check-derived.py" "$REPO/16gb-vram.md" "$HOME/bench/16gb/
 python3 "$REPO/scripts/check-crosspage.py" "$REPO/strix-halo-llm-testing.md" "$REPO/16gb-vram.md" "$HOME/bench/16gb/matrix.json" "$RUNS/catalogue.json" \
     || { echo "FAIL: 16 GiB page and master report disagree on coverage"; exit 1; }
 grep -q 'index.html'          "$REPO/leaderboards.html" || { echo "FAIL: leaderboards do not link the report"; exit 1; }
-for pg in index 16gb leaderboards instrument changelog retired; do
+for pg in index 16gb leaderboards instrument polyglot changelog retired; do
   grep -q 'rel="license"' "$REPO/$pg.html" || { echo "FAIL: $pg.html has no rel=license link"; exit 1; }
   grep -q '"license":"https://creativecommons.org/licenses/by/4.0/"' "$REPO/$pg.html" || { echo "FAIL: $pg.html has no JSON-LD license"; exit 1; }
 done

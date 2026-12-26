@@ -10,3 +10,5 @@
 0.9756  hosted claude-sonnet-5.5 / claude-haiku-5.5 HumanEval — hosted probes, logged in §14, not in the local archive
 0.9250  hosted claude-sonnet-5.5 MMLU-Pro — as above
 0.8917  hosted deepseek-v4-pro MMLU-Pro — as above
+0.7539  Groot-19B STAGE2-100 gate-overlap McNemar p (§20, Polyglot axis; a p-value, not a score — source data/polyglot.json)
+0.0074  Huihui-Qwen3.6 vs Qwen3.8-Flash-Next STAGE2-100 McNemar p (§20, Polyglot axis; a p-value, not a score — source data/polyglot.json)

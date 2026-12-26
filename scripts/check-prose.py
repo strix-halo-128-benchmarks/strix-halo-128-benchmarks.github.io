@@ -33,7 +33,7 @@ def matrix_scores(report: str) -> set[str]:
 def prose_scores(report: str) -> list[tuple[int, str, str]]:
     """Scores outside the matrix tables, excluding the change log (which quotes history on purpose)."""
     out = []
-    stop = report.find("## 21. Change log")
+    stop = report.find("## 22. Change log")
     body = report[:stop] if stop > 0 else report
     in_table = False
     for i, line in enumerate(body.splitlines(), 1):

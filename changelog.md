@@ -9,6 +9,32 @@ Versions before 1.3 are summarised compactly: they predate the build register (�
 
 ---
 
+### Version 1.58 (2026-12-26)
+
+**The Aider Polyglot repo-editing axis is published.** A second, separate coding instrument joins the
+report as a new §20; the former §20–§23 sections are renumbered §21–§24 (the header's change log link
+now points to §22). The axis was measured 15–23 December 2026; the 45 written rows passed the
+two-reviewer gate on 23 December 2026 (status recorded per row in the instrument page's coverage
+table). The report gains Table 14 (coverage, 66 rows: 31 GATE-50, 13 STAGE2-100, one FULL, two
+PARTIAL, 18 SKIPPED, one UNAVAILABLE), Table 15 (the shared SUBSET-90 pair) and Table 16 (early
+pilots), and Figure 25 (pass@2 by evaluation set). Its companion document `polyglot.html`
+(document version 1.0) carries the harness, the exercise sets (GATE-50, STAGE2-100, SUBSET-90,
+FULL), the scoring rules, the staged gates (Stage 1: GATE-50 ≥ 15/50; Stage 2: STAGE2-100 ≥ 32/100),
+the run-record schema and the limits; run records live in a separate `data/polyglot.json` (52 runs).
+The one FULL-225 score so far is Ornith-1.5-35B-A3B abliterated MTPv2-21G-ICE at 78/225 (34.7%). No
+score on the existing axes changes, `data/catalogue.json` is untouched, and no model roster entry
+moves.
+
+**Recounts.** The report header's measurements line moves to 2026-10-07 → 2026-12-26 and the disk
+roster to 64 `.gguf` files / 1,044.7 GiB (checked 26 December 2026): NemoChonk-Nano-95B-A7B-Preview's
+two shards (49.72 GiB) were fetched and the 26 December Cascade-3 file retired. The archive holds 312
+runs across 136 model aliases, including 50 t21 runs — two were ingested on 26 December
+(Nemotron-Labs-Cascade-3-30B-A3B 16/47, NemoChonk-Nano-95B-A7B-Preview 45/47) and their write-up on
+the t21 pages follows in a later edition. The provenance manifest (§21.5) now records 36 artefacts,
+34 verified; the 16 GiB page (v1.49) quotes the same counts.
+
+---
+
 ### Version 1.57 (2026-12-26)
 
 **New rows (§7.9) and the 25 December retirement pass recorded.** Four further t21 rows measured after the
