@@ -4,7 +4,7 @@
 > **Part of the local LLM report:** [results and the model matrix](index.html) · [leaderboards by axis](leaderboards.html) · [change log](changelog.html). This page documents the Aider Polyglot repo-editing instrument — what is asked, how it is scored, and what it cannot measure. Run records: [data/polyglot.json](data/polyglot.json).
 
 
-**Document version:** 1.0 · 26th December 2026 · **Axis:** Aider Polyglot repo editing · **Harness:** Aider 0.86.3.dev, commit `5dc9490bb35f9729ef2c95d00a19ccd30c26339c`
+**Document version:** 1.1 · 27th December 2026 · **Axis:** Aider Polyglot repo editing · **Harness:** Aider 0.86.3.dev, commit `5dc9490bb35f9729ef2c95d00a19ccd30c26339c`
 
 This page is the detailed companion to the repo-editing section of the [main report](index.html). The report says what the models scored. This page says what was asked, how a result was judged, and where the measurement stops being trustworthy.
 

@@ -9,6 +9,25 @@ Versions before 1.3 are summarised compactly: they predate the build register (�
 
 ---
 
+### Version 1.59 (2026-12-27)
+
+**Polyglot coverage updated: four completed stage runs and the skip records (§20).** The Aider Polyglot
+axis gains four completed rows: Qwen4-35B-A3B thinking arm GATE-50 50/50 (passes Stage 1, advances to
+Stage 2); Gemma 4 26B-A4B QAT STAGE2-100 27/100 (below the 32/100 threshold — fails Stage 2, not
+promoted); AEON4-35B-A3B-LIBERATED GATE-50 50/50 on its r2 attempt (passes Stage 1); and gpt-oss-120b
+STAGE2-100 re-run 59/100 (passes Stage 2, advances to Stage 3 FULL 225, not yet run), which closes the
+RUNNING row. Table 14 (coverage) now holds 74 rows: 33 GATE-50, 15 STAGE2-100, one FULL, two PARTIAL,
+22 SKIPPED and one UNAVAILABLE — 49 completed (from 66 rows / 45 completed). Four further rows are
+recorded as SKIPPED with reasons: three Swift-1.5 Qwen3.8 Flash-Next Heretic STAGE2-100 attempts
+(5/100 and 10/100, operator stopped; 0/100, `too slow`) and NemoChonk-Nano-95B-A7B-Preview GATE-50
+(43/50, `Stuck at 43/50`, 27 December); two gate jobs failed to load before any test
+(`unknown pre-tokenizer type: 'qwen4'`). Figure 25 is regenerated (33 GATE-50, 15 STAGE2-100 rows),
+`data/polyglot.json` holds 56 runs, and the companion `polyglot.html` moves to document version 1.1.
+No score on the other axes changes and no roster entry moves. The header's measurements line now
+reads 2026-10-07 → 2026-12-27.
+
+---
+
 ### Version 1.58 (2026-12-26)
 
 **The Aider Polyglot repo-editing axis is published.** A second, separate coding instrument joins the

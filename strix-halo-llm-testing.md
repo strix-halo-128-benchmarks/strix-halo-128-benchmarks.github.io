@@ -6,11 +6,11 @@
 
 **Why this rig exists, how it is measured, what the numbers mean, and which model to pick for what**
 
-- **Document version:** **1.58** · 26th December 2026 · Aider Polyglot repo-editing axis published: §20 with its 45 completed rows, the `polyglot.html` instrument page and `data/polyglot.json`; later sections renumbered
+- **Document version:** **1.59** · 27th December 2026 · Aider Polyglot repo-editing axis: further completed stage runs and skip records added (§20); coverage table and Figure 25 regenerated
 - **Host:** Minisforum **MS-S1 MAX** (product_family `MINISFORUM`, board `SHWSA`, BIOS 1.06, EC 0.15)
   · OS: CachyOS Linux · GPU: Radeon 8060S (Strix Halo, gfx1151)
 - **Runtime:** llama.cpp on Vulkan · **Harness:** `~/bench` (`t21` for reasoning and agent axes, `t20` for the lm-eval axes)
-- **Archive:** `~/runs/catalogue.json` · **Measurements:** 2026-10-07 → 2026-12-26
+- **Archive:** `~/runs/catalogue.json` · **Measurements:** 2026-10-07 → 2026-12-27
 - **Roster:** 64 `.gguf` files on disk, 1,044.7 GiB including projectors, drafters and shards, checked 2026-12-26 · 33 of Table 4's rows sit on files still present
   · **Change log:** §22
 

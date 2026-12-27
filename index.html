@@ -1,19 +1,19 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Local LLM benchmarks on AMD Strix Halo (gfx1151)</title><meta name="description" content="Measured capability and throughput for local LLMs on AMD Strix Halo (gfx1151): HumanEval, MMLU-Pro, t21 and IFEval at stated token caps, prefill/decode, quant and build identity per run, 2026-10-07 to 2026-12-26.">
+<title>Local LLM benchmarks on AMD Strix Halo (gfx1151)</title><meta name="description" content="Measured capability and throughput for local LLMs on AMD Strix Halo (gfx1151): HumanEval, MMLU-Pro, t21 and IFEval at stated token caps, prefill/decode, quant and build identity per run, 2026-10-07 to 2026-12-27.">
 <link rel="canonical" href="https://strix-halo-128-benchmarks.github.io/">
 <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; connect-src 'self' https://strix-halo-benchmarks.goatcounter.com; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Local LLM benchmarks on AMD Strix Halo (gfx1151)">
-<meta property="og:description" content="Measured capability and throughput for local LLMs on AMD Strix Halo (gfx1151): HumanEval, MMLU-Pro, t21 and IFEval at stated token caps, prefill/decode, quant and build identity per run, 2026-10-07 to 2026-12-26.">
+<meta property="og:description" content="Measured capability and throughput for local LLMs on AMD Strix Halo (gfx1151): HumanEval, MMLU-Pro, t21 and IFEval at stated token caps, prefill/decode, quant and build identity per run, 2026-10-07 to 2026-12-27.">
 <meta property="og:url" content="https://strix-halo-128-benchmarks.github.io/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Local LLM benchmarks on AMD Strix Halo (gfx1151)">
-<meta name="twitter:description" content="Measured capability and throughput for local LLMs on AMD Strix Halo (gfx1151): HumanEval, MMLU-Pro, t21 and IFEval at stated token caps, prefill/decode, quant and build identity per run, 2026-10-07 to 2026-12-26.">
+<meta name="twitter:description" content="Measured capability and throughput for local LLMs on AMD Strix Halo (gfx1151): HumanEval, MMLU-Pro, t21 and IFEval at stated token caps, prefill/decode, quant and build identity per run, 2026-10-07 to 2026-12-27.">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset",
-"name":"Local LLM benchmarks on AMD Strix Halo (gfx1151)","description":"Measured capability and throughput for local LLMs on AMD Strix Halo (gfx1151): HumanEval, MMLU-Pro, t21 and IFEval at stated token caps, prefill/decode, quant and build identity per run, 2026-10-07 to 2026-12-26.","url":"https://strix-halo-128-benchmarks.github.io/",
+"name":"Local LLM benchmarks on AMD Strix Halo (gfx1151)","description":"Measured capability and throughput for local LLMs on AMD Strix Halo (gfx1151): HumanEval, MMLU-Pro, t21 and IFEval at stated token caps, prefill/decode, quant and build identity per run, 2026-10-07 to 2026-12-27.","url":"https://strix-halo-128-benchmarks.github.io/",
 "license":"https://creativecommons.org/licenses/by/4.0/",
 "creator":{"@type":"Organization","name":"strix-halo-128-benchmarks"},
 "isAccessibleForFree":true,
@@ -85,7 +85,7 @@ a.sref:hover { color:var(--acc); border-bottom-color:var(--acc); }
 </head>
 <body><main>
 <h1>Testing Local LLMs on AMD Strix Halo</h1>
-<p class="docver"><strong>Document version:</strong> <strong>1.58</strong> · 26th December 2026 · Aider Polyglot repo-editing axis published: <a class="sref" href="#s20">&#167;20</a> with its 45 completed rows, the <code>polyglot.html</code> instrument page and <code>data/polyglot.json</code>; later sections renumbered</p>
+<p class="docver"><strong>Document version:</strong> <strong>1.59</strong> · 27th December 2026 · Aider Polyglot repo-editing axis: further completed stage runs and skip records added (<a class="sref" href="#s20">&#167;20</a>); coverage table and Figure 25 regenerated</p>
 <nav><strong>Contents</strong><ol><li class="toc-front"><a href="#how-written">How this document is written and reviewed</a></li><li><a href="#s0">0. Executive summary</a></li><li><a href="#s1">1. Why test at all — the problem this solves</a></li><li><a href="#s2">2. The platform: what Strix Halo actually is</a></li><li><a href="#s3">3. The OS and driver stack</a></li><li><a href="#s4">4. The runtime: three llama.cpp trees and why</a></li><li><a href="#s5">5. Memory accounting and quantisation</a></li><li><a href="#s6">6. The serving architecture</a></li><li><a href="#s7">7. The harness</a></li><li><a href="#s8">8. How to read the results that follow</a></li><li><a href="#s9">9. Results — the measured matrix</a></li><li><a href="#s10">10. Can you extrapolate from one model to another in the same family?</a></li><li><a href="#s11">11. The leaders, in one screen</a></li><li><a href="#s12">12. Which model for which job</a></li><li><a href="#s13">13. Strix Halo against Nvidia and Apple</a></li><li><a href="#s14">14. Hosted frontier models as a reference point</a></li><li><a href="#s15">15. What a local run costs in power, heat and money</a></li><li><a href="#s16">16. Uncensored and abliterated models: what the removal actually costs</a></li><li><a href="#s17">17. Why the hosted DeepSeek numbers look the way they do</a></li><li><a href="#s18">18. For newcomers: what to expect, and what to avoid</a></li><li><a href="#s19">19. The same data, plotted</a></li><li><a href="#s20">20. Repo editing (Aider Polyglot)</a></li><li><a href="#s21">21. Appendix</a></li><li><a href="#s22">22. Change log</a></li><li><a href="#s23">23. Credits and tooling</a></li><li><a href="#s24">24. Prior art — what exists already, and which question each source answers</a></li></ol></nav>
 
 <blockquote><strong>© 2026 Dom Ashworth (https://github.com/barmynon) · strix-halo-128-benchmarks.</strong> Text, figures and data: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> — reuse and quote with credit, a link to the licence, and a note of any changes. Scripts: <a href="https://github.com/strix-halo-128-benchmarks/strix-halo-128-benchmarks.github.io/blob/main/LICENSE-MIT">MIT</a>. Model weights keep their own licences. <strong>Cite:</strong> Dom Ashworth, <em>Local LLM benchmarks on AMD Strix Halo (gfx1151), and the 16 GiB VRAM class</em> (2026), https://strix-halo-128-benchmarks.github.io/ — see <code>CITATION.cff</code>.</blockquote>
@@ -95,7 +95,7 @@ a.sref:hover { color:var(--acc); border-bottom-color:var(--acc); }
 
 <li><strong>Host:</strong> Minisforum <strong>MS-S1 MAX</strong> (product_family <code>MINISFORUM</code>, board <code>SHWSA</code>, BIOS 1.06, EC 0.15) · OS: CachyOS Linux · GPU: Radeon 8060S (Strix Halo, gfx1151)</li>
 <li><strong>Runtime:</strong> llama.cpp on Vulkan · <strong>Harness:</strong> <code>~/bench</code> (<code>t21</code> for reasoning and agent axes, <code>t20</code> for the lm-eval axes)</li>
-<li><strong>Archive:</strong> <code>~/runs/catalogue.json</code> · <strong>Measurements:</strong> 2026-10-07 → 2026-12-26</li>
+<li><strong>Archive:</strong> <code>~/runs/catalogue.json</code> · <strong>Measurements:</strong> 2026-10-07 → 2026-12-27</li>
 <li><strong>Roster:</strong> 64 <code>.gguf</code> files on disk, 1,044.7 GiB including projectors, drafters and shards, checked 2026-12-26 · 33 of Table 4's rows sit on files still present · <strong>Change log:</strong> <a class="sref" href="#s22">&#167;22</a></li>
 </ul>
 <h2 id="how-written">How this document is written and reviewed</h2>
