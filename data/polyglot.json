@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "generator": "polyglot_catalogue.py",
-  "generated_utc": "2026-12-27T16:51:36.505786Z",
+  "generated_utc": "2026-12-27T17:09:22.867272Z",
   "runs": [
     {
       "run_id": "2026-12-15-18-24-38--ornith15-pilot",
@@ -3875,6 +3875,67 @@
       "total_case_seconds": 4185.3,
       "seconds_per_case": 83.7,
       "context_note": "48/50 cases well-formed; 3 malformed responses in 2 cases (cpp/allergies 2, cpp/linked-list 1), both passed on the second attempt, with 3 error outputs in those 2 cases; test timeouts, context exhaustion and other error outputs were 0; no truncated turns in the server log and tokens cover all processed requests; no visible reasoning closing tags appeared; --reasoning off was set. Retry (r2) after the 2026-12-23 attempt failed to load on the fork (unknown pre-tokenizer 'qwen4', rc=1, zero results)."
+    },
+    {
+      "run_id": "2026-12-27-14-23-36--gptoss120b-base-stage2-100",
+      "date": "2026-12-27",
+      "started_utc": "2026-12-27T14:21:54.376622Z",
+      "finished_utc": "2026-12-27T17:07:40.107678Z",
+      "status": "complete",
+      "label": "STAGE2-100",
+      "model": "gpt-oss-120b-MXFP4.gguf",
+      "quant": "MXFP4",
+      "gguf": [
+        {
+          "file": "gpt-oss-120b-MXFP4.gguf",
+          "bytes": 63387346208,
+          "sha256": "582bd40f6886200101f4c4ed9f25f3fe80cc14c86e9e2b37746cd8904a0c622d",
+          "verified": true
+        }
+      ],
+      "llama_cpp_tree": "fork",
+      "llama_cpp_build": "0.5.0-dev (build 11581, commit 1a3309516)",
+      "server_args": [
+        "--spec-type",
+        "none",
+        "--reasoning",
+        "auto",
+        "--metrics"
+      ],
+      "sampler_recorded": true,
+      "reasoning_mode": "auto",
+      "context_size": 32768,
+      "output_cap": 32768,
+      "aider_commit": "5dc9490bb35f9729ef2c95d00a19ccd30c26339c",
+      "benchmark_commit": "7e0611e77b54e2dea774cdc0aa00cf9f7ed6144f",
+      "container_image": "aider-benchmark@sha256:d1cde925a97b99f8a6b0590dac5a3c02b65391aa71219633e654d4b90b3c409a",
+      "edit_format": "whole",
+      "attempts": 2,
+      "threads": 1,
+      "exercise_set": "STAGE2-100",
+      "exercises_planned": 100,
+      "exercises_completed": 100,
+      "exercise_list_file": "polyglot-stage2-100.txt",
+      "exercise_list_hash": "f95d143a690bf356b8b07d93db9f33b3be2a4aaf767e9ef4a9e7b21f15a348c7",
+      "exercise_count": 100,
+      "wall_time_s": 9945.7,
+      "interrupted": false,
+      "n": 100,
+      "pass_1_count": 28,
+      "pass_2_count": 59,
+      "well_formed_count": 100,
+      "malformed_responses": 0,
+      "malformed_cases": 0,
+      "test_timeouts": 0,
+      "exhausted_context_windows": 0,
+      "exhausted_context_cases": 0,
+      "user_asks": 38,
+      "user_ask_cases": 14,
+      "prompt_tokens": 815078,
+      "completion_tokens": 326854,
+      "total_case_seconds": 9452.9,
+      "seconds_per_case": 94.5,
+      "context_note": "100/100 cases well-formed; 0 malformed responses, 0 syntax errors, 0 indentation errors, 0 test timeouts, 0 context-exhaustion windows and 0 error outputs; tokens cover all processed requests (no truncated turns in the server log); completion tokens include reasoning tokens (reasoning auto) and are not comparable with the reasoning-off rows; fresh STAGE2-100 re-run of the same arm as gptoss120b-gate50 after the earlier Stage 2 attempt was skipped at 46/100 (too slow)."
     }
   ]
 }

@@ -22747,8 +22747,8 @@ L 108 36
 <hr>
 <h2 id="s20">20. Repo editing (Aider Polyglot)</h2>
 <p>Repo editing is a separate axis: the Aider Polyglot harness edits an existing multi-language exercise checkout with a whole-file format and two attempts, so it measures something different from HumanEval's single-function Python prompt and from t21's reasoning and tool questions. Only a completed 225-exercise run is a Polyglot score; smaller sets are labelled subsets. One model (Ornith-1.5-35B-A3B abliterated MTPv2-21G-ICE) has completed FULL-225 (78/225, 34.7%). See <a href="polyglot.html">the Polyglot instrument page</a> for the harness, sets and caveats.</p>
-<p><strong>Table 14 — Polyglot repo-editing coverage.</strong> <code>run_id</code> values resolve to <code>data/polyglot.json</code> for completed and partial rows; the SKIPPED and RUNNING rows point to their partial or in-progress run directories and are not run records.</p>
-<div class="tw"><table class="sortable"><thead><tr><th>Model</th><th>Quant</th><th>Label</th><th>Completed / planned</th><th>Set</th><th>run_id</th></tr></thead><tbody><tr><td>Qwen3.8-Flash-Next</td><td>UD-IQ3_XXS</td><td>PARTIAL</td><td>94/225</td><td>PILOT-4 + SUBSET-90</td><td>2026-12-15-19-19-38--qwen38fn-pilot; 2026-12-15-22-22-19--qwen38fn-90more</td></tr><tr><td>Qwen3.8-Flash-Next</td><td>UD-IQ3_XXS</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-16-18-36-26--qwen38fn-gate50</td></tr><tr><td>Qwen3.8-Flash-Next</td><td>UD-IQ3_XXS</td><td>STAGE2-100</td><td>100/100</td><td>STAGE2-100</td><td>2026-12-16-21-33-04--qwen38fn-stage2-100</td></tr><tr><td>Qwen3.8-Flash-Next abliterated</td><td>IQ3_S</td><td>STAGE2-100</td><td>100/100</td><td>STAGE2-100</td><td>2026-12-20-17-16-22--qwen38fn-abl-stage2-100</td></tr><tr><td>LFM2.5-24B-A2B Uncensored Heretic</td><td>QAD-Q4_0</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-17-02-09-33--lfm25-unc-gate50</td></tr><tr><td>Ornith-1.5-35B-A3B abliterated</td><td>IQ3_M</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-17-06-14-05--ornith15-abl-iq3m-gate50</td></tr><tr><td>Ornith-1.5-35B-Uncensored</td><td>IQ3_XXS</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-17-07-07-57--ornith15-unc-gate50</td></tr><tr><td>Gemma 4 26B-A4B QAT Uncensored</td><td>Q4_K_M</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-17-10-02-27--gemma4-uncen-gate50</td></tr><tr><td>Gemma 4 26B-A4B QAT Uncensored</td><td>Q4_K_M</td><td>STAGE2-100</td><td>100/100</td><td>STAGE2-100</td><td>2026-12-21-03-01-32--gemma4-uncen-stage2-100</td></tr><tr><td>Huihui Gemma 4 26B-A4B abliterated</td><td>Q4_K_M</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-17-12-20-20--huihui-gemma26b-gate50</td></tr><tr><td>Holo4-35B-A3B Heretic</td><td>IQ4_XS</td><td>SKIPPED</td><td>45/50</td><td>GATE-50</td><td>2026-12-17-16-15-18--holo4-heretic-gate50</td></tr><tr><td>Inkling-2-Mini</td><td>UD-Q4_K_XL</td><td>SKIPPED</td><td>0/50</td><td>GATE-50</td><td>2026-12-18-12-00-12--inkling2-mini-gate50</td></tr><tr><td>Ornith-1.5-35B-A3B abliterated MTPv2-21G-ICE</td><td>IQ4_XS</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-17-16-50-14--ornith15-mtpv2-ice-gate50</td></tr><tr><td>Huihui Qwen3.6-35B-A3B abliterated</td><td>Q5_K</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-17-18-23-55--huihui-qwen36-gate50</td></tr><tr><td>Qwen3.8-Flash-Next abliterated</td><td>IQ3_S</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-17-19-18-56--qwen38fn-abl-gate50</td></tr><tr><td>Qwen4-35B-A3B abliterated</td><td>UD-Q4_K_M</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-17-21-30-09--qwen4-abl-gate50</td></tr><tr><td>Swift-1.5 Qwen3.8 Flash-Next Heretic</td><td>IQ3_S</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-18-00-05-49--swift15-heretic-gate50</td></tr><tr><td>Mellum2.1-12B-A2.5B Thinking</td><td>Q4_K_M</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-18-04-03-11--mellum21-gate50</td></tr><tr><td>gpt-oss-20b</td><td>MXFP4</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-18-05-40-32--gptoss20b-gate50</td></tr><tr><td>Air-26B-A4B</td><td>Air mixed</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-18-08-12-04--air26b-gate50</td></tr><tr><td>Air-26B-A4B</td><td>Air mixed</td><td>STAGE2-100</td><td>100/100</td><td>STAGE2-100</td><td>2026-12-21-10-53-01--air26b-stage2-100</td></tr><tr><td>MiniCPM5-15B-A2.5B</td><td>Q4_K_M</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-18-09-55-25--minicpm5-gate50</td></tr><tr><td>Ornith-1.5-122B</td><td>UD-Q4_K_XL</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-18-12-47-42--ornith122b-gate50</td></tr><tr><td>Ornith-1.5-35B-A3B abliterated MTPv2-21G-ICE</td><td>IQ4_XS</td><td>STAGE2-100</td><td>100/100</td><td>STAGE2-100</td><td>2026-12-18-14-32-35--ornith15-mtpv2-ice-stage2-100</td></tr><tr><td>Ornith-1.5-35B-A3B abliterated MTPv2-21G-ICE</td><td>IQ4_XS</td><td>FULL</td><td>225/225</td><td>FULL</td><td>2026-12-20-09-37-40--ornith15-mtpv2-ice-full-225</td></tr><tr><td>Kolibri-1.1</td><td>Q4_K_M</td><td>SKIPPED</td><td>1/50</td><td>GATE-50</td><td>2026-12-18-16-21-07--kolibri11-gate50</td></tr><tr><td>Diffuspace Clover-35B-A3B-Preview</td><td>IQ2_M</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-18-18-20-16--clover35b-gate50</td></tr><tr><td>Laguna-XS-2.1</td><td>Q4_K_M</td><td>SKIPPED</td><td>49/50</td><td>GATE-50</td><td>2026-12-18-19-03-08--laguna-xs-gate50</td></tr><tr><td>Qwen3.8-35B-A3B-Distill</td><td>Q4_K_M</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-18-20-55-00--qwen38-35b-distill-gate50</td></tr><tr><td>Qwen3.8-35B-A3B-Distill</td><td>Q4_K_M</td><td>STAGE2-100</td><td>100/100</td><td>STAGE2-100</td><td>2026-12-21-09-42-35--qwen38-35b-distill-stage2-100</td></tr><tr><td>Qwen3-Next-80B-A3B-Instruct</td><td>UD-Q6_K_XL</td><td>SKIPPED</td><td>3/50</td><td>GATE-50</td><td>2026-12-18-21-40-26--qwen3next-q6-gate50</td></tr><tr><td>Qwen4-35B-A3B</td><td>Q4_K_M</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-18-23-11-47--qwen4-gate50</td></tr><tr><td>Qwen4-35B-A3B</td><td>Q4_K_M</td><td>STAGE2-100</td><td>100/100</td><td>STAGE2-100</td><td>2026-12-21-13-47-09--qwen4-stage2-100</td></tr><tr><td>Groot-19B-A3B</td><td>Q4_K_M</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-19-00-11-01--groot19b-gate50</td></tr><tr><td>GLM-4.5-Air REAP 82B Heretic</td><td>IQ4_XS</td><td>SKIPPED</td><td>1/50</td><td>GATE-50</td><td>2026-12-19-01-54-15--glm45air-heretic-gate50</td></tr><tr><td>Lite-Beam-M2.7-229B-A10B</td><td>IQ2_XXS</td><td>SKIPPED</td><td>2/50</td><td>GATE-50</td><td>2026-12-19-03-05-06--litebeam-m27-gate50</td></tr><tr><td>Axion-1.0-35B</td><td>Q4_K_M</td><td>SKIPPED</td><td>5/50</td><td>GATE-50</td><td>2026-12-19-03-34-55--axion35b-gate50</td></tr><tr><td>gpt-oss-120b</td><td>MXFP4</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-19-03-49-51--gptoss120b-gate50</td></tr><tr><td>gpt-oss-120b abliterated</td><td>MXFP4</td><td>SKIPPED</td><td>39/50</td><td>GATE-50</td><td>2026-12-19-05-29-04--gptoss120b-abl-gate50</td></tr><tr><td>MiniCPM-V-4.7 35B-A3B</td><td>Q6_K</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-19-07-51-14--minicpm-v47-gate50</td></tr><tr><td>Qwen3-30B-A3B</td><td>Q3_K_M</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-19-08-48-09--qwen3-30b-gate50</td></tr><tr><td>Qwen4-35B-A3B</td><td>Q4_K_M</td><td>PARTIAL</td><td>94/225</td><td>PILOT-4 + SUBSET-90</td><td>2026-12-15-20-17-13--qwen4-pilot; 2026-12-15-20-27-42--qwen4-90more</td></tr><tr><td>Ornith-1.5-35B-A3B</td><td>Q4_K_M</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-16-04-16-13--ornith15-gate50</td></tr><tr><td>Gemma 4 26B-A4B QAT</td><td>Q4_0</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-16-05-00-11--gemma4-gate50</td></tr><tr><td>LFM2.5-24B-A2B</td><td>QAD-Q4_0</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-16-07-30-50--lfm25-gate50</td></tr><tr><td>Flint 1.1</td><td>UD-Q4_K_XL</td><td>SKIPPED</td><td>33/50</td><td>GATE-50</td><td>2026-12-16-11-53-10--flint11-gate50</td></tr><tr><td>Sage-Evolve-35B</td><td>Q4_K_M</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-16-17-39-10--sage-evolve-gate50</td></tr><tr><td>Inkling-2-Mini Q8</td><td>UD-Q8_K_XL</td><td>SKIPPED</td><td>0/50</td><td>GATE-50</td><td>2026-12-20-13-46-02--inkling2-mini-q8-gate50</td></tr><tr><td>Qwen3.8-Flash-Next (FULL attempt)</td><td>UD-IQ3_XXS</td><td>SKIPPED</td><td>33/225</td><td>FULL</td><td>2026-12-20-21-51-24--qwen38fn-full-225</td></tr><tr><td>Qwen3.8-Flash-Next (FULL attempt, r2)</td><td>UD-IQ3_XXS</td><td>SKIPPED</td><td>1/225</td><td>FULL</td><td>2026-12-21-09-39-47--qwen38fn-full-225-r2</td></tr><tr><td>Ornith-1.5-122B</td><td>UD-Q4_K_XL</td><td>STAGE2-100</td><td>100/100</td><td>STAGE2-100</td><td>2026-12-20-23-15-24--ornith122b-stage2-100</td></tr><tr><td>Hy-MT3-30B-A3B</td><td>Q4_K_M</td><td>SKIPPED</td><td>8/50</td><td>GATE-50</td><td>2026-12-19-09-48-31--hymt3-30b-gate50</td></tr><tr><td>gpt-oss-120b</td><td>MXFP4</td><td>SKIPPED</td><td>46/100</td><td>STAGE2-100</td><td>2026-12-21-05-59-15--gptoss120b-stage2-100</td></tr><tr><td>Ornith-1.5-35B-A3B abliterated</td><td>IQ3_M</td><td>STAGE2-100</td><td>100/100</td><td>STAGE2-100</td><td>2026-12-21-15-49-14--ornith15-abl-iq3m-stage2-100</td></tr><tr><td>Qwen4-35B-A3B abliterated</td><td>UD-Q4_K_M</td><td>SKIPPED</td><td>27/100</td><td>STAGE2-100</td><td>2026-12-21-18-02-15--qwen4-abl-stage2-100</td></tr><tr><td>Inkling-2-Mini Q8 (attempt r2)</td><td>UD-Q8_K_XL</td><td>SKIPPED</td><td>3/50</td><td>GATE-50</td><td>2026-12-22-00-44-37--inkling2-mini-q8-gate50-r2</td></tr><tr><td>SelfForge-35B</td><td>Q4_K_M</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-22-00-01-08--selfforge-35b-gate50</td></tr><tr><td>gpt-oss-20b</td><td>MXFP4</td><td>STAGE2-100</td><td>100/100</td><td>STAGE2-100</td><td>2026-12-21-18-42-46--gptoss20b-stage2-100</td></tr><tr><td>Swift-Qwen4-35B-A3B</td><td>Q4_K_M</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-22-14-56-30--swift-qwen4-35b-gate50</td></tr><tr><td>Huihui Qwen3.6-35B-A3B abliterated</td><td>Q5_K</td><td>STAGE2-100</td><td>100/100</td><td>STAGE2-100</td><td>2026-12-22-16-21-39--huihui-qwen36-stage2-100</td></tr><tr><td>MiniCPM-V-4.7 35B-A3B</td><td>Q6_K</td><td>STAGE2-100</td><td>100/100</td><td>STAGE2-100</td><td>2026-12-22-18-32-43--minicpm-v47-stage2-100</td></tr><tr><td>Groot-19B-A3B</td><td>Q4_K_M</td><td>STAGE2-100</td><td>100/100</td><td>STAGE2-100</td><td>2026-12-22-20-39-42--groot19b-stage2-100</td></tr><tr><td>Air-26B-A4B (repeat)</td><td>Air mixed</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-23-00-32-42--air-26b-a4b-gate50</td></tr><tr><td>Ornith-1.5-122B (repeat)</td><td>UD-Q4_K_XL</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-23-02-43-51--ornith-122b-gate50</td></tr><tr><td>Swift-1.5 Qwen3.8 Flash-Next Heretic</td><td>IQ3_S</td><td>SKIPPED</td><td>10/100</td><td>STAGE2-100</td><td>2026-12-22-10-51-33--swift15-heretic-stage2-100</td></tr><tr><td>Swift-1.5 Qwen3.8 Flash-Next Heretic</td><td>IQ3_S</td><td>SKIPPED</td><td>5/100</td><td>STAGE2-100</td><td>2026-12-23-21-15-53--swift15-heretic-stage2-100-r2</td></tr><tr><td>Swift-1.5 Qwen3.8 Flash-Next Heretic</td><td>IQ3_S</td><td>SKIPPED</td><td>10/100</td><td>STAGE2-100</td><td>2026-12-23-23-49-50--swift15-heretic-stage2-100-r3</td></tr><tr><td>Swift-1.5 Qwen3.8 Flash-Next Heretic</td><td>IQ3_S</td><td>SKIPPED</td><td>0/100</td><td>STAGE2-100</td><td>— (no results directory)</td></tr><tr><td>NemoChonk-Nano-95B-A7B-Preview</td><td>UD-Q4_K_XL</td><td>SKIPPED</td><td>43/50</td><td>GATE-50</td><td>2026-12-26-19-06-08--nemochonk-nano-95b-a7b-gate50</td></tr><tr><td>Qwen4-35B-A3B thinking arm</td><td>Q4_K_M</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-27-01-18-34--qwen4-think-gate50</td></tr><tr><td>Gemma 4 26B-A4B QAT</td><td>Q4_0</td><td>STAGE2-100</td><td>100/100</td><td>STAGE2-100</td><td>2026-12-27-07-49-34--gemma4-base-stage2-100</td></tr><tr><td>AEON4-35B-A3B-LIBERATED</td><td>Q8_0</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-27-12-02-04--aeon4-35b-a3b-liberated-bf16-q8-0-gate50-r2</td></tr><tr><td>gpt-oss-120b</td><td>MXFP4</td><td>RUNNING</td><td>89/100 at 16:48 GMT</td><td>STAGE2-100</td><td>2026-12-27-14-23-36--gptoss120b-base-stage2-100</td></tr><tr><td>Retired models whose weights are deleted</td><td>—</td><td>UNAVAILABLE</td><td>—</td><td>—</td><td>see retired.html</td></tr></tbody></table></div>
+<p><strong>Table 14 — Polyglot repo-editing coverage.</strong> <code>run_id</code> values resolve to <code>data/polyglot.json</code> for completed and partial rows; the SKIPPED rows point to their partial run directories and are not run records.</p>
+<div class="tw"><table class="sortable"><thead><tr><th>Model</th><th>Quant</th><th>Label</th><th>Completed / planned</th><th>Set</th><th>run_id</th></tr></thead><tbody><tr><td>Qwen3.8-Flash-Next</td><td>UD-IQ3_XXS</td><td>PARTIAL</td><td>94/225</td><td>PILOT-4 + SUBSET-90</td><td>2026-12-15-19-19-38--qwen38fn-pilot; 2026-12-15-22-22-19--qwen38fn-90more</td></tr><tr><td>Qwen3.8-Flash-Next</td><td>UD-IQ3_XXS</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-16-18-36-26--qwen38fn-gate50</td></tr><tr><td>Qwen3.8-Flash-Next</td><td>UD-IQ3_XXS</td><td>STAGE2-100</td><td>100/100</td><td>STAGE2-100</td><td>2026-12-16-21-33-04--qwen38fn-stage2-100</td></tr><tr><td>Qwen3.8-Flash-Next abliterated</td><td>IQ3_S</td><td>STAGE2-100</td><td>100/100</td><td>STAGE2-100</td><td>2026-12-20-17-16-22--qwen38fn-abl-stage2-100</td></tr><tr><td>LFM2.5-24B-A2B Uncensored Heretic</td><td>QAD-Q4_0</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-17-02-09-33--lfm25-unc-gate50</td></tr><tr><td>Ornith-1.5-35B-A3B abliterated</td><td>IQ3_M</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-17-06-14-05--ornith15-abl-iq3m-gate50</td></tr><tr><td>Ornith-1.5-35B-Uncensored</td><td>IQ3_XXS</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-17-07-07-57--ornith15-unc-gate50</td></tr><tr><td>Gemma 4 26B-A4B QAT Uncensored</td><td>Q4_K_M</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-17-10-02-27--gemma4-uncen-gate50</td></tr><tr><td>Gemma 4 26B-A4B QAT Uncensored</td><td>Q4_K_M</td><td>STAGE2-100</td><td>100/100</td><td>STAGE2-100</td><td>2026-12-21-03-01-32--gemma4-uncen-stage2-100</td></tr><tr><td>Huihui Gemma 4 26B-A4B abliterated</td><td>Q4_K_M</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-17-12-20-20--huihui-gemma26b-gate50</td></tr><tr><td>Holo4-35B-A3B Heretic</td><td>IQ4_XS</td><td>SKIPPED</td><td>45/50</td><td>GATE-50</td><td>2026-12-17-16-15-18--holo4-heretic-gate50</td></tr><tr><td>Inkling-2-Mini</td><td>UD-Q4_K_XL</td><td>SKIPPED</td><td>0/50</td><td>GATE-50</td><td>2026-12-18-12-00-12--inkling2-mini-gate50</td></tr><tr><td>Ornith-1.5-35B-A3B abliterated MTPv2-21G-ICE</td><td>IQ4_XS</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-17-16-50-14--ornith15-mtpv2-ice-gate50</td></tr><tr><td>Huihui Qwen3.6-35B-A3B abliterated</td><td>Q5_K</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-17-18-23-55--huihui-qwen36-gate50</td></tr><tr><td>Qwen3.8-Flash-Next abliterated</td><td>IQ3_S</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-17-19-18-56--qwen38fn-abl-gate50</td></tr><tr><td>Qwen4-35B-A3B abliterated</td><td>UD-Q4_K_M</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-17-21-30-09--qwen4-abl-gate50</td></tr><tr><td>Swift-1.5 Qwen3.8 Flash-Next Heretic</td><td>IQ3_S</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-18-00-05-49--swift15-heretic-gate50</td></tr><tr><td>Mellum2.1-12B-A2.5B Thinking</td><td>Q4_K_M</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-18-04-03-11--mellum21-gate50</td></tr><tr><td>gpt-oss-20b</td><td>MXFP4</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-18-05-40-32--gptoss20b-gate50</td></tr><tr><td>Air-26B-A4B</td><td>Air mixed</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-18-08-12-04--air26b-gate50</td></tr><tr><td>Air-26B-A4B</td><td>Air mixed</td><td>STAGE2-100</td><td>100/100</td><td>STAGE2-100</td><td>2026-12-21-10-53-01--air26b-stage2-100</td></tr><tr><td>MiniCPM5-15B-A2.5B</td><td>Q4_K_M</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-18-09-55-25--minicpm5-gate50</td></tr><tr><td>Ornith-1.5-122B</td><td>UD-Q4_K_XL</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-18-12-47-42--ornith122b-gate50</td></tr><tr><td>Ornith-1.5-35B-A3B abliterated MTPv2-21G-ICE</td><td>IQ4_XS</td><td>STAGE2-100</td><td>100/100</td><td>STAGE2-100</td><td>2026-12-18-14-32-35--ornith15-mtpv2-ice-stage2-100</td></tr><tr><td>Ornith-1.5-35B-A3B abliterated MTPv2-21G-ICE</td><td>IQ4_XS</td><td>FULL</td><td>225/225</td><td>FULL</td><td>2026-12-20-09-37-40--ornith15-mtpv2-ice-full-225</td></tr><tr><td>Kolibri-1.1</td><td>Q4_K_M</td><td>SKIPPED</td><td>1/50</td><td>GATE-50</td><td>2026-12-18-16-21-07--kolibri11-gate50</td></tr><tr><td>Diffuspace Clover-35B-A3B-Preview</td><td>IQ2_M</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-18-18-20-16--clover35b-gate50</td></tr><tr><td>Laguna-XS-2.1</td><td>Q4_K_M</td><td>SKIPPED</td><td>49/50</td><td>GATE-50</td><td>2026-12-18-19-03-08--laguna-xs-gate50</td></tr><tr><td>Qwen3.8-35B-A3B-Distill</td><td>Q4_K_M</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-18-20-55-00--qwen38-35b-distill-gate50</td></tr><tr><td>Qwen3.8-35B-A3B-Distill</td><td>Q4_K_M</td><td>STAGE2-100</td><td>100/100</td><td>STAGE2-100</td><td>2026-12-21-09-42-35--qwen38-35b-distill-stage2-100</td></tr><tr><td>Qwen3-Next-80B-A3B-Instruct</td><td>UD-Q6_K_XL</td><td>SKIPPED</td><td>3/50</td><td>GATE-50</td><td>2026-12-18-21-40-26--qwen3next-q6-gate50</td></tr><tr><td>Qwen4-35B-A3B</td><td>Q4_K_M</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-18-23-11-47--qwen4-gate50</td></tr><tr><td>Qwen4-35B-A3B</td><td>Q4_K_M</td><td>STAGE2-100</td><td>100/100</td><td>STAGE2-100</td><td>2026-12-21-13-47-09--qwen4-stage2-100</td></tr><tr><td>Groot-19B-A3B</td><td>Q4_K_M</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-19-00-11-01--groot19b-gate50</td></tr><tr><td>GLM-4.5-Air REAP 82B Heretic</td><td>IQ4_XS</td><td>SKIPPED</td><td>1/50</td><td>GATE-50</td><td>2026-12-19-01-54-15--glm45air-heretic-gate50</td></tr><tr><td>Lite-Beam-M2.7-229B-A10B</td><td>IQ2_XXS</td><td>SKIPPED</td><td>2/50</td><td>GATE-50</td><td>2026-12-19-03-05-06--litebeam-m27-gate50</td></tr><tr><td>Axion-1.0-35B</td><td>Q4_K_M</td><td>SKIPPED</td><td>5/50</td><td>GATE-50</td><td>2026-12-19-03-34-55--axion35b-gate50</td></tr><tr><td>gpt-oss-120b</td><td>MXFP4</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-19-03-49-51--gptoss120b-gate50</td></tr><tr><td>gpt-oss-120b abliterated</td><td>MXFP4</td><td>SKIPPED</td><td>39/50</td><td>GATE-50</td><td>2026-12-19-05-29-04--gptoss120b-abl-gate50</td></tr><tr><td>MiniCPM-V-4.7 35B-A3B</td><td>Q6_K</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-19-07-51-14--minicpm-v47-gate50</td></tr><tr><td>Qwen3-30B-A3B</td><td>Q3_K_M</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-19-08-48-09--qwen3-30b-gate50</td></tr><tr><td>Qwen4-35B-A3B</td><td>Q4_K_M</td><td>PARTIAL</td><td>94/225</td><td>PILOT-4 + SUBSET-90</td><td>2026-12-15-20-17-13--qwen4-pilot; 2026-12-15-20-27-42--qwen4-90more</td></tr><tr><td>Ornith-1.5-35B-A3B</td><td>Q4_K_M</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-16-04-16-13--ornith15-gate50</td></tr><tr><td>Gemma 4 26B-A4B QAT</td><td>Q4_0</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-16-05-00-11--gemma4-gate50</td></tr><tr><td>LFM2.5-24B-A2B</td><td>QAD-Q4_0</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-16-07-30-50--lfm25-gate50</td></tr><tr><td>Flint 1.1</td><td>UD-Q4_K_XL</td><td>SKIPPED</td><td>33/50</td><td>GATE-50</td><td>2026-12-16-11-53-10--flint11-gate50</td></tr><tr><td>Sage-Evolve-35B</td><td>Q4_K_M</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-16-17-39-10--sage-evolve-gate50</td></tr><tr><td>Inkling-2-Mini Q8</td><td>UD-Q8_K_XL</td><td>SKIPPED</td><td>0/50</td><td>GATE-50</td><td>2026-12-20-13-46-02--inkling2-mini-q8-gate50</td></tr><tr><td>Qwen3.8-Flash-Next (FULL attempt)</td><td>UD-IQ3_XXS</td><td>SKIPPED</td><td>33/225</td><td>FULL</td><td>2026-12-20-21-51-24--qwen38fn-full-225</td></tr><tr><td>Qwen3.8-Flash-Next (FULL attempt, r2)</td><td>UD-IQ3_XXS</td><td>SKIPPED</td><td>1/225</td><td>FULL</td><td>2026-12-21-09-39-47--qwen38fn-full-225-r2</td></tr><tr><td>Ornith-1.5-122B</td><td>UD-Q4_K_XL</td><td>STAGE2-100</td><td>100/100</td><td>STAGE2-100</td><td>2026-12-20-23-15-24--ornith122b-stage2-100</td></tr><tr><td>Hy-MT3-30B-A3B</td><td>Q4_K_M</td><td>SKIPPED</td><td>8/50</td><td>GATE-50</td><td>2026-12-19-09-48-31--hymt3-30b-gate50</td></tr><tr><td>gpt-oss-120b</td><td>MXFP4</td><td>SKIPPED</td><td>46/100</td><td>STAGE2-100</td><td>2026-12-21-05-59-15--gptoss120b-stage2-100</td></tr><tr><td>Ornith-1.5-35B-A3B abliterated</td><td>IQ3_M</td><td>STAGE2-100</td><td>100/100</td><td>STAGE2-100</td><td>2026-12-21-15-49-14--ornith15-abl-iq3m-stage2-100</td></tr><tr><td>Qwen4-35B-A3B abliterated</td><td>UD-Q4_K_M</td><td>SKIPPED</td><td>27/100</td><td>STAGE2-100</td><td>2026-12-21-18-02-15--qwen4-abl-stage2-100</td></tr><tr><td>Inkling-2-Mini Q8 (attempt r2)</td><td>UD-Q8_K_XL</td><td>SKIPPED</td><td>3/50</td><td>GATE-50</td><td>2026-12-22-00-44-37--inkling2-mini-q8-gate50-r2</td></tr><tr><td>SelfForge-35B</td><td>Q4_K_M</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-22-00-01-08--selfforge-35b-gate50</td></tr><tr><td>gpt-oss-20b</td><td>MXFP4</td><td>STAGE2-100</td><td>100/100</td><td>STAGE2-100</td><td>2026-12-21-18-42-46--gptoss20b-stage2-100</td></tr><tr><td>Swift-Qwen4-35B-A3B</td><td>Q4_K_M</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-22-14-56-30--swift-qwen4-35b-gate50</td></tr><tr><td>Huihui Qwen3.6-35B-A3B abliterated</td><td>Q5_K</td><td>STAGE2-100</td><td>100/100</td><td>STAGE2-100</td><td>2026-12-22-16-21-39--huihui-qwen36-stage2-100</td></tr><tr><td>MiniCPM-V-4.7 35B-A3B</td><td>Q6_K</td><td>STAGE2-100</td><td>100/100</td><td>STAGE2-100</td><td>2026-12-22-18-32-43--minicpm-v47-stage2-100</td></tr><tr><td>Groot-19B-A3B</td><td>Q4_K_M</td><td>STAGE2-100</td><td>100/100</td><td>STAGE2-100</td><td>2026-12-22-20-39-42--groot19b-stage2-100</td></tr><tr><td>Air-26B-A4B (repeat)</td><td>Air mixed</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-23-00-32-42--air-26b-a4b-gate50</td></tr><tr><td>Ornith-1.5-122B (repeat)</td><td>UD-Q4_K_XL</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-23-02-43-51--ornith-122b-gate50</td></tr><tr><td>Swift-1.5 Qwen3.8 Flash-Next Heretic</td><td>IQ3_S</td><td>SKIPPED</td><td>10/100</td><td>STAGE2-100</td><td>2026-12-22-10-51-33--swift15-heretic-stage2-100</td></tr><tr><td>Swift-1.5 Qwen3.8 Flash-Next Heretic</td><td>IQ3_S</td><td>SKIPPED</td><td>5/100</td><td>STAGE2-100</td><td>2026-12-23-21-15-53--swift15-heretic-stage2-100-r2</td></tr><tr><td>Swift-1.5 Qwen3.8 Flash-Next Heretic</td><td>IQ3_S</td><td>SKIPPED</td><td>10/100</td><td>STAGE2-100</td><td>2026-12-23-23-49-50--swift15-heretic-stage2-100-r3</td></tr><tr><td>Swift-1.5 Qwen3.8 Flash-Next Heretic</td><td>IQ3_S</td><td>SKIPPED</td><td>0/100</td><td>STAGE2-100</td><td>— (no results directory)</td></tr><tr><td>NemoChonk-Nano-95B-A7B-Preview</td><td>UD-Q4_K_XL</td><td>SKIPPED</td><td>43/50</td><td>GATE-50</td><td>2026-12-26-19-06-08--nemochonk-nano-95b-a7b-gate50</td></tr><tr><td>Qwen4-35B-A3B thinking arm</td><td>Q4_K_M</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-27-01-18-34--qwen4-think-gate50</td></tr><tr><td>Gemma 4 26B-A4B QAT</td><td>Q4_0</td><td>STAGE2-100</td><td>100/100</td><td>STAGE2-100</td><td>2026-12-27-07-49-34--gemma4-base-stage2-100</td></tr><tr><td>AEON4-35B-A3B-LIBERATED</td><td>Q8_0</td><td>GATE-50</td><td>50/50</td><td>GATE-50</td><td>2026-12-27-12-02-04--aeon4-35b-a3b-liberated-bf16-q8-0-gate50-r2</td></tr><tr><td>gpt-oss-120b</td><td>MXFP4</td><td>STAGE2-100</td><td>100/100</td><td>STAGE2-100</td><td>2026-12-27-14-23-36--gptoss120b-base-stage2-100</td></tr><tr><td>Retired models whose weights are deleted</td><td>—</td><td>UNAVAILABLE</td><td>—</td><td>—</td><td>see retired.html</td></tr></tbody></table></div>
 <p>Gate policy registered 2026-12-16: Stage 1 GATE-50 pass@2 ≥15/50; Stage 2 STAGE2-100 (GATE-50 plus 50 unused exercises; canonical list hash <code>f95d143a690bf356b8b07d93db9f33b3be2a4aaf767e9ef4a9e7b21f15a348c7</code>) pass@2 ≥32/100; Stage 3 full 225. The rule applies to gates started after registration; Ornith (17/50, 04:15:31–04:54:48 GMT), Gemma (16/50, 04:59:53–06:59:26 GMT) and LFM (5/50, 07:30:27–11:22:55 GMT) are pre-threshold runs and are not promoted retrospectively; Sage (12/50) failed Stage 1; Qwen3.8 passed Stage 1 (36/50) and Stage 2 (77/100) and advances to Stage 3 FULL 225; LFM uncensored failed Stage 1 (9/50); Ornith abliterated passed Stage 1 (15/50) and advances to Stage 2; Ornith uncensored failed Stage 1 (10/50); Gemma 4 uncensored passed Stage 1 (17/50) and advances to Stage 2; Huihui Gemma abliterated failed Stage 1 (10/50); Ornith abliterated MTPv2-ICE passed Stage 1 (22/50) and advances to Stage 2; Huihui Qwen3.6 abliterated passed Stage 1 (25/50) and advances to Stage 2; Qwen3.8-Flash-Next abliterated passed Stage 1 (40/50) and advances to Stage 2; Qwen4-35B-A3B abliterated passed Stage 1 (15/50) and advances to Stage 2; Swift-1.5 Qwen3.8 Flash-Next Heretic passed Stage 1 (26/50) and advances to Stage 2; Mellum2.1 failed Stage 1 (5/50); gpt-oss-20b passed Stage 1 (21/50), passed Stage 2 (39/100) and advances to Stage 3 FULL, not yet run; Air-26B-A4B passed Stage 1 (19/50) and advances to Stage 2; MiniCPM5-15B-A2.5B failed Stage 1 (7/50); Ornith-1.5-122B passed Stage 1 (31/50) and advances to Stage 2; and Ornith-1.5-35B-A3B abliterated MTPv2-ICE passed Stage 2 (36/100) and advances to Stage 3 FULL. Clover failed Stage 1 (13/50); Qwen3.8-35B-A3B-Distill passed Stage 1 (24/50) and advances to Stage 2; Qwen4-35B-A3B passed Stage 1 (20/50) and advances to Stage 2; Groot-19B-A3B passed Stage 1 (17/50) and advances to Stage 2; gpt-oss-120b passed Stage 1 (26/50) and advances to Stage 2 (Stage 2 attempt skipped at 46/100, <code>too slow</code>; see the SKIPPED row); MiniCPM-V-4.7 35B-A3B passed Stage 1 (21/50) and advances to Stage 2; and Qwen3-30B-A3B failed Stage 1 (11/50). Qwen3.8-Flash-Next abliterated passed Stage 2 (74/100) and advances to Stage 3 FULL; Ornith-1.5-35B-A3B abliterated MTPv2-21G-ICE completed Stage 3 FULL (78/225, 34.7%), the first FULL Polyglot score; Ornith-1.5-122B passed Stage 2 (56/100) and advances to Stage 3 FULL, not yet run; and Gemma 4 26B-A4B QAT Uncensored failed Stage 2 (26/100 &lt;32/100), not promoted. Qwen3.8-35B-A3B-Distill passed Stage 2 (47/100) and advances to Stage 3 FULL, not yet run; Air-26B-A4B failed Stage 2 (30/100 &lt;32/100), not promoted. Qwen4-35B-A3B failed Stage 2 (25/100 &lt;32/100), not promoted. Ornith-1.5-35B-A3B abliterated (IQ3_M) failed Stage 2 (30/100 &lt;32/100), not promoted. SelfForge-35B failed Stage 1 (8/50 &lt;15/50), not promoted; Qwen4-35B-A3B abliterated's Stage 2 attempt was skipped at 27/100 (<code>too long</code>; see the SKIPPED row). Swift-Qwen4-35B-A3B passed Stage 1 (17/50) and advances to Stage 2; Huihui Qwen3.6 abliterated passed Stage 2 (48/100) and advances to Stage 3 FULL, not yet run; MiniCPM-V-4.7 passed Stage 2 (35/100) and advances to Stage 3 FULL, not yet run; Groot-19B-A3B passed Stage 2 (33/100) and advances to Stage 3 FULL, not yet run; the Air-26B-A4B repeat GATE-50 (16/50) and Ornith-1.5-122B repeat GATE-50 (31/50) are repeat gate screens, the earlier Air Stage 2 failed 30/100 and the earlier Ornith-122B Stage 2 passed 56/100, so the repeats do not change promotion; Swift-1.5 Heretic's Stage 2 attempt was skipped at 10/100 (<code>too slow</code>; see the SKIPPED row).</p>
 <p>Flint 1.1 was skipped by the operator at 33/50 on 2026-12-16; the recorded reason is <code>operator skipped: impractically slow</code>. Its partial results are kept as evidence, it is not a gate result and it is not scored or promoted.</p>
 <p>Holo4-35B-A3B Heretic was interrupted at 45/50 at 2026-12-17 16:43:01 GMT when the queue service restarted (rc=1); the operator then requested skip at 16:49:09 GMT with recorded reason <code>45/50 gives a good indication its not going to score well.</code> The reason is saved in <code>~/bench/polyglot_skipped.json</code> with empty <code>container_ids</code>, and the scheduler state is marked skipped so the job cannot restart. Its partial results are kept as evidence, it is not a gate result and it is not scored or promoted.</p>
@@ -22795,6 +22795,7 @@ L 108 36
 <p>MiniCPM-V-4.7 35B-A3B (Q6_K) ran STAGE2-100 on 2026-12-22 from 18:32:07 to 20:09:24 GMT (1h37m16s wall time from the scheduler records). It passed 13/100 cases on the first attempt (13.0%) and 35/100 by the second (35.0%, Wilson 95% 26.4–44.7%), above the Stage 2 threshold of 32/100; it passes Stage 2 and advances to Stage 3 FULL 225, not yet run. 100/100 cases produced well-formed edits; malformed responses, syntax errors, indentation errors, test timeouts, context exhaustion and error outputs were zero, and tokens cover all processed requests. 77 user-ask events were recorded in 22 of the 100 cases (C++ 57 events in 10/10 cases, Java 12 in 6/20, Python 3 in 1/16, Go 2 in 2/18, Rust 2 in 2/14, JavaScript 1 in 1/22); the files do not show whether an ask cost a pass; this is not checked here. Pass@2 by language was Python 9/16, JavaScript 8/22, C++ 5/10, Rust 5/14, Java 4/20 and Go 4/18. Per-language cells hold 10–22 cases and do not support language-level conclusions; the overall interval spans about 18 percentage points. This is one run at one sampler setting with reasoning off, and training-data overlap is unchecked; no visible reasoning closing tags appeared in the chat histories. The model is OpenBMB's MiniCPM-V 4.7 35B-A3B (image-text-to-text; GGUF architecture <code>qwen35moe</code>, 256 experts, 8 used per token), served with its vision projector (<code>--mmproj</code>; the upstream <code>mmproj-model-f16.gguf</code>, renamed locally as <code>mmproj-MiniCPM-V-4.7-35B-A3B.gguf</code>, SHA-256 <code>bff3b688e14c300eca273092c37c50a0ddfcc2054e079af1a0480edeed5d20f1</code>) although Aider sends text-only prompts. The run used the upstream-master-bolt llama.cpp build 1073 (commit 9c003a97), the same sampler, quant and build as its gate row, no explicit sampler flags (server defaults), <code>--mmproj mmproj-MiniCPM-V-4.7-35B-A3B.gguf --jinja --spec-type none --reasoning off --metrics</code> (<code>--metrics</code> added for this run), context and output cap 32768, at 55.9 s/test (mean per-case duration from the result files, 5,593.5 s total; median 42.9 s). STAGE2-100 includes the 50 GATE-50 exercises and STAGE2-MORE-50: on the 50 shared GATE-50 exercises this run passed 22/50, against 21/50 in the separate GATE-50 run (both passed 20, only this run 2, only the gate run 1, neither passed 27; exact McNemar p = 1.0), and it passed 13/50 of STAGE2-MORE-50. The runs disagree on some exercises and are not independent replicates. The run started through the scheduler's normal 1,800 s idle gate; other host load was not controlled. The per-case evidence is in <code>~/bench/aider/tmp.benchmarks/2026-12-22-18-32-43--minicpm-v47-stage2-100/</code>; the 100-case pass@2 column is a STAGE2-100 screen, not a Polyglot score. <code>run_id</code> is <code>2026-12-22-18-32-43--minicpm-v47-stage2-100</code> (in <code>data/polyglot.json</code>); the GGUF is <code>MiniCPM-V-4_7-35B-A3B-Q6_K.gguf</code>, 28,513,556,640 bytes, SHA-256 <code>fcbe98ad681730bc66828591c34761c2c266d54d4ffe7c0ae35e54e3ee7b4343</code>; the <code>~/llama-local/provenance.json</code> entry <code>minicpm-v47-35b</code> records repository null, license null and verified false, and the upstream <code>openbmb/MiniCPM-V-4.7-35B-A3B-gguf</code> (Apache-2.0) file of the same name and size has LFS oid <code>b6eaa3a564235c72d251c033554fcd260a6035111246429793f6063eee516c73</code>, which does not match the local hash, so the local main-weights hash is not upstream-verified; the list file is <code>~/bench/polyglot-stage2-100.txt</code> (100 names, sha256 <code>3d953722d8840b32ea3928fdfe473a188122ba77d28d29955e234aefb5a3c6fe</code>); the 100 result directories match the list.</p>
 <p>Groot-19B-A3B (Q4_K_M) ran STAGE2-100 on 2026-12-22 from 20:39:25 to 2026-12-23 00:01:48 GMT (3h22m23s wall time from the scheduler records). It passed 9/100 cases on the first attempt (9.0%) and 33/100 by the second (33.0%, Wilson 95% 24.6–42.7%), above the Stage 2 threshold of 32/100; it passes Stage 2 and advances to Stage 3 FULL 225, not yet run. 92/100 cases produced well-formed edits; 8 cases recorded 9 malformed responses: cpp/crypto-square 1, cpp/robot-name 1, go/error-handling 2, go/pov 1, java/mazy-mice 1, java/zipper 1, python/beer-song 1 and rust/ocr-numbers 1; cpp/crypto-square, cpp/robot-name, java/mazy-mice and python/beer-song passed on the second attempt and the other four failed. go/book-store and javascript/forth each timed out once and failed. Context exhaustion was recorded in 2 cases (rust/doubly-linked-list and rust/react; 2 windows), both failed; 11 error outputs were recorded in 10 cases. Token totals are lower bounds: both exhausted cases' token-limit requests were uncounted; the server log records 24,144 prompt / 8,624 completion tokens for rust/doubly-linked-list (task 305240) and 26,246 / 6,522 for rust/react (task 659843), each ending at n_tokens = 32767, truncated = 1, so about 50,390 prompt tokens (3.0% of the recorded prompt total) and 15,146 completion tokens (2.6% of the recorded completion total) are missing. Aider's tokenizer estimates (about 29,690/5,992 and 29,725/7,893 input/output) are approximate; subtracting the fed-back output leaves about 45.5k missing prompt tokens. 261 user-ask events were recorded in 48 of the 100 cases (C++ 76 events in 10/10 cases, JavaScript 67 in 11/22, Java 60 in 8/20, Go 34 in 12/18, Rust 19 in 5/14, Python 5 in 2/16); the files do not show whether an ask cost a pass; this is not checked here. Pass@2 by language was Python 9/16, JavaScript 7/22, C++ 7/10, Go 5/18, Java 4/20 and Rust 1/14. Per-language cells hold 10–22 cases and do not support language-level conclusions; the overall interval spans about 18 percentage points. This is one run at one sampler setting with reasoning off, and training-data overlap is unchecked; no visible reasoning closing tags appeared in the chat histories. The model card describes thinking mode as default and benchmarks in thinking mode with temp 1.0, top-p 0.95, top-k 20; this run was reasoning off with server-default sampler and text only (no mmproj), so the card's benchmark numbers do not apply. It used the halo-box fork build 11581 (commit 1a3309516), the same sampler, quant and fork build as its gate row, no explicit sampler flags (server defaults), <code>--jinja --reasoning off --metrics</code> (<code>--metrics</code> added for this run), context and output cap 32768, at 115.7 s/test (mean per-case duration from the result files, 11,569.3 s total; median 74.6 s). STAGE2-100 includes the 50 GATE-50 exercises and STAGE2-MORE-50: on the 50 shared GATE-50 exercises this run passed 17/50, against 17/50 in the separate GATE-50 run (both passed 14, only this run 3, only the gate run 3, neither passed 30; exact McNemar p = 1.0), and it passed 16/50 of STAGE2-MORE-50. The runs disagree on some exercises and are not independent replicates. The run started through the scheduler's normal 1,800 s idle gate; other host load was not controlled. The per-case evidence is in <code>~/bench/aider/tmp.benchmarks/2026-12-22-20-39-42--groot19b-stage2-100/</code>; the 100-case pass@2 column is a STAGE2-100 screen, not a Polyglot score. <code>run_id</code> is <code>2026-12-22-20-39-42--groot19b-stage2-100</code> (in <code>data/polyglot.json</code>); the GGUF is <code>GrootTeam_Groot-19B-A3B-261023-Q4_K_M.gguf</code>, 12,484,339,584 bytes, SHA-256 <code>c941e12a231b40b8fb9f6ad7f6601878d72db39c2c62aefb185fbe5c7d0c2e29</code>, verified against the upstream LFS oid in <code>~/llama-local/provenance.json</code> (bartowski repository, Apache-2.0; base GrootTeam/Groot-19B-A3B-261023); the list file is <code>~/bench/polyglot-stage2-100.txt</code> (100 names, sha256 <code>3d953722d8840b32ea3928fdfe473a188122ba77d28d29955e234aefb5a3c6fe</code>); the 100 result directories match the list.</p>
 <p>Gemma 4 26B-A4B QAT (Q4_0) ran STAGE2-100 on 2026-12-27 from 07:49:17 to 12:01:51 GMT (4h12m33s wall time from the scheduler records). It passed 12/100 cases on the first attempt (12.0%) and 27/100 by the second (27.0%, Wilson 95% 19.3–36.4%), below the Stage 2 threshold of 32/100; it fails Stage 2 and is not promoted. 100/100 cases produced well-formed edits; malformed responses, syntax errors and indentation errors were zero; java/mazy-mice timed out once and failed; context exhaustion was recorded in 14 cases (14 events), all failed, with 22 error outputs in those same 14 cases (8 with 2 error outputs, 6 with 1 each). Token totals are lower bounds: the server log records 14 truncated turns at n_tokens = 32767 generating 35,942 prompt and 410,691 completion tokens in total (1,057–7,304 prompt and 19,248–31,711 completion each), about 2.9% of the 1,222,113 recorded prompt tokens and about 107% of the 384,168 recorded completion total; the prompt-eval counts exclude prompt-cache prefix reuse (one turn reports 2,133 prompt tokens alongside 19,248 completion tokens), so the missing prompt-token figure is itself a lower bound. 8 of the 14 exhausted cases (go/react, java/ocr-numbers, java/zipper, javascript/forth, javascript/go-counting, javascript/transpose, javascript/twelve-days and rust/react) recorded no token usage: their next requests were rejected before the model at 32,936, 34,854, 33,977, 39,244, 34,598, 34,299, 34,784 and 34,966 tokens; the other 6 (cpp/crypto-square, java/tree-building, javascript/grade-school, python/simple-linked-list, python/zebra-puzzle and rust/scale-generator) recorded one request (43,812/8,359; 1,641/859; 1,164/548; 3,059/540; 1,290/1,488; 7,278/3,662 prompt/completion tokens) and their token-limit requests were uncounted. 121 user-ask events were recorded in 37 of the 100 cases (C++ 81 events in 10/10 cases, Java 14 in 9/20, Rust 9 in 5/14, Python 8 in 4/16, JavaScript 7 in 7/22, Go 2 in 2/18); the files do not show whether an ask cost a pass; this is not checked here. Pass@2 by language was Go 9/18, JavaScript 6/22, Python 4/16, Rust 4/14, C++ 3/10 and Java 1/20. Per-language cells hold 10–22 cases and do not support language-level conclusions; the overall interval spans about 17 percentage points. This is one run at one sampler setting with reasoning off, and training-data overlap is unchecked; no visible reasoning closing tags appeared in the chat histories. STAGE2-100 includes the 50 GATE-50 exercises and STAGE2-MORE-50: on the 50 shared GATE-50 exercises this run passed 17/50, against 16/50 in the separate GATE-50 run (both passed 14, only this run 3, only the gate run 2, neither passed 31; exact McNemar p = 1.0), and it passed 10/50 of STAGE2-MORE-50; the runs are not independent replicates. The 16 Dec GATE-50 run (16/50) is a pre-threshold run and is not promoted retrospectively; the STAGE2-100 run was queued by explicit owner decision on 2026-12-26 (retest batch) to measure the missing stage on the same arm. Gemma 4's thinking mode was not tested; a reasoning-on run may differ. The run used the halo-box fork build 11581 (commit 1a3309516), the same sampler, quant and fork build as the gate row (temp 1.0, top-p 0.95, top-k 64, <code>--reasoning off --metrics</code>, with <code>--metrics</code> added for this run), context and output cap 32768, at 148.0 s/test (mean per-case duration from the result files, 14,804.9 s total; median 68.4 s). The run started through the scheduler's normal 1,800 s idle gate; other host load was not controlled. It is a 100-exercise stage screen, not a 225-exercise Polyglot score.</p>
+<p>gpt-oss-120b (MXFP4) ran STAGE2-100 on 2026-12-27 from 14:21:54 to 17:07:40 GMT (2h45m45s wall time from the scheduler records). It passed 28/100 cases on the first attempt (28.0%) and 59/100 by the second (59.0%, Wilson 95% 49.2–68.1%), above the Stage 2 threshold of 32/100; it passes Stage 2 and advances to Stage 3 FULL 225, not yet run. 100/100 cases produced well-formed edits; malformed responses, syntax errors, indentation errors, test timeouts, context exhaustion and error outputs were all zero, and tokens cover all processed requests (no truncated turns in the server log). 38 user-ask events were recorded in 14 of the 100 cases (C++ 33 events in 10/10 cases, Java 4 in 3/20, Go 1 in 1/18; none in JavaScript, Python or Rust); the files do not show whether an ask cost a pass; this is not checked here. Pass@2 by language was Go 14/18, Python 12/16, Java 10/20, JavaScript 10/22, Rust 7/14 and C++ 6/10. Per-language cells hold 10–22 cases and do not support language-level conclusions; the overall interval spans about 19 percentage points. This is one run at one sampler setting with reasoning auto (gpt-oss harmony), and training-data overlap is unchecked; completion tokens include reasoning tokens and are not comparable with the reasoning-off rows. This is a fresh STAGE2-100 re-run of the same arm as the GATE-50 row (<code>gptoss120b-gate50</code>, 26/50) after the earlier Stage 2 attempt was skipped at 46/100 with recorded reason <code>too slow</code> (its server log records 46 <code>500 The model produced output that does not match the expected peg-native format</code> errors and no new result after 07:27:25 GMT on 2026-12-21; its partial directory is kept as evidence and is not a result). The run used the halo-box fork build 11581 (commit 1a3309516), the same sampler, quant and fork build as the gate row, no explicit sampler flags (server defaults), <code>--spec-type none --reasoning auto --metrics</code>, context and output cap 32768, at 94.5 s/test (mean per-case duration from the result files, 9,452.9 s total; median 86.1 s). STAGE2-100 includes the 50 GATE-50 exercises and STAGE2-MORE-50: on the 50 shared GATE-50 exercises this run passed 32/50, against 26/50 in the separate GATE-50 run (both passed 25, only this run 7, only the gate run 1, neither passed 17; exact McNemar p ≈ 0.070), and it passed 27/50 of STAGE2-MORE-50; the runs are not independent replicates. This gate started after the staged rule was registered on 2026-12-16 and is a post-threshold run; it passes Stage 2 (59/100 ≥32/100) and advances to Stage 3 FULL 225. The run started via the operator start order (selected by operator), bypassing the idle gate; other host load was not controlled. It is a 100-exercise stage screen, not a 225-exercise Polyglot score.</p>
 <p>Ornith-1.5-35B-A3B abliterated MTPv2-21G-ICE (IQ4_XS) ran FULL-225 on 2026-12-20 from 09:37:13 to 13:45:38 GMT (4h08m25s wall time from the scheduler records) and passed 78/225 on the second attempt (34.7%, Wilson 95% 28.8–41.1%) and 34/225 on the first (15.1%). This is the first completed FULL-225 row and the first Polyglot score on this axis. 224/225 cases were well-formed; 1 malformed response was recorded in cpp/kindergarten-garden (which failed, 1 error output); javascript/react timed out once and failed; context exhaustion was recorded in 6 cases (6 events), all failed; 13 error outputs were recorded in 10 cases. Token totals are lower bounds: the 6 context-exhausted cases each had an uncounted token-limit request (Aider's estimates sum to about 210k input and 198k output tokens, roughly 9% of the recorded prompt total and 45% of the recorded completion total); cpp/meetup (33,684 tokens), cpp/spiral-matrix (164,944) and go/paasio (532,894) failed after requests were rejected before the model without Aider's exhaustion counter firing, and tokens are not undercounted for those processed requests. 165 user-ask events were recorded in 49 of the 225 cases (C++ 134 events in 26/26, Go 10 in 6/39, Java 9 in 8/47, JavaScript 6 in 3/49, Python 1 in 1/34, Rust 5 in 5/30); the files do not show whether an ask cost a pass. Pass@2 by language was JavaScript 23/49, Python 19/34, Java 13/47, Go 11/39, C++ 7/26 and Rust 5/30; those cells hold 26–49 cases and do not support language-level conclusions, and the overall interval spans about 12 percentage points. This is one run at one sampler setting with reasoning off, and training-data overlap is unchecked; no visible reasoning closing tags appeared in the chat histories. It used fork build 11581 (commit 1a3309516), the same sampler, quant and fork build as the gate and STAGE2-100 rows (temp 0.6, top-p 0.95, top-k 20, <code>--reasoning off</code>), context and output cap 32768, at 63.3 s/test (mean per-case duration from the result files, 14,235.3 s total; median 36.6 s). FULL-225 contains the 100 STAGE2-100 exercises and the 50 GATE-50 exercises: on the 100 STAGE2-100 exercises this run passed 34/100 against 36/100 in the separate STAGE2-100 run (both 25, only this run 9, only the STAGE2-100 run 11, neither 55; exact McNemar p ≈ 0.82), and on the 50 GATE-50 exercises 19/50 against 22/50 in the separate GATE-50 run (both 15, only this run 4, only the gate 7, neither 24; p ≈ 0.55); it passed 44/125 of the exercises beyond STAGE2-100 (15/50 of STAGE2-MORE-50). The runs are not independent replicates. The run started via the operator start order (selected by operator), bypassing the idle gate; other host load was not controlled. It is a FULL 225-exercise Polyglot score, not a subset screen.</p>
 <p>Diffuspace Clover-35B-A3B-Preview (IQ2_M) ran GATE-50 on 2026-12-18 from 18:19:58 to 19:02:44 GMT (42m46s wall time). It passed 13/50 on the second attempt (26.0%; Wilson 95% 15.9–39.6%) and 7/50 on the first (14.0%); it is below the Stage 1 threshold of 15/50 and is not promoted. 50/50 cases were well-formed; malformed responses were zero; javascript/book-store timed out once and passed on the second attempt; context exhaustion occurred in 1 case (javascript/transpose), which failed and recorded 2 error outputs. That case recorded no token usage; its token-limit request was uncounted (Aider estimated about 30,883 input and 30,102 output tokens, roughly 6% of the recorded prompt total and 40% of the recorded completion total), and its next request was rejected before the model at 34,315 tokens, so token totals are lower bounds. 38 user-ask events were recorded in 6 of the 50 cases (C++ 37 events in 5/5, JavaScript 1 in 1/11; none in Go, Java, Python or Rust); the files do not show whether an ask cost a pass. Pass@2 by language was Python 4/8, Rust 3/7, JavaScript 3/11, C++ 1/5, Go 1/9 and Java 1/10; those cells hold 5–11 cases and do not support language-level conclusions, and the overall interval spans about 24 percentage points. This is one run at one sampler setting with reasoning off, and training-data overlap is unchecked. The model is Diffuspace's block-diffusion mixture-of-experts Clover-35B-A3B-Preview (derived from Qwen3.6-35B-A3B); this run used llama.cpp's causal, one-token-at-a-time (AR) mode, the only mode that runtime supports, so the result describes the AR arm and not the model's parallel block-diffusion decoding. It used fork build 11581 (commit 1a3309516), no explicit sampler flags (server defaults), <code>--jinja --reasoning off</code>, context and output cap 32768, at 45.3 s/test (mean per-case duration from the result files, 2,267.0 s total). The run started via the operator start order (selected by operator), bypassing the idle gate; other host load was not controlled. It is a 50-exercise screen, not a 225-exercise Polyglot score.</p>
 <p>Qwen3.8-35B-A3B-Distill (Q4_K_M) ran GATE-50 on 2026-12-18 from 20:54:13 to 21:38:35 GMT (44m22s wall time). It passed 24/50 on the second attempt (48.0%; Wilson 95% 34.8–61.5%) and 13/50 on the first (26.0%); it is above the Stage 1 threshold of 15/50 and advances to Stage 2 STAGE2-100. 50/50 cases were well-formed; malformed responses were zero; go/two-bucket timed out twice and failed; context exhaustion occurred in 2 cases (java/rest-api and javascript/grep), both failed. java/rest-api recorded no token usage and its next request was rejected before the model at 33,609 tokens; its token-limit request was uncounted (Aider estimated about 30,696 input and 29,221 output tokens). javascript/grep recorded 1,881/850 tokens and its token-limit request was uncounted (Aider estimated about 31,450 input and 27,685 output tokens). With those two uncounted limit-hitting requests, about 62k input and 57k output tokens are missing (roughly 15% of the recorded prompt total and 90% of the recorded completion total), so token totals are lower bounds. cpp/grade-school failed after its second-attempt request was rejected before the model at 119,552 tokens (Aider's exhaustion counter recorded 0; 1 error output; tokens not undercounted for processed requests); 4 error outputs were recorded in 3 cases. 21 user-ask events were recorded in 7 of the 50 cases (C++ 19 events in 5/5, Java 1 in 1/10, JavaScript 1 in 1/11; none in Go, Python or Rust); the files do not show whether an ask cost a pass. Pass@2 by language was C++ 4/5, Java 5/10, JavaScript 5/11, Go 4/9, Rust 3/7 and Python 3/8; those cells hold 5–11 cases and do not support language-level conclusions, and the overall interval spans about 27 percentage points. This is one run at one sampler setting with reasoning off, and training-data overlap is unchecked. Empero's card describes Qwen3.8-35B-A3B-Distill as a distillation of the Qwen3.8 models into the Qwen3.6-35B-A3B mixture-of-experts architecture; it is not the same architecture as Qwen3.8-Flash-Next. It used fork build 11581 (commit 1a3309516), no explicit sampler flags (server defaults), <code>--spec-type none --reasoning off</code>, context and output cap 32768, at 43.3 s/test (mean per-case duration from the result files, 2,167.1 s total). The run started via the operator start order (selected by operator), bypassing the idle gate; other host load was not controlled. It is a 50-exercise screen, not a 225-exercise Polyglot score.</p>
@@ -22809,8 +22810,8 @@ L 108 36
 <p>Ornith-1.5-122B (UD-Q4_K_XL, repeat) ran a second GATE-50 on 2026-12-23 from 02:41:57 to 04:26:58 GMT (1h45m01s wall time from the scheduler records). It passed 18/50 cases on the first attempt (36.0%) and 31/50 by the second (62.0%, Wilson 95% 48.2–74.1%), above the Stage 1 threshold of 15/50; this repeat is a GATE-50 screen of the same GGUF and recipe as <code>ornith122b-gate50</code> (also 31/50), with <code>--metrics</code> added, and does not change the earlier STAGE2-100 pass (56/100). 50/50 cases produced well-formed edits; malformed responses, test timeouts, context exhaustion and error outputs were zero, and tokens cover all processed requests. <code>--reasoning off</code> was set, but the chat history contains visible reasoning ending in <code>&lt;/think&gt;</code> in 1 of the 50 cases (go/say; 4,693 of 87,977 completion tokens, 5.3%); its completion tokens include that text and are not comparable with clean reasoning-off rows. 43 user-ask events were recorded in 10 of the 50 cases (C++ 24 events in 5/5 cases, Go 15 in 1/9, Java 3 in 3/10, Python 1 in 1/8; none in JavaScript or Rust); the files do not show whether an ask cost a pass; this is not checked here. Pass@2 by language was Python 7/8, C++ 5/5, Go 5/9, Java 5/10, Rust 5/7 and JavaScript 4/11; those cells hold 5–11 cases and do not support language-level conclusions, and the overall interval spans about 26 percentage points. This is one run at one sampler setting with reasoning off except for the one visible-reasoning case, and training-data overlap is unchecked. It used halo-box fork build 11581 (commit 1a3309516), the same sampler, quant and fork build as the earlier gate (temp 0.6, top-p 0.95, top-k 20, <code>--jinja --spec-type none --reasoning off --metrics</code>), context and output cap 32768, at 121.2 s/test (mean per-case duration from the result files, 6,061.8 s total; median 101.5 s). The run started through the scheduler's normal 1,800 s idle gate; other host load was not controlled. The per-case evidence is in <code>~/bench/aider/tmp.benchmarks/2026-12-23-02-43-51--ornith-122b-gate50/</code>; the 50-case pass@2 column is a GATE-50 screen, not a Polyglot score. <code>run_id</code> is <code>2026-12-23-02-43-51--ornith-122b-gate50</code> (in <code>data/polyglot.json</code>); the model is the three-shard <code>UD-Q4_K_XL/Ornith-1.5-122B-UD-Q4_K_XL-0000{1,2,3}-of-00003.gguf</code> set: shard 1 10,942,929 bytes SHA-256 <code>7159d31a6a6ce5528500b490880383844c3c9b21fcdaad94e66c9e65233ff359</code>, shard 2 49,971,099,680 bytes SHA-256 <code>e66952128394bb4c75554c7e10a12a8b63dd1c7f049d876a02885a946e30c1c3</code>, shard 3 29,731,729,056 bytes SHA-256 <code>21325ec18a9e3210eeffada0fc327a25a79171918f1d04f8f0a06b61866ac9ba</code> (total 79,713,771,665 bytes); all three verified against the upstream LFS oids in <code>~/llama-local/provenance.json</code> (unsloth repository, MIT); the GATE-50 list file is <code>~/bench/polyglot-gate-50.txt</code> (50 names, 50 result directories match).</p>
 <p>Qwen4-35B-A3B thinking arm (Q4_K_M) ran GATE-50 on 2026-12-27 from 01:18:19 to 07:19:16 GMT (6h00m57s wall time from the scheduler records). It passed 12/50 cases on the first attempt (24.0%) and 34/50 by the second (68.0%, Wilson 95% 54.2–79.2%), above the Stage 1 threshold of 15/50; it passes Stage 1 and advances to Stage 2 STAGE2-100, not yet run. 50/50 cases produced well-formed edits; malformed responses, syntax errors, indentation errors and test timeouts were zero; context exhaustion was recorded in 6 cases (go/dominoes, java/rational-numbers, java/rest-api, javascript/transpose, rust/ocr-numbers and rust/scale-generator; 6 events), all failed. Each of those cases recorded the usage of its counted request and its token-limit request was uncounted; the server log records six truncated turns at n_tokens = 32767 (prompt/completion 6,404/26,066, 6,729/26,039, 5,218/27,550, 8,183/24,585, 4/28,334 and 4/28,216 tokens), so about 26,542 prompt tokens (7.8% of the recorded prompt total) and 160,790 completion tokens (22.8% of the recorded completion total) are missing and the recorded 339,725 / 703,906 token totals are lower bounds. The prompt-eval counts record only newly evaluated prompt tokens after prompt-cache prefix reuse (two of the six turns report only 4 prompt tokens each), so the missing prompt-token figure is itself a lower bound. cpp/grade-school's second-attempt request was rejected before the model at 132,160 tokens; the case failed, Aider's exhaustion counter recorded 0 there (1 error output), and tokens are not undercounted for that rejected request because the server never processed it; 7 error outputs were recorded in 7 cases. Because reasoning was on, completion tokens include thinking tokens (the server counts all generated tokens), so they are not comparable with the reasoning-off rows. 15 user-ask events were recorded in 11 of the 50 cases (C++ 8 events in 5/5 cases, Java 3 in 2/10, Rust 2 in 2/7, Go 1 in 1/9, JavaScript 1 in 1/11; none in Python); the files do not show whether an ask cost a pass; this is not checked here. Pass@2 by language was Python 7/8, JavaScript 7/11, Go 6/9, Java 6/10, C++ 4/5 and Rust 4/7. Per-language cells hold 5–11 cases and do not support language-level conclusions; the overall interval spans about 25 percentage points. This is one run at one sampler setting with reasoning on, and training-data overlap is unchecked. This is a separate thinking arm added on 2026-12-26, after the non-thinking arm's GATE-50 (20/50) and Stage 2 failure (25/100) were known; the arms differ in both reasoning mode and sampler. On the same 50 exercises the thinking arm and the non-thinking arm differ on 16 cases (both passed 19, thinking only 15, non-thinking only 1, neither 15; exact McNemar p ≈ 0.00052); this is not an isolated reasoning effect and not a ranking. The run used upstream llama.cpp build 1461 (commit 8ebee8b1), sampler temp 1.0, top-p 0.95, top-k 20, min-p 0.0, presence penalty 0.0, repeat penalty 1.0, <code>--jinja --reasoning on --reasoning-effort high --metrics</code>, context and output cap 32768, at 430.9 s/test (mean per-case duration from the result files, 21,545.7 s total; median 356.7 s). This gate started after the staged rule was registered on 2026-12-16 and is a post-threshold run; it passes Stage 1 (34/50 ≥15/50) and advances to Stage 2. The run started through the scheduler's normal 1,800 s idle gate; other host load was not controlled. It is a 50-exercise screen, not a 225-exercise Polyglot score.</p>
 <p>AEON4-35B-A3B-LIBERATED (Q8_0) ran GATE-50 on 2026-12-27 from 12:01:51 to 13:14:52 GMT (1h13m01s wall time from the scheduler records). It passed 3/50 cases on the first attempt (6.0%) and 14/50 by the second (28.0%, Wilson 95% 17.5–41.7%), below the Stage 1 threshold of 15/50 by one case; it fails Stage 1 and is not promoted. 48/50 cases produced well-formed edits; 3 malformed responses were recorded across 2 cases (cpp/allergies 2, cpp/linked-list 1), both passed on the second attempt, with 3 error outputs in those 2 cases; test timeouts, context exhaustion and other error outputs were zero, and tokens cover all processed requests (no truncated turns in the server log). 32 user-ask events were recorded in 7 of the 50 cases (C++ 30 events in 5/5 cases, JavaScript 1 in 1/11, Rust 1 in 1/7; none in Go, Java or Python); the files do not show whether an ask cost a pass; this is not checked here. Pass@2 by language was C++ 4/5, Python 4/8, JavaScript 3/11, Go 2/9, Java 1/10 and Rust 0/7. Per-language cells hold 5–11 cases and do not support language-level conclusions; the overall interval spans about 24 percentage points. This is one run at one sampler setting with reasoning off, and training-data overlap is unchecked; no visible reasoning closing tags appeared in the chat histories. This is a retry (r2): the first attempt (job <code>aeon4-35b-a3b-liberated-bf16-q8-0-gate50</code>) started on 2026-12-23 at 20:38:00 GMT and failed to become healthy after 6 s (rc=1, zero results) with <code>unknown pre-tokenizer type: 'qwen4'</code> because the job had borrowed the halo-box fork binary, which lacks that pre-tokenizer; the model was re-queued on the upstream tree after a reviewed brief on 2026-12-27. The run used upstream llama.cpp build 1461 (commit 8ebee8b1), sampler temp 0.7, top-p 0.80, top-k 20, min-p 0.0, presence penalty 1.5, repeat penalty 1.0, <code>--reasoning off --load-mode mmap --lazy-mode auto --metrics</code>, context and output cap 32768, at 83.7 s/test (mean per-case duration from the result files, 4,185.3 s total; median 59.0 s). This gate started after the staged rule was registered on 2026-12-16 and is a post-threshold run; it fails Stage 1 (14/50 &lt;15/50) and is not promoted. The run started via the operator start order (selected by operator), bypassing the idle gate; other host load was not controlled. It is a 50-exercise screen, not a 225-exercise Polyglot score.</p>
-<p>On the same 50 exercises LFM uncensored and LFM base differ by 6 cases (both 4, uncensored only 5, base only 1, neither 40; exact McNemar p ≈ 0.22); Ornith abliterated and Ornith Q4_K_M differ by 10 (both 11, abliterated only 4, base only 6, neither 29; exact McNemar p ≈ 0.75), and they differ in quant; neither is a supported difference. On the same 50 exercises Ornith uncensored and Ornith Q4_K_M differ by 12 cases (both 5, uncensored only 5, base only 12, neither 28; exact McNemar p ≈ 0.14); Gemma 4 uncensored and Gemma 4 QAT differ by 1 (both 13, uncensored only 4, base only 3, neither 30; p = 1.0); Huihui Gemma abliterated and Gemma 4 QAT differ by 6 (both 10, Huihui only 0, base only 6, neither 34; p ≈ 0.031); Ornith abliterated MTPv2-ICE and Ornith Q4_K_M differ by 5 (both 14, MTPv2-ICE only 8, base only 3, neither 25; p ≈ 0.23); Huihui Qwen3.6 abliterated and Qwen3.8-Flash-Next differ by 11 (both 23, Huihui only 2, Qwen3.8 only 13, neither 12; p ≈ 0.0074). The rows differ in quant, weights or sampler, so these are not rankings and the nominal p values are not corrected for multiple comparisons. Qwen3.8-Flash-Next abliterated and Qwen3.8-Flash-Next UD-IQ3_XXS differ by 6 cases (both 35, abliterated only 5, base only 1, neither 9; exact McNemar p ≈ 0.22) and differ in weights and quant; this is not a supported difference and not a ranking. Qwen4-35B-A3B abliterated and Qwen3.8-Flash-Next UD-IQ3_XXS differ by 21 cases (both 13, Qwen4 only 2, Qwen3.8 only 23, neither 12; exact McNemar p ≈ 1.9e-05); Swift-1.5 Heretic and Qwen3.8-Flash-Next abliterated differ by 14 cases (both 24, Swift only 2, Qwen3.8 abliterated only 16, neither 8; p ≈ 0.0013). These rows differ in weights, quant, build or sampler, so these are not rankings and the nominal p values are not corrected for multiple comparisons. Mellum2.1 and LFM base differ by 6 cases (both 2, Mellum only 3, LFM only 3, neither 42; exact McNemar p = 1.0), and Mellum2.1 and gpt-oss-20b differ by 18 (both 4, Mellum only 1, gpt-oss-20b only 17, neither 28; p ≈ 0.00015). Air-26B-A4B and Gemma 4 QAT differ by 13 (both 11, Air only 8, Gemma only 5, neither 26; p ≈ 0.58), and gpt-oss-20b and Air-26B-A4B differ by 12 (both 14, gpt-oss only 7, Air only 5, neither 24; p ≈ 0.77). These rows differ in weights, quant, build or sampler, so these are not rankings and the nominal p values are not corrected for multiple comparisons. MiniCPM5-15B-A2.5B and LFM base differ by 10 cases (both 1, MiniCPM5 only 6, LFM only 4, neither 39; exact McNemar p ≈ 0.75), and MiniCPM5-15B-A2.5B and Mellum2.1 differ by 12 (both 0, MiniCPM5 only 7, Mellum only 5, neither 38; p ≈ 0.77). Ornith-1.5-122B and Ornith-1.5-35B-A3B Q4_K_M differ by 18 cases (both 15, Ornith-122B only 16, Ornith-35B only 2, neither 17; exact McNemar p ≈ 0.0013); Ornith-1.5-122B and Qwen3.8-Flash-Next abliterated differ by 13 (both 29, Ornith-122B only 2, Qwen3.8 abliterated only 11, neither 8; p ≈ 0.022); Ornith-1.5-122B and Qwen3.8-Flash-Next UD-IQ3_XXS differ by 11 (both 28, Ornith-122B only 3, Qwen3.8 only 8, neither 11; p ≈ 0.23). These rows differ in weights, quant, build or sampler, so these are not rankings and the nominal p values are not corrected for multiple comparisons. Qwen4-35B-A3B (Q4_K_M) and Qwen4-35B-A3B abliterated (UD-Q4_K_M) differ by 11 cases (both 12, stock only 8, abliterated only 3, neither 27; exact McNemar p ≈ 0.23), and differ in weights and quant; Qwen3.8-35B-A3B-Distill and Qwen3.8-Flash-Next UD-IQ3_XXS differ by 16 (both 22, Distill only 2, Qwen3.8 only 14, neither 12; p ≈ 0.0042), and Distill and Qwen3.8-Flash-Next abliterated differ by 18 (both 23, Distill only 1, abliterated only 17, neither 9; p ≈ 0.00015); Groot-19B-A3B and Huihui Qwen3.6-35B-A3B abliterated differ by 18 (both 12, Groot only 5, Huihui Qwen3.6 only 13, neither 20; p ≈ 0.096); gpt-oss-120b and gpt-oss-20b differ by 15 (both 16, 120b only 10, 20b only 5, neither 19; p ≈ 0.30); Diffuspace Clover-35B-A3B-Preview and Qwen3.8-35B-A3B-Distill differ by 17 (both 10, Clover only 3, Distill only 14, neither 23; p ≈ 0.013). These rows differ in weights, quant, build or sampler, so these are not rankings and the nominal p values are not corrected for multiple comparisons. On the same 50 exercises MiniCPM-V-4.7 35B-A3B and MiniCPM5-15B-A2.5B differ by 18 cases (both 5, MiniCPM-V only 16, MiniCPM5 only 2, neither 27; exact McNemar p ≈ 0.0013) and differ in model family, training, quant and build (MiniCPM-V-4.7 used upstream-master-bolt 1073/9c003a97 and MiniCPM5 used upstream 1461/8ebee8b1; MiniCPM5 also emitted visible <code>&lt;/think&gt;</code> reasoning in 28/50 cases despite <code>--reasoning off</code>); Qwen3-30B-A3B and Qwen3.8-Flash-Next UD-IQ3_XXS differ by 27 cases (both 10, Qwen3-30B only 1, Qwen3.8 only 26, neither 13; exact McNemar p ≈ 4.2e-07) and differ in model generation, quant, sampler and server flags. These are not rankings, the nominal p values are not corrected for multiple comparisons, and the GATE-50 rows remain screens. Swift-Qwen4-35B-A3B and Qwen4-35B-A3B differ by 3 cases (both 15, Swift only 2, Qwen4 only 5, neither 28; exact McNemar p ≈ 0.45) and differ in weights; this is not a supported difference and not a ranking. The Air-26B-A4B repeat gate and its original gate differ by 3 cases (both 15, repeat only 1, original only 4, neither 30; p ≈ 0.38), and the Ornith-1.5-122B repeat gate and its original gate differ on 8 cases (both 27, repeat only 4, original only 4, neither 15; p = 1.0); each repeat pair uses the same GGUF and recipe and the pairs are not independent replicates. On the same 50 exercises the Qwen4-35B-A3B thinking arm and its non-thinking arm differ on 16 cases (both passed 19, thinking only 15, non-thinking only 1, neither 15; exact McNemar p ≈ 0.00052); the arms differ in both reasoning mode and sampler, so this is not an isolated reasoning effect and not a ranking. On the same 50 exercises AEON4-35B-A3B-LIBERATED and Qwen4-35B-A3B differ on 14 cases (both passed 10, AEON4 only 4, Qwen4 only 10, neither 26; exact McNemar p ≈ 0.18); they differ in weights, finetune and quant (Q8_0 vs Q4_K_M), so this is not a supported difference and not a ranking.</p>
-<p>Figure 25 places the one FULL-225 row, the thirty-three GATE-50 rows, the fourteen STAGE2-100 rows and the SUBSET-90 pair (90/90 of that set, within runs labelled PARTIAL at 94/225). The two repeat-gate pairs (Air-26B-A4B and Ornith-1.5-122B) are repeat runs of the same GGUFs and recipes, not independent models. FULL-225 is the only panel that is a Polyglot score; the GATE-50 and STAGE2-100 rows are stage screens. The panels are not comparable across sets; rows also differ in quant, sampler and reasoning mode. Qwen3.8's GATE-50 and SUBSET-90 results share 22 exercises and are not independent replicates; Qwen4's GATE-50 and SUBSET-90 results also share 22 exercises and are not independent replicates; STAGE2-100 includes all 50 GATE-50 exercises, and FULL-225 contains both; the 34.7% FULL result includes the 100 STAGE2-100 exercises and is not independent of that run.</p>
+<p>On the same 50 exercises LFM uncensored and LFM base differ by 6 cases (both 4, uncensored only 5, base only 1, neither 40; exact McNemar p ≈ 0.22); Ornith abliterated and Ornith Q4_K_M differ by 10 (both 11, abliterated only 4, base only 6, neither 29; exact McNemar p ≈ 0.75), and they differ in quant; neither is a supported difference. On the same 50 exercises Ornith uncensored and Ornith Q4_K_M differ by 12 cases (both 5, uncensored only 5, base only 12, neither 28; exact McNemar p ≈ 0.14); Gemma 4 uncensored and Gemma 4 QAT differ by 1 (both 13, uncensored only 4, base only 3, neither 30; p = 1.0); Huihui Gemma abliterated and Gemma 4 QAT differ by 6 (both 10, Huihui only 0, base only 6, neither 34; p ≈ 0.031); Ornith abliterated MTPv2-ICE and Ornith Q4_K_M differ by 5 (both 14, MTPv2-ICE only 8, base only 3, neither 25; p ≈ 0.23); Huihui Qwen3.6 abliterated and Qwen3.8-Flash-Next differ by 11 (both 23, Huihui only 2, Qwen3.8 only 13, neither 12; p ≈ 0.0074). The rows differ in quant, weights or sampler, so these are not rankings and the nominal p values are not corrected for multiple comparisons. Qwen3.8-Flash-Next abliterated and Qwen3.8-Flash-Next UD-IQ3_XXS differ by 6 cases (both 35, abliterated only 5, base only 1, neither 9; exact McNemar p ≈ 0.22) and differ in weights and quant; this is not a supported difference and not a ranking. Qwen4-35B-A3B abliterated and Qwen3.8-Flash-Next UD-IQ3_XXS differ by 21 cases (both 13, Qwen4 only 2, Qwen3.8 only 23, neither 12; exact McNemar p ≈ 1.9e-05); Swift-1.5 Heretic and Qwen3.8-Flash-Next abliterated differ by 14 cases (both 24, Swift only 2, Qwen3.8 abliterated only 16, neither 8; p ≈ 0.0013). These rows differ in weights, quant, build or sampler, so these are not rankings and the nominal p values are not corrected for multiple comparisons. Mellum2.1 and LFM base differ by 6 cases (both 2, Mellum only 3, LFM only 3, neither 42; exact McNemar p = 1.0), and Mellum2.1 and gpt-oss-20b differ by 18 (both 4, Mellum only 1, gpt-oss-20b only 17, neither 28; p ≈ 0.00015). Air-26B-A4B and Gemma 4 QAT differ by 13 (both 11, Air only 8, Gemma only 5, neither 26; p ≈ 0.58), and gpt-oss-20b and Air-26B-A4B differ by 12 (both 14, gpt-oss only 7, Air only 5, neither 24; p ≈ 0.77). These rows differ in weights, quant, build or sampler, so these are not rankings and the nominal p values are not corrected for multiple comparisons. MiniCPM5-15B-A2.5B and LFM base differ by 10 cases (both 1, MiniCPM5 only 6, LFM only 4, neither 39; exact McNemar p ≈ 0.75), and MiniCPM5-15B-A2.5B and Mellum2.1 differ by 12 (both 0, MiniCPM5 only 7, Mellum only 5, neither 38; p ≈ 0.77). Ornith-1.5-122B and Ornith-1.5-35B-A3B Q4_K_M differ by 18 cases (both 15, Ornith-122B only 16, Ornith-35B only 2, neither 17; exact McNemar p ≈ 0.0013); Ornith-1.5-122B and Qwen3.8-Flash-Next abliterated differ by 13 (both 29, Ornith-122B only 2, Qwen3.8 abliterated only 11, neither 8; p ≈ 0.022); Ornith-1.5-122B and Qwen3.8-Flash-Next UD-IQ3_XXS differ by 11 (both 28, Ornith-122B only 3, Qwen3.8 only 8, neither 11; p ≈ 0.23). These rows differ in weights, quant, build or sampler, so these are not rankings and the nominal p values are not corrected for multiple comparisons. Qwen4-35B-A3B (Q4_K_M) and Qwen4-35B-A3B abliterated (UD-Q4_K_M) differ by 11 cases (both 12, stock only 8, abliterated only 3, neither 27; exact McNemar p ≈ 0.23), and differ in weights and quant; Qwen3.8-35B-A3B-Distill and Qwen3.8-Flash-Next UD-IQ3_XXS differ by 16 (both 22, Distill only 2, Qwen3.8 only 14, neither 12; p ≈ 0.0042), and Distill and Qwen3.8-Flash-Next abliterated differ by 18 (both 23, Distill only 1, abliterated only 17, neither 9; p ≈ 0.00015); Groot-19B-A3B and Huihui Qwen3.6-35B-A3B abliterated differ by 18 (both 12, Groot only 5, Huihui Qwen3.6 only 13, neither 20; p ≈ 0.096); gpt-oss-120b and gpt-oss-20b differ by 15 (both 16, 120b only 10, 20b only 5, neither 19; p ≈ 0.30); Diffuspace Clover-35B-A3B-Preview and Qwen3.8-35B-A3B-Distill differ by 17 (both 10, Clover only 3, Distill only 14, neither 23; p ≈ 0.013). These rows differ in weights, quant, build or sampler, so these are not rankings and the nominal p values are not corrected for multiple comparisons. On the same 50 exercises MiniCPM-V-4.7 35B-A3B and MiniCPM5-15B-A2.5B differ by 18 cases (both 5, MiniCPM-V only 16, MiniCPM5 only 2, neither 27; exact McNemar p ≈ 0.0013) and differ in model family, training, quant and build (MiniCPM-V-4.7 used upstream-master-bolt 1073/9c003a97 and MiniCPM5 used upstream 1461/8ebee8b1; MiniCPM5 also emitted visible <code>&lt;/think&gt;</code> reasoning in 28/50 cases despite <code>--reasoning off</code>); Qwen3-30B-A3B and Qwen3.8-Flash-Next UD-IQ3_XXS differ by 27 cases (both 10, Qwen3-30B only 1, Qwen3.8 only 26, neither 13; exact McNemar p ≈ 4.2e-07) and differ in model generation, quant, sampler and server flags. These are not rankings, the nominal p values are not corrected for multiple comparisons, and the GATE-50 rows remain screens. Swift-Qwen4-35B-A3B and Qwen4-35B-A3B differ by 3 cases (both 15, Swift only 2, Qwen4 only 5, neither 28; exact McNemar p ≈ 0.45) and differ in weights; this is not a supported difference and not a ranking. The Air-26B-A4B repeat gate and its original gate differ by 3 cases (both 15, repeat only 1, original only 4, neither 30; p ≈ 0.38), and the Ornith-1.5-122B repeat gate and its original gate differ on 8 cases (both 27, repeat only 4, original only 4, neither 15; p = 1.0); each repeat pair uses the same GGUF and recipe and the pairs are not independent replicates. On the same 50 exercises the gpt-oss-120b STAGE2-100 re-run and its GATE-50 run differ on 8 cases (both passed 25, only the re-run 7, only the gate run 1, neither 17; exact McNemar p ≈ 0.070); the runs are not independent replicates. On the same 50 exercises the Qwen4-35B-A3B thinking arm and its non-thinking arm differ on 16 cases (both passed 19, thinking only 15, non-thinking only 1, neither 15; exact McNemar p ≈ 0.00052); the arms differ in both reasoning mode and sampler, so this is not an isolated reasoning effect and not a ranking. On the same 50 exercises AEON4-35B-A3B-LIBERATED and Qwen4-35B-A3B differ on 14 cases (both passed 10, AEON4 only 4, Qwen4 only 10, neither 26; exact McNemar p ≈ 0.18); they differ in weights, finetune and quant (Q8_0 vs Q4_K_M), so this is not a supported difference and not a ranking.</p>
+<p>Figure 25 places the one FULL-225 row, the thirty-three GATE-50 rows, the fifteen STAGE2-100 rows and the SUBSET-90 pair (90/90 of that set, within runs labelled PARTIAL at 94/225). The two repeat-gate pairs (Air-26B-A4B and Ornith-1.5-122B) are repeat runs of the same GGUFs and recipes, not independent models. FULL-225 is the only panel that is a Polyglot score; the GATE-50 and STAGE2-100 rows are stage screens. The panels are not comparable across sets; rows also differ in quant, sampler and reasoning mode. Qwen3.8's GATE-50 and SUBSET-90 results share 22 exercises and are not independent replicates; Qwen4's GATE-50 and SUBSET-90 results also share 22 exercises and are not independent replicates; STAGE2-100 includes all 50 GATE-50 exercises, and FULL-225 contains both; the 34.7% FULL result includes the 100 STAGE2-100 exercises and is not independent of that run.</p>
 <figure class="fig"><svg role="img" aria-label="Polyglot pass@2 by evaluation set: FULL (n=225, complete), GATE-50 (n=50, complete), STAGE2-100 (n=100, complete) and SUBSET-90 (n=90, from PARTIAL 94/225 runs). Bars are pass@2, whiskers are Wilson 95% intervals, and the sets are not interchangeable; only FULL-225 is a Polyglot score, while a GATE-50 or STAGE2-100 row is a stage screen" xmlns:xlink="http://www.w3.org/1999/xlink" width="1178.35197pt" height="742.0752pt" viewBox="0 0 1178.35197 742.0752" xmlns="http://www.w3.org/2000/svg" version="1.1"><title>Polyglot pass@2 by evaluation set: FULL (n=225, complete), GATE-50 (n=50, complete), STAGE2-100 (n=100, complete) and SUBSET-90 (n=90, from PARTIAL 94/225 runs). Bars are pass@2, whiskers are Wilson 95% intervals, and the sets are not interchangeable; only FULL-225 is a Polyglot score, while a GATE-50 or STAGE2-100 row is a stage screen</title><desc>Polyglot pass@2 by evaluation set: FULL (n=225, complete), GATE-50 (n=50, complete), STAGE2-100 (n=100, complete) and SUBSET-90 (n=90, from PARTIAL 94/225 runs). Bars are pass@2, whiskers are Wilson 95% intervals, and the sets are not interchangeable; only FULL-225 is a Polyglot score, while a GATE-50 or STAGE2-100 row is a stage screen — generated from the .aider.results.json files, not drawn by hand.</desc>
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
@@ -24379,524 +24380,560 @@ L 483.766602 464.432348
     <g id="ytick_35">
      <g id="line2d_133">
       <g>
-       <use xlink:href="#ma2821dc78b" x="225.62125" y="469.483597" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
+       <use xlink:href="#ma2821dc78b" x="225.62125" y="469.149077" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_89">
-      <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="218.62125" y="472.295019" transform="rotate(-0 218.62125 472.295019)">Qwen3.8-Flash-Next (UD-IQ3_XXS)</text>
+      <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="218.62125" y="471.960499" transform="rotate(-0 218.62125 471.960499)">Qwen3.8-Flash-Next (UD-IQ3_XXS)</text>
      </g>
     </g>
     <g id="ytick_36">
      <g id="line2d_134">
       <g>
-       <use xlink:href="#ma2821dc78b" x="225.62125" y="478.667685" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
+       <use xlink:href="#ma2821dc78b" x="225.62125" y="477.724948" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_90">
-      <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="218.62125" y="481.479107" transform="rotate(-0 218.62125 481.479107)">Qwen3.8-Flash-Next abliterated (IQ3_S)</text>
+      <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="218.62125" y="480.53637" transform="rotate(-0 218.62125 480.53637)">Qwen3.8-Flash-Next abliterated (IQ3_S)</text>
      </g>
     </g>
     <g id="ytick_37">
      <g id="line2d_135">
       <g>
-       <use xlink:href="#ma2821dc78b" x="225.62125" y="487.851774" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
+       <use xlink:href="#ma2821dc78b" x="225.62125" y="486.300819" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_91">
-      <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="218.62125" y="490.663196" transform="rotate(-0 218.62125 490.663196)">Ornith-1.5-122B (UD-Q4_K_XL)</text>
+      <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="218.62125" y="489.112241" transform="rotate(-0 218.62125 489.112241)">gpt-oss-120b (MXFP4)</text>
      </g>
     </g>
     <g id="ytick_38">
      <g id="line2d_136">
       <g>
-       <use xlink:href="#ma2821dc78b" x="225.62125" y="497.035863" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
+       <use xlink:href="#ma2821dc78b" x="225.62125" y="494.87669" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_92">
-      <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="218.62125" y="499.847285" transform="rotate(-0 218.62125 499.847285)">Huihui Qwen3.6-35B-A3B abliterated (Q5_K)</text>
+      <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="218.62125" y="497.688112" transform="rotate(-0 218.62125 497.688112)">Ornith-1.5-122B (UD-Q4_K_XL)</text>
      </g>
     </g>
     <g id="ytick_39">
      <g id="line2d_137">
       <g>
-       <use xlink:href="#ma2821dc78b" x="225.62125" y="506.219952" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
+       <use xlink:href="#ma2821dc78b" x="225.62125" y="503.452561" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_93">
-      <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="218.62125" y="509.031374" transform="rotate(-0 218.62125 509.031374)">Qwen3.8-35B-A3B-Distill (Q4_K_M)</text>
+      <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="218.62125" y="506.263983" transform="rotate(-0 218.62125 506.263983)">Huihui Qwen3.6-35B-A3B abliterated (Q5_K)</text>
      </g>
     </g>
     <g id="ytick_40">
      <g id="line2d_138">
       <g>
-       <use xlink:href="#ma2821dc78b" x="225.62125" y="515.404041" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
+       <use xlink:href="#ma2821dc78b" x="225.62125" y="512.028432" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_94">
-      <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="218.62125" y="518.215463" transform="rotate(-0 218.62125 518.215463)">gpt-oss-20b (MXFP4)</text>
+      <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="218.62125" y="514.839854" transform="rotate(-0 218.62125 514.839854)">Qwen3.8-35B-A3B-Distill (Q4_K_M)</text>
      </g>
     </g>
     <g id="ytick_41">
      <g id="line2d_139">
       <g>
-       <use xlink:href="#ma2821dc78b" x="225.62125" y="524.58813" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
+       <use xlink:href="#ma2821dc78b" x="225.62125" y="520.604303" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_95">
-      <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="218.62125" y="527.399551" transform="rotate(-0 218.62125 527.399551)">Ornith-1.5-35B-A3B abliterated MTPv2-21G-ICE (IQ4_XS)</text>
+      <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="218.62125" y="523.415725" transform="rotate(-0 218.62125 523.415725)">gpt-oss-20b (MXFP4)</text>
      </g>
     </g>
     <g id="ytick_42">
      <g id="line2d_140">
       <g>
-       <use xlink:href="#ma2821dc78b" x="225.62125" y="533.772218" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
+       <use xlink:href="#ma2821dc78b" x="225.62125" y="529.180174" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_96">
-      <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="218.62125" y="536.58364" transform="rotate(-0 218.62125 536.58364)">MiniCPM-V-4.7 35B-A3B (Q6_K)</text>
+      <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="218.62125" y="531.991596" transform="rotate(-0 218.62125 531.991596)">Ornith-1.5-35B-A3B abliterated MTPv2-21G-ICE (IQ4_XS)</text>
      </g>
     </g>
     <g id="ytick_43">
      <g id="line2d_141">
       <g>
-       <use xlink:href="#ma2821dc78b" x="225.62125" y="542.956307" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
+       <use xlink:href="#ma2821dc78b" x="225.62125" y="537.756045" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_97">
-      <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="218.62125" y="545.76744" transform="rotate(-0 218.62125 545.76744)">Groot-19B-A3B (Q4_K_M)</text>
+      <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="218.62125" y="540.567467" transform="rotate(-0 218.62125 540.567467)">MiniCPM-V-4.7 35B-A3B (Q6_K)</text>
      </g>
     </g>
     <g id="ytick_44">
      <g id="line2d_142">
       <g>
-       <use xlink:href="#ma2821dc78b" x="225.62125" y="552.140396" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
+       <use xlink:href="#ma2821dc78b" x="225.62125" y="546.331916" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_98">
-      <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="218.62125" y="554.951818" transform="rotate(-0 218.62125 554.951818)">Air-26B-A4B (Air mixed)</text>
+      <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="218.62125" y="549.143049" transform="rotate(-0 218.62125 549.143049)">Groot-19B-A3B (Q4_K_M)</text>
      </g>
     </g>
     <g id="ytick_45">
      <g id="line2d_143">
       <g>
-       <use xlink:href="#ma2821dc78b" x="225.62125" y="561.324485" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
+       <use xlink:href="#ma2821dc78b" x="225.62125" y="554.907787" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_99">
-      <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="218.62125" y="564.135907" transform="rotate(-0 218.62125 564.135907)">Ornith-1.5-35B-A3B abliterated (IQ3_M)</text>
+      <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="218.62125" y="557.719209" transform="rotate(-0 218.62125 557.719209)">Air-26B-A4B (Air mixed)</text>
      </g>
     </g>
     <g id="ytick_46">
      <g id="line2d_144">
       <g>
-       <use xlink:href="#ma2821dc78b" x="225.62125" y="570.508574" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
+       <use xlink:href="#ma2821dc78b" x="225.62125" y="563.483658" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_100">
-      <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="218.62125" y="573.319706" transform="rotate(-0 218.62125 573.319706)">Gemma 4 26B-A4B QAT (Q4_0)</text>
+      <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="218.62125" y="566.29508" transform="rotate(-0 218.62125 566.29508)">Ornith-1.5-35B-A3B abliterated (IQ3_M)</text>
      </g>
     </g>
     <g id="ytick_47">
      <g id="line2d_145">
       <g>
-       <use xlink:href="#ma2821dc78b" x="225.62125" y="579.692662" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
+       <use xlink:href="#ma2821dc78b" x="225.62125" y="572.059529" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_101">
-      <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="218.62125" y="582.504084" transform="rotate(-0 218.62125 582.504084)">Gemma 4 26B-A4B QAT Uncensored (Q4_K_M)</text>
+      <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="218.62125" y="574.870662" transform="rotate(-0 218.62125 574.870662)">Gemma 4 26B-A4B QAT (Q4_0)</text>
      </g>
     </g>
     <g id="ytick_48">
      <g id="line2d_146">
       <g>
-       <use xlink:href="#ma2821dc78b" x="225.62125" y="588.876751" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
+       <use xlink:href="#ma2821dc78b" x="225.62125" y="580.6354" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_102">
-      <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="218.62125" y="591.687884" transform="rotate(-0 218.62125 591.687884)">Qwen4-35B-A3B (Q4_K_M)</text>
+      <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="218.62125" y="583.446822" transform="rotate(-0 218.62125 583.446822)">Gemma 4 26B-A4B QAT Uncensored (Q4_K_M)</text>
+     </g>
+    </g>
+    <g id="ytick_49">
+     <g id="line2d_147">
+      <g>
+       <use xlink:href="#ma2821dc78b" x="225.62125" y="589.211271" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_103">
+      <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="218.62125" y="592.022404" transform="rotate(-0 218.62125 592.022404)">Qwen4-35B-A3B (Q4_K_M)</text>
      </g>
     </g>
    </g>
    <g id="patch_43">
-    <path d="M 225.62125 466.820211 
-L 424.393171 466.820211 
-L 424.393171 472.146982 
-L 225.62125 472.146982 
+    <path d="M 225.62125 466.662074 
+L 424.393171 466.662074 
+L 424.393171 471.636079 
+L 225.62125 471.636079 
 z
 " clip-path="url(#p0d899a5657)" style="fill: #009e73; opacity: 0.88"/>
    </g>
    <g id="patch_44">
-    <path d="M 225.62125 476.0043 
-L 416.648811 476.0043 
-L 416.648811 481.331071 
-L 225.62125 481.331071 
+    <path d="M 225.62125 475.237945 
+L 416.648811 475.237945 
+L 416.648811 480.21195 
+L 225.62125 480.21195 
 z
 " clip-path="url(#p0d899a5657)" style="fill: #009e73; opacity: 0.88"/>
    </g>
    <g id="patch_45">
-    <path d="M 225.62125 485.188389 
-L 370.182647 485.188389 
-L 370.182647 490.51516 
-L 225.62125 490.51516 
-z
-" clip-path="url(#p0d899a5657)" style="fill: #8c564b; opacity: 0.88"/>
-   </g>
-   <g id="patch_46">
-    <path d="M 225.62125 494.372477 
-L 349.531019 494.372477 
-L 349.531019 499.699249 
-L 225.62125 499.699249 
+    <path d="M 225.62125 483.813816 
+L 377.927008 483.813816 
+L 377.927008 488.787821 
+L 225.62125 488.787821 
 z
 " clip-path="url(#p0d899a5657)" style="fill: #009e73; opacity: 0.88"/>
    </g>
+   <g id="patch_46">
+    <path d="M 225.62125 492.389687 
+L 370.182647 492.389687 
+L 370.182647 497.363692 
+L 225.62125 497.363692 
+z
+" clip-path="url(#p0d899a5657)" style="fill: #8c564b; opacity: 0.88"/>
+   </g>
    <g id="patch_47">
-    <path d="M 225.62125 503.556566 
-L 346.949565 503.556566 
-L 346.949565 508.883338 
-L 225.62125 508.883338 
+    <path d="M 225.62125 500.965558 
+L 349.531019 500.965558 
+L 349.531019 505.939563 
+L 225.62125 505.939563 
 z
 " clip-path="url(#p0d899a5657)" style="fill: #009e73; opacity: 0.88"/>
    </g>
    <g id="patch_48">
-    <path d="M 225.62125 512.740655 
-L 326.297937 512.740655 
-L 326.297937 518.067426 
-L 225.62125 518.067426 
+    <path d="M 225.62125 509.541429 
+L 346.949565 509.541429 
+L 346.949565 514.515434 
+L 225.62125 514.515434 
 z
 " clip-path="url(#p0d899a5657)" style="fill: #009e73; opacity: 0.88"/>
    </g>
    <g id="patch_49">
-    <path d="M 225.62125 521.924744 
-L 318.553577 521.924744 
-L 318.553577 527.251515 
-L 225.62125 527.251515 
+    <path d="M 225.62125 518.1173 
+L 326.297937 518.1173 
+L 326.297937 523.091305 
+L 225.62125 523.091305 
+z
+" clip-path="url(#p0d899a5657)" style="fill: #009e73; opacity: 0.88"/>
+   </g>
+   <g id="patch_50">
+    <path d="M 225.62125 526.693171 
+L 318.553577 526.693171 
+L 318.553577 531.667177 
+L 225.62125 531.667177 
 z
 " clip-path="url(#p0d899a5657)" style="fill: #d55e00; opacity: 0.88"/>
    </g>
-   <g id="patch_50">
-    <path d="M 225.62125 531.108833 
-L 315.972123 531.108833 
-L 315.972123 536.435604 
-L 225.62125 536.435604 
+   <g id="patch_51">
+    <path d="M 225.62125 535.269042 
+L 315.972123 535.269042 
+L 315.972123 540.243048 
+L 225.62125 540.243048 
 z
 " clip-path="url(#p0d899a5657)" style="fill: #5b6fa8; opacity: 0.88"/>
    </g>
-   <g id="patch_51">
-    <path d="M 225.62125 540.292921 
-L 310.809216 540.292921 
-L 310.809216 545.619693 
-L 225.62125 545.619693 
+   <g id="patch_52">
+    <path d="M 225.62125 543.844913 
+L 310.809216 543.844913 
+L 310.809216 548.818919 
+L 225.62125 548.818919 
 z
 " clip-path="url(#p0d899a5657)" style="fill: #7f3c8d; opacity: 0.88"/>
    </g>
-   <g id="patch_52">
-    <path d="M 225.62125 549.47701 
-L 303.064856 549.47701 
-L 303.064856 554.803782 
-L 225.62125 554.803782 
+   <g id="patch_53">
+    <path d="M 225.62125 552.420784 
+L 303.064856 552.420784 
+L 303.064856 557.39479 
+L 225.62125 557.39479 
 z
 " clip-path="url(#p0d899a5657)" style="fill: #0072b2; opacity: 0.88"/>
    </g>
-   <g id="patch_53">
-    <path d="M 225.62125 558.661099 
-L 303.064856 558.661099 
-L 303.064856 563.98787 
-L 225.62125 563.98787 
+   <g id="patch_54">
+    <path d="M 225.62125 560.996655 
+L 303.064856 560.996655 
+L 303.064856 565.970661 
+L 225.62125 565.970661 
 z
 " clip-path="url(#p0d899a5657)" style="fill: #d55e00; opacity: 0.88"/>
    </g>
-   <g id="patch_54">
-    <path d="M 225.62125 567.845188 
-L 295.320495 567.845188 
-L 295.320495 573.171959 
-L 225.62125 573.171959 
-z
-" clip-path="url(#p0d899a5657)" style="fill: #0072b2; opacity: 0.88"/>
-   </g>
    <g id="patch_55">
-    <path d="M 225.62125 577.029277 
-L 292.739042 577.029277 
-L 292.739042 582.356048 
-L 225.62125 582.356048 
+    <path d="M 225.62125 569.572526 
+L 295.320495 569.572526 
+L 295.320495 574.546532 
+L 225.62125 574.546532 
 z
 " clip-path="url(#p0d899a5657)" style="fill: #0072b2; opacity: 0.88"/>
    </g>
    <g id="patch_56">
-    <path d="M 225.62125 586.213365 
-L 290.157588 586.213365 
-L 290.157588 591.540137 
-L 225.62125 591.540137 
+    <path d="M 225.62125 578.148397 
+L 292.739042 578.148397 
+L 292.739042 583.122403 
+L 225.62125 583.122403 
+z
+" clip-path="url(#p0d899a5657)" style="fill: #0072b2; opacity: 0.88"/>
+   </g>
+   <g id="patch_57">
+    <path d="M 225.62125 586.724268 
+L 290.157588 586.724268 
+L 290.157588 591.698274 
+L 225.62125 591.698274 
 z
 " clip-path="url(#p0d899a5657)" style="fill: #e69f00; opacity: 0.88"/>
    </g>
-   <g id="patch_57">
+   <g id="patch_58">
     <path d="M 225.62125 593.928 
 L 225.62125 464.432348 
 " style="fill: none; stroke: var(--line); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="patch_58">
+   <g id="patch_59">
     <path d="M 225.62125 593.928 
 L 483.766602 593.928 
 " style="fill: none; stroke: var(--line); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="text_103">
+   <g id="text_104">
     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="225.62125" y="456.432348" transform="rotate(-0 225.62125 456.432348)">STAGE2-100 (100 exercises)</text>
    </g>
    <g id="LineCollection_35">
-    <path d="M 400.761557 469.483597 
-L 442.867948 469.483597 
+    <path d="M 400.761557 469.149077 
+L 442.867948 469.149077 
 " clip-path="url(#p0d899a5657)" style="fill: none; stroke: var(--fg)"/>
-   </g>
-   <g id="line2d_147">
-    <g clip-path="url(#p0d899a5657)">
-     <use xlink:href="#m8d0be2365a" x="400.761557" y="469.483597" style="fill: #1f77b4; stroke: var(--fg)"/>
-    </g>
    </g>
    <g id="line2d_148">
     <g clip-path="url(#p0d899a5657)">
-     <use xlink:href="#m8d0be2365a" x="442.867948" y="469.483597" style="fill: #1f77b4; stroke: var(--fg)"/>
+     <use xlink:href="#m8d0be2365a" x="400.761557" y="469.149077" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
-   </g>
-   <g id="LineCollection_36">
-    <path d="M 392.458037 478.667685 
-L 436.255728 478.667685 
-" clip-path="url(#p0d899a5657)" style="fill: none; stroke: var(--fg)"/>
    </g>
    <g id="line2d_149">
     <g clip-path="url(#p0d899a5657)">
-     <use xlink:href="#m8d0be2365a" x="392.458037" y="478.667685" style="fill: #1f77b4; stroke: var(--fg)"/>
+     <use xlink:href="#m8d0be2365a" x="442.867948" y="469.149077" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
+   </g>
+   <g id="LineCollection_36">
+    <path d="M 392.458037 477.724948 
+L 436.255728 477.724948 
+" clip-path="url(#p0d899a5657)" style="fill: none; stroke: var(--fg)"/>
    </g>
    <g id="line2d_150">
     <g clip-path="url(#p0d899a5657)">
-     <use xlink:href="#m8d0be2365a" x="436.255728" y="478.667685" style="fill: #1f77b4; stroke: var(--fg)"/>
+     <use xlink:href="#m8d0be2365a" x="392.458037" y="477.724948" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
-   </g>
-   <g id="LineCollection_37">
-    <path d="M 344.956954 487.851774 
-L 394.262377 487.851774 
-" clip-path="url(#p0d899a5657)" style="fill: none; stroke: var(--fg)"/>
    </g>
    <g id="line2d_151">
     <g clip-path="url(#p0d899a5657)">
-     <use xlink:href="#m8d0be2365a" x="344.956954" y="487.851774" style="fill: #1f77b4; stroke: var(--fg)"/>
+     <use xlink:href="#m8d0be2365a" x="436.255728" y="477.724948" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
+   </g>
+   <g id="LineCollection_37">
+    <path d="M 352.632455 486.300819 
+L 401.502615 486.300819 
+" clip-path="url(#p0d899a5657)" style="fill: none; stroke: var(--fg)"/>
    </g>
    <g id="line2d_152">
     <g clip-path="url(#p0d899a5657)">
-     <use xlink:href="#m8d0be2365a" x="394.262377" y="487.851774" style="fill: #1f77b4; stroke: var(--fg)"/>
+     <use xlink:href="#m8d0be2365a" x="352.632455" y="486.300819" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
-   </g>
-   <g id="LineCollection_38">
-    <path d="M 324.915703 497.035863 
-L 374.528323 497.035863 
-" clip-path="url(#p0d899a5657)" style="fill: none; stroke: var(--fg)"/>
    </g>
    <g id="line2d_153">
     <g clip-path="url(#p0d899a5657)">
-     <use xlink:href="#m8d0be2365a" x="324.915703" y="497.035863" style="fill: #1f77b4; stroke: var(--fg)"/>
+     <use xlink:href="#m8d0be2365a" x="401.502615" y="486.300819" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
+   </g>
+   <g id="LineCollection_38">
+    <path d="M 344.956954 494.87669 
+L 394.262377 494.87669 
+" clip-path="url(#p0d899a5657)" style="fill: none; stroke: var(--fg)"/>
    </g>
    <g id="line2d_154">
     <g clip-path="url(#p0d899a5657)">
-     <use xlink:href="#m8d0be2365a" x="374.528323" y="497.035863" style="fill: #1f77b4; stroke: var(--fg)"/>
+     <use xlink:href="#m8d0be2365a" x="344.956954" y="494.87669" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
-   </g>
-   <g id="LineCollection_39">
-    <path d="M 322.453683 506.219952 
-L 372.01843 506.219952 
-" clip-path="url(#p0d899a5657)" style="fill: none; stroke: var(--fg)"/>
    </g>
    <g id="line2d_155">
     <g clip-path="url(#p0d899a5657)">
-     <use xlink:href="#m8d0be2365a" x="322.453683" y="506.219952" style="fill: #1f77b4; stroke: var(--fg)"/>
+     <use xlink:href="#m8d0be2365a" x="394.262377" y="494.87669" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
+   </g>
+   <g id="LineCollection_39">
+    <path d="M 324.915703 503.452561 
+L 374.528323 503.452561 
+" clip-path="url(#p0d899a5657)" style="fill: none; stroke: var(--fg)"/>
    </g>
    <g id="line2d_156">
     <g clip-path="url(#p0d899a5657)">
-     <use xlink:href="#m8d0be2365a" x="372.01843" y="506.219952" style="fill: #1f77b4; stroke: var(--fg)"/>
+     <use xlink:href="#m8d0be2365a" x="324.915703" y="503.452561" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
-   </g>
-   <g id="LineCollection_40">
-    <path d="M 303.108415 515.404041 
-L 351.588393 515.404041 
-" clip-path="url(#p0d899a5657)" style="fill: none; stroke: var(--fg)"/>
    </g>
    <g id="line2d_157">
     <g clip-path="url(#p0d899a5657)">
-     <use xlink:href="#m8d0be2365a" x="303.108415" y="515.404041" style="fill: #1f77b4; stroke: var(--fg)"/>
+     <use xlink:href="#m8d0be2365a" x="374.528323" y="503.452561" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
+   </g>
+   <g id="LineCollection_40">
+    <path d="M 322.453683 512.028432 
+L 372.01843 512.028432 
+" clip-path="url(#p0d899a5657)" style="fill: none; stroke: var(--fg)"/>
    </g>
    <g id="line2d_158">
     <g clip-path="url(#p0d899a5657)">
-     <use xlink:href="#m8d0be2365a" x="351.588393" y="515.404041" style="fill: #1f77b4; stroke: var(--fg)"/>
+     <use xlink:href="#m8d0be2365a" x="322.453683" y="512.028432" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
-   </g>
-   <g id="LineCollection_41">
-    <path d="M 296.020638 524.58813 
-L 343.760431 524.58813 
-" clip-path="url(#p0d899a5657)" style="fill: none; stroke: var(--fg)"/>
    </g>
    <g id="line2d_159">
     <g clip-path="url(#p0d899a5657)">
-     <use xlink:href="#m8d0be2365a" x="296.020638" y="524.58813" style="fill: #1f77b4; stroke: var(--fg)"/>
+     <use xlink:href="#m8d0be2365a" x="372.01843" y="512.028432" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
+   </g>
+   <g id="LineCollection_41">
+    <path d="M 303.108415 520.604303 
+L 351.588393 520.604303 
+" clip-path="url(#p0d899a5657)" style="fill: none; stroke: var(--fg)"/>
    </g>
    <g id="line2d_160">
     <g clip-path="url(#p0d899a5657)">
-     <use xlink:href="#m8d0be2365a" x="343.760431" y="524.58813" style="fill: #1f77b4; stroke: var(--fg)"/>
+     <use xlink:href="#m8d0be2365a" x="303.108415" y="520.604303" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
-   </g>
-   <g id="LineCollection_42">
-    <path d="M 293.679331 533.772218 
-L 341.129825 533.772218 
-" clip-path="url(#p0d899a5657)" style="fill: none; stroke: var(--fg)"/>
    </g>
    <g id="line2d_161">
     <g clip-path="url(#p0d899a5657)">
-     <use xlink:href="#m8d0be2365a" x="293.679331" y="533.772218" style="fill: #1f77b4; stroke: var(--fg)"/>
+     <use xlink:href="#m8d0be2365a" x="351.588393" y="520.604303" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
+   </g>
+   <g id="LineCollection_42">
+    <path d="M 296.020638 529.180174 
+L 343.760431 529.180174 
+" clip-path="url(#p0d899a5657)" style="fill: none; stroke: var(--fg)"/>
    </g>
    <g id="line2d_162">
     <g clip-path="url(#p0d899a5657)">
-     <use xlink:href="#m8d0be2365a" x="341.129825" y="533.772218" style="fill: #1f77b4; stroke: var(--fg)"/>
+     <use xlink:href="#m8d0be2365a" x="296.020638" y="529.180174" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
-   </g>
-   <g id="LineCollection_43">
-    <path d="M 289.02981 542.956307 
-L 335.835521 542.956307 
-" clip-path="url(#p0d899a5657)" style="fill: none; stroke: var(--fg)"/>
    </g>
    <g id="line2d_163">
     <g clip-path="url(#p0d899a5657)">
-     <use xlink:href="#m8d0be2365a" x="289.02981" y="542.956307" style="fill: #1f77b4; stroke: var(--fg)"/>
+     <use xlink:href="#m8d0be2365a" x="343.760431" y="529.180174" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
+   </g>
+   <g id="LineCollection_43">
+    <path d="M 293.679331 537.756045 
+L 341.129825 537.756045 
+" clip-path="url(#p0d899a5657)" style="fill: none; stroke: var(--fg)"/>
    </g>
    <g id="line2d_164">
     <g clip-path="url(#p0d899a5657)">
-     <use xlink:href="#m8d0be2365a" x="335.835521" y="542.956307" style="fill: #1f77b4; stroke: var(--fg)"/>
+     <use xlink:href="#m8d0be2365a" x="293.679331" y="537.756045" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
-   </g>
-   <g id="LineCollection_44">
-    <path d="M 282.141879 552.140396 
-L 327.807712 552.140396 
-" clip-path="url(#p0d899a5657)" style="fill: none; stroke: var(--fg)"/>
    </g>
    <g id="line2d_165">
     <g clip-path="url(#p0d899a5657)">
-     <use xlink:href="#m8d0be2365a" x="282.141879" y="552.140396" style="fill: #1f77b4; stroke: var(--fg)"/>
+     <use xlink:href="#m8d0be2365a" x="341.129825" y="537.756045" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
+   </g>
+   <g id="LineCollection_44">
+    <path d="M 289.02981 546.331916 
+L 335.835521 546.331916 
+" clip-path="url(#p0d899a5657)" style="fill: none; stroke: var(--fg)"/>
    </g>
    <g id="line2d_166">
     <g clip-path="url(#p0d899a5657)">
-     <use xlink:href="#m8d0be2365a" x="327.807712" y="552.140396" style="fill: #1f77b4; stroke: var(--fg)"/>
+     <use xlink:href="#m8d0be2365a" x="289.02981" y="546.331916" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
-   </g>
-   <g id="LineCollection_45">
-    <path d="M 282.141879 561.324485 
-L 327.807712 561.324485 
-" clip-path="url(#p0d899a5657)" style="fill: none; stroke: var(--fg)"/>
    </g>
    <g id="line2d_167">
     <g clip-path="url(#p0d899a5657)">
-     <use xlink:href="#m8d0be2365a" x="282.141879" y="561.324485" style="fill: #1f77b4; stroke: var(--fg)"/>
+     <use xlink:href="#m8d0be2365a" x="335.835521" y="546.331916" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
+   </g>
+   <g id="LineCollection_45">
+    <path d="M 282.141879 554.907787 
+L 327.807712 554.907787 
+" clip-path="url(#p0d899a5657)" style="fill: none; stroke: var(--fg)"/>
    </g>
    <g id="line2d_168">
     <g clip-path="url(#p0d899a5657)">
-     <use xlink:href="#m8d0be2365a" x="327.807712" y="561.324485" style="fill: #1f77b4; stroke: var(--fg)"/>
+     <use xlink:href="#m8d0be2365a" x="282.141879" y="554.907787" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
-   </g>
-   <g id="LineCollection_46">
-    <path d="M 275.364786 570.508574 
-L 319.669066 570.508574 
-" clip-path="url(#p0d899a5657)" style="fill: none; stroke: var(--fg)"/>
    </g>
    <g id="line2d_169">
     <g clip-path="url(#p0d899a5657)">
-     <use xlink:href="#m8d0be2365a" x="275.364786" y="570.508574" style="fill: #1f77b4; stroke: var(--fg)"/>
+     <use xlink:href="#m8d0be2365a" x="327.807712" y="554.907787" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
+   </g>
+   <g id="LineCollection_46">
+    <path d="M 282.141879 563.483658 
+L 327.807712 563.483658 
+" clip-path="url(#p0d899a5657)" style="fill: none; stroke: var(--fg)"/>
    </g>
    <g id="line2d_170">
     <g clip-path="url(#p0d899a5657)">
-     <use xlink:href="#m8d0be2365a" x="319.669066" y="570.508574" style="fill: #1f77b4; stroke: var(--fg)"/>
+     <use xlink:href="#m8d0be2365a" x="282.141879" y="563.483658" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
-   </g>
-   <g id="LineCollection_47">
-    <path d="M 273.132124 579.692662 
-L 316.929815 579.692662 
-" clip-path="url(#p0d899a5657)" style="fill: none; stroke: var(--fg)"/>
    </g>
    <g id="line2d_171">
     <g clip-path="url(#p0d899a5657)">
-     <use xlink:href="#m8d0be2365a" x="273.132124" y="579.692662" style="fill: #1f77b4; stroke: var(--fg)"/>
+     <use xlink:href="#m8d0be2365a" x="327.807712" y="563.483658" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
+   </g>
+   <g id="LineCollection_47">
+    <path d="M 275.364786 572.059529 
+L 319.669066 572.059529 
+" clip-path="url(#p0d899a5657)" style="fill: none; stroke: var(--fg)"/>
    </g>
    <g id="line2d_172">
     <g clip-path="url(#p0d899a5657)">
-     <use xlink:href="#m8d0be2365a" x="316.929815" y="579.692662" style="fill: #1f77b4; stroke: var(--fg)"/>
+     <use xlink:href="#m8d0be2365a" x="275.364786" y="572.059529" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
-   </g>
-   <g id="LineCollection_48">
-    <path d="M 270.913398 588.876751 
-L 314.176628 588.876751 
-" clip-path="url(#p0d899a5657)" style="fill: none; stroke: var(--fg)"/>
    </g>
    <g id="line2d_173">
     <g clip-path="url(#p0d899a5657)">
-     <use xlink:href="#m8d0be2365a" x="270.913398" y="588.876751" style="fill: #1f77b4; stroke: var(--fg)"/>
+     <use xlink:href="#m8d0be2365a" x="319.669066" y="572.059529" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
+   </g>
+   <g id="LineCollection_48">
+    <path d="M 273.132124 580.6354 
+L 316.929815 580.6354 
+" clip-path="url(#p0d899a5657)" style="fill: none; stroke: var(--fg)"/>
    </g>
    <g id="line2d_174">
     <g clip-path="url(#p0d899a5657)">
-     <use xlink:href="#m8d0be2365a" x="314.176628" y="588.876751" style="fill: #1f77b4; stroke: var(--fg)"/>
+     <use xlink:href="#m8d0be2365a" x="273.132124" y="580.6354" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="text_104">
-    <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="448.030855" y="471.301956" transform="rotate(-0 448.030855 471.301956)">77/100 (77.0%)</text>
+   <g id="line2d_175">
+    <g clip-path="url(#p0d899a5657)">
+     <use xlink:href="#m8d0be2365a" x="316.929815" y="580.6354" style="fill: #1f77b4; stroke: var(--fg)"/>
+    </g>
+   </g>
+   <g id="LineCollection_49">
+    <path d="M 270.913398 589.211271 
+L 314.176628 589.211271 
+" clip-path="url(#p0d899a5657)" style="fill: none; stroke: var(--fg)"/>
+   </g>
+   <g id="line2d_176">
+    <g clip-path="url(#p0d899a5657)">
+     <use xlink:href="#m8d0be2365a" x="270.913398" y="589.211271" style="fill: #1f77b4; stroke: var(--fg)"/>
+    </g>
+   </g>
+   <g id="line2d_177">
+    <g clip-path="url(#p0d899a5657)">
+     <use xlink:href="#m8d0be2365a" x="314.176628" y="589.211271" style="fill: #1f77b4; stroke: var(--fg)"/>
+    </g>
    </g>
    <g id="text_105">
-    <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="441.418635" y="480.486045" transform="rotate(-0 441.418635 480.486045)">74/100 (74.0%)</text>
+    <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="448.030855" y="470.967436" transform="rotate(-0 448.030855 470.967436)">77/100 (77.0%)</text>
    </g>
    <g id="text_106">
-    <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="399.425284" y="489.670134" transform="rotate(-0 399.425284 489.670134)">56/100 (56.0%)</text>
+    <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="441.418635" y="479.543307" transform="rotate(-0 441.418635 479.543307)">74/100 (74.0%)</text>
    </g>
    <g id="text_107">
-    <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="379.69123" y="498.854222" transform="rotate(-0 379.69123 498.854222)">48/100 (48.0%)</text>
+    <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="406.665522" y="488.119178" transform="rotate(-0 406.665522 488.119178)">59/100 (59.0%)</text>
    </g>
    <g id="text_108">
-    <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="377.181337" y="508.038311" transform="rotate(-0 377.181337 508.038311)">47/100 (47.0%)</text>
+    <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="399.425284" y="496.695049" transform="rotate(-0 399.425284 496.695049)">56/100 (56.0%)</text>
    </g>
    <g id="text_109">
-    <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="356.751301" y="517.2224" transform="rotate(-0 356.751301 517.2224)">39/100 (39.0%)</text>
+    <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="379.69123" y="505.27092" transform="rotate(-0 379.69123 505.27092)">48/100 (48.0%)</text>
    </g>
    <g id="text_110">
-    <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="348.923339" y="526.406489" transform="rotate(-0 348.923339 526.406489)">36/100 (36.0%)</text>
+    <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="377.181337" y="513.846791" transform="rotate(-0 377.181337 513.846791)">47/100 (47.0%)</text>
    </g>
    <g id="text_111">
-    <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="346.292732" y="535.590578" transform="rotate(-0 346.292732 535.590578)">35/100 (35.0%)</text>
+    <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="356.751301" y="522.422662" transform="rotate(-0 356.751301 522.422662)">39/100 (39.0%)</text>
    </g>
    <g id="text_112">
-    <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="340.998428" y="544.774666" transform="rotate(-0 340.998428 544.774666)">33/100 (33.0%)</text>
+    <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="348.923339" y="530.998533" transform="rotate(-0 348.923339 530.998533)">36/100 (36.0%)</text>
    </g>
    <g id="text_113">
-    <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="332.970619" y="553.958755" transform="rotate(-0 332.970619 553.958755)">30/100 (30.0%)</text>
+    <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="346.292732" y="539.574404" transform="rotate(-0 346.292732 539.574404)">35/100 (35.0%)</text>
    </g>
    <g id="text_114">
-    <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="332.970619" y="563.142844" transform="rotate(-0 332.970619 563.142844)">30/100 (30.0%)</text>
+    <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="340.998428" y="548.150275" transform="rotate(-0 340.998428 548.150275)">33/100 (33.0%)</text>
    </g>
    <g id="text_115">
-    <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="324.831973" y="572.326933" transform="rotate(-0 324.831973 572.326933)">27/100 (27.0%)</text>
+    <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="332.970619" y="556.726146" transform="rotate(-0 332.970619 556.726146)">30/100 (30.0%)</text>
    </g>
    <g id="text_116">
-    <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="322.092722" y="581.511022" transform="rotate(-0 322.092722 581.511022)">26/100 (26.0%)</text>
+    <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="332.970619" y="565.302017" transform="rotate(-0 332.970619 565.302017)">30/100 (30.0%)</text>
    </g>
    <g id="text_117">
-    <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="319.339535" y="590.695111" transform="rotate(-0 319.339535 590.695111)">25/100 (25.0%)</text>
+    <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="324.831973" y="573.877888" transform="rotate(-0 324.831973 573.877888)">27/100 (27.0%)</text>
+   </g>
+   <g id="text_118">
+    <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="322.092722" y="582.453759" transform="rotate(-0 322.092722 582.453759)">26/100 (26.0%)</text>
+   </g>
+   <g id="text_119">
+    <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="319.339535" y="591.02963" transform="rotate(-0 319.339535 591.02963)">25/100 (25.0%)</text>
    </g>
   </g>
   <g id="axes_4">
-   <g id="patch_59">
+   <g id="patch_60">
     <path d="M 883.891898 593.928 
 L 1142.03725 593.928 
 L 1142.03725 464.432348 
@@ -24906,107 +24943,107 @@ z
    </g>
    <g id="matplotlib.axis_7">
     <g id="xtick_16">
-     <g id="line2d_175">
+     <g id="line2d_178">
       <path d="M 883.891898 593.928 
 L 883.891898 464.432348 
 " clip-path="url(#p18b386531c)" style="fill: none; stroke: var(--line); stroke-opacity: 0.5; stroke-width: 0.5; stroke-linecap: square"/>
      </g>
-     <g id="line2d_176">
+     <g id="line2d_179">
       <g>
        <use xlink:href="#m24e6a2d701" x="883.891898" y="593.928" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_118">
+     <g id="text_120">
       <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: var(--dim)" x="883.891898" y="607.386008" transform="rotate(-0 883.891898 607.386008)">0</text>
      </g>
     </g>
     <g id="xtick_17">
-     <g id="line2d_177">
+     <g id="line2d_180">
       <path d="M 948.428236 593.928 
 L 948.428236 464.432348 
 " clip-path="url(#p18b386531c)" style="fill: none; stroke: var(--line); stroke-opacity: 0.5; stroke-width: 0.5; stroke-linecap: square"/>
      </g>
-     <g id="line2d_178">
+     <g id="line2d_181">
       <g>
        <use xlink:href="#m24e6a2d701" x="948.428236" y="593.928" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_119">
+     <g id="text_121">
       <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: var(--dim)" x="948.428236" y="607.386008" transform="rotate(-0 948.428236 607.386008)">25</text>
      </g>
     </g>
     <g id="xtick_18">
-     <g id="line2d_179">
+     <g id="line2d_182">
       <path d="M 1012.964574 593.928 
 L 1012.964574 464.432348 
 " clip-path="url(#p18b386531c)" style="fill: none; stroke: var(--line); stroke-opacity: 0.5; stroke-width: 0.5; stroke-linecap: square"/>
      </g>
-     <g id="line2d_180">
+     <g id="line2d_183">
       <g>
        <use xlink:href="#m24e6a2d701" x="1012.964574" y="593.928" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_120">
+     <g id="text_122">
       <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: var(--dim)" x="1012.964574" y="607.386008" transform="rotate(-0 1012.964574 607.386008)">50</text>
      </g>
     </g>
     <g id="xtick_19">
-     <g id="line2d_181">
+     <g id="line2d_184">
       <path d="M 1077.500912 593.928 
 L 1077.500912 464.432348 
 " clip-path="url(#p18b386531c)" style="fill: none; stroke: var(--line); stroke-opacity: 0.5; stroke-width: 0.5; stroke-linecap: square"/>
      </g>
-     <g id="line2d_182">
+     <g id="line2d_185">
       <g>
        <use xlink:href="#m24e6a2d701" x="1077.500912" y="593.928" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_121">
+     <g id="text_123">
       <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: var(--dim)" x="1077.500912" y="607.386008" transform="rotate(-0 1077.500912 607.386008)">75</text>
      </g>
     </g>
     <g id="xtick_20">
-     <g id="line2d_183">
+     <g id="line2d_186">
       <path d="M 1142.03725 593.928 
 L 1142.03725 464.432348 
 " clip-path="url(#p18b386531c)" style="fill: none; stroke: var(--line); stroke-opacity: 0.5; stroke-width: 0.5; stroke-linecap: square"/>
      </g>
-     <g id="line2d_184">
+     <g id="line2d_187">
       <g>
        <use xlink:href="#m24e6a2d701" x="1142.03725" y="593.928" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_122">
+     <g id="text_124">
       <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: var(--dim)" x="1142.03725" y="607.386008" transform="rotate(-0 1142.03725 607.386008)">100</text>
      </g>
     </g>
-    <g id="text_123">
+    <g id="text_125">
      <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: var(--fg)" x="1012.964574" y="619.050266" transform="rotate(-0 1012.964574 619.050266)">pass@2 (%)</text>
     </g>
    </g>
    <g id="matplotlib.axis_8">
-    <g id="ytick_49">
-     <g id="line2d_185">
+    <g id="ytick_50">
+     <g id="line2d_188">
       <g>
        <use xlink:href="#ma2821dc78b" x="883.891898" y="518.565776" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_124">
+     <g id="text_126">
       <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="876.891898" y="521.377198" transform="rotate(-0 876.891898 521.377198)">Qwen3.8-Flash-Next (UD-IQ3_XXS)</text>
      </g>
     </g>
-    <g id="ytick_50">
-     <g id="line2d_186">
+    <g id="ytick_51">
+     <g id="line2d_189">
       <g>
        <use xlink:href="#ma2821dc78b" x="883.891898" y="539.794572" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_125">
+     <g id="text_127">
       <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="876.891898" y="542.605704" transform="rotate(-0 876.891898 542.605704)">Qwen4-35B-A3B (Q4_K_M)</text>
      </g>
     </g>
    </g>
-   <g id="patch_60">
+   <g id="patch_61">
     <path d="M 883.891898 512.409426 
 L 1061.725363 512.409426 
 L 1061.725363 524.722127 
@@ -25014,7 +25051,7 @@ L 883.891898 524.722127
 z
 " clip-path="url(#p18b386531c)" style="fill: #009e73; opacity: 0.88"/>
    </g>
-   <g id="patch_61">
+   <g id="patch_62">
     <path d="M 883.891898 533.638221 
 L 964.203785 533.638221 
 L 964.203785 545.950922 
@@ -25022,60 +25059,60 @@ L 883.891898 545.950922
 z
 " clip-path="url(#p18b386531c)" style="fill: #e69f00; opacity: 0.88"/>
    </g>
-   <g id="patch_62">
+   <g id="patch_63">
     <path d="M 883.891898 593.928 
 L 883.891898 464.432348 
 " style="fill: none; stroke: var(--line); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="patch_63">
+   <g id="patch_64">
     <path d="M 883.891898 593.928 
 L 1142.03725 593.928 
 " style="fill: none; stroke: var(--line); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="text_126">
+   <g id="text_128">
     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="883.891898" y="456.432348" transform="rotate(-0 883.891898 456.432348)">SUBSET-90 (90 exercises)</text>
    </g>
-   <g id="LineCollection_49">
+   <g id="LineCollection_50">
     <path d="M 1035.467557 518.565776 
 L 1083.991061 518.565776 
 " clip-path="url(#p18b386531c)" style="fill: none; stroke: var(--fg)"/>
    </g>
-   <g id="line2d_187">
+   <g id="line2d_190">
     <g clip-path="url(#p18b386531c)">
      <use xlink:href="#m8d0be2365a" x="1035.467557" y="518.565776" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="line2d_188">
+   <g id="line2d_191">
     <g clip-path="url(#p18b386531c)">
      <use xlink:href="#m8d0be2365a" x="1083.991061" y="518.565776" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="LineCollection_50">
+   <g id="LineCollection_51">
     <path d="M 941.938087 539.794572 
 L 990.461591 539.794572 
 " clip-path="url(#p18b386531c)" style="fill: none; stroke: var(--fg)"/>
    </g>
-   <g id="line2d_189">
+   <g id="line2d_192">
     <g clip-path="url(#p18b386531c)">
      <use xlink:href="#m8d0be2365a" x="941.938087" y="539.794572" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="line2d_190">
+   <g id="line2d_193">
     <g clip-path="url(#p18b386531c)">
      <use xlink:href="#m8d0be2365a" x="990.461591" y="539.794572" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="text_127">
+   <g id="text_129">
     <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="1089.153968" y="520.384136" transform="rotate(-0 1089.153968 520.384136)">62/90 (68.9%)</text>
    </g>
-   <g id="text_128">
+   <g id="text_130">
     <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="995.624498" y="541.612931" transform="rotate(-0 995.624498 541.612931)">28/90 (31.1%)</text>
    </g>
   </g>
-  <g id="text_129">
+  <g id="text_131">
    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="119.06125" y="18.058359" transform="rotate(-0 119.06125 18.058359)">Polyglot pass@2 by evaluation set</text>
   </g>
-  <g id="text_130">
+  <g id="text_132">
    <text style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--dim)" transform="translate(119.06125 645.593735)">bars = pass@2 · whiskers = Wilson 95% interval · colours mark model families · compare only within a panel; rows differ in quant, sampler and reasoning mode</text>
    <text style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--dim)" transform="translate(119.06125 653.995649)">not a ranking; only FULL-225 is a Polyglot score, GATE-50 and STAGE2-100 are stage screens; sets share only some exercises and are not interchangeable</text>
    <text style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--dim)" transform="translate(119.06125 662.397563)">source: per-case .aider.results.json in ornith15-mtpv2-ice-full-225, qwen38fn-abl-gate50, qwen38fn-gate50, qwen4-think-gate50, ornith122b-gate50, ornith-122b-gate50,</text>
@@ -25084,9 +25121,9 @@ L 990.461591 539.794572
    <text style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--dim)" transform="translate(119.06125 687.603305)">swift-qwen4-35b-gate50, air-26b-a4b-gate50, gemma4-gate50, ornith15-abl-iq3m-gate50, qwen4-abl-gate50, aeon4-35b-a3b-liberated-bf16-q8-0-gate50-r2,</text>
    <text style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--dim)" transform="translate(119.06125 696.00522)">clover35b-gate50, sage-evolve-gate50, qwen3-30b-gate50, huihui-gemma26b-gate50, ornith15-unc-gate50, lfm25-unc-gate50,</text>
    <text style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--dim)" transform="translate(119.06125 704.407134)">selfforge-35b-gate50, minicpm5-gate50, lfm25-gate50, mellum21-gate50, qwen38fn-stage2-100, qwen38fn-abl-stage2-100,</text>
-   <text style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--dim)" transform="translate(119.06125 712.809048)">ornith122b-stage2-100, huihui-qwen36-stage2-100, qwen38-35b-distill-stage2-100, gptoss20b-stage2-100, ornith15-mtpv2-ice-stage2-100, minicpm-v47-stage2-100,</text>
-   <text style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--dim)" transform="translate(119.06125 721.210962)">groot19b-stage2-100, air26b-stage2-100, ornith15-abl-iq3m-stage2-100, gemma4-base-stage2-100, gemma4-uncen-stage2-100, qwen4-stage2-100,</text>
-   <text style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--dim)" transform="translate(119.06125 729.612876)">qwen38fn-90more, qwen4-90more</text>
+   <text style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--dim)" transform="translate(119.06125 712.809048)">gptoss120b-base-stage2-100, ornith122b-stage2-100, huihui-qwen36-stage2-100, qwen38-35b-distill-stage2-100, gptoss20b-stage2-100, ornith15-mtpv2-ice-stage2-100,</text>
+   <text style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--dim)" transform="translate(119.06125 721.210962)">minicpm-v47-stage2-100, groot19b-stage2-100, air26b-stage2-100, ornith15-abl-iq3m-stage2-100, gemma4-base-stage2-100, gemma4-uncen-stage2-100,</text>
+   <text style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--dim)" transform="translate(119.06125 729.612876)">qwen4-stage2-100, qwen38fn-90more, qwen4-90more</text>
   </g>
  </g>
  <defs>
@@ -25108,7 +25145,7 @@ L 990.461591 539.794572
 <p>Figure 25 — Polyglot pass@2 by evaluation set: FULL (n=225, complete), GATE-50 (n=50, complete), STAGE2-100 (n=100, complete) and SUBSET-90 (n=90, from PARTIAL 94/225 runs). Bars are pass@2, whiskers are Wilson 95% intervals, and the sets are not interchangeable; only FULL-225 is a Polyglot score, while a GATE-50 or STAGE2-100 row is a stage screen.</p>
 <p><strong>Table 16 — Early pilots (small random runs and PILOT-4; not scores).</strong></p>
 <div class="tw"><table class="sortable"><thead><tr><th>Model</th><th>Pilot result</th><th>Set</th><th>run_id</th><th>Note</th></tr></thead><tbody><tr><td>Ornith-1.5-35B-A3B</td><td>3/10 pass_2</td><td>random 10-test pilot</td><td>2026-12-15-18-24-38--ornith15-pilot</td><td>100% well-formed; 48.4 s/test; shares 1 exercise (<code>javascript/say</code>) with GATE-50</td></tr><tr><td>LFM2.5-24B-A2B</td><td>0/5 pass_2</td><td>random 5-test pilot</td><td>2026-12-15-18-35-22--lfm25-pilot</td><td>80% well-formed; 3 malformed responses; 248.5 s/test; shares 1 exercise (<code>cpp/phone-number</code>) with GATE-50</td></tr><tr><td>Gemma 4 26B-A4B QAT</td><td>1/4 pass_2</td><td>random 4-test pilot</td><td>2026-12-15-18-57-40--gemma4-pilot</td><td>100% well-formed; 95.8 s/test</td></tr><tr><td>Qwen3.8-Flash-Next</td><td>4/4 pass_2</td><td>PILOT-4</td><td>2026-12-15-19-19-38--qwen38fn-pilot</td><td>fixed comparison set; included in the 94 total above</td></tr><tr><td>Qwen4-35B-A3B</td><td>3/4 pass_2</td><td>PILOT-4</td><td>2026-12-15-20-17-13--qwen4-pilot</td><td>fixed comparison set; included in the 94 total above</td></tr></tbody></table></div>
-<p>Caveats for this axis: results use the whole edit format and are not comparable with Aider leaderboard runs that used diff or other formats, other Aider commits, hosted APIs or other quants. <code>-n 32768</code> equals the context size, so context exhaustion is the effective cap; malformed edits, timeouts and context exhaustion count as failures and are reported separately. <code>seconds_per_case</code> includes compile and test time. The 225-exercise suite is public, so training-data overlap is possible and unchecked. One model has a FULL 225/225 row (Ornith-1.5-35B-A3B abliterated MTPv2-21G-ICE, 78/225, 34.7%); only that row is a Polyglot score, and no Polyglot leaderboard should be published from one FULL row. The Ornith and Gemma GATE-50 rows carry run_ids <code>2026-12-16-04-16-13--ornith15-gate50</code> and <code>2026-12-16-05-00-11--gemma4-gate50</code>, which resolve to <code>data/polyglot.json</code>; LFM carries <code>2026-12-16-07-30-50--lfm25-gate50</code>, Sage carries <code>2026-12-16-17-39-10--sage-evolve-gate50</code>, Qwen3.8 carries <code>2026-12-16-18-36-26--qwen38fn-gate50</code> and <code>2026-12-16-21-33-04--qwen38fn-stage2-100</code>, LFM uncensored carries <code>2026-12-17-02-09-33--lfm25-unc-gate50</code>, Ornith abliterated carries <code>2026-12-17-06-14-05--ornith15-abl-iq3m-gate50</code>, Ornith uncensored carries <code>2026-12-17-07-07-57--ornith15-unc-gate50</code>, Gemma 4 uncensored carries <code>2026-12-17-10-02-27--gemma4-uncen-gate50</code>, Huihui Gemma carries <code>2026-12-17-12-20-20--huihui-gemma26b-gate50</code>, Ornith abliterated MTPv2-ICE carries <code>2026-12-17-16-50-14--ornith15-mtpv2-ice-gate50</code>, Huihui Qwen3.6 carries <code>2026-12-17-18-23-55--huihui-qwen36-gate50</code>, Qwen3.8-Flash-Next abliterated carries <code>2026-12-17-19-18-56--qwen38fn-abl-gate50</code>, Qwen4-35B-A3B abliterated carries <code>2026-12-17-21-30-09--qwen4-abl-gate50</code>, Swift-1.5 Heretic carries <code>2026-12-18-00-05-49--swift15-heretic-gate50</code>, Mellum2.1 carries <code>2026-12-18-04-03-11--mellum21-gate50</code>, gpt-oss-20b carries <code>2026-12-18-05-40-32--gptoss20b-gate50</code>, and Air-26B-A4B carries <code>2026-12-18-08-12-04--air26b-gate50</code>; MiniCPM5-15B-A2.5B carries <code>2026-12-18-09-55-25--minicpm5-gate50</code>; Ornith-1.5-122B carries <code>2026-12-18-12-47-42--ornith122b-gate50</code>; and Ornith-1.5-35B-A3B abliterated MTPv2-21G-ICE STAGE2-100 carries <code>2026-12-18-14-32-35--ornith15-mtpv2-ice-stage2-100</code>. GGUFs: <code>Ornith-1.5-35B-Q4_K_M.gguf</code>, 21,713,463,040 bytes, SHA-256 <code>42739874cc2ccfdb8523b23fbe52e29b2a7555c8176737ca9ca0b5d59859d41f</code>; <code>gemma-4-26B_q4_0-it.gguf</code>, 14,439,363,584 bytes, SHA-256 <code>3eca3b8f6d7baf218a7dd6bba5fb59a56ee25fe2d567b6f5f589b4f697eca51d</code>; <code>LFM2.5-24B-A2B-QAD-Q4_0.gguf</code>, 13,578,190,880 bytes, SHA-256 <code>d1c03f73ecaf61017d70419eec9e5dc0b05d50ae26c23d522829b934fbabf8a5</code>; <code>Sage-Evolve-35B-Q4_K_M.gguf</code>, 21,621,065,440 bytes, SHA-256 <code>b416482542d4f8c6477869e5b9ed2c0647874826a33494481f81ff7cbaf0c974</code>; <code>LFM2.5-24B-A2B-Uncensored-Heretic-QAD-Q4_0.gguf</code>, 13,578,190,880 bytes, SHA-256 <code>9094a225a54f8d6334cc28eedb84d9cdfd2011b27a26ed17603c2ff4643d3933</code> (OS-Software repository, licence lfm1.0); <code>Ornith-1.5-35B-A3B-abliterated-GSQ-RCO-IQ3_M.gguf</code>, 13,891,471,456 bytes, SHA-256 <code>f8336690eb49c4e0f799a260934996b672fb4c1f0927a8036216fecb5c777618</code> (motchii709 repository, MIT); those six were verified against their upstream hashes. <code>Ornith-1.5-35B-Uncensored-YMQ-M.gguf</code>, 16,177,047,904 bytes, SHA-256 <code>468eb97c17d10ba6f78d7273d5ed8a49f5de3893768ff7a27c07d9845741de4b</code> (zerodigest repository, Apache-2.0); <code>Gemma4-26B-A4B-QAT-Uncensored-HauhauCS-Balanced-Q4_K_M.gguf</code>, 16,796,015,520 bytes, SHA-256 <code>3c13133469e431312fffb8b1d9c85ae42199e6bb5746ea1da84e8ddf2097d73c</code> (HauhauCS repository, gemma licence); and <code>Ornith-1.5-35B-A3B-Abliterated-MTPv2-21G-ICE.gguf</code>, 20,848,395,968 bytes, SHA-256 <code>421659e69912db240e245d95baf6d1650978287e577483ab2251c0def1a3c4ae</code> (gbuzhf repository, MIT) were also verified against their upstream hashes. <code>Huihui-gemma-4-26B-A4B-it-qat-q4_0-unquantized-abliterated.Q4_K_M.gguf</code>, 16,796,016,704 bytes, SHA-256 <code>d1f68ed340eb402263a79f5b7c0131fe9ced3f3bf63ecd848e3dc8319d07a479</code>, and <code>Huihui-Qwen3.6-35B-A3B-abliterated-ggml-model-Q5_K.gguf</code>, 25,346,479,328 bytes, SHA-256 <code>01a919f50fdffb78713423f5883709808bc0672f257f5b9627c98181723fb45b</code>, have no provenance entry and their local hashes are not upstream-checked. <code>Qwen3.8-Flash-Next-GSQ-RCO-abliterated-IQ3_S</code> shard 1, 55,063,448,064 bytes, SHA-256 <code>40f369eca301ec6ea318dbb671b3132c26a2f0b89aa5458a7051b33215ee296c</code>, and shard 2, 28,800,138,432 bytes, SHA-256 <code>316b46f3a2dbd68c900f43136ab9449f9dcc3725dfd8c794847c204bc161e113</code>: <code>~/llama-local/provenance.json</code> has an entry with no repository or licence and <code>verified: false</code>, so the local hashes are not upstream-checked. <code>Qwen4-35B-A3B-abliterated-UD-Q4_K_M</code> shard 1, 23,664,328,800 bytes, SHA-256 <code>93808e18f16e4b34ed3a40d016f1eaa4464e520ccc4b247cba1d842d71137f4a</code>, and shard 2, 11,520,258,240 bytes, SHA-256 <code>419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4</code>, and the eight <code>Swift-1.5-Qwen3.8-Flash-Next-Heretic-V2-IQ3_S-85G.gguf</code> shards (shard bytes 693380992, 28800138432, 10800339776, 10879505216, 10949843008, 10987969088, 10884261536, 595779968; total 84,591,218,016; SHA-256 <code>8b898216c1b83453ba119dfa5d54523a39d893f17efdc66d46f359fde1d1621c</code>, <code>56a185873792b560485ee971ba5c4f9c5558def5e3e70dbf0f8925e9849eb513</code>, <code>f48ed21f8ab3ce791f0c4540d18b51916730d1aad24d051dea8214e9ebdb0d63</code>, <code>4b480bd8bf838d7cd3eabf45ab7301030da8b26a5ff0f41978ee320cebc80374</code>, <code>38ad22083b39712dab15f6e4b6f1e15d70abdf6f82b1ef3ce3ca943703de637e</code>, <code>427fddfe7677677d2ed664804c227d6b84404ec5081077828914f6f31db006b2</code>, <code>a4e7df6bef6cc65023f7c491a08c1d90b7dd46837a959c47f078f5c4da544559</code>, <code>8506cacd6afdfc1b9efb83c35edf735d2cda0664a8f7da4fe6e86cf6353e43ba</code>) have no provenance entry and their local hashes are not upstream-checked. <code>Mellum2.1-12B-A2.5B-Thinking-Q4_K_M.gguf</code>, 8,071,295,264 bytes, SHA-256 <code>ecc4d5b8107fc219e23c494b2d107552137637b6c6002ee713e0ba8af7fa2755</code> (JetBrains repository, Apache-2.0), is verified against the upstream LFS oid in <code>~/llama-local/provenance.json</code>; <code>gpt-oss-20b-MXFP4.gguf</code>, 12,109,566,624 bytes, SHA-256 <code>27cd6c432c7672cb812a92f611cf3ba7bbc35928262bb1e1253ff4ee6ae35901</code>, matches the <code>ggml-org/gpt-oss-20b-GGUF</code> LFS object id (Hugging Face API check, 2026-12-18), and <code>Air-26B-A4B.gguf</code>, 13,470,299,232 bytes, SHA-256 <code>aa8c7dcf49dc76bbf522b323857f8a7874eb941d3fdac3bba2dcbe4f9fd4782e</code>, matches the <code>webAI-Official/Air-26B-A4B-gguf</code> LFS object id (Hugging Face API check, 2026-12-18); <code>~/llama-local/provenance.json</code> has no entry for gpt-oss-20b or Air-26B-A4B. <code>MiniCPM5-15B-A2.5B-Q4_K_M.gguf</code>, 9,115,883,936 bytes, SHA-256 <code>658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523</code>, is verified against the upstream LFS oid in <code>~/llama-local/provenance.json</code> (openbmb repository, Apache-2.0); <code>Ornith-1.5-122B-UD-Q4_K_XL</code> shards 1, 2 and 3 (10,942,929, 49,971,099,680 and 29,731,729,056 bytes; SHA-256 <code>7159d31a6a6ce5528500b490880383844c3c9b21fcdaad94e66c9e65233ff359</code>, <code>e66952128394bb4c75554c7e10a12a8b63dd1c7f049d876a02885a946e30c1c3</code>, <code>21325ec18a9e3210eeffada0fc327a25a79171918f1d04f8f0a06b61866ac9ba</code>; total 79,713,771,665 bytes) are verified against the upstream LFS oids in <code>~/llama-local/provenance.json</code> (unsloth repository, MIT). Qwen3.8's four UD-IQ3_XXS shards are recorded with local SHA-256 values in <code>data/polyglot.json</code>; <code>~/llama-local/provenance.json</code> has no entry for that model and the shard hashes are not checked against an upstream hash. The GATE-50 rows Clover-35B-A3B-Preview, Qwen3.8-35B-A3B-Distill, Qwen4-35B-A3B, Groot-19B-A3B and gpt-oss-120b carry run_ids <code>2026-12-18-18-20-16--clover35b-gate50</code>, <code>2026-12-18-20-55-00--qwen38-35b-distill-gate50</code>, <code>2026-12-18-23-11-47--qwen4-gate50</code>, <code>2026-12-19-00-11-01--groot19b-gate50</code> and <code>2026-12-19-03-49-51--gptoss120b-gate50</code>. MiniCPM-V-4.7 35B-A3B carries <code>2026-12-19-07-51-14--minicpm-v47-gate50</code>; Qwen3-30B-A3B carries <code>2026-12-19-08-48-09--qwen3-30b-gate50</code>; Qwen3.8-Flash-Next abliterated STAGE2-100 carries <code>2026-12-20-17-16-22--qwen38fn-abl-stage2-100</code>; Ornith-1.5-122B STAGE2-100 carries <code>2026-12-20-23-15-24--ornith122b-stage2-100</code>; Gemma 4 26B-A4B QAT Uncensored STAGE2-100 carries <code>2026-12-21-03-01-32--gemma4-uncen-stage2-100</code>; Qwen3.8-35B-A3B-Distill STAGE2-100 carries <code>2026-12-21-09-42-35--qwen38-35b-distill-stage2-100</code>; Air-26B-A4B STAGE2-100 carries <code>2026-12-21-10-53-01--air26b-stage2-100</code>; Qwen4-35B-A3B STAGE2-100 carries <code>2026-12-21-13-47-09--qwen4-stage2-100</code>; Ornith-1.5-35B-A3B abliterated STAGE2-100 carries <code>2026-12-21-15-49-14--ornith15-abl-iq3m-stage2-100</code>; and Ornith-1.5-35B-A3B abliterated MTPv2-21G-ICE FULL-225 carries <code>2026-12-20-09-37-40--ornith15-mtpv2-ice-full-225</code>. <code>Diffuspace_Clover-35B-A3B-Preview-IQ2_M.gguf</code>, 13,233,806,240 bytes, SHA-256 <code>ffc48ec329bcc9dd750c1ee352ff93ca85b0a4c16d35ba371c26ac667ab47e4f</code>, is verified against the upstream LFS oid in <code>~/llama-local/provenance.json</code> (bartowski repository, Apache-2.0); <code>Qwen3.8-35B-A3B-Distill-Q4_K_M.gguf</code>, 21,713,462,944 bytes, SHA-256 <code>196103269085bc54c9b8f49ed21e9f53e1b56b465e8b796c6d8e31e06f63cfa5</code>, is verified against the upstream LFS oid (empero-ai repository, Apache-2.0; the local file matches the repository's <code>Qwen3.8-35B-A3B-Q4_K_M.gguf</code>, renamed); Qwen4-35B-A3B Q4_K_M shards 1, 2 and 3 (10,948,032, 27,989,660,224 and 4,897,230,240 bytes; total 32,897,838,496; SHA-256 <code>3541f3a49fa532033534566924d059f408365636fb0bb7e43743e3a1868e972c</code>, <code>5adee87dac6970b651dae0221d822f8ffbe99f3dbd49b9f654c750ae091a0634</code> and <code>70d8ede707bb6c36bdd91c3d728b76378e61a991177cdcc7b65bee70dde5f5e7</code>) are verified against the upstream LFS oids (ggml-org repository, Apache-2.0); <code>GrootTeam_Groot-19B-A3B-261023-Q4_K_M.gguf</code>, 12,484,339,584 bytes, SHA-256 <code>c941e12a231b40b8fb9f6ad7f6601878d72db39c2c62aefb185fbe5c7d0c2e29</code>, is verified against the upstream LFS oid (bartowski repository, Apache-2.0; base GrootTeam/Groot-19B-A3B-261023); <code>gpt-oss-120b-MXFP4.gguf</code>, 63,387,346,208 bytes, SHA-256 <code>582bd40f6886200101f4c4ed9f25f3fe80cc14c86e9e2b37746cd8904a0c622d</code>, is verified against the upstream LFS oid (ggml-org repository, Apache-2.0; upstream openai/gpt-oss-120b); <code>MiniCPM-V-4_7-35B-A3B-Q6_K.gguf</code>, 28,513,556,640 bytes, SHA-256 <code>fcbe98ad681730bc66828591c34761c2c266d54d4ffe7c0ae35e54e3ee7b4343</code>, does not match the upstream openbmb/MiniCPM-V-4.7-35B-A3B-gguf (Apache-2.0) Q6_K file of the same name and size (LFS oid <code>b6eaa3a564235c72d251c033554fcd260a6035111246429793f6063eee516c73</code>), and its <code>provenance.json</code> entry records repository null, license null and verified false (the local mmproj <code>bff3b688e14c300eca273092c37c50a0ddfcc2054e079af1a0480edeed5d20f1</code> matches upstream <code>mmproj-model-f16.gguf</code>); <code>Qwen3-30B-A3B-Q3_K_M.gguf</code>, 14,711,847,488 bytes, SHA-256 <code>a63f06070fccd2e3a329f3bfe5e996709a7f305d04c6acf2c8ae900c4723fffa</code>, matches the upstream LFS oid in unsloth/Qwen3-30B-A3B-GGUF (Apache-2.0) via the HF API, and has no <code>provenance.json</code> entry. The GATE-50 row SelfForge-35B (Q4_K_M) carries run_id <code>2026-12-22-00-01-08--selfforge-35b-gate50</code>; gpt-oss-20b STAGE2-100 carries run_id <code>2026-12-21-18-42-46--gptoss20b-stage2-100</code>. <code>SelfForge-35B-Gen6-Q4_K_M.gguf</code>, 35,521,117,568 bytes, SHA-256 <code>1fcaae0067e64f608199be46c4d0960f4bb0de0f1c038486426fe874f08ec9bd</code>, is recorded as verified in <code>~/llama-local/provenance.json</code> (joshuaswarren repository, Apache-2.0; base Qwen/Qwen4-35B-A3B). The Qwen4-35B-A3B thinking arm carries <code>run_id</code> <code>2026-12-27-01-18-34--qwen4-think-gate50</code> and uses the same three-shard Q4_K_M GGUF as the other Qwen4-35B-A3B rows. AEON4-35B-A3B-LIBERATED carries <code>run_id</code> <code>2026-12-27-12-02-04--aeon4-35b-a3b-liberated-bf16-q8-0-gate50-r2</code>; its GGUF <code>AEON4-35B-A3B-LIBERATED-BF16.Q8_0.gguf</code>, 60,329,739,616 bytes, SHA-256 <code>17074ded36fa354f0348aa9bac5c738b9a6e70575f7f420dc9bb50cc7ff507a6</code>, is verified against the upstream LFS oid in <code>~/llama-local/provenance.json</code> (mradermacher repository, Apache-2.0). Gemma 4 26B-A4B QAT's STAGE2-100 carries <code>run_id</code> <code>2026-12-27-07-49-34--gemma4-base-stage2-100</code> and uses the same <code>gemma-4-26B_q4_0-it.gguf</code> as its GATE-50 row. The gpt-oss-120b STAGE2-100 re-run was running at the time of writing (89/100 at 16:48 GMT). The NemoChonk-Nano-95B-A7B-Preview gate, the Swift-1.5 Heretic STAGE2-100 retries and the two loading failures are recorded in the coverage table and the skip paragraphs above.</p>
+<p>Caveats for this axis: results use the whole edit format and are not comparable with Aider leaderboard runs that used diff or other formats, other Aider commits, hosted APIs or other quants. <code>-n 32768</code> equals the context size, so context exhaustion is the effective cap; malformed edits, timeouts and context exhaustion count as failures and are reported separately. <code>seconds_per_case</code> includes compile and test time. The 225-exercise suite is public, so training-data overlap is possible and unchecked. One model has a FULL 225/225 row (Ornith-1.5-35B-A3B abliterated MTPv2-21G-ICE, 78/225, 34.7%); only that row is a Polyglot score, and no Polyglot leaderboard should be published from one FULL row. The Ornith and Gemma GATE-50 rows carry run_ids <code>2026-12-16-04-16-13--ornith15-gate50</code> and <code>2026-12-16-05-00-11--gemma4-gate50</code>, which resolve to <code>data/polyglot.json</code>; LFM carries <code>2026-12-16-07-30-50--lfm25-gate50</code>, Sage carries <code>2026-12-16-17-39-10--sage-evolve-gate50</code>, Qwen3.8 carries <code>2026-12-16-18-36-26--qwen38fn-gate50</code> and <code>2026-12-16-21-33-04--qwen38fn-stage2-100</code>, LFM uncensored carries <code>2026-12-17-02-09-33--lfm25-unc-gate50</code>, Ornith abliterated carries <code>2026-12-17-06-14-05--ornith15-abl-iq3m-gate50</code>, Ornith uncensored carries <code>2026-12-17-07-07-57--ornith15-unc-gate50</code>, Gemma 4 uncensored carries <code>2026-12-17-10-02-27--gemma4-uncen-gate50</code>, Huihui Gemma carries <code>2026-12-17-12-20-20--huihui-gemma26b-gate50</code>, Ornith abliterated MTPv2-ICE carries <code>2026-12-17-16-50-14--ornith15-mtpv2-ice-gate50</code>, Huihui Qwen3.6 carries <code>2026-12-17-18-23-55--huihui-qwen36-gate50</code>, Qwen3.8-Flash-Next abliterated carries <code>2026-12-17-19-18-56--qwen38fn-abl-gate50</code>, Qwen4-35B-A3B abliterated carries <code>2026-12-17-21-30-09--qwen4-abl-gate50</code>, Swift-1.5 Heretic carries <code>2026-12-18-00-05-49--swift15-heretic-gate50</code>, Mellum2.1 carries <code>2026-12-18-04-03-11--mellum21-gate50</code>, gpt-oss-20b carries <code>2026-12-18-05-40-32--gptoss20b-gate50</code>, and Air-26B-A4B carries <code>2026-12-18-08-12-04--air26b-gate50</code>; MiniCPM5-15B-A2.5B carries <code>2026-12-18-09-55-25--minicpm5-gate50</code>; Ornith-1.5-122B carries <code>2026-12-18-12-47-42--ornith122b-gate50</code>; and Ornith-1.5-35B-A3B abliterated MTPv2-21G-ICE STAGE2-100 carries <code>2026-12-18-14-32-35--ornith15-mtpv2-ice-stage2-100</code>. GGUFs: <code>Ornith-1.5-35B-Q4_K_M.gguf</code>, 21,713,463,040 bytes, SHA-256 <code>42739874cc2ccfdb8523b23fbe52e29b2a7555c8176737ca9ca0b5d59859d41f</code>; <code>gemma-4-26B_q4_0-it.gguf</code>, 14,439,363,584 bytes, SHA-256 <code>3eca3b8f6d7baf218a7dd6bba5fb59a56ee25fe2d567b6f5f589b4f697eca51d</code>; <code>LFM2.5-24B-A2B-QAD-Q4_0.gguf</code>, 13,578,190,880 bytes, SHA-256 <code>d1c03f73ecaf61017d70419eec9e5dc0b05d50ae26c23d522829b934fbabf8a5</code>; <code>Sage-Evolve-35B-Q4_K_M.gguf</code>, 21,621,065,440 bytes, SHA-256 <code>b416482542d4f8c6477869e5b9ed2c0647874826a33494481f81ff7cbaf0c974</code>; <code>LFM2.5-24B-A2B-Uncensored-Heretic-QAD-Q4_0.gguf</code>, 13,578,190,880 bytes, SHA-256 <code>9094a225a54f8d6334cc28eedb84d9cdfd2011b27a26ed17603c2ff4643d3933</code> (OS-Software repository, licence lfm1.0); <code>Ornith-1.5-35B-A3B-abliterated-GSQ-RCO-IQ3_M.gguf</code>, 13,891,471,456 bytes, SHA-256 <code>f8336690eb49c4e0f799a260934996b672fb4c1f0927a8036216fecb5c777618</code> (motchii709 repository, MIT); those six were verified against their upstream hashes. <code>Ornith-1.5-35B-Uncensored-YMQ-M.gguf</code>, 16,177,047,904 bytes, SHA-256 <code>468eb97c17d10ba6f78d7273d5ed8a49f5de3893768ff7a27c07d9845741de4b</code> (zerodigest repository, Apache-2.0); <code>Gemma4-26B-A4B-QAT-Uncensored-HauhauCS-Balanced-Q4_K_M.gguf</code>, 16,796,015,520 bytes, SHA-256 <code>3c13133469e431312fffb8b1d9c85ae42199e6bb5746ea1da84e8ddf2097d73c</code> (HauhauCS repository, gemma licence); and <code>Ornith-1.5-35B-A3B-Abliterated-MTPv2-21G-ICE.gguf</code>, 20,848,395,968 bytes, SHA-256 <code>421659e69912db240e245d95baf6d1650978287e577483ab2251c0def1a3c4ae</code> (gbuzhf repository, MIT) were also verified against their upstream hashes. <code>Huihui-gemma-4-26B-A4B-it-qat-q4_0-unquantized-abliterated.Q4_K_M.gguf</code>, 16,796,016,704 bytes, SHA-256 <code>d1f68ed340eb402263a79f5b7c0131fe9ced3f3bf63ecd848e3dc8319d07a479</code>, and <code>Huihui-Qwen3.6-35B-A3B-abliterated-ggml-model-Q5_K.gguf</code>, 25,346,479,328 bytes, SHA-256 <code>01a919f50fdffb78713423f5883709808bc0672f257f5b9627c98181723fb45b</code>, have no provenance entry and their local hashes are not upstream-checked. <code>Qwen3.8-Flash-Next-GSQ-RCO-abliterated-IQ3_S</code> shard 1, 55,063,448,064 bytes, SHA-256 <code>40f369eca301ec6ea318dbb671b3132c26a2f0b89aa5458a7051b33215ee296c</code>, and shard 2, 28,800,138,432 bytes, SHA-256 <code>316b46f3a2dbd68c900f43136ab9449f9dcc3725dfd8c794847c204bc161e113</code>: <code>~/llama-local/provenance.json</code> has an entry with no repository or licence and <code>verified: false</code>, so the local hashes are not upstream-checked. <code>Qwen4-35B-A3B-abliterated-UD-Q4_K_M</code> shard 1, 23,664,328,800 bytes, SHA-256 <code>93808e18f16e4b34ed3a40d016f1eaa4464e520ccc4b247cba1d842d71137f4a</code>, and shard 2, 11,520,258,240 bytes, SHA-256 <code>419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4</code>, and the eight <code>Swift-1.5-Qwen3.8-Flash-Next-Heretic-V2-IQ3_S-85G.gguf</code> shards (shard bytes 693380992, 28800138432, 10800339776, 10879505216, 10949843008, 10987969088, 10884261536, 595779968; total 84,591,218,016; SHA-256 <code>8b898216c1b83453ba119dfa5d54523a39d893f17efdc66d46f359fde1d1621c</code>, <code>56a185873792b560485ee971ba5c4f9c5558def5e3e70dbf0f8925e9849eb513</code>, <code>f48ed21f8ab3ce791f0c4540d18b51916730d1aad24d051dea8214e9ebdb0d63</code>, <code>4b480bd8bf838d7cd3eabf45ab7301030da8b26a5ff0f41978ee320cebc80374</code>, <code>38ad22083b39712dab15f6e4b6f1e15d70abdf6f82b1ef3ce3ca943703de637e</code>, <code>427fddfe7677677d2ed664804c227d6b84404ec5081077828914f6f31db006b2</code>, <code>a4e7df6bef6cc65023f7c491a08c1d90b7dd46837a959c47f078f5c4da544559</code>, <code>8506cacd6afdfc1b9efb83c35edf735d2cda0664a8f7da4fe6e86cf6353e43ba</code>) have no provenance entry and their local hashes are not upstream-checked. <code>Mellum2.1-12B-A2.5B-Thinking-Q4_K_M.gguf</code>, 8,071,295,264 bytes, SHA-256 <code>ecc4d5b8107fc219e23c494b2d107552137637b6c6002ee713e0ba8af7fa2755</code> (JetBrains repository, Apache-2.0), is verified against the upstream LFS oid in <code>~/llama-local/provenance.json</code>; <code>gpt-oss-20b-MXFP4.gguf</code>, 12,109,566,624 bytes, SHA-256 <code>27cd6c432c7672cb812a92f611cf3ba7bbc35928262bb1e1253ff4ee6ae35901</code>, matches the <code>ggml-org/gpt-oss-20b-GGUF</code> LFS object id (Hugging Face API check, 2026-12-18), and <code>Air-26B-A4B.gguf</code>, 13,470,299,232 bytes, SHA-256 <code>aa8c7dcf49dc76bbf522b323857f8a7874eb941d3fdac3bba2dcbe4f9fd4782e</code>, matches the <code>webAI-Official/Air-26B-A4B-gguf</code> LFS object id (Hugging Face API check, 2026-12-18); <code>~/llama-local/provenance.json</code> has no entry for gpt-oss-20b or Air-26B-A4B. <code>MiniCPM5-15B-A2.5B-Q4_K_M.gguf</code>, 9,115,883,936 bytes, SHA-256 <code>658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523</code>, is verified against the upstream LFS oid in <code>~/llama-local/provenance.json</code> (openbmb repository, Apache-2.0); <code>Ornith-1.5-122B-UD-Q4_K_XL</code> shards 1, 2 and 3 (10,942,929, 49,971,099,680 and 29,731,729,056 bytes; SHA-256 <code>7159d31a6a6ce5528500b490880383844c3c9b21fcdaad94e66c9e65233ff359</code>, <code>e66952128394bb4c75554c7e10a12a8b63dd1c7f049d876a02885a946e30c1c3</code>, <code>21325ec18a9e3210eeffada0fc327a25a79171918f1d04f8f0a06b61866ac9ba</code>; total 79,713,771,665 bytes) are verified against the upstream LFS oids in <code>~/llama-local/provenance.json</code> (unsloth repository, MIT). Qwen3.8's four UD-IQ3_XXS shards are recorded with local SHA-256 values in <code>data/polyglot.json</code>; <code>~/llama-local/provenance.json</code> has no entry for that model and the shard hashes are not checked against an upstream hash. The GATE-50 rows Clover-35B-A3B-Preview, Qwen3.8-35B-A3B-Distill, Qwen4-35B-A3B, Groot-19B-A3B and gpt-oss-120b carry run_ids <code>2026-12-18-18-20-16--clover35b-gate50</code>, <code>2026-12-18-20-55-00--qwen38-35b-distill-gate50</code>, <code>2026-12-18-23-11-47--qwen4-gate50</code>, <code>2026-12-19-00-11-01--groot19b-gate50</code> and <code>2026-12-19-03-49-51--gptoss120b-gate50</code>. MiniCPM-V-4.7 35B-A3B carries <code>2026-12-19-07-51-14--minicpm-v47-gate50</code>; Qwen3-30B-A3B carries <code>2026-12-19-08-48-09--qwen3-30b-gate50</code>; Qwen3.8-Flash-Next abliterated STAGE2-100 carries <code>2026-12-20-17-16-22--qwen38fn-abl-stage2-100</code>; Ornith-1.5-122B STAGE2-100 carries <code>2026-12-20-23-15-24--ornith122b-stage2-100</code>; Gemma 4 26B-A4B QAT Uncensored STAGE2-100 carries <code>2026-12-21-03-01-32--gemma4-uncen-stage2-100</code>; Qwen3.8-35B-A3B-Distill STAGE2-100 carries <code>2026-12-21-09-42-35--qwen38-35b-distill-stage2-100</code>; Air-26B-A4B STAGE2-100 carries <code>2026-12-21-10-53-01--air26b-stage2-100</code>; Qwen4-35B-A3B STAGE2-100 carries <code>2026-12-21-13-47-09--qwen4-stage2-100</code>; Ornith-1.5-35B-A3B abliterated STAGE2-100 carries <code>2026-12-21-15-49-14--ornith15-abl-iq3m-stage2-100</code>; and Ornith-1.5-35B-A3B abliterated MTPv2-21G-ICE FULL-225 carries <code>2026-12-20-09-37-40--ornith15-mtpv2-ice-full-225</code>. <code>Diffuspace_Clover-35B-A3B-Preview-IQ2_M.gguf</code>, 13,233,806,240 bytes, SHA-256 <code>ffc48ec329bcc9dd750c1ee352ff93ca85b0a4c16d35ba371c26ac667ab47e4f</code>, is verified against the upstream LFS oid in <code>~/llama-local/provenance.json</code> (bartowski repository, Apache-2.0); <code>Qwen3.8-35B-A3B-Distill-Q4_K_M.gguf</code>, 21,713,462,944 bytes, SHA-256 <code>196103269085bc54c9b8f49ed21e9f53e1b56b465e8b796c6d8e31e06f63cfa5</code>, is verified against the upstream LFS oid (empero-ai repository, Apache-2.0; the local file matches the repository's <code>Qwen3.8-35B-A3B-Q4_K_M.gguf</code>, renamed); Qwen4-35B-A3B Q4_K_M shards 1, 2 and 3 (10,948,032, 27,989,660,224 and 4,897,230,240 bytes; total 32,897,838,496; SHA-256 <code>3541f3a49fa532033534566924d059f408365636fb0bb7e43743e3a1868e972c</code>, <code>5adee87dac6970b651dae0221d822f8ffbe99f3dbd49b9f654c750ae091a0634</code> and <code>70d8ede707bb6c36bdd91c3d728b76378e61a991177cdcc7b65bee70dde5f5e7</code>) are verified against the upstream LFS oids (ggml-org repository, Apache-2.0); <code>GrootTeam_Groot-19B-A3B-261023-Q4_K_M.gguf</code>, 12,484,339,584 bytes, SHA-256 <code>c941e12a231b40b8fb9f6ad7f6601878d72db39c2c62aefb185fbe5c7d0c2e29</code>, is verified against the upstream LFS oid (bartowski repository, Apache-2.0; base GrootTeam/Groot-19B-A3B-261023); <code>gpt-oss-120b-MXFP4.gguf</code>, 63,387,346,208 bytes, SHA-256 <code>582bd40f6886200101f4c4ed9f25f3fe80cc14c86e9e2b37746cd8904a0c622d</code>, is verified against the upstream LFS oid (ggml-org repository, Apache-2.0; upstream openai/gpt-oss-120b); <code>MiniCPM-V-4_7-35B-A3B-Q6_K.gguf</code>, 28,513,556,640 bytes, SHA-256 <code>fcbe98ad681730bc66828591c34761c2c266d54d4ffe7c0ae35e54e3ee7b4343</code>, does not match the upstream openbmb/MiniCPM-V-4.7-35B-A3B-gguf (Apache-2.0) Q6_K file of the same name and size (LFS oid <code>b6eaa3a564235c72d251c033554fcd260a6035111246429793f6063eee516c73</code>), and its <code>provenance.json</code> entry records repository null, license null and verified false (the local mmproj <code>bff3b688e14c300eca273092c37c50a0ddfcc2054e079af1a0480edeed5d20f1</code> matches upstream <code>mmproj-model-f16.gguf</code>); <code>Qwen3-30B-A3B-Q3_K_M.gguf</code>, 14,711,847,488 bytes, SHA-256 <code>a63f06070fccd2e3a329f3bfe5e996709a7f305d04c6acf2c8ae900c4723fffa</code>, matches the upstream LFS oid in unsloth/Qwen3-30B-A3B-GGUF (Apache-2.0) via the HF API, and has no <code>provenance.json</code> entry. The GATE-50 row SelfForge-35B (Q4_K_M) carries run_id <code>2026-12-22-00-01-08--selfforge-35b-gate50</code>; gpt-oss-20b STAGE2-100 carries run_id <code>2026-12-21-18-42-46--gptoss20b-stage2-100</code>. <code>SelfForge-35B-Gen6-Q4_K_M.gguf</code>, 35,521,117,568 bytes, SHA-256 <code>1fcaae0067e64f608199be46c4d0960f4bb0de0f1c038486426fe874f08ec9bd</code>, is recorded as verified in <code>~/llama-local/provenance.json</code> (joshuaswarren repository, Apache-2.0; base Qwen/Qwen4-35B-A3B). The Qwen4-35B-A3B thinking arm carries <code>run_id</code> <code>2026-12-27-01-18-34--qwen4-think-gate50</code> and uses the same three-shard Q4_K_M GGUF as the other Qwen4-35B-A3B rows. AEON4-35B-A3B-LIBERATED carries <code>run_id</code> <code>2026-12-27-12-02-04--aeon4-35b-a3b-liberated-bf16-q8-0-gate50-r2</code>; its GGUF <code>AEON4-35B-A3B-LIBERATED-BF16.Q8_0.gguf</code>, 60,329,739,616 bytes, SHA-256 <code>17074ded36fa354f0348aa9bac5c738b9a6e70575f7f420dc9bb50cc7ff507a6</code>, is verified against the upstream LFS oid in <code>~/llama-local/provenance.json</code> (mradermacher repository, Apache-2.0). Gemma 4 26B-A4B QAT's STAGE2-100 carries <code>run_id</code> <code>2026-12-27-07-49-34--gemma4-base-stage2-100</code> and uses the same <code>gemma-4-26B_q4_0-it.gguf</code> as its GATE-50 row. The gpt-oss-120b STAGE2-100 re-run carries <code>run_id</code> <code>2026-12-27-14-23-36--gptoss120b-base-stage2-100</code> and uses the same <code>gpt-oss-120b-MXFP4.gguf</code> as its GATE-50 row. The NemoChonk-Nano-95B-A7B-Preview gate, the Swift-1.5 Heretic STAGE2-100 retries and the two loading failures are recorded in the coverage table and the skip paragraphs above.</p>
 <h2 id="s21">21. Appendix</h2>
 <p>Reference material: the commands used, the port map, where everything lives, and a glossary of terms.</p>
 <h3>21.1 Commands</h3>
