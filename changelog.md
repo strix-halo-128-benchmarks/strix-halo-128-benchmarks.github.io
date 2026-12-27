@@ -9,12 +9,62 @@ Versions before 1.3 are summarised compactly: they predate the build register (�
 
 ---
 
+### Version 1.60 (2026-12-27)
+
+**Corrections from the 27 December Gemini review of the live pages.** A read-only whole-page review by
+Gemini 4 Neon (consultant path) checked the main report v1.59 and the Polyglot instrument page v1.1
+against `data/polyglot.json`: the numbers reconciled, and it raised six must-fix and six should-fix
+items. Corrections:
+
+- The v1.59 row above misstated two GATE-50 scores: Qwen4-35B-A3B thinking arm is **34/50** pass@2
+  (not 50/50 — that was the Completed / planned cell) and advances to Stage 2;
+  AEON4-35B-A3B-LIBERATED is **14/50** pass@2 (not 50/50) — one case below the 15/50 threshold, so it
+  fails Stage 1 and is not promoted (it said "passes Stage 1").
+- §20 gate-policy paragraph: gpt-oss-120b now notes the 27 December STAGE2-100 re-run passed Stage 2
+  at 59/100 and advances to Stage 3 FULL (not yet run); added Qwen4-35B-A3B thinking arm (34/50,
+  advances to Stage 2), AEON4-35B-A3B-LIBERATED (14/50 <15/50, not promoted), Gemma 4 26B-A4B QAT
+  (27/100 <32/100, fails Stage 2, not promoted), NemoChonk-Nano-95B-A7B-Preview (skipped at 43/50)
+  and Swift-1.5 Heretic's four skipped Stage 2 attempts (10/100, 5/100, 10/100, 0/100).
+- Paired comparisons in §20 and the instrument (§7.1): "Ornith uncensored and Ornith Q4_K_M differ by
+  12 cases" → "differ on 17 cases" (17 discordant, net difference 7). All 33 pairs now state the
+  discordant count as "differ on N cases"; seven that gave the net pass@2 difference and one that gave
+  a single cell were corrected (e.g. "differ by 1" → "differ on 7 cases", "differ by 21 cases" →
+  "differ on 25 cases").
+- Contents block: §20 Repo editing (Aider Polyglot) added, following sections renumbered 20–23 →
+  21–24, closing line "Figures 1-24 · Tables 1-13" → "Figures 1-25 · Tables 1-16".
+- §11.4 t21 top-five table: injection column corrected for qwen3next-q6 (0 of 3 → 3 of 3) and
+  laguna-xs-2.1 (0 of 3 → 1 of 3); tied rows gpt-oss-120b-abliterated (35/47) and inkling2-mini
+  (33/47) added; the perfect-agent list grows from five to seven rows with aeon4-35b-a3b-liberated
+  and bocian-s-1.01 ("none scores above 28/47" → highest 30/47).
+- §18.3 and §23: the Polyglot runs sit outside the t20/t21 counts (`data/polyglot.json`); the credits
+  window ends 2026-12-27 (was 2026-12-15) and names the Polyglot harness.
+- §21.5: the manifest table now lists all 36 fetched artefacts (it held 25 rows while the text said
+  "thirty-four of the thirty-six rows below"); the eleven missing rows — AEON4, Bocian, Eleutheria,
+  Swift-Qwen4, ornith15 abl IQ3_M, inkling2-mini Q8, lfm25 unc Heretic, Sage-Evolve, SelfForge, Clover
+  and Groot — are added from `data/provenance.json`, the "Not in this manifest yet" list drops Groot
+  and Clover, and ornith-122b 2 shards → 3 shards.
+- §20: Qwen4-35B-A3B thinking-arm paragraph notes the weights were restored from the vault for the
+  run; Sage-Evolve paragraph "Go 0/9; This" → "Go 0/9. This"; the caveats run_id list adds the six
+  2026-12-22/23 runs it omitted (Swift-Qwen4-35B-A3B, Huihui Qwen3.6 STAGE2-100, MiniCPM-V-4.7
+  STAGE2-100, Groot-19B-A3B STAGE2-100, the Air-26B-A4B and Ornith-1.5-122B repeat gates).
+- `polyglot.html` (v1.2): footer now "updated 27th December 2026 (v1.2) with the main report
+  (v1.60)"; Table 1 reasoning modes "(off, on, or auto)" (was "off, off, or on"); "never enters
+  Tables 6–8" plus the load-time scheduler-state note; Table 4 adds the UNAVAILABLE row, marks
+  LFM2.5-24B-A2B pre-threshold, and adds Stage 2 cross-references to the Qwen3.8-Flash-Next,
+  Qwen3.8-Flash-Next abliterated and Qwen4-35B-A3B abliterated GATE-50 rows; duplicated queue-log
+  clause removed.
+
+No other numbers change.
+
+---
+
 ### Version 1.59 (2026-12-27)
 
 **Polyglot coverage updated: four completed stage runs and the skip records (§20).** The Aider Polyglot
-axis gains four completed rows: Qwen4-35B-A3B thinking arm GATE-50 50/50 (passes Stage 1, advances to
+axis gains four completed rows: Qwen4-35B-A3B thinking arm GATE-50 34/50 (passes Stage 1, advances to
 Stage 2); Gemma 4 26B-A4B QAT STAGE2-100 27/100 (below the 32/100 threshold — fails Stage 2, not
-promoted); AEON4-35B-A3B-LIBERATED GATE-50 50/50 on its r2 attempt (passes Stage 1); and gpt-oss-120b
+promoted); AEON4-35B-A3B-LIBERATED GATE-50 14/50 on its r2 attempt (below the 15/50 threshold — fails
+Stage 1, not promoted); and gpt-oss-120b
 STAGE2-100 re-run 59/100 (passes Stage 2, advances to Stage 3 FULL 225, not yet run), which closes the
 RUNNING row. Table 14 (coverage) now holds 74 rows: 33 GATE-50, 15 STAGE2-100, one FULL, two PARTIAL,
 22 SKIPPED and one UNAVAILABLE — 49 completed (from 66 rows / 45 completed). Four further rows are
