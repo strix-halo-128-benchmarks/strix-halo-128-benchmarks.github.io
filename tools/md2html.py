@@ -32,6 +32,8 @@ pre { background:var(--code); border:1px solid var(--line); border-radius:8px; p
 figure.fig { margin:1.6em 0 0.6em; padding:10px 12px; background:var(--code);
   border:1px solid var(--line); border-radius:8px; }
 figure.fig svg { display:block; width:100%; height:auto; max-width:100%; }
+figure.fig .fig-credit { margin:.45em 0 0; font-size:.78em; color:var(--dim); text-align:right; letter-spacing:.01em; }
+figure.fig .fig-credit a { color:inherit; }
 pre code { background:none; padding:0; font-size:.8em; line-height:1.5; }
 table { border-collapse:collapse; width:100%; margin:1.2em 0; font-size:.9em; display:block; overflow-x:auto; }
 /* eight or more columns: the cells are short and numeric, so let the table scroll instead of
@@ -103,7 +105,8 @@ def render(md: str) -> str:
                 i += 1
                 continue
             svg = svg[svg.index("<svg"):] if "<svg" in svg else svg
-            out.append("<figure class=\"fig\">" + svg + "</figure>")
+            out.append("<figure class=\"fig\">" + svg +
+                       '<div class="fig-credit">© 2026 Dom Ashworth · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div></figure>')
             i += 1
             continue
 

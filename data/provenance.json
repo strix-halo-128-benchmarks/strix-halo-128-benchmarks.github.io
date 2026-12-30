@@ -82,6 +82,46 @@
   "repository": "poolside/Laguna-XS-2.1-GGUF",
   "verified": true
  },
+ "Muse-Glimmer-1.5-30B-UD-Q5_K_L": {
+  "dest_root": "models",
+  "fetched_utc": "2026-12-28T23:41:44Z",
+  "files": [
+   {
+    "bytes": 19768552224,
+    "file": "Muse-Glimmer-1.5-30B-UD-Q5_K_L.gguf",
+    "path_in_repo": "Muse-Glimmer-1.5-30B-UD-Q5_K_L.gguf",
+    "sha256": "4f458a45a6bf5e9d58652ec482935ea43933432d017cec881510059433507ca4",
+    "verified": true
+   },
+   {
+    "bytes": 3852786720,
+    "file": "mmproj-Muse-Glimmer-1.5-30B-BF16.gguf",
+    "path_in_repo": "mmproj-Muse-Glimmer-1.5-30B-BF16.gguf",
+    "sha256": "96ae317bb6741636efe642451abe709c223b6d435977b0ba3134e0483ad2f057",
+    "verified": true
+   },
+   {
+    "bytes": 1664293824,
+    "file": "mmproj-Muse-Glimmer-1.5-30B-Q4_K_M.gguf",
+    "path_in_repo": "mmproj-Muse-Glimmer-1.5-30B-Q4_K_M.gguf",
+    "sha256": "117d56155de6e58119cc05d29ec1a7a9870c27430ec519648c3323bd3179a629",
+    "verified": true
+   },
+   {
+    "bytes": 2055298080,
+    "file": "mmproj-Muse-Glimmer-1.5-30B-Q8_0.gguf",
+    "path_in_repo": "mmproj-Muse-Glimmer-1.5-30B-Q8_0.gguf",
+    "sha256": "c4710bf65bd1434e801932207a8912944b0b00153c748949fd76b266f7e5eb48",
+    "verified": true
+   }
+  ],
+  "job_id": "20261228T233255Z-unsloth-muse-glimmer-1-5-30b-gguf",
+  "license": "apache-2.0",
+  "quant": "UD-Q5_K_L",
+  "repository": "unsloth/Muse-Glimmer-1.5-30B-GGUF",
+  "revision": "3fd47b689ebdc2e160b537717cae869a85e1811a",
+  "verified": true
+ },
  "NemoChonk-Nano-95B-A7B-Preview-UD-Q4_K_XL": {
   "dest_root": "models",
   "fetched_utc": "2026-12-26T18:05:50Z",
