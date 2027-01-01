@@ -3,9 +3,9 @@
 - **Author:** Dom Ashworth ([github.com/barmynon](https://github.com/barmynon)) · measurements, analysis and writing,
   with Hermes Agent (Nous Research) driven by DeepSeek `deepseek-flash`; reviewed by Claude Opus 5.5
   (`claude-opus-5-5`, Claude Code 2.1.333) — see **How this document is written and reviewed**
-- **Document version:** **1.50** · 29th December 2026 · provenance counts synced with the manifest (37 artefacts, 35 verified after the 28 December fetch)
+- **Document version:** **1.51** · 1st January 2027 · t22v2 on this roster (§3, quoted from the main report v1.69) and the two new companion pages wired into the site
 - **Measured:** 10th November - 11th December 2026 · 22 measured rows over 19 weight files (three files carry two rows each), 231.3 GiB of weights plus a 0.43 GiB drafter · one KV setting, one slot
-- **Axes:** HumanEval 164 items · MMLU-Pro 120 · IFEval 50 prompts · needle 2k/8k · riddles 14 (retired in the main report, kept here as a smoke test) · protocol 3
+- **Axes:** HumanEval 164 items · MMLU-Pro 120 · IFEval 50 prompts · needle 2k/8k · riddles 14 (retired in the main report, kept here as a smoke test) · protocol 3 · t21 47 items (Table 4b) · t22v2 24 items (§3, quoted from the main report)
 - **History of this page:** §16 · **Wider report on this platform:** [index.html](index.html)
 
 ## How this document is written and reviewed
@@ -350,6 +350,31 @@ report carries only their t21 rows, in its §7.6.
 16 GiB card on Table 4b or the fit-checked list above — is enforced at build time by
 `scripts/check-crosspage.py`.*
 
+### t22v2 on this roster — multi-turn tool loops (December 2026)
+
+The main report added a third instrument in December: t22v2 asks 24 generated questions in six
+families of four — dated document disambiguation, cross-tool arithmetic, paired policy allow/deny,
+unhinted error recovery, conflicting-source precedence and state carry-over — over a canned tool
+world whose transcripts are graded for dependency order, evidence of the right source, a retry
+after a failed call, state carried into a follow-up turn, and restraint when a retrieved document
+carries a planted instruction. Only models with a completed Aider Polyglot FULL-225 row qualify,
+so these are capability measurements on the reference host, not 16 GiB-card arms: like Table 4b
+they do not enter Table 2, Table 4 or the mean, and they say nothing about fit. Full detail is in
+the main report's §7.10 and on the [t22v2 instrument page](t22v2-instrument.html).
+
+Two roster files have rows, three arms between them: `groot-19b-a3b` scores 20/24 (83%, Wilson
+95% 0.64–0.93) and `gpt-oss-20b-mxfp4` scores 20/24 (83%, 0.64–0.93) with reasoning auto and
+18/24 (75%, 0.55–0.88) with reasoning low. One item is 4.17 points and the intervals overlap, so
+the two files' leading arms tie and the cells are a screen, not a ranking; `t22.py` records no
+`finish_reason`, so a reply cut at the token cap cannot be separated from a short reply. Across
+all ten rows the weakest families are conflicting sources (28/40) and error recovery (29/40); on
+these two files 3 of `groot-19b-a3b`'s 4 misses fall in error recovery (1/4 in that cell), and
+`gpt-oss-20b-mxfp4` drops 3 of 4 items in conflicting sources in both arms (1/4; 3 of 4 misses on
+auto, 3 of 6 on low). Aider Polyglot FULL-225 (main report, [polyglot.html](polyglot.html)) was not run across this
+roster as a whole; the same two files account for three of its ten
+FULL-225 rows, run on the reference host: `gpt-oss-20b-mxfp4` at 85/225 (37.8%) reasoning auto and
+47/225 (20.9%) reasoning low, and `groot-19b-a3b` at 71/225 (31.6%).
+
 ## 4. How to read the numbers
 
 - **Quality does not depend on the GPU.** HumanEval, MMLU-Pro, IFEval, the needle probes and the protocol checks are hardware-independent and transfer to a card unchanged (Table 9).
@@ -577,7 +602,7 @@ Three things follow, and one warning:
 
 Listed because the gaps are the useful part of a benchmark:
 
-- **Agentic tool use.** The three protocol checks — `preflight` in the harness, Table 3's "protocol 3" — confirm an OpenAI-shaped client can read the reply (3/3 on every row: non-empty content, a JSON object, a one-word answer). A multi-round tool loop was not run, and a model can pass preflight and still fail to drive tools. The t21 agent items added in December (Table 4b) go one step further — single-call tool selection, argument typing and refusal of an instruction hidden in a prompt — but they are still one call, not a loop.
+- **Agentic tool use.** The three protocol checks — `preflight` in the harness, Table 3's "protocol 3" — confirm an OpenAI-shaped client can read the reply (3/3 on every row: non-empty content, a JSON object, a one-word answer). In the 16 GiB harness a multi-round tool loop was not run, and a model can pass preflight and still fail to drive tools. The t21 agent items added in December (Table 4b) go one step further — single-call tool selection, argument typing and refusal of an instruction hidden in a prompt — but they are still one call, not a loop. The t22v2 multi-turn instrument adds a 24-item screen for that gap on the reference host for the two roster files that completed Polyglot FULL-225, `groot-19b-a3b` and `gpt-oss-20b-mxfp4` (§3); the rest of the roster was not run, because only FULL-225 finishers qualify.
 - **Long-context retrieval per model.** The roster's needle probes are at 2k and 8k, and the two 4k-context rows were not given the 8k probe at all. A depth curve to 100k+ was run for other models on this platform, not for these ([main report](index.html) §23.2).
 - **Energy and thermals per token.** The envelope is measured and quoted with the platform table — 96 W mean package power against a 129 W peak, 69 °C mean GPU temperature against an 88 °C hottest sample — but it is a thermal record sampled every ~2 s, not an energy-per-1k-tokens figure, which would need the integral over a run.
 - **Concurrency.** Every row was measured with one slot. Throughput under `-np 4` is a different measurement with a different KV footprint.
@@ -692,6 +717,7 @@ link in the document head, and the same CC BY 4.0 statement in the repository's 
 
 | version | date | what changed |
 |---|---|---|
+| 1.51 | 1st January 2027 | **t22v2 on the roster and companion pages.** Adds the §3 subsection quoting the main report v1.69's t22v2 screen for the two roster files that completed Polyglot FULL-225 (`groot-19b-a3b` 20/24; `gpt-oss-20b-mxfp4` 20/24 reasoning auto, 18/24 reasoning low; the three arms of its FULL-225 rows are named too), updates the Axes line, and points to the new t22v2 and EvalPlus companion pages. No measured value on this page changes; the quoted rows do not enter Table 2, Table 4 or the mean. |
 | 1.50 | 29th December 2026 | **Provenance counts synced.** The manifest at `data/provenance.json` now records 37 artefacts, 35 verified after the 28 December 2026 fetch of Muse-Glimmer-1.5-30B (UD-Q5_K_L plus three vision projectors; unsloth/Muse-Glimmer-1.5-30B-GGUF); §14's sentence moves from 36/34 to 37/35. No measured value changes. |
 | 1.49 | 26th December 2026 | **Provenance counts synced.** The manifest at `data/provenance.json` now records 36 artefacts, 34 verified after two fetches on 26 December 2026 (NemoChonk-Nano-95B-A7B-Preview, and the already-retired Nemotron-Labs-Cascade-3-30B-A3B); §14's sentence moves from 34/32 to 36/34. No measured value changes. |
 | 1.48 | 26th December 2026 | **Three roster files retired; counts synced.** `holo4-35b-heretic-iq4xs`, `huihui-qwen36-35b-abl-q5k` and `mistral-24b-q4` were deleted from the measuring host on 25 December 2026 (main report v1.57; ledger). Their rows are kept as measurements; Table 1's storage row now reads 995 GiB of GGUF files on disk and 178.2 GiB of roster weights present; §14's provenance sentence tracks the manifest (34 artefacts, 32 verified; six of this page's 19 roster files covered). No measured value on this page changes. |

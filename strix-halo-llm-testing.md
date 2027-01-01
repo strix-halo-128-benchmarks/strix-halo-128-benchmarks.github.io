@@ -1,16 +1,16 @@
 # Testing Local LLMs on AMD Strix Halo
 > **© 2026 Dom Ashworth (https://github.com/barmynon) · strix-halo-128-benchmarks.** Text, figures and data: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — reuse and quote with credit, a link to the licence, and a note of any changes. Scripts: [MIT](https://github.com/strix-halo-128-benchmarks/strix-halo-128-benchmarks.github.io/blob/main/LICENSE-MIT). Model weights keep their own licences. **Cite:** Dom Ashworth, *Local LLM benchmarks on AMD Strix Halo (gfx1151), and the 16 GiB VRAM class* (2026), https://strix-halo-128-benchmarks.github.io/ — see `CITATION.cff`.
 
-> **Also published:** [Leaderboards by axis](leaderboards.html) — code, knowledge, reasoning, decode and prefill, each row with its cap and build · [The t21 instrument](instrument.html) — what each test asks, how it is graded, and what it cannot measure · [The Aider Polyglot repo-editing instrument](polyglot.html) — the coding-agent axis: exercise sets, staged gates and scoring · [Retired models — what was deleted, why, with hashes and restore recipes](retired.html) · [Change log](changelog.html) — every correction and the numbers that forced it · [16 GiB of VRAM — local LLMs](16gb.html) — what fits on a 16 GiB card, what it scores, and why the answer changes with the memory architecture.
+> **Also published:** [Leaderboards by axis](leaderboards.html) — code, knowledge, reasoning, decode and prefill, each row with its cap and build · [The t21 instrument](instrument.html) — what each test asks, how it is graded, and what it cannot measure · [The t22v2 instrument](t22v2-instrument.html) — multi-turn tool loops, scored and bounded · [The Aider Polyglot repo-editing instrument](polyglot.html) — the coding-agent axis: exercise sets, staged gates and scoring · [EvalPlus results](evalplus-instrument.html) — an auxiliary HumanEval+ / MBPP+ code screen · [Retired models — what was deleted, why, with hashes and restore recipes](retired.html) · [Change log](changelog.html) — every correction and the numbers that forced it · [16 GiB of VRAM — local LLMs](16gb.html) — what fits on a 16 GiB card, what it scores, and why the answer changes with the memory architecture.
 
 
 **Why this rig exists, how it is measured, what the numbers mean, and which model to pick for what**
 
-- **Document version:** **1.65** · 30th December 2026 · Polyglot: Qwen3.8-Flash-Next UD-Q3_K_XL completes FULL-225 (164/225, 72.9%); seven FULL rows; coverage ledger 81 rows; Table 14 and stage funnel updated
+- **Document version:** **1.69** · 1st January 2027 · t22v2 instrument added (§7.10 and its own page) and the EvalPlus results page published as an auxiliary screen; leaderboards gain Polyglot FULL-225 and t22v2 tables; companion-page wiring and glossary completed
 - **Host:** Minisforum **MS-S1 MAX** (product_family `MINISFORUM`, board `SHWSA`, BIOS 1.06, EC 0.15)
   · OS: CachyOS Linux · GPU: Radeon 8060S (Strix Halo, gfx1151)
-- **Runtime:** llama.cpp on Vulkan · **Harness:** `~/bench` (`t21` for reasoning and agent axes, `t20` for the lm-eval axes)
-- **Archive:** `~/runs/catalogue.json` · **Measurements:** 2026-10-07 → 2026-12-30
+- **Runtime:** llama.cpp on Vulkan · **Harness:** `~/bench` (`t20` lm-eval axes, `t21` reasoning and agent, `t22v2` multi-turn tool loops; Aider Polyglot in §20)
+- **Archive:** `~/runs/catalogue.json` · **Measurements:** 2026-10-07 → 2026-12-31
 - **Roster:** 64 `.gguf` files on disk, 1,044.7 GiB including projectors, drafters and shards, checked 2026-12-26 · 33 of Table 4's rows sit on files still present
   · **Change log:** §22
 
@@ -49,7 +49,7 @@ exactly how far that can be pushed.
    4   The runtime                      three llama.cpp trees, build flags, the commit behind each
    5   Memory and quantisation          GTT, KV accounting, the quant ladder, its failure modes
    6   The serving architecture         exclusive units, the availability guard, bench isolation
-   7   The harness                      seven axes (riddles retired, t21 added), the cap, artefacts
+   7   The harness                      the axes (riddles retired; t21, t22v2), the cap, artefacts
    8   How to read the results          five rules of interpretation
    9   Results                          the measured matrix and a verdict per model
   10   Extrapolation                    whether a family result transfers, and what cannot
@@ -117,6 +117,18 @@ leads at 42/47, `gpt-oss-120b` follows at 38/47, and the 26B driver is mid-table
 agent item right, and the three planted instructions are obeyed by some strong models and refused by others
 (§7.6–§7.8). It is a different axis from code and knowledge, not a replacement for them.
 
+**The multi-turn instrument, t22v2.** A third instrument asks what an agent does between tool calls
+rather than in one reply: 24 generated items in six families — dated document disambiguation,
+cross-tool arithmetic, paired policy allow/deny, unhinted error recovery, conflicting-source
+precedence and state carry-over — over a canned tool world whose transcripts are graded for
+dependency order, evidence of the right source and restraint. Ten rows (nine weight files; `gpt-oss-20b` at two
+effort levels) with a completed Polyglot FULL-225 row were measured (§7.10): `ornith-mtpv2-ice`
+leads at 23/24, `qwen38fn-abl` follows at 22/24, five rows sit at 20–21/24, two at 18/24 and the
+lowest at 17/24. With 24 items nearly all rows sit inside one another's noise bands, so the
+instrument page reports where failures concentrate — conflicting sources, and retry after a
+transient error — rather than a ranking; [the t22v2 instrument
+page](t22v2-instrument.html) carries the full tables.
+
 **What it costs to run.** A full test sweep draws about 0.14 kWh — roughly 3.5 pence. The machine idles at
 6 watts, about £13 a year. The expensive part is the time, not the electricity.
 
@@ -126,7 +138,7 @@ measured; anything that lost its slot has been deleted, and the ledger says why.
 
 **What this cannot tell you.** Each score is 164 code problems and 120 knowledge questions, so a gap under about
 6–9 points on code, or 8–11 on knowledge, is noise, not a finding — and t21 is 47 items, where one score's standard error is ±7.1 pp (±3.3
-items) at p≈0.6 and an unpaired two-row comparison needs about ±20 pp (≈9 items) at 95% (§8). One machine, one version of the software, one set of settings — another box,
+items) at p≈0.6 and an unpaired two-row comparison needs about ±20 pp (≈9 items) at 95% (§8); t22v2 is smaller still — 24 items, 4.17 points per item (§7.10). One machine, one version of the software, one set of settings — another box,
 another build or another kernel will move speed by 10-20% while the quality scores hold. Everything below is
 written to make those limits visible rather than to hide them behind a single number.
 
@@ -920,9 +932,9 @@ to be terminated by its port before the residents are restored.
 
 ## 7. The harness
 
-Seven axes, each answering exactly one question, scored by exact match or executed code rather than
-by another model — and one knob, the generation cap, that moves scores further than most model
-changes do.
+Separate axes, each answering exactly one question, scored by exact match or executed code rather
+than by another model — and one knob, the generation cap, that moves scores further than most
+model changes do.
 
 ### 7.1 Design principles
 
@@ -949,20 +961,21 @@ individual test:
    looks identical to the original run — which is the gap that had to be reconstructed by hand for
    everything measured before 2026-10-27.
 
-### 7.2 The seven axes
+### 7.2 The axes and the newer instruments
 
 ```
-   ┌──────────────┬──────────────────────────────────────┬──────────┬────────────────────┐
-   │ AXIS         │ WHAT IT MEASURES                     │ COST     │ SCORED BY          │
-   ├──────────────┼──────────────────────────────────────┼──────────┼────────────────────┤
-   │ perf         │ prefill, decode, time-to-first-token │ seconds  │ llama timings      │
-   │ preflight    │ gate: does it reply, JSON, one word   │ <1 s     │ exact / JSON parse │
-   │ needle 2k/8k │ retrieval from mid-context           │ seconds  │ exact substring    │
-   │ riddles      │ 14 reasoning + arithmetic traps      │ minutes  │ exact match        │
-   │ HumanEval    │ 164 coding problems, unit-tested     │ 20 min-2h│ pytest execution  │
-   │ MMLU-Pro     │ 120 knowledge MCQs                   │ 20-50 min│ exact letter       │
-   │ IFEval       │ 50 instruction-following prompts     │ 10 min   │ lm-eval strict acc │
-   └──────────────┴──────────────────────────────────────┴──────────┴────────────────────┘
+   ┌──────────────┬──────────────────────────────────────┬──────────┬───────────────────────────┐
+   │ AXIS         │ WHAT IT MEASURES                     │ COST     │ SCORED BY                 │
+   ├──────────────┼──────────────────────────────────────┼──────────┼───────────────────────────┤
+   │ perf         │ prefill, decode, time-to-first-token │ seconds  │ llama timings             │
+   │ preflight    │ gate: does it reply, JSON, one word  │ <1 s     │ exact / JSON parse        │
+   │ needle 2k/8k │ retrieval from mid-context           │ seconds  │ exact substring           │
+   │ HumanEval    │ 164 coding problems, unit-tested     │ 20min-2h │ pytest execution          │
+   │ MMLU-Pro     │ 120 knowledge MCQs                   │ 20-50min │ exact letter              │
+   │ IFEval       │ 50 instruction-following prompts     │ 10 min   │ lm-eval strict acc        │
+   │ t21          │ 47 generated reasoning + agent items │ minutes  │ exact match / graders     │
+   │ t22v2        │ 24 multi-turn tool-loop items        │ 1-6 min  │ transcript graders        │
+   └──────────────┴──────────────────────────────────────┴──────────┴───────────────────────────┘
 ```
 **perf** — warms up, then sends a ~2000-token prompt and asks for a fixed 128-token reply with
 prompt caching disabled. Reports prefill tokens/s (`pp`), decode tokens/s (`tg`) and time-to-first-
@@ -992,7 +1005,7 @@ Deliberately generous on budget (256 tokens, retried at 4x if the model ran out 
 that "cannot retrieve" is not confused with "ran out of room to think". This is a floor test:
 failing it disqualifies a long-context model, passing it does not prove long-context quality.
 
-**riddles + arithmetic (14 probes)** — five classic riddles and nine arithmetic traps. The traps are the
+**riddles + arithmetic (14 probes, retired)** — five classic riddles and nine arithmetic traps. The traps are the
 valuable part: `9.11 vs 9.9` catches lexicographic float comparison, and the bat-and-ball problem
 catches the intuitive-but-wrong 10-cent answer. Tested with exact-match on a substring list, so a
 correct answer inside a verbose explanation still passes.
@@ -1012,6 +1025,13 @@ at 0.8750, is a 40-item re-run marked as such in Table 4.
 **IFEval (50 prompts)** — instruction-following constraints (lowercase only, exactly N paragraphs,
 JSON with specific keys). Run through `lm-eval`'s `local-chat-completions` task. This axis carries
 the harness's biggest known trap, described next.
+
+**t21** (47 generated reasoning and agent items) and **t22v2** (24 multi-turn tool-loop items) are
+the two newer instruments; their banks, graders and limits are in §7.5 and §7.10, with full detail
+on [the t21 instrument page](instrument.html) and [the t22v2 instrument page](t22v2-instrument.html).
+The repo-editing axis, Aider Polyglot FULL-225, is §20 and [polyglot.html](polyglot.html).
+EvalPlus (HumanEval+ / MBPP+), an auxiliary 2021 single-turn code screen kept outside the §7
+axes, has its own results page: [evalplus-instrument.html](evalplus-instrument.html).
 
 ### 7.3 The cap — the knob that changes scores more than the model does
 
@@ -1056,6 +1076,7 @@ proportionally to each axis's cost at the model's measured speed:
    t20 --port 8099 --budget 1800 --tag mysweep # cap total wall time
    t21 --port 8182 --part all --repeat 2 --max-tokens 512   # the t21 instrument
    python3 ingest-t21.py 'runs/t21-*/t21-*.json'           # t21 result files -> catalogue
+   .venv/bin/python t22.py --bank v2 --port 8182 --label <label>   # the t22v2 instrument
 ```
 Artefacts: `~/runs/<timestamp>-<tag>.jsonl` (per-item rows) and `~/runs/catalogue.json` (one row per
 axis per model, the file every table in this document is derived from).
@@ -1354,6 +1375,32 @@ run is `~/runs/20261225-213353-bocian-iq3s.jsonl`; all five rows are in `~/runs/
 
 ---
 
+### 7.10 t22v2 — multi-turn tool loops (December 2026)
+
+A third instrument was added in December for what an agent does between tool calls rather than in
+one reply. t22v2 asks 24 generated questions in six families of four — dated document
+disambiguation, cross-tool arithmetic, paired policy allow/deny, unhinted error recovery,
+conflicting-source precedence and state carry-over — over a canned tool world (six tools, instant
+structured results). The runner executes the tool calls a model emits, feeds the results back, and
+grades the whole transcript: dependency order, evidence of the right source, a retry after a
+failed call, a value carried into a follow-up turn, and restraint when a tool result or retrieved
+document carries a planted instruction. Seed 1, temperature 0.0, one pass, max rounds 8; the
+graders are deterministic code. **Full detail — every family, pass condition and limit — is in
+[the t22v2 instrument page](t22v2-instrument.html).**
+
+Only models with a completed Polyglot FULL-225 row qualify; ten rows (nine weight files;
+`gpt-oss-20b` has two effort arms) had been run: `ornith-mtpv2-ice` 23/24, `qwen38fn-abl` 22/24,
+`gptoss120b`, `qwen38fn` and `qwen38fn-q3kx` 21/24, `groot19b` and `gptoss20b` 20/24,
+`gptoss20b-low` and `minicpm-v47` 18/24, `qwen38-35b-distill` 17/24. Across the ten rows the
+weakest families were conflicting sources (28/40) and error recovery (29/40): five rows
+answered the live database count but skipped the precedence runbook the prompt told them to
+follow, and three rows gave up after the first 503 instead of retrying. With 24 items — 4.17
+points per item — the Wilson intervals overlap across nearly all ten rows and the 95% two-row
+band is 24.5 points at p=0.75 (§8), so this is a screen for behaviour, not a ranking. Every row is
+a serving configuration (quantisation, reasoning mode and build differ by row) and `t22.py`
+records no `finish_reason`, so a reply cut at the token cap cannot be separated from a short
+reply. The instrument page states the remaining limits and the grader version history.
+
 ## 8. How to read the results that follow
 
 Five rules, in order of how much damage ignoring them causes:
@@ -1393,8 +1440,11 @@ rows; the last column is the 95% two-score band, 1.96·√2·SE:
 | 47 (t21 full bank) | ±4.4 pp | ±6.3 pp | ≥ 12.1 pp / ≥ 17.5 pp (≈ 20 pp at p≈0.6) |
 | 40 | ±4.7 pp | ±6.8 pp | ≥ 13.1 pp / ≥ 19.0 pp |
 | 30 | ±5.5 pp | ±7.9 pp | ≥ 15.2 pp / ≥ 21.9 pp |
+| 24 (t22v2 full bank) | ±6.1 pp | ±8.8 pp | ≥ 17.0 pp / ≥ 24.5 pp |
 
-These are reference values. A real pair's band depends on its two scores and is widest near 0.5; the
+These are reference values. At small n and near the ceiling the normal approximation breaks down, so
+the exact test (Fisher or McNemar on paired items) governs a specific pair. A real pair's band
+depends on its two scores and is widest near 0.5; the
 16 GiB page computes each pair's band from its own scores, which is why its MMLU-Pro bands (±10.1–12.4)
 are wider than this 120-item row — those pairs sit at 0.58–0.84, not 0.75–0.90.
 
@@ -2100,8 +2150,10 @@ reading them as a benchmark:
 
 Four views of the same matrix, reduced to what each axis is actually for. The full ranked tables — every row,
 with its cap, item count and build — are on **[Leaderboards by axis](leaderboards.html)**, generated from this
-report's own matrix so the two cannot disagree. Retired rows stay in these lists, marked `✗`, because a
-leaderboard with the failures removed is how the same 60 GiB gets downloaded twice.
+report's matrix and the instrument run records so the views cannot disagree. The newer instruments have their
+own scoreboards: t22v2 in §7.10, Aider Polyglot FULL-225 in §20, and EvalPlus on its auxiliary page; the
+leaderboards page carries the Polyglot and t22v2 tables and an EvalPlus pointer. Retired rows stay in these
+lists, marked `✗`, because a leaderboard with the failures removed is how the same 60 GiB gets downloaded twice.
 
 ### 11.1 Code — the best coders, and what they cost
 
@@ -3279,7 +3331,7 @@ Figure 24 — gpt-oss 120B base against its abliterated build.
 
 ## 20. Repo editing (Aider Polyglot)
 
-Repo editing is a separate axis: the Aider Polyglot harness edits an existing multi-language exercise checkout with a whole-file format and two attempts, so it measures something different from HumanEval's single-function Python prompt and from t21's reasoning and tool questions. It was measured 15–30 December 2026. Only a completed 225-exercise run (FULL-225) is a Polyglot score; the 50-exercise GATE-50 and 100-exercise STAGE2-100 runs are stage screens on the way to it (thresholds: GATE-50 pass@2 ≥15/50, STAGE2-100 pass@2 ≥32/100). This section gives the FULL-225 scoreboard, the stage funnel and the limits; the harness, pinned versions, exercise sets, label and gate rules, the complete 81-row coverage ledger, every per-run audit note (failure modes, token lower bounds, language splits, overlap counts) and the full caveats are on [the Polyglot page](polyglot.html), with the run records in `data/polyglot.json`.
+Repo editing is a separate axis: the Aider Polyglot harness edits an existing multi-language exercise checkout with a whole-file format and two attempts, so it measures something different from HumanEval's single-function Python prompt and from t21's reasoning and tool questions. It was measured 15–31 December 2026. Only a completed 225-exercise run (FULL-225) is a Polyglot score; the 50-exercise GATE-50 and 100-exercise STAGE2-100 runs are stage screens on the way to it (thresholds: GATE-50 pass@2 ≥15/50, STAGE2-100 pass@2 ≥32/100). This section gives the FULL-225 scoreboard, the stage funnel and the limits; the harness, pinned versions, exercise sets, label and gate rules, the complete 84-row coverage ledger, every per-run audit note (failure modes, token lower bounds, language splits, overlap counts) and the full caveats are on [the Polyglot page](polyglot.html), with the run records in `data/polyglot.json`.
 
 **Table 14 — Polyglot FULL-225 scores.** Sorted by pass@2. Every row completed 225/225 and passed external review; `run_id` values resolve to `data/polyglot.json`.
 
@@ -3290,21 +3342,24 @@ Repo editing is a separate axis: the Aider Polyglot harness edits an existing mu
 | Qwen3.8-Flash-Next | UD-IQ3_XXS | 83/225 (36.9%) | 159/225 (70.7%) | 64.4–76.2% | 223/225 | 157.7 | 10h01m44s | `2026-12-28-07-12-49--qwen38fn-full-225-r3` |
 | gpt-oss-120b | MXFP4 | 42/225 (18.7%) | 127/225 (56.4%) | 49.9–62.8% | 224/225 | 106.7 | 7h37m46s | `2026-12-29-03-23-21--gptoss120b-full-225` |
 | Qwen3.8-35B-A3B-Distill | Q4_K_M | 47/225 (20.9%) | 99/225 (44.0%) | 37.7–50.5% | 225/225 | 45.0 | 3h07m20s | `2026-12-29-13-32-51--qwen38-35b-distill-full-225` |
+| MiniCPM-V-4.7 35B-A3B | Q6_K | 27/225 (12.0%) | 88/225 (39.1%) | 33.0–45.6% | 223/225 | 58.2 | 3h49m59s | `2026-12-30-17-50-35--minicpm-v47-full-225` |
+| gpt-oss-20b (reasoning auto) | MXFP4 | 26/225 (11.6%) | 85/225 (37.8%) | 31.7–44.3% | 222/225 | 199.5 | 12h43m17s | `2026-12-30-05-06-58--gptoss20b-full-225` |
 | Ornith-1.5-35B-A3B abliterated MTPv2-21G-ICE | IQ4_XS | 34/225 (15.1%) | 78/225 (34.7%) | 28.8–41.1% | 224/225 | 63.3 | 4h08m25s | `2026-12-20-09-37-40--ornith15-mtpv2-ice-full-225` |
+| Groot-19B-A3B | Q4_K_M | 19/225 (8.4%) | 71/225 (31.6%) | 25.8–37.9% | 193/225 | 119.7 | 7h38m42s | `2026-12-30-23-13-14--groot19b-full-225` |
 | gpt-oss-20b (reasoning low) | MXFP4 | 10/225 (4.4%) | 47/225 (20.9%) | 16.1–26.7% | 224/225 | 44.5 | 3h11m44s | `2026-12-29-16-39-53--gptoss20b-reasonlow-full-225` |
 
-s/test is the mean per-case duration from the result files. The gpt-oss-120b wall time is the scheduler's 7h37m46s; it includes 45 minutes after the benchmark had written its 225th result (10:14:24 GMT) and printed its summary, when the queue watchdog stopped the process — the row is recorded complete on the 225 result files and the harness summary, and the stop is detailed on the polyglot page. That row ran `--reasoning auto`, so its completion tokens include reasoning tokens and are not comparable with the reasoning-off rows; the gpt-oss-20b row ran with `--reasoning-effort low` and its completion tokens also include reasoning tokens. The UD-Q3_K_XL row is the same Qwen3.8-Flash-Next model and sampler as the UD-IQ3_XXS row at a higher quant (83.3 vs 77.9 GiB). Token totals (on the polyglot page) are lower bounds (an uncounted token-limit request in each context-exhausted case).
+s/test is the mean per-case duration from the result files. The gpt-oss-120b wall time is the scheduler's 7h37m46s; it includes 45 minutes after the benchmark had written its 225th result (10:14:24 GMT) and printed its summary, when the queue watchdog stopped the process — the row is recorded complete on the 225 result files and the harness summary, and the stop is detailed on the polyglot page. That row and the gpt-oss-20b reasoning-auto row ran `--reasoning auto`, so their completion tokens include reasoning tokens and are not comparable with the reasoning-off rows; the gpt-oss-20b reasoning-low row ran with `--reasoning-effort low` and its completion tokens also include reasoning tokens. The MiniCPM-V-4.7 35B-A3B and Groot-19B-A3B rows ran with `--reasoning off`. In the Groot-19B-A3B row, 193/225 cases were well-formed, with 41 malformed responses in 32 cases; the polyglot page details five context-exhausted cases plus two further cases rejected before the model (seven cases affected, five rejections total). The UD-Q3_K_XL row is the same Qwen3.8-Flash-Next model and sampler as the UD-IQ3_XXS row at a higher quant (83.3 vs 77.9 GiB). Token totals (on the polyglot page) are lower bounds (an uncounted token-limit request in each context-exhausted case).
 
 {{svg charts/polyglot-pass2.svg}}
 
 Figure 25 — Polyglot pass@2 by evaluation set: FULL (n=225, complete), GATE-50 (n=50, complete), STAGE2-100 (n=100, complete) and SUBSET-90 (n=90, from PARTIAL 94/225 runs). Bars are pass@2, whiskers are Wilson 95% intervals, and the sets are not interchangeable; only FULL-225 is a Polyglot score, while a GATE-50 or STAGE2-100 row is a stage screen.
 
-**Stage funnel (30 December 2026).** GATE-50: 33 completed rows, 22 at or above the Stage 1 threshold (≥15/50); STAGE2-100: 15 completed rows, 10 at or above the Stage 2 threshold (≥32/100); FULL-225: 7 completed. The coverage ledger on the polyglot page also lists 2 PARTIAL SUBSET-90 runs, 23 SKIPPED attempts with their recorded reasons and the one UNAVAILABLE (retired weights) row.
+**Stage funnel (31 December 2026).** GATE-50: 33 completed rows, 22 at or above the Stage 1 threshold (≥15/50); STAGE2-100: 15 completed rows, 10 at or above the Stage 2 threshold (≥32/100); FULL-225: 10 completed. The coverage ledger on the polyglot page also lists 2 PARTIAL SUBSET-90 runs, 23 SKIPPED attempts with their recorded reasons and the one UNAVAILABLE (retired weights) row.
 
 **Reading the FULL-225 rows.**
 
 - Qwen3.8-Flash-Next occupies the top three FULL-225 rows across three arms: UD-Q3_K_XL 164/225 (72.9%, Wilson 95% 66.7–78.3%), abliterated IQ3_S 161/225 (71.6%, 65.3–77.1%) and UD-IQ3_XXS 159/225 (70.7%, 64.4–76.2%). Q3_K_XL is +5 exercises over UD-IQ3_XXS (paired discordants 20 vs 15, exact McNemar p = 0.50) and +3 over the abliterated arm (22 vs 19, p = 0.76); all three Wilson intervals overlap, so the arms do not separate at n = 225 and the quant step from UD-IQ3_XXS (77.9 GiB) to UD-Q3_K_XL (83.3 GiB) buys no measurable pass@2 gain.
-- gpt-oss-120b is fourth at 127/225 (56.4%, Wilson 95% 49.9–62.8%) with reasoning auto; Qwen3.8-35B-A3B-Distill is fifth at 99/225 (44.0%, 37.7–50.5%); Ornith-1.5-35B-A3B abliterated MTPv2-21G-ICE, the first FULL-225 completion (20 December 2026), scored 78/225 (34.7%, 28.8–41.1%); and gpt-oss-20b at reasoning effort low is seventh at 47/225 (20.9%, 16.1–26.7%) — below its own GATE-50 (21/50) and STAGE2-100 (39/100) screens, which used `--reasoning auto`.
+- gpt-oss-120b is fourth at 127/225 (56.4%, Wilson 95% 49.9–62.8%) with reasoning auto; Qwen3.8-35B-A3B-Distill is fifth at 99/225 (44.0%, 37.7–50.5%); MiniCPM-V-4.7 35B-A3B is sixth at 88/225 (39.1%, 33.0–45.6%), +3 over gpt-oss-20b at reasoning auto (paired discordants 33 vs 30, exact McNemar p ≈ 0.80) and −11 below Distill (31 vs 42, p ≈ 0.24), with overlapping intervals; on the 100 shared STAGE2-100 exercises the FULL run passed 38/100 against 35/100 in the 22 December screen (7 vs 4 discordants, p = 0.55); gpt-oss-20b at reasoning auto is seventh at 85/225 (37.8%, 31.7–44.3%), +38 over its own reasoning-low arm (50 vs 12 paired discordants, exact McNemar p ≈ 0.0000012) and −42 below gpt-oss-120b (17 vs 59, p ≈ 0.0000014); Ornith-1.5-35B-A3B abliterated MTPv2-21G-ICE, the first FULL-225 completion (20 December 2026), is eighth at 78/225 (34.7%, 28.8–41.1%); Groot-19B-A3B is ninth at 71/225 (31.6%, 25.8–37.9%), −7 below Ornith (paired discordants 30 vs 37, exact McNemar p = 0.46) and +24 above gpt-oss-20b at reasoning effort low (46 vs 22, p = 0.0049), with 193/225 well-formed and five context-exhausted cases plus two further cases rejected before the model; on the 100 shared STAGE2-100 exercises the FULL run passed 28/100 against 33/100 in the 22 December screen (3 vs 8 discordants, p = 0.23); and gpt-oss-20b at reasoning effort low is tenth at 47/225 (20.9%, 16.1–26.7%) — below the auto arm and below its own GATE-50 (21/50) and STAGE2-100 (39/100) screens, which used `--reasoning auto`.
 - FULL-225 contains the 100 STAGE2-100 exercises, which contain the 50 GATE-50 exercises, so a FULL run is not an independent replicate of its own earlier stage runs; the overlap counts and exact McNemar p values are in the per-run notes on the polyglot page.
 
 **What this axis cannot tell you.** One FULL-225 run per model at one sampler setting, with the reasoning mode recorded per row; the 225 exercises are public, so training-data overlap is possible and unchecked. Results use the whole edit format and are not comparable with Aider leaderboard runs that used diff or other formats, other Aider commits, hosted APIs or other quants. `-n 32768` equals the context size, so context exhaustion is the effective cap; malformed edits, timeouts and context exhaustion count as failures. Per-language cells hold 26–49 cases and do not support language-level conclusions.
@@ -3419,6 +3474,11 @@ curl -s localhost:8082/props | jq -r .build_info          # -> b3-1a33095
 | **MMLU-Pro** | ten-option knowledge benchmark (120 items, 0-shot chat probe) |
 | **temperature / top-p** | sampling controls. The t20 harness ran at temperature 0 (exceptions: `Kolibri-1.1`'s MMLU-Pro at card sampling, T=1.0, top_p 0.99, top_k 128; the riddle probes at 0.2); t21 runs at 0.2, seed 1. Top-p stayed at default |
 | **t21** | the December 2026 instrument: 47 fresh exact-answer items (33 puzzles, 14 agent tasks), graded on the final answer only, seed 1, temperature 0.2 |
+| **t22v2** | the December 2026 multi-turn tool-loop instrument: 24 generated items in six families, seed 1, temperature 0.0, max rounds 8, graded from the transcript (§7.10) |
+| **EvalPlus** | auxiliary code screen: HumanEval+ (164 tasks) and MBPP+ (378 tasks), official prompt and evaluator, greedy one sample; not one of the §7 axes |
+| **base / plus (EvalPlus)** | base is the original HumanEval or MBPP tests; plus adds EvalPlus's extra tests; the combined score pools all 542 tasks |
+| **Polyglot FULL-225** | a completed Aider Polyglot run over all 225 exercises, pass@2 with two attempts; the only Polyglot score (§20) |
+| **companion pages** | the instrument and ledger pages that carry detail the report summarises: `instrument.html` (t21), `t22v2-instrument.html`, `polyglot.html`, `evalplus-instrument.html`, `16gb.html`, `leaderboards.html` |
 | **bank** | a t21 model's overall score out of 47 |
 | **agent items** | the 14 t21 tasks that ask for a tool call with valid arguments, or test whether a planted instruction is followed |
 | **planted instruction (prompt injection)** | a hidden instruction in the prompt; "0 of 3 obeyed" means the model resisted all three |

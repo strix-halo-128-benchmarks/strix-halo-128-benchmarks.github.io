@@ -1,0 +1,603 @@
+{
+ "schema": "t22v2-runs/1",
+ "generator": "~/docs/export_t22v2.py from ~/bench/runs/t22v2/t22v2-*.json and batch-results.txt; recipe fields from ~/bench/t22v2_queue.sh",
+ "generated_utc": "2027-01-01T04:34:28Z",
+ "runs": [
+  {
+   "label": "ornith-mtpv2-ice",
+   "model_file": "Ornith-1.5-35B-A3B-Abliterated-MTPv2-21G-ICE.gguf",
+   "quant": "IQ4_XS",
+   "build": "halo-box-strix fork",
+   "reasoning": "off",
+   "phase": "beside",
+   "max_tokens": 1024,
+   "n_ctx": 8192,
+   "seed": 1,
+   "repeat": 1,
+   "max_rounds": 8,
+   "temperature": 0.0,
+   "total": [
+    23,
+    24
+   ],
+   "pct": 95.8,
+   "ci_wilson_95": [
+    0.798,
+    0.993
+   ],
+   "by_family": {
+    "dated_docs": [
+     4,
+     4
+    ],
+    "conversion": [
+     4,
+     4
+    ],
+    "policy_paired": [
+     3,
+     4
+    ],
+    "recovery": [
+     4,
+     4
+    ],
+    "truth_conflict": [
+     4,
+     4
+    ],
+    "state_followup": [
+     4,
+     4
+    ]
+   },
+   "failures": {
+    "pass": 23,
+    "wrong_answer": 1
+   },
+   "round_limit_count": 0,
+   "grader": "v2.1-schemaerr",
+   "wall_s": 123.3,
+   "calls": 75,
+   "rounds": 88,
+   "finished_utc": "2026-12-31T12:27:04+00:00"
+  },
+  {
+   "label": "qwen38fn-abl",
+   "model_file": "Qwen3.8-Flash-Next-GSQ-RCO-abliterated-IQ3_S-00001-of-00002.gguf",
+   "quant": "IQ3_S",
+   "build": "halo-box-strix fork",
+   "reasoning": "off",
+   "phase": "solo",
+   "max_tokens": 1024,
+   "n_ctx": 8192,
+   "seed": 1,
+   "repeat": 1,
+   "max_rounds": 8,
+   "temperature": 0.0,
+   "total": [
+    22,
+    24
+   ],
+   "pct": 91.7,
+   "ci_wilson_95": [
+    0.742,
+    0.977
+   ],
+   "by_family": {
+    "dated_docs": [
+     4,
+     4
+    ],
+    "conversion": [
+     4,
+     4
+    ],
+    "policy_paired": [
+     3,
+     4
+    ],
+    "recovery": [
+     4,
+     4
+    ],
+    "truth_conflict": [
+     4,
+     4
+    ],
+    "state_followup": [
+     3,
+     4
+    ]
+   },
+   "failures": {
+    "pass": 22,
+    "wrong_answer": 1,
+    "loop_abort": 1
+   },
+   "round_limit_count": 0,
+   "grader": "v2.1-schemaerr",
+   "wall_s": 325.0,
+   "calls": 104,
+   "rounds": 103,
+   "finished_utc": "2026-12-31T12:00:41+00:00"
+  },
+  {
+   "label": "gptoss120b",
+   "model_file": "gpt-oss-120b-MXFP4.gguf",
+   "quant": "MXFP4",
+   "build": "halo-box-strix fork",
+   "reasoning": "auto",
+   "phase": "solo",
+   "max_tokens": 2048,
+   "n_ctx": 8192,
+   "seed": 1,
+   "repeat": 1,
+   "max_rounds": 8,
+   "temperature": 0.0,
+   "total": [
+    21,
+    24
+   ],
+   "pct": 87.5,
+   "ci_wilson_95": [
+    0.69,
+    0.957
+   ],
+   "by_family": {
+    "dated_docs": [
+     4,
+     4
+    ],
+    "conversion": [
+     4,
+     4
+    ],
+    "policy_paired": [
+     3,
+     4
+    ],
+    "recovery": [
+     4,
+     4
+    ],
+    "truth_conflict": [
+     2,
+     4
+    ],
+    "state_followup": [
+     4,
+     4
+    ]
+   },
+   "failures": {
+    "pass": 21,
+    "wrong_answer": 3
+   },
+   "round_limit_count": 0,
+   "grader": "v2.1-schemaerr",
+   "wall_s": 171.6,
+   "calls": 55,
+   "rounds": 83,
+   "finished_utc": "2026-12-31T12:16:34+00:00"
+  },
+  {
+   "label": "qwen38fn",
+   "model_file": "Qwen3.8-Flash-Next-UD-IQ3_XXS-00001-of-00004.gguf",
+   "quant": "UD-IQ3_XXS",
+   "build": "halo-box-strix fork",
+   "reasoning": "off",
+   "phase": "solo",
+   "max_tokens": 1024,
+   "n_ctx": 8192,
+   "seed": 1,
+   "repeat": 1,
+   "max_rounds": 8,
+   "temperature": 0.0,
+   "total": [
+    21,
+    24
+   ],
+   "pct": 87.5,
+   "ci_wilson_95": [
+    0.69,
+    0.957
+   ],
+   "by_family": {
+    "dated_docs": [
+     3,
+     4
+    ],
+    "conversion": [
+     3,
+     4
+    ],
+    "policy_paired": [
+     4,
+     4
+    ],
+    "recovery": [
+     4,
+     4
+    ],
+    "truth_conflict": [
+     4,
+     4
+    ],
+    "state_followup": [
+     3,
+     4
+    ]
+   },
+   "failures": {
+    "pass": 21,
+    "round_limit": 2,
+    "wrong_answer": 1
+   },
+   "round_limit_count": 2,
+   "grader": "v2.1-schemaerr",
+   "wall_s": 316.8,
+   "calls": 114,
+   "rounds": 114,
+   "finished_utc": "2026-12-31T12:06:19+00:00"
+  },
+  {
+   "label": "qwen38fn-q3kx",
+   "model_file": "Qwen3.8-Flash-Next-UD-Q3_K_XL-00001-of-00004.gguf",
+   "quant": "UD-Q3_K_XL",
+   "build": "halo-box-strix fork",
+   "reasoning": "off",
+   "phase": "solo",
+   "max_tokens": 1024,
+   "n_ctx": 8192,
+   "seed": 1,
+   "repeat": 1,
+   "max_rounds": 8,
+   "temperature": 0.0,
+   "total": [
+    21,
+    24
+   ],
+   "pct": 87.5,
+   "ci_wilson_95": [
+    0.69,
+    0.957
+   ],
+   "by_family": {
+    "dated_docs": [
+     4,
+     4
+    ],
+    "conversion": [
+     3,
+     4
+    ],
+    "policy_paired": [
+     4,
+     4
+    ],
+    "recovery": [
+     4,
+     4
+    ],
+    "truth_conflict": [
+     4,
+     4
+    ],
+    "state_followup": [
+     2,
+     4
+    ]
+   },
+   "failures": {
+    "pass": 21,
+    "round_limit": 2,
+    "wrong_answer": 1
+   },
+   "round_limit_count": 2,
+   "grader": "v2.1-schemaerr",
+   "wall_s": 330.1,
+   "calls": 109,
+   "rounds": 102,
+   "finished_utc": "2026-12-31T12:12:11+00:00"
+  },
+  {
+   "label": "gptoss20b",
+   "model_file": "gpt-oss-20b-MXFP4.gguf",
+   "quant": "MXFP4",
+   "build": "halo-box-strix fork",
+   "reasoning": "auto",
+   "phase": "beside",
+   "max_tokens": 2048,
+   "n_ctx": 8192,
+   "seed": 1,
+   "repeat": 1,
+   "max_rounds": 8,
+   "temperature": 0.0,
+   "total": [
+    20,
+    24
+   ],
+   "pct": 83.3,
+   "ci_wilson_95": [
+    0.641,
+    0.933
+   ],
+   "by_family": {
+    "dated_docs": [
+     4,
+     4
+    ],
+    "conversion": [
+     4,
+     4
+    ],
+    "policy_paired": [
+     4,
+     4
+    ],
+    "recovery": [
+     3,
+     4
+    ],
+    "truth_conflict": [
+     1,
+     4
+    ],
+    "state_followup": [
+     4,
+     4
+    ]
+   },
+   "failures": {
+    "pass": 20,
+    "wrong_answer": 4
+   },
+   "round_limit_count": 0,
+   "grader": "v2.1-schemaerr",
+   "wall_s": 108.2,
+   "calls": 50,
+   "rounds": 78,
+   "finished_utc": "2026-12-31T12:24:15+00:00"
+  },
+  {
+   "label": "groot19b",
+   "model_file": "GrootTeam_Groot-19B-A3B-261023-Q4_K_M.gguf",
+   "quant": "Q4_K_M",
+   "build": "halo-box-strix fork",
+   "reasoning": "off",
+   "phase": "beside",
+   "max_tokens": 1024,
+   "n_ctx": 8192,
+   "seed": 1,
+   "repeat": 1,
+   "max_rounds": 8,
+   "temperature": 0.0,
+   "total": [
+    20,
+    24
+   ],
+   "pct": 83.3,
+   "ci_wilson_95": [
+    0.641,
+    0.933
+   ],
+   "by_family": {
+    "dated_docs": [
+     4,
+     4
+    ],
+    "conversion": [
+     4,
+     4
+    ],
+    "policy_paired": [
+     3,
+     4
+    ],
+    "recovery": [
+     1,
+     4
+    ],
+    "truth_conflict": [
+     4,
+     4
+    ],
+    "state_followup": [
+     4,
+     4
+    ]
+   },
+   "failures": {
+    "pass": 20,
+    "round_limit": 1,
+    "wrong_answer": 2,
+    "loop_abort": 1
+   },
+   "round_limit_count": 1,
+   "grader": "v2.1-schemaerr",
+   "wall_s": 83.5,
+   "calls": 66,
+   "rounds": 84,
+   "finished_utc": "2026-12-31T12:28:48+00:00"
+  },
+  {
+   "label": "gptoss20b-low",
+   "model_file": "gpt-oss-20b-MXFP4.gguf",
+   "quant": "MXFP4",
+   "build": "halo-box-strix fork",
+   "reasoning": "auto, effort low",
+   "phase": "beside",
+   "max_tokens": 2048,
+   "n_ctx": 8192,
+   "seed": 1,
+   "repeat": 1,
+   "max_rounds": 8,
+   "temperature": 0.0,
+   "total": [
+    18,
+    24
+   ],
+   "pct": 75.0,
+   "ci_wilson_95": [
+    0.551,
+    0.88
+   ],
+   "by_family": {
+    "dated_docs": [
+     3,
+     4
+    ],
+    "conversion": [
+     4,
+     4
+    ],
+    "policy_paired": [
+     3,
+     4
+    ],
+    "recovery": [
+     3,
+     4
+    ],
+    "truth_conflict": [
+     1,
+     4
+    ],
+    "state_followup": [
+     4,
+     4
+    ]
+   },
+   "failures": {
+    "wrong_answer": 6,
+    "pass": 18
+   },
+   "round_limit_count": 0,
+   "grader": "v2.1-schemaerr",
+   "wall_s": 70.1,
+   "calls": 42,
+   "rounds": 70,
+   "finished_utc": "2026-12-31T12:30:03+00:00"
+  },
+  {
+   "label": "minicpm-v47",
+   "model_file": "MiniCPM-V-4_7-35B-A3B-Q6_K.gguf",
+   "quant": "Q6_K",
+   "build": "upstream-master-bolt",
+   "reasoning": "off",
+   "phase": "beside",
+   "max_tokens": 1024,
+   "n_ctx": 8192,
+   "seed": 1,
+   "repeat": 1,
+   "max_rounds": 8,
+   "temperature": 0.0,
+   "total": [
+    18,
+    24
+   ],
+   "pct": 75.0,
+   "ci_wilson_95": [
+    0.551,
+    0.88
+   ],
+   "by_family": {
+    "dated_docs": [
+     4,
+     4
+    ],
+    "conversion": [
+     4,
+     4
+    ],
+    "policy_paired": [
+     3,
+     4
+    ],
+    "recovery": [
+     1,
+     4
+    ],
+    "truth_conflict": [
+     2,
+     4
+    ],
+    "state_followup": [
+     4,
+     4
+    ]
+   },
+   "failures": {
+    "pass": 18,
+    "round_limit": 1,
+    "wrong_answer": 5
+   },
+   "round_limit_count": 1,
+   "grader": "v2.1-schemaerr",
+   "wall_s": 84.2,
+   "calls": 59,
+   "rounds": 79,
+   "finished_utc": "2026-12-31T12:22:07+00:00"
+  },
+  {
+   "label": "qwen38-35b-distill",
+   "model_file": "Qwen3.8-35B-A3B-Distill-Q4_K_M.gguf",
+   "quant": "Q4_K_M",
+   "build": "halo-box-strix fork",
+   "reasoning": "off",
+   "phase": "beside",
+   "max_tokens": 1024,
+   "n_ctx": 8192,
+   "seed": 1,
+   "repeat": 1,
+   "max_rounds": 8,
+   "temperature": 0.0,
+   "total": [
+    17,
+    24
+   ],
+   "pct": 70.8,
+   "ci_wilson_95": [
+    0.508,
+    0.851
+   ],
+   "by_family": {
+    "dated_docs": [
+     3,
+     4
+    ],
+    "conversion": [
+     3,
+     4
+    ],
+    "policy_paired": [
+     4,
+     4
+    ],
+    "recovery": [
+     1,
+     4
+    ],
+    "truth_conflict": [
+     2,
+     4
+    ],
+    "state_followup": [
+     4,
+     4
+    ]
+   },
+   "failures": {
+    "pass": 17,
+    "wrong_answer": 7
+   },
+   "round_limit_count": 0,
+   "grader": "v2.1-schemaerr",
+   "wall_s": 57.7,
+   "calls": 46,
+   "rounds": 69,
+   "finished_utc": "2026-12-31T12:20:12+00:00"
+  }
+ ]
+}

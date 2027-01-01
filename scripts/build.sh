@@ -43,8 +43,10 @@ for a, b in (("`mss1-max`", "the reference host"),
     txt = txt.replace(a, b)
 banner = ("\n> **Also published:** [Leaderboards by axis](leaderboards.html) — code, knowledge, "
           "reasoning, decode and prefill, each row with its cap and build · [The t21 instrument](instrument.html) "
-          "— what each test asks, how it is graded, and what it cannot measure · [The Aider Polyglot repo-editing "
+          "— what each test asks, how it is graded, and what it cannot measure · [The t22v2 instrument](t22v2-instrument.html) "
+          "— multi-turn tool loops, scored and bounded · [The Aider Polyglot repo-editing "
           "instrument](polyglot.html) — the coding-agent axis: exercise sets, staged gates and scoring · "
+          "[EvalPlus results](evalplus-instrument.html) — an auxiliary HumanEval+ / MBPP+ code screen · "
           "[Retired models — what was "
           "deleted, why, with hashes and restore recipes](retired.html) · [Change log](changelog.html) "
           "— every correction and the numbers that forced it · [16 GiB of VRAM — local LLMs](16gb.html) — what "
@@ -104,7 +106,8 @@ PY
 leakcheck "$REPO/changelog.md"
 
 echo "== 3c. leaderboards by axis (from the published matrix, so the two cannot disagree)"
-python3 "$REPO/scripts/leaderboards.py" "$REPO/strix-halo-llm-testing.md" "$REPO/leaderboards.md"
+python3 "$REPO/scripts/leaderboards.py" "$REPO/strix-halo-llm-testing.md" "$REPO/leaderboards.md" \
+        "$DOCS/polyglot.json" "$DOCS/t22v2.json"
 # The leaderboards hold no independent numbers — every row is a projection of the report's Table 4 — so they
 # get no version of their own. They do state which edition they were cut from, written here from the report's
 # own version line so the two cannot drift.
@@ -116,8 +119,9 @@ rep = open(p.replace("leaderboards.md", "strix-halo-llm-testing.md"), encoding="
 m = re.search(r"\*\*Document version:\*\*\s*\*\*(\d+\.\d+)\*\*", rep)
 ver = m.group(1) if m else "unknown"
 line = (f"\n> **Cut from the main report v{ver}** on {datetime.date.today().isoformat()}. This page has no "
-        f"version of its own: every row below is a projection of that report — Table 4 for the code, "
-        f"knowledge and speed axes, §7.5–§7.7 for t21 — regenerated on each build by `scripts/leaderboards.py`, "
+        f"version of its own: every row below is a projection — Table 4 for the code, knowledge and speed axes, "
+        f"§7.5–§7.8 for t21, `data/polyglot.json` for Aider Polyglot FULL-225, `data/t22v2.json` for t22v2 — "
+        f"regenerated on each build by `scripts/leaderboards.py`, "
         f"so a correction appears here in the same build it appears there.\n")
 txt = re.sub(r"\n> \*\*Cut from the main report v[\d.]+.*?\n", "\n", txt)   # idempotent
 i = txt.find("\n", txt.find("# "))
@@ -137,7 +141,9 @@ for a, b in (("`mss1-max`", "the reference host"), ("`mss1-max-hwinfo`", "the ha
              ("/home/dom", "~")):
     txt = txt.replace(a, b)
 banner = ("\n> **Also published:** [the main report](index.html) — the wider model matrix on this "
-          "platform · [leaderboards by axis](leaderboards.html) · [retired models](retired.html) · "
+          "platform · [leaderboards by axis](leaderboards.html) · [the t21 instrument](instrument.html) · "
+          "[the t22v2 instrument](t22v2-instrument.html) · [Aider Polyglot](polyglot.html) · "
+          "[EvalPlus results](evalplus-instrument.html) · [retired models](retired.html) · "
           "[change log](changelog.html).\n")
 if "leaderboards.html" not in txt.split("## 1.")[0]:
     i = txt.find("\n", txt.find("# "))
@@ -162,10 +168,11 @@ for a, b in (("`mss1-max`", "the reference host"), ("mss1-max-hwinfo", "the hard
              ("/home/dom", "~")):
     txt = txt.replace(a, b)
 banner = ("\n> **Part of the local LLM report:** [results and the model matrix](index.html) · "
-          "[leaderboards by axis](leaderboards.html) · [change log](changelog.html). This page "
-          "documents the instrument itself — what is asked, how it is graded, and what it cannot "
-          "measure.\n")
-if "index.html" not in txt.split("## 1.")[0]:
+          "[leaderboards by axis](leaderboards.html) · [t22v2 instrument](t22v2-instrument.html) · "
+          "[Aider Polyglot](polyglot.html) · [EvalPlus results](evalplus-instrument.html) · "
+          "[change log](changelog.html). This page documents the t21 instrument itself — what is asked, "
+          "how it is graded, and what it cannot measure.\n")
+if "**Part of the local LLM report:**" not in txt:
     i = txt.find("\n", txt.find("# "))
     txt = txt[:i] + banner + txt[i:]
 footer = ("\n---\n\n*Source, data and build scripts: "
@@ -189,9 +196,11 @@ for a, b in (("`mss1-max`", "the reference host"), ("mss1-max-hwinfo", "the hard
              ("/home/dom", "~")):
     txt = txt.replace(a, b)
 banner = ("\n> **Part of the local LLM report:** [results and the model matrix](index.html) · "
-          "[leaderboards by axis](leaderboards.html) · [change log](changelog.html). This page "
-          "documents the Aider Polyglot repo-editing instrument — what is asked, how it is scored, "
-          "and what it cannot measure. Run records: [data/polyglot.json](data/polyglot.json).\n")
+          "[leaderboards by axis](leaderboards.html) · [t21 instrument](instrument.html) · "
+          "[t22v2 instrument](t22v2-instrument.html) · [EvalPlus results](evalplus-instrument.html) · "
+          "[change log](changelog.html). This page documents the Aider Polyglot repo-editing instrument — "
+          "what is asked, how it is scored, and what it cannot measure. "
+          "Run records: [data/polyglot.json](data/polyglot.json).\n")
 if "**Part of the local LLM report:**" not in txt:
     i = txt.find("\n", txt.find("# "))
     txt = txt[:i] + banner + txt[i:]
@@ -206,6 +215,67 @@ open(dst, "w", encoding="utf-8").write(txt)
 print(f"   {len(txt)} bytes")
 PY
 leakcheck "$REPO/polyglot-instrument.md"
+
+echo "== 3g. the t22v2 instrument page (multi-turn tool loops)"
+python3 - "$DOCS/t22v2-instrument.md" "$REPO/t22v2-instrument.md" <<'PY'
+import re, sys
+src, dst = sys.argv[1], sys.argv[2]
+txt = open(src, encoding="utf-8").read()
+for a, b in (("`~/mss1-max-hwinfo`", "the hardware monitor"), ("`mss1-max`", "the reference host"),
+             ("mss1-max-hwinfo", "the hardware monitor"), ("/home/dom", "~")):
+    txt = txt.replace(a, b)
+txt = re.sub(r"\n> \*\*Local reading copy\.\*\*.*?not a public report edition\.\n", "\n", txt, flags=re.S)
+txt = re.sub(r"\s*·\s*\*\*Status:\*\* draft for owner proof-read; not published", "", txt)
+banner = ("\n> **Part of the local LLM report:** [results and the model matrix](index.html) · "
+          "[leaderboards by axis](leaderboards.html) · [t21 instrument](instrument.html) · "
+          "[Aider Polyglot](polyglot.html) · [EvalPlus results](evalplus-instrument.html) · "
+          "[change log](changelog.html). This page documents the t22v2 instrument — what it asks, "
+          "how a transcript is graded, and what it cannot measure. Run records: "
+          "[data/t22v2.json](data/t22v2.json).\n")
+if "**Part of the local LLM report:**" not in txt:
+    i = txt.find("\n", txt.find("# "))
+    txt = txt[:i] + banner + txt[i:]
+footer = ("\n---\n\n*Source, data and build scripts: "
+          "[github.com/strix-halo-128-benchmarks/strix-halo-128-benchmarks.github.io]"
+          "(https://github.com/strix-halo-128-benchmarks/strix-halo-128-benchmarks.github.io). "
+          "Run records: `data/t22v2.json`. Harness: 24 generated items, six families, deterministic "
+          "transcript graders, temperature 0.0, seed 1.*\n")
+if "Source, data and build scripts" not in txt:
+    txt = txt.rstrip("\n") + "\n" + footer
+open(dst, "w", encoding="utf-8").write(txt)
+print(f"   {len(txt)} bytes")
+PY
+leakcheck "$REPO/t22v2-instrument.md"
+
+echo "== 3h. the EvalPlus results page (auxiliary HumanEval+ / MBPP+ screen)"
+python3 - "$DOCS/evalplus-instrument.md" "$REPO/evalplus-instrument.md" <<'PY'
+import re, sys
+src, dst = sys.argv[1], sys.argv[2]
+txt = open(src, encoding="utf-8").read()
+for a, b in (("`~/mss1-max-hwinfo`", "the hardware monitor"), ("`mss1-max`", "the reference host"),
+             ("mss1-max-hwinfo", "the hardware monitor"), ("/home/dom", "~")):
+    txt = txt.replace(a, b)
+txt = re.sub(r"\n> \*\*Local reading copy\.\*\*.*?not a public report edition\.\n", "\n", txt, flags=re.S)
+txt = re.sub(r"\s*·\s*\*\*Status:\*\* draft for owner proof-read; not published", "", txt)
+banner = ("\n> **Part of the local LLM report:** [results and the model matrix](index.html) · "
+          "[leaderboards by axis](leaderboards.html) · [t21 instrument](instrument.html) · "
+          "[t22v2 instrument](t22v2-instrument.html) · [Aider Polyglot](polyglot.html) · "
+          "[change log](changelog.html). This page reports the auxiliary EvalPlus code screen — "
+          "HumanEval+ and MBPP+ results for ten models.\n")
+if "**Part of the local LLM report:**" not in txt:
+    i = txt.find("\n", txt.find("# "))
+    txt = txt[:i] + banner + txt[i:]
+footer = ("\n---\n\n*Source, data and build scripts: "
+          "[github.com/strix-halo-128-benchmarks/strix-halo-128-benchmarks.github.io]"
+          "(https://github.com/strix-halo-128-benchmarks/strix-halo-128-benchmarks.github.io). "
+          "Auxiliary screen, not a ranking axis. Harness: official EvalPlus prompt, sanitiser and "
+          "evaluator, greedy temperature 0.0, one sample per task.*\n")
+if "Source, data and build scripts" not in txt:
+    txt = txt.rstrip("\n") + "\n" + footer
+open(dst, "w", encoding="utf-8").write(txt)
+print(f"   {len(txt)} bytes")
+PY
+leakcheck "$REPO/evalplus-instrument.md"
 
 echo "== 4. figures into the repo"
 cp "$DOCS"/charts/*.svg "$REPO/charts/"
@@ -228,7 +298,8 @@ foot = ("\n\n*Licence and citation: © 2026 Dom Ashworth (github.com/barmynon), 
         "https://strix-halo-128-benchmarks.github.io/. Benchmarks belong to their authors (HumanEval MIT; "
         "MMLU-Pro MIT; IFEval Apache-2.0); the t21 items are this project's own and CC BY 4.0.*\n")
 for name in ("strix-halo-llm-testing.md", "retired-models.md", "changelog.md",
-             "leaderboards.md", "16gb-vram.md", "instrument.md", "polyglot-instrument.md"):
+             "leaderboards.md", "16gb-vram.md", "instrument.md", "polyglot-instrument.md",
+             "t22v2-instrument.md", "evalplus-instrument.md"):
     p = os.path.join(repo, name)
     if not os.path.exists(p):
         continue
@@ -247,7 +318,7 @@ PUBLIC_URL="${PUBLIC_URL:-https://strix-halo-128-benchmarks.github.io}"
 export PUBLIC_URL
 MEAS=$(grep -oE 'Measurements:\*\* [0-9]{4}-[0-9]{2}-[0-9]{2} → [0-9]{4}-[0-9]{2}-[0-9]{2}' "$DOCS/strix-halo-llm-testing.md" | head -1 | sed 's/Measurements:\*\* //; s/ → / to /')
 [ -n "$MEAS" ] || { echo "FAIL: report header has no Measurements line"; exit 1; }
-DESC="Measured capability and throughput for local LLMs on AMD Strix Halo (gfx1151): HumanEval, MMLU-Pro, t21 and IFEval at stated token caps, prefill/decode, quant and build identity per run, ${MEAS}."
+DESC="Measured capability and throughput for local LLMs on AMD Strix Halo (gfx1151): HumanEval, MMLU-Pro, t21, t22v2 and IFEval at stated token caps, prefill/decode, quant and build identity per run, ${MEAS}."
 "$PY" "$DOCS/md2html.py" "$REPO/strix-halo-llm-testing.md" "$REPO/index.html" \
       "Local LLM benchmarks on AMD Strix Halo (gfx1151)" "$DESC"
 "$PY" "$DOCS/md2html.py" "$REPO/retired-models.md" "$REPO/retired.html" \
@@ -268,6 +339,12 @@ DESC="Measured capability and throughput for local LLMs on AMD Strix Halo (gfx11
 "$PY" "$DOCS/md2html.py" "$REPO/polyglot-instrument.md" "$REPO/polyglot.html" \
       "The Aider Polyglot instrument — repo editing, scored and bounded" \
       "The repo-editing test instrument behind the Strix Halo local-LLM benchmarks: Aider Polyglot with the whole edit format and two attempts, the GATE-50 / STAGE2-100 / SUBSET-90 / FULL exercise sets, the staged gates, per-language test runners, the run-record schema and the limits of what the axis can tell you."
+"$PY" "$DOCS/md2html.py" "$REPO/t22v2-instrument.md" "$REPO/t22v2-instrument.html" \
+      "The t22v2 instrument — multi-turn tool loops, scored and bounded" \
+      "The multi-turn tool-loop instrument behind the Strix Halo local-LLM benchmarks: 24 generated items in six families over a canned tool world, deterministic transcript graders, ten models with a completed Polyglot FULL-225 run, the family matrix and the limits of a 24-item screen."
+"$PY" "$DOCS/md2html.py" "$REPO/evalplus-instrument.md" "$REPO/evalplus-instrument.html" \
+      "EvalPlus on the Strix Halo roster — HumanEval+ and MBPP+ results" \
+      "EvalPlus (HumanEval+ 164, MBPP+ 378) results for ten local models on AMD Strix Halo: greedy one-sample scores with base and plus pass rates, Wilson intervals, truncation, wall time, method, and the limits of an auxiliary 2021 single-turn code screen."
 
 # Visit counter: GoatCounter (cookie-free, no personal data, daily-deduplicated visitor hash on their side).
 # Adds the tracker script to every page head and a read-only counter at the end of each page body.
@@ -288,7 +365,8 @@ body = ("<div class=\"visit-counter\" style=\"margin-top:2em;font-size:0.9em;col
         ".then(function(d){document.getElementById('vc-count').textContent=d.count_unique||d.count})"
         ".catch(function(){e.style.display='none'})})();</script>\n")
 for name in ("index.html", "16gb.html", "leaderboards.html", "instrument.html",
-             "polyglot.html", "changelog.html", "retired.html"):
+             "polyglot.html", "t22v2-instrument.html", "evalplus-instrument.html",
+             "changelog.html", "retired.html"):
     p = os.path.join(repo, name)
     if not os.path.exists(p):
         continue
@@ -312,7 +390,7 @@ Allow: /
 Sitemap: ${PUBLIC_URL}/sitemap.xml
 ROBOTS
 printf '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' > "$REPO/sitemap.xml"
-for page in "" "leaderboards.html" "retired.html" "changelog.html" "16gb.html" "instrument.html" "polyglot.html"; do
+for page in "" "leaderboards.html" "retired.html" "changelog.html" "16gb.html" "instrument.html" "polyglot.html" "t22v2-instrument.html" "evalplus-instrument.html"; do
   printf '  <url><loc>%s/%s</loc><lastmod>%s</lastmod></url>\n' "$PUBLIC_URL" "$page" "$(date +%F)" >> "$REPO/sitemap.xml"
 done
 printf '</urlset>\n' >> "$REPO/sitemap.xml"
@@ -353,6 +431,18 @@ print(f"   data/polyglot.json: {len(ids)} runs")
 PY
 leakcheck "$REPO/data/polyglot.json"
 
+echo "== 6c. t22v2 run records (separate data file, never merged into the catalogue)"
+cp "$DOCS/t22v2.json" "$REPO/data/t22v2.json"
+python3 - "$REPO/data/t22v2.json" <<'PY'
+import json, sys
+d = json.load(open(sys.argv[1]))
+runs = d.get("runs") or []
+assert len(runs) == 10, f"expected 10 t22v2 runs, got {len(runs)}"
+assert len({r["label"] for r in runs}) == 10, "duplicate t22v2 label"
+print(f"   data/t22v2.json: {len(runs)} runs")
+PY
+leakcheck "$REPO/data/t22v2.json"
+
 echo "== 7. gate"
 # README counts are derived from the catalogue, never hand-maintained.
 python3 - "$REPO/README.md" "$REPO/data/catalogue.json" <<'PY'
@@ -386,6 +476,17 @@ grep -q 'index.html'       "$REPO/polyglot.html"   || { echo "FAIL: Polyglot ins
 test "$(grep -c "<table" "$REPO/polyglot.html")" -ge 5 || { echo "FAIL: Polyglot instrument page should carry its tables"; exit 1; }
 grep -q 'Polyglot pass@2 by evaluation set' "$REPO/index.html" || { echo "FAIL: report lost the Polyglot figure"; exit 1; }
 grep -q 'data/polyglot.json' "$REPO/polyglot.html" || { echo "FAIL: Polyglot page does not point at its data"; exit 1; }
+grep -q 't22v2-instrument.html' "$REPO/index.html" || { echo "FAIL: report does not link the t22v2 instrument page"; exit 1; }
+grep -q 'evalplus-instrument.html' "$REPO/index.html" || { echo "FAIL: report does not link the EvalPlus page"; exit 1; }
+grep -q 'index.html' "$REPO/t22v2-instrument.html" || { echo "FAIL: t22v2 page does not link the report"; exit 1; }
+grep -q 'index.html' "$REPO/evalplus-instrument.html" || { echo "FAIL: EvalPlus page does not link the report"; exit 1; }
+grep -q 'data/t22v2.json' "$REPO/t22v2-instrument.html" || { echo "FAIL: t22v2 page does not point at its data"; exit 1; }
+test "$(grep -c '<table' "$REPO/t22v2-instrument.html")" -ge 5 || { echo "FAIL: t22v2 page should carry its tables"; exit 1; }
+test "$(grep -c '<table' "$REPO/evalplus-instrument.html")" -ge 5 || { echo "FAIL: EvalPlus page should carry its tables"; exit 1; }
+grep -q 't22v2-instrument.html' "$REPO/leaderboards.html" || { echo "FAIL: leaderboards do not link the t22v2 page"; exit 1; }
+grep -q 'evalplus-instrument.html' "$REPO/leaderboards.html" || { echo "FAIL: leaderboards do not link the EvalPlus page"; exit 1; }
+grep -q 't22v2-instrument.html' "$REPO/sitemap.xml" || { echo "FAIL: sitemap has no t22v2 page"; exit 1; }
+grep -q 'evalplus-instrument.html' "$REPO/sitemap.xml" || { echo "FAIL: sitemap has no EvalPlus page"; exit 1; }
 grep -q 'index.html'       "$REPO/16gb.html"     || { echo "FAIL: 16 GiB page does not link the report"; exit 1; }
 test "$(grep -c '<svg' "$REPO/16gb.html")" -ge 6 || { echo "FAIL: 16 GiB page should inline 6 figures"; exit 1; }
 ! grep -q 'missing figure' "$REPO/16gb.html"     || { echo "FAIL: 16 GiB page has an unresolved figure"; exit 1; }
@@ -396,12 +497,12 @@ python3 "$REPO/scripts/check-derived.py" "$REPO/16gb-vram.md" "$HOME/bench/16gb/
 python3 "$REPO/scripts/check-crosspage.py" "$REPO/strix-halo-llm-testing.md" "$REPO/16gb-vram.md" "$HOME/bench/16gb/matrix.json" "$RUNS/catalogue.json" \
     || { echo "FAIL: 16 GiB page and master report disagree on coverage"; exit 1; }
 grep -q 'index.html'          "$REPO/leaderboards.html" || { echo "FAIL: leaderboards do not link the report"; exit 1; }
-for pg in index 16gb leaderboards instrument polyglot changelog retired; do
+for pg in index 16gb leaderboards instrument polyglot t22v2-instrument evalplus-instrument changelog retired; do
   grep -q 'rel="license"' "$REPO/$pg.html" || { echo "FAIL: $pg.html has no rel=license link"; exit 1; }
   grep -q '"license":"https://creativecommons.org/licenses/by/4.0/"' "$REPO/$pg.html" || { echo "FAIL: $pg.html has no JSON-LD license"; exit 1; }
 done
 grep -q 'retired.html' "$REPO/leaderboards.html" || { echo "FAIL: leaderboards do not link the ledger"; exit 1; }
-test "$(grep -c '<table' "$REPO/leaderboards.html")" -ge 6 || { echo "FAIL: expected 6 leaderboard tables"; exit 1; }
+test "$(grep -c '<table' "$REPO/leaderboards.html")" -ge 8 || { echo "FAIL: expected at least 8 leaderboard tables"; exit 1; }
 for f in "$REPO"/*.md "$REPO"/*.html "$REPO"/tools/*.py "$REPO"/tools/*.md; do leakcheck "$f"; done
 # The report now carries its own version line, so it can be quoted without the change log. Keep the two
 # from drifting: the header version must be the newest changelog entry, and both pages must state one.

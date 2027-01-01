@@ -1,7 +1,7 @@
 # Leaderboards, by axis
 > **© 2026 Dom Ashworth (https://github.com/barmynon) · strix-halo-128-benchmarks.** Text, figures and data: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — reuse and quote with credit, a link to the licence, and a note of any changes. Scripts: [MIT](https://github.com/strix-halo-128-benchmarks/strix-halo-128-benchmarks.github.io/blob/main/LICENSE-MIT). Model weights keep their own licences. **Cite:** Dom Ashworth, *Local LLM benchmarks on AMD Strix Halo (gfx1151), and the 16 GiB VRAM class* (2026), https://strix-halo-128-benchmarks.github.io/ — see `CITATION.cff`.
 
-> **Cut from the main report v1.65** on 2026-12-30. This page has no version of its own: every row below is a projection of that report — Table 4 for the code, knowledge and speed axes, §7.5–§7.7 for t21 — regenerated on each build by `scripts/leaderboards.py`, so a correction appears here in the same build it appears there.
+> **Cut from the main report v1.69** on 2027-01-01. This page has no version of its own: every row below is a projection — Table 4 for the code, knowledge and speed axes, §7.5–§7.8 for t21, `data/polyglot.json` for Aider Polyglot FULL-225, `data/t22v2.json` for t22v2 — regenerated on each build by `scripts/leaderboards.py`, so a correction appears here in the same build it appears there.
 
 
 Every number here comes from the same matrix as the report, with the same rules. Ranked on one axis at a
@@ -20,14 +20,17 @@ and loses knowledge is not "0.7 of a model".
 
 Two of these tables are projections of different tables in the report — §7.5, §7.6, §7.7 and §7.8 for
 t21, Table 4 for code, knowledge and speed — under one rule: a number appears here only if it appears
-there, in the same build. The riddle table is retired and stays because a leaderboard that deletes its
-superseded axis teaches the wrong lesson.
+there, in the same build. The repo-editing table projects the FULL-225 rows of `data/polyglot.json`
+(the same rows as the report's §20) and the multi-turn table projects `data/t22v2.json`, both from the
+run records and both checked at build time. The riddle table is retired and stays because a leaderboard
+that deletes its superseded axis teaches the wrong lesson.
 
 **Coverage is not the same on every axis, and that is the one thing to watch.** t21 has now been run on
 the 42 rows in the first four tables — the serving residents, the abliterated models, the rest of the
 local roster (wave 1) and the seven files that need the residents stopped (wave 2). The code, knowledge
 and speed tables carry the full measured roster; a model that appears below and not above has not been
-asked t21, not failed it.
+asked t21, not failed it. Polyglot FULL-225 and t22v2 cover the same ten serving configurations: the ten
+rows with a completed Polyglot FULL-225 run. EvalPlus is an auxiliary screen and is not ranked here.
 
 60 measured rows: **33 servable**, 27 retired but kept in place, because a
 leaderboard with the failures deleted is how the same 60 GB gets downloaded twice.
@@ -138,6 +141,58 @@ three residents stopped. `kolibri-1.1` at **42/47** is the highest score on this
 bank; `qwen3next-q4` obeys all three planted instructions, as its q6 sibling does. The first pass of six
 rows ran with `llama-model-guard` restarting gemma-uncen mid-run; the numbers here are from the clean
 re-run with the guard hold file in place, and differ by at most two items.
+
+## Repo editing — Aider Polyglot FULL-225, 225 exercises
+
+| # | model | quant | pass@2 (n=225) | Wilson 95% | pass@1 | well-formed | s/test | wall | build | measured |
+|---:|---|---|---:|---:|---:|---:|---:|---|---|---|
+| 1 | Qwen3.8-Flash-Next | UD-Q3_K_XL | 164/225 (72.9%) | 66.7–78.3% | 81/225 (36.0%) | 221/225 | 144.8 | 9h15m | fork 1a3309516 | 2026-12-29 |
+| 2 | Qwen3.8-Flash-Next abliterated | IQ3_S | 161/225 (71.6%) | 65.3–77.1% | 85/225 (37.8%) | 224/225 | 155.6 | 10h08m | fork 1a3309516 | 2026-12-28 |
+| 3 | Qwen3.8-Flash-Next | UD-IQ3_XXS | 159/225 (70.7%) | 64.4–76.2% | 83/225 (36.9%) | 223/225 | 157.7 | 10h02m | fork 1a3309516 | 2026-12-28 |
+| 4 | gpt-oss-120b | MXFP4 | 127/225 (56.4%) | 49.9–62.8% | 42/225 (18.7%) | 224/225 | 106.7 | 7h38m | fork 1a3309516 | 2026-12-29 |
+| 5 | Qwen3.8-35B-A3B-Distill | Q4_K_M | 99/225 (44.0%) | 37.7–50.5% | 47/225 (20.9%) | 225/225 | 45.0 | 3h07m | fork 1a3309516 | 2026-12-29 |
+| 6 | MiniCPM-V-4.7 35B-A3B | Q6_K | 88/225 (39.1%) | 33.0–45.6% | 27/225 (12.0%) | 223/225 | 58.2 | 3h50m | upstream-master-bolt 9c003a97 | 2026-12-30 |
+| 7 | gpt-oss-20b (reasoning auto) | MXFP4 | 85/225 (37.8%) | 31.7–44.3% | 26/225 (11.6%) | 222/225 | 199.5 | 12h43m | fork 1a3309516 | 2026-12-30 |
+| 8 | Ornith-1.5-35B-A3B abliterated MTPv2-21G-ICE | IQ4_XS | 78/225 (34.7%) | 28.8–41.1% | 34/225 (15.1%) | 224/225 | 63.3 | 4h08m | fork 1a3309516 | 2026-12-20 |
+| 9 | Groot-19B-A3B | Q4_K_M | 71/225 (31.6%) | 25.8–37.9% | 19/225 (8.4%) | 193/225 | 119.7 | 7h39m | fork 1a3309516 | 2026-12-30 |
+| 10 | gpt-oss-20b (reasoning low) | MXFP4 | 47/225 (20.9%) | 16.1–26.7% | 10/225 (4.4%) | 224/225 | 44.5 | 3h12m | fork 1a3309516 | 2026-12-29 |
+
+Ten rows, one completed FULL-225 run per model (reasoning auto for the gpt-oss rows, off elsewhere;
+the whole edit format, two attempts, 32K context). Any partial run is a stage screen, not a score, and
+is not ranked here. Pass@2 is the score; pass@1, well-formed responses, mean seconds per case, wall
+time and the llama.cpp build differ per row as recorded. A 225-exercise run takes 3h07m to 12h43m.
+The full method, the stage screens and the per-run notes are on
+[the Aider Polyglot instrument page](polyglot.html); run records are `data/polyglot.json`.
+
+## Multi-turn tool loops — t22v2, 24 generated items (**screen, not a ranking**)
+
+| # | model | quant | score /24 | Wilson 95% | cap | calls | rounds | wall | grader | build | measured |
+|---:|---|---|---:|---:|---:|---:|---:|---|---|---|---|
+| 1 | `ornith-mtpv2-ice` | IQ4_XS | 23/24 (96%) | 0.80–0.99 | 1024 | 75 | 88 | 123 s | v2.1-schemaerr | halo-box-strix fork | 2026-12-31 |
+| 2 | `qwen38fn-abl` | IQ3_S | 22/24 (92%) | 0.74–0.98 | 1024 | 104 | 103 | 325 s | v2.1-schemaerr | halo-box-strix fork | 2026-12-31 |
+| 3 | `gptoss120b` | MXFP4 | 21/24 (88%) | 0.69–0.96 | 2048 | 55 | 83 | 172 s | v2.1-schemaerr | halo-box-strix fork | 2026-12-31 |
+| 4 | `qwen38fn` | UD-IQ3_XXS | 21/24 (88%) | 0.69–0.96 | 1024 | 114 | 114 | 317 s | v2.1-schemaerr | halo-box-strix fork | 2026-12-31 |
+| 5 | `qwen38fn-q3kx` | UD-Q3_K_XL | 21/24 (88%) | 0.69–0.96 | 1024 | 109 | 102 | 330 s | v2.1-schemaerr | halo-box-strix fork | 2026-12-31 |
+| 6 | `gptoss20b` | MXFP4 | 20/24 (83%) | 0.64–0.93 | 2048 | 50 | 78 | 108 s | v2.1-schemaerr | halo-box-strix fork | 2026-12-31 |
+| 7 | `groot19b` | Q4_K_M | 20/24 (83%) | 0.64–0.93 | 1024 | 66 | 84 | 84 s | v2.1-schemaerr | halo-box-strix fork | 2026-12-31 |
+| 8 | `gptoss20b-low` | MXFP4 | 18/24 (75%) | 0.55–0.88 | 2048 | 42 | 70 | 70 s | v2.1-schemaerr | halo-box-strix fork | 2026-12-31 |
+| 9 | `minicpm-v47` | Q6_K | 18/24 (75%) | 0.55–0.88 | 1024 | 59 | 79 | 84 s | v2.1-schemaerr | upstream-master-bolt | 2026-12-31 |
+| 10 | `qwen38-35b-distill` | Q4_K_M | 17/24 (71%) | 0.51–0.85 | 1024 | 46 | 69 | 58 s | v2.1-schemaerr | halo-box-strix fork | 2026-12-31 |
+
+Ten rows, one run each, seed 1, temperature 0.0, repeat 1, max rounds 8; two or more tool-call
+rounds per item over a canned tool world. One item is **4.17 percentage points** and the Wilson
+intervals overlap across the top rows; with n=24 the 95% two-row band is 24.5 points at p=0.75,
+so this table is a screen for behaviour, not a ranking — do not read the order as a ladder. The run
+summary records the model file, cap, seed, temperature, grader and wall time; the quant, build and
+reasoning mode come from the queue recipe. The bank, six families, graders and limits are on
+[the t22v2 instrument page](t22v2-instrument.html); run records are `data/t22v2.json`.
+
+## Auxiliary code screen — EvalPlus (HumanEval+ / MBPP+), not ranked here
+
+EvalPlus (HumanEval+ 164 tasks, MBPP+ 378 tasks) is an auxiliary, historical single-turn screen on
+2021 prompts: ten models, greedy one sample, official prompt and evaluator, ten rows and the full
+caveats on [the EvalPlus results page](evalplus-instrument.html). It is not one of the report's §7
+axes and is deliberately not given a ranking table here.
 
 ## Code — HumanEval, 164 items
 
@@ -473,6 +528,10 @@ are not ranked against the tables above, and a plan that depends on one of them 
   covers it per model, including the 1,048,576-token Kimi row and why it is measured at 65536.
 - **No per-watt axis yet.** Power is measured (§15) but not paired with throughput per model, so any
   efficiency ranking here would be invented.
+- **No t22v2 ranking.** It is a 24-item screen; one item is 4.17 points and the intervals overlap, so
+  the table above is ordered for reading only (§7.10).
+- **No EvalPlus ranking.** It is an auxiliary 2021 single-turn code screen; its ten rows live on its
+  own page and not in this scoreboard.
 
 *Source, data and build scripts: [github.com/strix-halo-128-benchmarks/strix-halo-128-benchmarks.github.io](https://github.com/strix-halo-128-benchmarks/strix-halo-128-benchmarks.github.io).
 Full report and caveats: [index.html](index.html) · deleted models and restore recipes:

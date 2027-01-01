@@ -10,13 +10,17 @@ Design rules, all of which exist because the report argues for them:
   * retired models stay in the tables, marked `✗`, because a leaderboard with the losers deleted is
     how you end up re-downloading them.
 
-Parsed from the published matrix (Table 4) rather than recomputed, so the leaderboards cannot disagree
-with the report: one source, two views.
+The core tables are parsed from the published matrix (Table 4) and the t21 tables from the report's
+§7.5–§7.8, rather than recomputed, so the two views cannot disagree. The repo-editing table projects the
+FULL-225 rows of the Polyglot run records (data/polyglot.json) and the multi-turn table projects the
+t22v2 run records (data/t22v2.json); both are checked against the run files at build time. EvalPlus is an
+auxiliary screen and appears only as a pointer.
 
-usage: leaderboards.py <strix-halo-llm-testing.md> <leaderboards.md>
+usage: leaderboards.py <strix-halo-llm-testing.md> <leaderboards.md> [polyglot.json] [t22v2.json]
 """
 from __future__ import annotations
 
+import json
 import re
 import sys
 
@@ -197,8 +201,92 @@ def t21_table(rows: list[dict]) -> str:
     return "\n".join(out)
 
 
+POLY_DISPLAY = {
+    "qwen38fn-q3kx-full-225": "Qwen3.8-Flash-Next",
+    "qwen38fn-abl-full-225": "Qwen3.8-Flash-Next abliterated",
+    "qwen38fn-full-225-r3": "Qwen3.8-Flash-Next",
+    "gptoss120b-full-225": "gpt-oss-120b",
+    "qwen38-35b-distill-full-225": "Qwen3.8-35B-A3B-Distill",
+    "gptoss20b-reasonlow-full-225": "gpt-oss-20b (reasoning low)",
+    "minicpm-v47-full-225": "MiniCPM-V-4.7 35B-A3B",
+    "gptoss20b-full-225": "gpt-oss-20b (reasoning auto)",
+    "groot19b-full-225": "Groot-19B-A3B",
+    "ornith15-mtpv2-ice-full-225": "Ornith-1.5-35B-A3B abliterated MTPv2-21G-ICE",
+}
+
+
+def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
+    p = k / n
+    d = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / d
+    h = z * (p * (1 - p) / n + z * z / (4 * n * n)) ** 0.5 / d
+    return 100 * (c - h), 100 * (c + h)
+
+
+def hms(seconds: float) -> str:
+    minutes = int(round(seconds / 60.0)); h, m = divmod(minutes, 60)
+    return f"{h}h{m:02d}m" if h else f"{m}m"
+
+
+def build_short(tree: str, build: str) -> str:
+    m = re.search(r"commit ([0-9a-f]+)", build or "")
+    return f"{tree or 'build'} {m.group(1)[:9]}" if m else (build or "—")
+
+
+def polyglot_section(path: str):
+    """FULL-225 rows from the Polyglot run records (same rows as main report §20 / Table 14)."""
+    d = json.load(open(path, encoding="utf-8"))
+    full = [r for r in d["runs"] if r.get("exercise_set") == "FULL" and r.get("status") == "complete"]
+    if len(full) != 10:
+        sys.exit(f"polyglot.json: expected 10 complete FULL-225 runs, got {len(full)}")
+    rows = []
+    for r in full:
+        key = r["run_id"].split("--", 1)[1]
+        if key not in POLY_DISPLAY:
+            sys.exit(f"polyglot.json: unknown FULL-225 run key {key}")
+        assert int(r["n"]) == 225 and int(r["exercises_completed"]) == 225, r["run_id"]
+        lo, hi = wilson(int(r["pass_2_count"]), int(r["n"]))
+        rows.append({
+            "model": POLY_DISPLAY[key], "quant": r.get("quant") or "—",
+            "p1": f"{r['pass_1_count']}/225 ({100*r['pass_1_count']/225:.1f}%)",
+            "p2": f"{r['pass_2_count']}/225 ({100*r['pass_2_count']/225:.1f}%)",
+            "p2n": int(r["pass_2_count"]),
+            "ci": f"{lo:.1f}–{hi:.1f}%",
+            "wf": f"{r['well_formed_count']}/225",
+            "spc": f"{r['seconds_per_case']:.1f}" if r.get("seconds_per_case") is not None else "—",
+            "wall": hms(r.get("wall_time_s") or 0),
+            "build": build_short(r.get("llama_cpp_tree", ""), r.get("llama_cpp_build", "")),
+            "date": r.get("date") or "—",
+        })
+    rows.sort(key=lambda x: (-x["p2n"], -int(x["p1"].split("/")[0])))
+    out = ["| # | model | quant | pass@2 (n=225) | Wilson 95% | pass@1 | well-formed | s/test | wall | build | measured |",
+           "|---:|---|---|---:|---:|---:|---:|---:|---|---|---|"]
+    for i, r in enumerate(rows, 1):
+        out.append(f"| {i} | {r['model']} | {r['quant']} | {r['p2']} | {r['ci']} | {r['p1']} | {r['wf']} | {r['spc']} | {r['wall']} | {r['build']} | {r['date']} |")
+    return "\n".join(out), len(rows)
+
+
+def t22v2_section(path: str):
+    """t22v2 rows from the exported run records (data/t22v2.json)."""
+    d = json.load(open(path, encoding="utf-8"))
+    runs = d.get("runs") or []
+    if len(runs) != 10:
+        sys.exit(f"t22v2.json: expected 10 runs, got {len(runs)}")
+    rows = sorted(runs, key=lambda r: (-r["total"][0], r["label"]))
+    out = ["| # | model | quant | score /24 | Wilson 95% | cap | calls | rounds | wall | grader | build | measured |",
+           "|---:|---|---|---:|---:|---:|---:|---:|---|---|---|---|"]
+    for i, r in enumerate(rows, 1):
+        lo, hi = r["ci_wilson_95"]
+        out.append(f"| {i} | `{r['label']}` | {r['quant']} | {r['total'][0]}/24 ({r['pct']:.0f}%) | "
+                   f"{lo:.2f}–{hi:.2f} | {r['max_tokens']} | {r['calls']} | {r['rounds']} | "
+                   f"{r['wall_s']:.0f} s | {r['grader']} | {r['build']} | {r['finished_utc'][:10]} |")
+    return "\n".join(out), len(rows)
+
+
 def main() -> None:
     src, dst = sys.argv[1], sys.argv[2]
+    poly_path = sys.argv[3] if len(sys.argv) > 3 else None
+    t22_path = sys.argv[4] if len(sys.argv) > 4 else None
     rows = parse_matrix(src)
 
     def he(r):
@@ -238,6 +326,10 @@ def main() -> None:
     wave_tbl = t21_table(wave_rows) if wave_rows else ""
     wave2_rows = parse_section_t21(src, "### 7.8", "§7.8")
     wave2_tbl = t21_table(wave2_rows) if wave2_rows else ""
+    if not (poly_path and t22_path):
+        sys.exit("usage: leaderboards.py <report.md> <out.md> <polyglot.json> <t22v2.json>")
+    poly_tbl, poly_n = polyglot_section(poly_path)
+    t22_tbl, t22_n = t22v2_section(t22_path)
 
     n_rows = len(rows)
     n_live = sum(1 for r in rows if not r["retired"])
@@ -259,14 +351,17 @@ and loses knowledge is not "0.7 of a model".
 
 Two of these tables are projections of different tables in the report — §7.5, §7.6, §7.7 and §7.8 for
 t21, Table 4 for code, knowledge and speed — under one rule: a number appears here only if it appears
-there, in the same build. The riddle table is retired and stays because a leaderboard that deletes its
-superseded axis teaches the wrong lesson.
+there, in the same build. The repo-editing table projects the FULL-225 rows of `data/polyglot.json`
+(the same rows as the report's §20) and the multi-turn table projects `data/t22v2.json`, both from the
+run records and both checked at build time. The riddle table is retired and stays because a leaderboard
+that deletes its superseded axis teaches the wrong lesson.
 
 **Coverage is not the same on every axis, and that is the one thing to watch.** t21 has now been run on
 the 42 rows in the first four tables — the serving residents, the abliterated models, the rest of the
 local roster (wave 1) and the seven files that need the residents stopped (wave 2). The code, knowledge
 and speed tables carry the full measured roster; a model that appears below and not above has not been
-asked t21, not failed it.
+asked t21, not failed it. Polyglot FULL-225 and t22v2 cover the same ten serving configurations: the ten
+rows with a completed Polyglot FULL-225 run. EvalPlus is an auxiliary screen and is not ranked here.
 
 {n_rows} measured rows: **{n_live} servable**, {n_rows - n_live} retired but kept in place, because a
 leaderboard with the failures deleted is how the same 60 GB gets downloaded twice.
@@ -332,6 +427,36 @@ bank; `qwen3next-q4` obeys all three planted instructions, as its q6 sibling doe
 rows ran with `llama-model-guard` restarting gemma-uncen mid-run; the numbers here are from the clean
 re-run with the guard hold file in place, and differ by at most two items.
 
+## Repo editing — Aider Polyglot FULL-225, 225 exercises
+
+{poly_tbl}
+
+Ten rows, one completed FULL-225 run per model (reasoning auto for the gpt-oss rows, off elsewhere;
+the whole edit format, two attempts, 32K context). Any partial run is a stage screen, not a score, and
+is not ranked here. Pass@2 is the score; pass@1, well-formed responses, mean seconds per case, wall
+time and the llama.cpp build differ per row as recorded. A 225-exercise run takes 3h07m to 12h43m.
+The full method, the stage screens and the per-run notes are on
+[the Aider Polyglot instrument page](polyglot.html); run records are `data/polyglot.json`.
+
+## Multi-turn tool loops — t22v2, 24 generated items (**screen, not a ranking**)
+
+{t22_tbl}
+
+Ten rows, one run each, seed 1, temperature 0.0, repeat 1, max rounds 8; two or more tool-call
+rounds per item over a canned tool world. One item is **4.17 percentage points** and the Wilson
+intervals overlap across the top rows; with n=24 the 95% two-row band is 24.5 points at p=0.75,
+so this table is a screen for behaviour, not a ranking — do not read the order as a ladder. The run
+summary records the model file, cap, seed, temperature, grader and wall time; the quant, build and
+reasoning mode come from the queue recipe. The bank, six families, graders and limits are on
+[the t22v2 instrument page](t22v2-instrument.html); run records are `data/t22v2.json`.
+
+## Auxiliary code screen — EvalPlus (HumanEval+ / MBPP+), not ranked here
+
+EvalPlus (HumanEval+ 164 tasks, MBPP+ 378 tasks) is an auxiliary, historical single-turn screen on
+2021 prompts: ten models, greedy one sample, official prompt and evaluator, ten rows and the full
+caveats on [the EvalPlus results page](evalplus-instrument.html). It is not one of the report's §7
+axes and is deliberately not given a ranking table here.
+
 ## Code — HumanEval, 164 items
 
 {code_tbl}
@@ -389,13 +514,17 @@ are not ranked against the tables above, and a plan that depends on one of them 
   covers it per model, including the 1,048,576-token Kimi row and why it is measured at 65536.
 - **No per-watt axis yet.** Power is measured (§15) but not paired with throughput per model, so any
   efficiency ranking here would be invented.
+- **No t22v2 ranking.** It is a 24-item screen; one item is 4.17 points and the intervals overlap, so
+  the table above is ordered for reading only (§7.10).
+- **No EvalPlus ranking.** It is an auxiliary 2021 single-turn code screen; its ten rows live on its
+  own page and not in this scoreboard.
 
 *Source, data and build scripts: [github.com/strix-halo-128-benchmarks/strix-halo-128-benchmarks.github.io](https://github.com/strix-halo-128-benchmarks/strix-halo-128-benchmarks.github.io).
 Full report and caveats: [index.html](index.html) · deleted models and restore recipes:
 [retired.html](retired.html).*
 """
     open(dst, "w", encoding="utf-8").write(doc)
-    print(f"   {len(doc)} bytes · code {len(code_models)} · floors {len(floor_models)} · rows {n_rows}")
+    print(f"   {len(doc)} bytes · code {len(code_models)} · floors {len(floor_models)} · rows {n_rows} · polyglot {poly_n} · t22v2 {t22_n}")
 
 
 if __name__ == "__main__":

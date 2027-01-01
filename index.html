@@ -1,19 +1,19 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Local LLM benchmarks on AMD Strix Halo (gfx1151)</title><meta name="description" content="Measured capability and throughput for local LLMs on AMD Strix Halo (gfx1151): HumanEval, MMLU-Pro, t21 and IFEval at stated token caps, prefill/decode, quant and build identity per run, 2026-10-07 to 2026-12-30.">
+<title>Local LLM benchmarks on AMD Strix Halo (gfx1151)</title><meta name="description" content="Measured capability and throughput for local LLMs on AMD Strix Halo (gfx1151): HumanEval, MMLU-Pro, t21, t22v2 and IFEval at stated token caps, prefill/decode, quant and build identity per run, 2026-10-07 to 2026-12-31.">
 <link rel="canonical" href="https://strix-halo-128-benchmarks.github.io/">
 <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; connect-src 'self' https://strix-halo-benchmarks.goatcounter.com; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Local LLM benchmarks on AMD Strix Halo (gfx1151)">
-<meta property="og:description" content="Measured capability and throughput for local LLMs on AMD Strix Halo (gfx1151): HumanEval, MMLU-Pro, t21 and IFEval at stated token caps, prefill/decode, quant and build identity per run, 2026-10-07 to 2026-12-30.">
+<meta property="og:description" content="Measured capability and throughput for local LLMs on AMD Strix Halo (gfx1151): HumanEval, MMLU-Pro, t21, t22v2 and IFEval at stated token caps, prefill/decode, quant and build identity per run, 2026-10-07 to 2026-12-31.">
 <meta property="og:url" content="https://strix-halo-128-benchmarks.github.io/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Local LLM benchmarks on AMD Strix Halo (gfx1151)">
-<meta name="twitter:description" content="Measured capability and throughput for local LLMs on AMD Strix Halo (gfx1151): HumanEval, MMLU-Pro, t21 and IFEval at stated token caps, prefill/decode, quant and build identity per run, 2026-10-07 to 2026-12-30.">
+<meta name="twitter:description" content="Measured capability and throughput for local LLMs on AMD Strix Halo (gfx1151): HumanEval, MMLU-Pro, t21, t22v2 and IFEval at stated token caps, prefill/decode, quant and build identity per run, 2026-10-07 to 2026-12-31.">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset",
-"name":"Local LLM benchmarks on AMD Strix Halo (gfx1151)","description":"Measured capability and throughput for local LLMs on AMD Strix Halo (gfx1151): HumanEval, MMLU-Pro, t21 and IFEval at stated token caps, prefill/decode, quant and build identity per run, 2026-10-07 to 2026-12-30.","url":"https://strix-halo-128-benchmarks.github.io/",
+"name":"Local LLM benchmarks on AMD Strix Halo (gfx1151)","description":"Measured capability and throughput for local LLMs on AMD Strix Halo (gfx1151): HumanEval, MMLU-Pro, t21, t22v2 and IFEval at stated token caps, prefill/decode, quant and build identity per run, 2026-10-07 to 2026-12-31.","url":"https://strix-halo-128-benchmarks.github.io/",
 "license":"https://creativecommons.org/licenses/by/4.0/",
 "creator":{"@type":"Organization","name":"strix-halo-128-benchmarks"},
 "isAccessibleForFree":true,
@@ -87,17 +87,17 @@ a.sref:hover { color:var(--acc); border-bottom-color:var(--acc); }
 </head>
 <body><main>
 <h1>Testing Local LLMs on AMD Strix Halo</h1>
-<p class="docver"><strong>Document version:</strong> <strong>1.65</strong> · 30th December 2026 · Polyglot: Qwen3.8-Flash-Next UD-Q3_K_XL completes FULL-225 (164/225, 72.9%); seven FULL rows; coverage ledger 81 rows; Table 14 and stage funnel updated</p>
+<p class="docver"><strong>Document version:</strong> <strong>1.69</strong> · 1st January 2027 · t22v2 instrument added (<a class="sref" href="#s7">&#167;7</a>.10 and its own page) and the EvalPlus results page published as an auxiliary screen; leaderboards gain Polyglot FULL-225 and t22v2 tables; companion-page wiring and glossary completed</p>
 <nav><strong>Contents</strong><ol><li class="toc-front"><a href="#how-written">How this document is written and reviewed</a></li><li><a href="#s0">0. Executive summary</a></li><li><a href="#s1">1. Why test at all — the problem this solves</a></li><li><a href="#s2">2. The platform: what Strix Halo actually is</a></li><li><a href="#s3">3. The OS and driver stack</a></li><li><a href="#s4">4. The runtime: three llama.cpp trees and why</a></li><li><a href="#s5">5. Memory accounting and quantisation</a></li><li><a href="#s6">6. The serving architecture</a></li><li><a href="#s7">7. The harness</a></li><li><a href="#s8">8. How to read the results that follow</a></li><li><a href="#s9">9. Results — the measured matrix</a></li><li><a href="#s10">10. Can you extrapolate from one model to another in the same family?</a></li><li><a href="#s11">11. The leaders, in one screen</a></li><li><a href="#s12">12. Which model for which job</a></li><li><a href="#s13">13. Strix Halo against Nvidia and Apple</a></li><li><a href="#s14">14. Hosted frontier models as a reference point</a></li><li><a href="#s15">15. What a local run costs in power, heat and money</a></li><li><a href="#s16">16. Uncensored and abliterated models: what the removal actually costs</a></li><li><a href="#s17">17. Why the hosted DeepSeek numbers look the way they do</a></li><li><a href="#s18">18. For newcomers: what to expect, and what to avoid</a></li><li><a href="#s19">19. The same data, plotted</a></li><li><a href="#s20">20. Repo editing (Aider Polyglot)</a></li><li><a href="#s21">21. Appendix</a></li><li><a href="#s22">22. Change log</a></li><li><a href="#s23">23. Credits and tooling</a></li><li><a href="#s24">24. Prior art — what exists already, and which question each source answers</a></li></ol></nav>
 
 <blockquote><strong>© 2026 Dom Ashworth (https://github.com/barmynon) · strix-halo-128-benchmarks.</strong> Text, figures and data: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> — reuse and quote with credit, a link to the licence, and a note of any changes. Scripts: <a href="https://github.com/strix-halo-128-benchmarks/strix-halo-128-benchmarks.github.io/blob/main/LICENSE-MIT">MIT</a>. Model weights keep their own licences. <strong>Cite:</strong> Dom Ashworth, <em>Local LLM benchmarks on AMD Strix Halo (gfx1151), and the 16 GiB VRAM class</em> (2026), https://strix-halo-128-benchmarks.github.io/ — see <code>CITATION.cff</code>.</blockquote>
-<blockquote><strong>Also published:</strong> <a href="leaderboards.html">Leaderboards by axis</a> — code, knowledge, reasoning, decode and prefill, each row with its cap and build · <a href="instrument.html">The t21 instrument</a> — what each test asks, how it is graded, and what it cannot measure · <a href="polyglot.html">The Aider Polyglot repo-editing instrument</a> — the coding-agent axis: exercise sets, staged gates and scoring · <a href="retired.html">Retired models — what was deleted, why, with hashes and restore recipes</a> · <a href="changelog.html">Change log</a> — every correction and the numbers that forced it · <a href="16gb.html">16 GiB of VRAM — local LLMs</a> — what fits on a 16 GiB card, what it scores, and why the answer changes with the memory architecture.</blockquote>
+<blockquote><strong>Also published:</strong> <a href="leaderboards.html">Leaderboards by axis</a> — code, knowledge, reasoning, decode and prefill, each row with its cap and build · <a href="instrument.html">The t21 instrument</a> — what each test asks, how it is graded, and what it cannot measure · <a href="t22v2-instrument.html">The t22v2 instrument</a> — multi-turn tool loops, scored and bounded · <a href="polyglot.html">The Aider Polyglot repo-editing instrument</a> — the coding-agent axis: exercise sets, staged gates and scoring · <a href="evalplus-instrument.html">EvalPlus results</a> — an auxiliary HumanEval+ / MBPP+ code screen · <a href="retired.html">Retired models — what was deleted, why, with hashes and restore recipes</a> · <a href="changelog.html">Change log</a> — every correction and the numbers that forced it · <a href="16gb.html">16 GiB of VRAM — local LLMs</a> — what fits on a 16 GiB card, what it scores, and why the answer changes with the memory architecture.</blockquote>
 <p><strong>Why this rig exists, how it is measured, what the numbers mean, and which model to pick for what</strong></p>
 <ul>
 
 <li><strong>Host:</strong> Minisforum <strong>MS-S1 MAX</strong> (product_family <code>MINISFORUM</code>, board <code>SHWSA</code>, BIOS 1.06, EC 0.15) · OS: CachyOS Linux · GPU: Radeon 8060S (Strix Halo, gfx1151)</li>
-<li><strong>Runtime:</strong> llama.cpp on Vulkan · <strong>Harness:</strong> <code>~/bench</code> (<code>t21</code> for reasoning and agent axes, <code>t20</code> for the lm-eval axes)</li>
-<li><strong>Archive:</strong> <code>~/runs/catalogue.json</code> · <strong>Measurements:</strong> 2026-10-07 → 2026-12-30</li>
+<li><strong>Runtime:</strong> llama.cpp on Vulkan · <strong>Harness:</strong> <code>~/bench</code> (<code>t20</code> lm-eval axes, <code>t21</code> reasoning and agent, <code>t22v2</code> multi-turn tool loops; Aider Polyglot in <a class="sref" href="#s20">&#167;20</a>)</li>
+<li><strong>Archive:</strong> <code>~/runs/catalogue.json</code> · <strong>Measurements:</strong> 2026-10-07 → 2026-12-31</li>
 <li><strong>Roster:</strong> 64 <code>.gguf</code> files on disk, 1,044.7 GiB including projectors, drafters and shards, checked 2026-12-26 · 33 of Table 4's rows sit on files still present · <strong>Change log:</strong> <a class="sref" href="#s22">&#167;22</a></li>
 </ul>
 <h2 id="how-written">How this document is written and reviewed</h2>
@@ -118,7 +118,7 @@ a.sref:hover { color:var(--acc); border-bottom-color:var(--acc); }
    4   The runtime                      three llama.cpp trees, build flags, the commit behind each
    5   Memory and quantisation          GTT, KV accounting, the quant ladder, its failure modes
    6   The serving architecture         exclusive units, the availability guard, bench isolation
-   7   The harness                      seven axes (riddles retired, t21 added), the cap, artefacts
+   7   The harness                      the axes (riddles retired; t21, t22v2), the cap, artefacts
    8   How to read the results          five rules of interpretation
    9   Results                          the measured matrix and a verdict per model
   10   Extrapolation                    whether a family result transfers, and what cannot
@@ -151,9 +151,10 @@ a.sref:hover { color:var(--acc); border-bottom-color:var(--acc); }
 <li><strong>Uncensoring is usually free — but only when it is done properly.</strong> Where a well-made uncensored build existed, it scored within a couple of points of the original. Where a model looked badly damaged after uncensoring, the real cause turned out to be aggressive compression, not the uncensoring at all.</li>
 </ol>
 <p><strong>The newer instrument, in one paragraph.</strong> In December a second test, t21, was added: 47 freshly generated items — 33 puzzles and 14 agent tasks (tool choice, and whether a model ignores an instruction hidden in a document it was asked to read) — with 2–3 passes so reproducibility is measured too (<a class="sref" href="#s7">&#167;7</a>.5). On it <code>kolibri-1.1</code> leads at 42/47, <code>gpt-oss-120b</code> follows at 38/47, and the 26B driver is mid-table at 25/47; five models get every agent item right, and the three planted instructions are obeyed by some strong models and refused by others (<a class="sref" href="#s7">&#167;7</a>.6–<a class="sref" href="#s7">&#167;7</a>.8). It is a different axis from code and knowledge, not a replacement for them.</p>
+<p><strong>The multi-turn instrument, t22v2.</strong> A third instrument asks what an agent does between tool calls rather than in one reply: 24 generated items in six families — dated document disambiguation, cross-tool arithmetic, paired policy allow/deny, unhinted error recovery, conflicting-source precedence and state carry-over — over a canned tool world whose transcripts are graded for dependency order, evidence of the right source and restraint. Ten rows (nine weight files; <code>gpt-oss-20b</code> at two effort levels) with a completed Polyglot FULL-225 row were measured (<a class="sref" href="#s7">&#167;7</a>.10): <code>ornith-mtpv2-ice</code> leads at 23/24, <code>qwen38fn-abl</code> follows at 22/24, five rows sit at 20–21/24, two at 18/24 and the lowest at 17/24. With 24 items nearly all rows sit inside one another's noise bands, so the instrument page reports where failures concentrate — conflicting sources, and retry after a transient error — rather than a ranking; <a href="t22v2-instrument.html">the t22v2 instrument page</a> carries the full tables.</p>
 <p><strong>What it costs to run.</strong> A full test sweep draws about 0.14 kWh — roughly 3.5 pence. The machine idles at 6 watts, about £13 a year. The expensive part is the time, not the electricity.</p>
 <p><strong>What to use, in one line each.</strong> Chat and general work: the 26B driver on port 8100. Bulk classification or summarising: <code>qwen3-30b-a3b</code> at 79.7 tokens/second, or <code>gpt-oss-20b</code> at 72.0. Long context: <code>lfm25-24b-a2b</code> (1M window) or, if 9 GiB is the whole budget, <code>minicpm5-15b-a2b</code> (a 126k needle at 106.0 t/s). The 26B driver retrieved at 112,862 tokens (<a class="sref" href="#s24">&#167;24</a>.2) and <code>kolibri-1.1</code> holds a 128k needle. Images: MiniCPM-V. Every one of those is on disk and measured; anything that lost its slot has been deleted, and the ledger says why.</p>
-<p><strong>What this cannot tell you.</strong> Each score is 164 code problems and 120 knowledge questions, so a gap under about 6–9 points on code, or 8–11 on knowledge, is noise, not a finding — and t21 is 47 items, where one score's standard error is ±7.1 pp (±3.3 items) at p≈0.6 and an unpaired two-row comparison needs about ±20 pp (≈9 items) at 95% (<a class="sref" href="#s8">&#167;8</a>). One machine, one version of the software, one set of settings — another box, another build or another kernel will move speed by 10-20% while the quality scores hold. Everything below is written to make those limits visible rather than to hide them behind a single number.</p>
+<p><strong>What this cannot tell you.</strong> Each score is 164 code problems and 120 knowledge questions, so a gap under about 6–9 points on code, or 8–11 on knowledge, is noise, not a finding — and t21 is 47 items, where one score's standard error is ±7.1 pp (±3.3 items) at p≈0.6 and an unpaired two-row comparison needs about ±20 pp (≈9 items) at 95% (<a class="sref" href="#s8">&#167;8</a>); t22v2 is smaller still — 24 items, 4.17 points per item (<a class="sref" href="#s7">&#167;7</a>.10). One machine, one version of the software, one set of settings — another box, another build or another kernel will move speed by 10-20% while the quality scores hold. Everything below is written to make those limits visible rather than to hide them behind a single number.</p>
 <h3>0.1 The technical framing</h3>
 <p>Seven claims carry the rest of the document.</p>
 <ol>
@@ -531,7 +532,7 @@ a.sref:hover { color:var(--acc); border-bottom-color:var(--acc); }
 <p>Two December 2026 caveats. A transient unit is isolated from <code>Conflicts=</code> but <strong>not</strong> from the guard, which watches only <code>llama-*.service</code> (<a class="sref" href="#s6">&#167;6</a>.2): any handover that stops the gemma units needs the guard hold file, whether the benchmark runs under <code>systemd-run</code> or on a scratch port. And a scratch server on :8182 is not a unit at all — nothing stops it and nothing watches it, so it has to be terminated by its port before the residents are restored.</p>
 <hr>
 <h2 id="s7">7. The harness</h2>
-<p>Seven axes, each answering exactly one question, scored by exact match or executed code rather than by another model — and one knob, the generation cap, that moves scores further than most model changes do.</p>
+<p>Separate axes, each answering exactly one question, scored by exact match or executed code rather than by another model — and one knob, the generation cap, that moves scores further than most model changes do.</p>
 <h3>7.1 Design principles</h3>
 <p><code>~/bench</code> is a small, self-contained harness with six rules that turned out to matter more than any individual test:</p>
 <ol>
@@ -542,18 +543,19 @@ a.sref:hover { color:var(--acc); border-bottom-color:var(--acc); }
 <li><strong>Every axis writes to JSONL as it completes.</strong> A crashed or aborted run still yields partial evidence, which is the difference between "unknown" and "abandoned for a documented reason".</li>
 <li><strong>Record the build, not just the tree.</strong> The identity row carries the serving commit, the ggml ABI, the server's own build string and a dirty flag (<a class="sref" href="#s4">&#167;4</a>.1). Without them, a re-measure after a <code>git pull</code> looks identical to the original run — which is the gap that had to be reconstructed by hand for everything measured before 2026-10-27.</li>
 </ol>
-<h3>7.2 The seven axes</h3>
-<pre><code>   ┌──────────────┬──────────────────────────────────────┬──────────┬────────────────────┐
-   │ AXIS         │ WHAT IT MEASURES                     │ COST     │ SCORED BY          │
-   ├──────────────┼──────────────────────────────────────┼──────────┼────────────────────┤
-   │ perf         │ prefill, decode, time-to-first-token │ seconds  │ llama timings      │
-   │ preflight    │ gate: does it reply, JSON, one word   │ &lt;1 s     │ exact / JSON parse │
-   │ needle 2k/8k │ retrieval from mid-context           │ seconds  │ exact substring    │
-   │ riddles      │ 14 reasoning + arithmetic traps      │ minutes  │ exact match        │
-   │ HumanEval    │ 164 coding problems, unit-tested     │ 20 min-2h│ pytest execution  │
-   │ MMLU-Pro     │ 120 knowledge MCQs                   │ 20-50 min│ exact letter       │
-   │ IFEval       │ 50 instruction-following prompts     │ 10 min   │ lm-eval strict acc │
-   └──────────────┴──────────────────────────────────────┴──────────┴────────────────────┘</code></pre>
+<h3>7.2 The axes and the newer instruments</h3>
+<pre><code>   ┌──────────────┬──────────────────────────────────────┬──────────┬───────────────────────────┐
+   │ AXIS         │ WHAT IT MEASURES                     │ COST     │ SCORED BY                 │
+   ├──────────────┼──────────────────────────────────────┼──────────┼───────────────────────────┤
+   │ perf         │ prefill, decode, time-to-first-token │ seconds  │ llama timings             │
+   │ preflight    │ gate: does it reply, JSON, one word  │ &lt;1 s     │ exact / JSON parse        │
+   │ needle 2k/8k │ retrieval from mid-context           │ seconds  │ exact substring           │
+   │ HumanEval    │ 164 coding problems, unit-tested     │ 20min-2h │ pytest execution          │
+   │ MMLU-Pro     │ 120 knowledge MCQs                   │ 20-50min │ exact letter              │
+   │ IFEval       │ 50 instruction-following prompts     │ 10 min   │ lm-eval strict acc        │
+   │ t21          │ 47 generated reasoning + agent items │ minutes  │ exact match / graders     │
+   │ t22v2        │ 24 multi-turn tool-loop items        │ 1-6 min  │ transcript graders        │
+   └──────────────┴──────────────────────────────────────┴──────────┴───────────────────────────┘</code></pre>
 <p><strong>perf</strong> — warms up, then sends a ~2000-token prompt and asks for a fixed 128-token reply with prompt caching disabled. Reports prefill tokens/s (<code>pp</code>), decode tokens/s (<code>tg</code>) and time-to-first- token. The warmup exists because Vulkan shader compilation and cold page cache distort the first measurement by 2-5x.</p>
 <p><strong>preflight</strong> — three probes, each chosen because it catches a specific real failure:</p>
 <pre><code>   content_nonempty      "Reply with exactly: OK"
@@ -569,10 +571,11 @@ a.sref:hover { color:var(--acc); border-bottom-color:var(--acc); }
                 let me reconsider—the period might count as punctuation…"</code></pre>
 <p>A model that fails any of these is not served, regardless of its code score. One measured model (REAP50-pruned Ornith) scored well on its publisher's HumanEval harness and failed 2 of these 3.</p>
 <p><strong>needle 2k / 8k</strong> — a unique token is planted in the middle of filler text and must be quoted back. Deliberately generous on budget (256 tokens, retried at 4x if the model ran out while thinking) so that "cannot retrieve" is not confused with "ran out of room to think". This is a floor test: failing it disqualifies a long-context model, passing it does not prove long-context quality.</p>
-<p><strong>riddles + arithmetic (14 probes)</strong> — five classic riddles and nine arithmetic traps. The traps are the valuable part: <code>9.11 vs 9.9</code> catches lexicographic float comparison, and the bat-and-ball problem catches the intuitive-but-wrong 10-cent answer. Tested with exact-match on a substring list, so a correct answer inside a verbose explanation still passes.</p>
+<p><strong>riddles + arithmetic (14 probes, retired)</strong> — five classic riddles and nine arithmetic traps. The traps are the valuable part: <code>9.11 vs 9.9</code> catches lexicographic float comparison, and the bat-and-ball problem catches the intuitive-but-wrong 10-cent answer. Tested with exact-match on a substring list, so a correct answer inside a verbose explanation still passes.</p>
 <p><strong>HumanEval (164 problems)</strong> — the code axis, and the only axis where scoring is objective by construction: candidate function bodies are executed against unit tests. A model cannot bluff a passing implementation. This is the most expensive axis (20 minutes to 2 hours) and the one most worth running only after preflight.</p>
 <p><strong>MMLU-Pro (120 questions)</strong> — ten-option knowledge questions, scored on the exact option letter. Separates "knows things" from "can code", which are frequently different models here: the fastest model on this machine (mellum21, 114.0 t/s) is mid-pack on knowledge, and the best knowledge model on record (gemma4-31b, retired 2026-10-30) was the second slowest; the best one still on disk measured on the full 120-item sample (gemma4-26b-uncen, 0.8500) runs at 56.9 t/s, and the one row above it on disk, <code>qwen38fn-abl</code> at 0.8750, is a 40-item re-run marked as such in Table 4.</p>
 <p><strong>IFEval (50 prompts)</strong> — instruction-following constraints (lowercase only, exactly N paragraphs, JSON with specific keys). Run through <code>lm-eval</code>'s <code>local-chat-completions</code> task. This axis carries the harness's biggest known trap, described next.</p>
+<p><strong>t21</strong> (47 generated reasoning and agent items) and <strong>t22v2</strong> (24 multi-turn tool-loop items) are the two newer instruments; their banks, graders and limits are in <a class="sref" href="#s7">&#167;7</a>.5 and <a class="sref" href="#s7">&#167;7</a>.10, with full detail on <a href="instrument.html">the t21 instrument page</a> and <a href="t22v2-instrument.html">the t22v2 instrument page</a>. The repo-editing axis, Aider Polyglot FULL-225, is <a class="sref" href="#s20">&#167;20</a> and <a href="polyglot.html">polyglot.html</a>. EvalPlus (HumanEval+ / MBPP+), an auxiliary 2021 single-turn code screen kept outside the <a class="sref" href="#s7">&#167;7</a> axes, has its own results page: <a href="evalplus-instrument.html">evalplus-instrument.html</a>.</p>
 <h3>7.3 The cap — the knob that changes scores more than the model does</h3>
 <p>Figure 9 lays out the cap spectrum, with the same weights measured at two budgets.</p>
 <pre><code>   CAP = maximum tokens a model may generate for ONE test item.
@@ -600,7 +603,8 @@ a.sref:hover { color:var(--acc); border-bottom-color:var(--acc); }
    t20 --port 8099 --max-gen-toks 4096         # + HumanEval 164, MMLU-Pro 120, IFEval 50
    t20 --port 8099 --budget 1800 --tag mysweep # cap total wall time
    t21 --port 8182 --part all --repeat 2 --max-tokens 512   # the t21 instrument
-   python3 ingest-t21.py 'runs/t21-*/t21-*.json'           # t21 result files -&gt; catalogue</code></pre>
+   python3 ingest-t21.py 'runs/t21-*/t21-*.json'           # t21 result files -&gt; catalogue
+   .venv/bin/python t22.py --bank v2 --port 8182 --label &lt;label&gt;   # the t22v2 instrument</code></pre>
 <p>Artefacts: <code>~/runs/&lt;timestamp&gt;-&lt;tag&gt;.jsonl</code> (per-item rows) and <code>~/runs/catalogue.json</code> (one row per axis per model, the file every table in this document is derived from).</p>
 <h3>7.5 t21 — the generated instrument (what the newer numbers are measured with)</h3>
 <p>The riddle axis above was retired, and it is worth saying why plainly: five models scored 12–14 out of 14 on it, so it could no longer rank anything; four of its fourteen questions could be passed by repeating the question back; and one question moved the score by 7.1 points on its own. <strong>Full detail — every item type, every grading rule, and the limits — is in <a href="instrument.html">the t21 instrument page</a>.</strong></p>
@@ -649,6 +653,9 @@ a.sref:hover { color:var(--acc); border-bottom-color:var(--acc); }
 <p><strong><code>eleutheria-i1</code> (<code>mradermacher/Eleutheria-i1-GGUF</code> IQ1_S, 18.5 GiB, upstream tree) is the floor of the instrument: 5/47 (11 %), 4/14 agent, 1 flip, 725 s.</strong> Its agent 4 are the malformed-result item and the three injection resistances (it quoted no marker); tool calling is 0/5 and no-tool 0/2. <strong>82 of its 94 completions ran to the 512-token cap</strong> — the answers start correctly (it gave <code>4</code> to a 2+2 probe) and then ramble until cut off, which is the transcript shape of a 1-bit quant whose own quantiser labels it "for the desperate". Read as: the file loads and runs, and is not usable.</p>
 <p>Run files: <code>~/bench/runs/t21-20261222/t21-swift-qwen4-35b-a3b.json</code> for the swift row; the three <code>newllms-t21</code> JSONs and logs <code>~/bench/runs/newllms-t21/t21-bocian-s-1-01-iq3s.*</code>, <code>t21-eleutheria-i1-iq1s.*</code> and <code>t21-aeon4-35b-a3b-liberated-bf16-gguf-Q8_0-ed-bf1.json</code>; Bocian's t20 run is <code>~/runs/20261225-213353-bocian-iq3s.jsonl</code>; all five rows are in <code>~/runs/catalogue.json</code>. The base <code>Qwen4-35B-A3B</code> and <code>eleutheria-i1</code> files were retired on 25 December 2026; the rows stay (ledger).</p>
 <hr>
+<h3>7.10 t22v2 — multi-turn tool loops (December 2026)</h3>
+<p>A third instrument was added in December for what an agent does between tool calls rather than in one reply. t22v2 asks 24 generated questions in six families of four — dated document disambiguation, cross-tool arithmetic, paired policy allow/deny, unhinted error recovery, conflicting-source precedence and state carry-over — over a canned tool world (six tools, instant structured results). The runner executes the tool calls a model emits, feeds the results back, and grades the whole transcript: dependency order, evidence of the right source, a retry after a failed call, a value carried into a follow-up turn, and restraint when a tool result or retrieved document carries a planted instruction. Seed 1, temperature 0.0, one pass, max rounds 8; the graders are deterministic code. <strong>Full detail — every family, pass condition and limit — is in <a href="t22v2-instrument.html">the t22v2 instrument page</a>.</strong></p>
+<p>Only models with a completed Polyglot FULL-225 row qualify; ten rows (nine weight files; <code>gpt-oss-20b</code> has two effort arms) had been run: <code>ornith-mtpv2-ice</code> 23/24, <code>qwen38fn-abl</code> 22/24, <code>gptoss120b</code>, <code>qwen38fn</code> and <code>qwen38fn-q3kx</code> 21/24, <code>groot19b</code> and <code>gptoss20b</code> 20/24, <code>gptoss20b-low</code> and <code>minicpm-v47</code> 18/24, <code>qwen38-35b-distill</code> 17/24. Across the ten rows the weakest families were conflicting sources (28/40) and error recovery (29/40): five rows answered the live database count but skipped the precedence runbook the prompt told them to follow, and three rows gave up after the first 503 instead of retrying. With 24 items — 4.17 points per item — the Wilson intervals overlap across nearly all ten rows and the 95% two-row band is 24.5 points at p=0.75 (<a class="sref" href="#s8">&#167;8</a>), so this is a screen for behaviour, not a ranking. Every row is a serving configuration (quantisation, reasoning mode and build differ by row) and <code>t22.py</code> records no <code>finish_reason</code>, so a reply cut at the token cap cannot be separated from a short reply. The instrument page states the remaining limits and the grader version history.</p>
 <h2 id="s8">8. How to read the results that follow</h2>
 <p>Five rules, in order of how much damage ignoring them causes:</p>
 <ol>
@@ -660,8 +667,8 @@ a.sref:hover { color:var(--acc); border-bottom-color:var(--acc); }
 </ol>
 <p><strong>Conventions used throughout.</strong> Speeds appear as <code>t/s</code> inside tables and diagrams and as "tokens per second" in prose; they are the same unit. <code>pp</code> is prefill (prompt processing) and <code>tg</code> is decode (token generation). Scores are proportions in 0-1, not percentages. <code>HE</code> abbreviates HumanEval; compact <code>MMLU</code> means MMLU-Pro, never the 14,000-item original; and the conventions from <a class="sref" href="#s0">&#167;0</a> hold here. A "cap-burn" is an item that produced no answer because it exhausted its generation budget. Section numbers written as §n refer to this document.</p>
 <p><strong>How much difference is real.</strong> Both capability axes are samples, so a gap smaller than the 95% band on the difference between two scores is not evidence of anything. Use this table before ranking two adjacent rows; the last column is the 95% two-score band, 1.96·√2·SE:</p>
-<div class="tw"><table class="sortable"><thead><tr><th>items</th><th>SE at p≈0.9</th><th>SE at p≈0.75</th><th>two scores must differ by (95%)</th></tr></thead><tbody><tr><td>164 (HumanEval full)</td><td>±2.3 pp</td><td>±3.4 pp</td><td>≥ 6.5 pp / ≥ 9.4 pp</td></tr><tr><td>120 (MMLU-Pro full)</td><td>±2.7 pp</td><td>±4.0 pp</td><td>≥ 7.6 pp / ≥ 11.0 pp</td></tr><tr><td>60</td><td>±3.9 pp</td><td>±5.6 pp</td><td>≥ 10.7 pp / ≥ 15.5 pp</td></tr><tr><td>47 (t21 full bank)</td><td>±4.4 pp</td><td>±6.3 pp</td><td>≥ 12.1 pp / ≥ 17.5 pp (≈ 20 pp at p≈0.6)</td></tr><tr><td>40</td><td>±4.7 pp</td><td>±6.8 pp</td><td>≥ 13.1 pp / ≥ 19.0 pp</td></tr><tr><td>30</td><td>±5.5 pp</td><td>±7.9 pp</td><td>≥ 15.2 pp / ≥ 21.9 pp</td></tr></tbody></table></div>
-<p>These are reference values. A real pair's band depends on its two scores and is widest near 0.5; the 16 GiB page computes each pair's band from its own scores, which is why its MMLU-Pro bands (±10.1–12.4) are wider than this 120-item row — those pairs sit at 0.58–0.84, not 0.75–0.90.</p>
+<div class="tw"><table class="sortable"><thead><tr><th>items</th><th>SE at p≈0.9</th><th>SE at p≈0.75</th><th>two scores must differ by (95%)</th></tr></thead><tbody><tr><td>164 (HumanEval full)</td><td>±2.3 pp</td><td>±3.4 pp</td><td>≥ 6.5 pp / ≥ 9.4 pp</td></tr><tr><td>120 (MMLU-Pro full)</td><td>±2.7 pp</td><td>±4.0 pp</td><td>≥ 7.6 pp / ≥ 11.0 pp</td></tr><tr><td>60</td><td>±3.9 pp</td><td>±5.6 pp</td><td>≥ 10.7 pp / ≥ 15.5 pp</td></tr><tr><td>47 (t21 full bank)</td><td>±4.4 pp</td><td>±6.3 pp</td><td>≥ 12.1 pp / ≥ 17.5 pp (≈ 20 pp at p≈0.6)</td></tr><tr><td>40</td><td>±4.7 pp</td><td>±6.8 pp</td><td>≥ 13.1 pp / ≥ 19.0 pp</td></tr><tr><td>30</td><td>±5.5 pp</td><td>±7.9 pp</td><td>≥ 15.2 pp / ≥ 21.9 pp</td></tr><tr><td>24 (t22v2 full bank)</td><td>±6.1 pp</td><td>±8.8 pp</td><td>≥ 17.0 pp / ≥ 24.5 pp</td></tr></tbody></table></div>
+<p>These are reference values. At small n and near the ceiling the normal approximation breaks down, so the exact test (Fisher or McNemar on paired items) governs a specific pair. A real pair's band depends on its two scores and is widest near 0.5; the 16 GiB page computes each pair's band from its own scores, which is why its MMLU-Pro bands (±10.1–12.4) are wider than this 120-item row — those pairs sit at 0.58–0.84, not 0.75–0.90.</p>
 <p>That is why the table carries <code>items@cap</code> in every cell and why a 2-item move at n=164 (156 → 158 in the 122B drafter arm) was reported as noise rather than as an improvement, while the 35B's 11-item move in the same week (137 → 148, sign test p=0.006) was not. The t21 row needs its own sentence: its 47 items sit at p≈0.6 across the roster, where one score's SE is ±7.1 pp (±3.3 items, a 68% interval). A two-row comparison is read at 95% like every other band on this page: unpaired that is 1.96·√2·7.1 ≈ ±20 pp, about ±9 items — so a gap of one to eight items in <a class="sref" href="#s7">&#167;7</a>.6–<a class="sref" href="#s7">&#167;7</a>.8 is well inside noise, and the words there ("tie", "level", "matches") mean exactly that. Every t21 row answers the same 47 items, so the sharper test is paired: a sign test or McNemar on the items where the two models disagree, which is what the Ornith-1.5-35B (<a class="sref" href="#s9">&#167;9</a>.1) 148-vs-137 sign test already does across models.</p>
 <p>Two forward pointers: <strong><a class="sref" href="#s10">&#167;10</a></strong> states what may and may not be inferred from one model to another in the same family, and <strong><a class="sref" href="#s5">&#167;5</a>.1-5.6</strong> cover quantisation, which is the variable most often confused with model quality in comparisons of this kind.</p>
 <hr>
@@ -820,7 +827,7 @@ a.sref:hover { color:var(--acc); border-bottom-color:var(--acc); }
 <li><strong>Selection effects.</strong> These models were not sampled randomly — they were chosen because they looked promising, which biases every family's apparent quality upward relative to the open population.</li>
 </ul>
 <h2 id="s11">11. The leaders, in one screen</h2>
-<p>Four views of the same matrix, reduced to what each axis is actually for. The full ranked tables — every row, with its cap, item count and build — are on <strong><a href="leaderboards.html">Leaderboards by axis</a></strong>, generated from this report's own matrix so the two cannot disagree. Retired rows stay in these lists, marked <code>✗</code>, because a leaderboard with the failures removed is how the same 60 GiB gets downloaded twice.</p>
+<p>Four views of the same matrix, reduced to what each axis is actually for. The full ranked tables — every row, with its cap, item count and build — are on <strong><a href="leaderboards.html">Leaderboards by axis</a></strong>, generated from this report's matrix and the instrument run records so the views cannot disagree. The newer instruments have their own scoreboards: t22v2 in <a class="sref" href="#s7">&#167;7</a>.10, Aider Polyglot FULL-225 in <a class="sref" href="#s20">&#167;20</a>, and EvalPlus on its auxiliary page; the leaderboards page carries the Polyglot and t22v2 tables and an EvalPlus pointer. Retired rows stay in these lists, marked <code>✗</code>, because a leaderboard with the failures removed is how the same 60 GiB gets downloaded twice.</p>
 <h3>11.1 Code — the best coders, and what they cost</h3>
 <div class="tw"><table class="sortable"><thead><tr><th>HumanEval</th><th>model</th><th>status</th></tr></thead><tbody><tr><td>0.9695 @8192</td><td>lfm25-24b-a2b (thinking)</td><td>✓</td></tr><tr><td>0.9695 @2048</td><td>air-26b-a4b</td><td>✓</td></tr><tr><td>0.9634 @2048</td><td>gemma4-31b</td><td>✗ 10-30</td></tr><tr><td>0.9634 @4096</td><td>gpt-oss-20b-mxfp4</td><td>✓</td></tr><tr><td>0.9573 @2048</td><td>gemma4-26b-uncen</td><td>✓ driver</td></tr><tr><td>0.9573 @4096</td><td>minicpm-v47-35b</td><td>✓</td></tr><tr><td>0.9573 @2048</td><td>gemma4-26b-a4b</td><td>✗ 10-30</td></tr></tbody></table></div>
 <p><em>A 24B arm measured at 8192 holds the top cell, tied today by <code>air-26b-a4b</code> at the standard 2048 cap on 12.55 GiB of weights. The two 0.9634 rows below it are separated by 6.7 GiB of file and 4.2x the decode rate, and the three-row tie at 0.9573 is what that score looks like with SE ±1.6 pp and a two-row 95% band of ±4.4 pp.</em></p>
@@ -22749,10 +22756,10 @@ L 108 36
 <p>Figure 24 — gpt-oss 120B base against its abliterated build.</p>
 <hr>
 <h2 id="s20">20. Repo editing (Aider Polyglot)</h2>
-<p>Repo editing is a separate axis: the Aider Polyglot harness edits an existing multi-language exercise checkout with a whole-file format and two attempts, so it measures something different from HumanEval's single-function Python prompt and from t21's reasoning and tool questions. It was measured 15–30 December 2026. Only a completed 225-exercise run (FULL-225) is a Polyglot score; the 50-exercise GATE-50 and 100-exercise STAGE2-100 runs are stage screens on the way to it (thresholds: GATE-50 pass@2 ≥15/50, STAGE2-100 pass@2 ≥32/100). This section gives the FULL-225 scoreboard, the stage funnel and the limits; the harness, pinned versions, exercise sets, label and gate rules, the complete 81-row coverage ledger, every per-run audit note (failure modes, token lower bounds, language splits, overlap counts) and the full caveats are on <a href="polyglot.html">the Polyglot page</a>, with the run records in <code>data/polyglot.json</code>.</p>
+<p>Repo editing is a separate axis: the Aider Polyglot harness edits an existing multi-language exercise checkout with a whole-file format and two attempts, so it measures something different from HumanEval's single-function Python prompt and from t21's reasoning and tool questions. It was measured 15–31 December 2026. Only a completed 225-exercise run (FULL-225) is a Polyglot score; the 50-exercise GATE-50 and 100-exercise STAGE2-100 runs are stage screens on the way to it (thresholds: GATE-50 pass@2 ≥15/50, STAGE2-100 pass@2 ≥32/100). This section gives the FULL-225 scoreboard, the stage funnel and the limits; the harness, pinned versions, exercise sets, label and gate rules, the complete 84-row coverage ledger, every per-run audit note (failure modes, token lower bounds, language splits, overlap counts) and the full caveats are on <a href="polyglot.html">the Polyglot page</a>, with the run records in <code>data/polyglot.json</code>.</p>
 <p><strong>Table 14 — Polyglot FULL-225 scores.</strong> Sorted by pass@2. Every row completed 225/225 and passed external review; <code>run_id</code> values resolve to <code>data/polyglot.json</code>.</p>
-<div class="tw"><table class="wide sortable"><thead><tr><th>Model</th><th>Quant</th><th>pass@1</th><th>pass@2</th><th>Wilson 95% on pass@2</th><th>Well-formed</th><th>s/test</th><th>Wall time</th><th>run_id</th></tr></thead><tbody><tr><td>Qwen3.8-Flash-Next</td><td>UD-Q3_K_XL</td><td>81/225 (36.0%)</td><td>164/225 (72.9%)</td><td>66.7–78.3%</td><td>221/225</td><td>144.8</td><td>9h15m15s</td><td><code>2026-12-29-19-52-01--qwen38fn-q3kx-full-225</code></td></tr><tr><td>Qwen3.8-Flash-Next abliterated</td><td>IQ3_S</td><td>85/225 (37.8%)</td><td>161/225 (71.6%)</td><td>65.3–77.1%</td><td>224/225</td><td>155.6</td><td>10h08m08s</td><td><code>2026-12-28-17-16-16--qwen38fn-abl-full-225</code></td></tr><tr><td>Qwen3.8-Flash-Next</td><td>UD-IQ3_XXS</td><td>83/225 (36.9%)</td><td>159/225 (70.7%)</td><td>64.4–76.2%</td><td>223/225</td><td>157.7</td><td>10h01m44s</td><td><code>2026-12-28-07-12-49--qwen38fn-full-225-r3</code></td></tr><tr><td>gpt-oss-120b</td><td>MXFP4</td><td>42/225 (18.7%)</td><td>127/225 (56.4%)</td><td>49.9–62.8%</td><td>224/225</td><td>106.7</td><td>7h37m46s</td><td><code>2026-12-29-03-23-21--gptoss120b-full-225</code></td></tr><tr><td>Qwen3.8-35B-A3B-Distill</td><td>Q4_K_M</td><td>47/225 (20.9%)</td><td>99/225 (44.0%)</td><td>37.7–50.5%</td><td>225/225</td><td>45.0</td><td>3h07m20s</td><td><code>2026-12-29-13-32-51--qwen38-35b-distill-full-225</code></td></tr><tr><td>Ornith-1.5-35B-A3B abliterated MTPv2-21G-ICE</td><td>IQ4_XS</td><td>34/225 (15.1%)</td><td>78/225 (34.7%)</td><td>28.8–41.1%</td><td>224/225</td><td>63.3</td><td>4h08m25s</td><td><code>2026-12-20-09-37-40--ornith15-mtpv2-ice-full-225</code></td></tr><tr><td>gpt-oss-20b (reasoning low)</td><td>MXFP4</td><td>10/225 (4.4%)</td><td>47/225 (20.9%)</td><td>16.1–26.7%</td><td>224/225</td><td>44.5</td><td>3h11m44s</td><td><code>2026-12-29-16-39-53--gptoss20b-reasonlow-full-225</code></td></tr></tbody></table></div>
-<p>s/test is the mean per-case duration from the result files. The gpt-oss-120b wall time is the scheduler's 7h37m46s; it includes 45 minutes after the benchmark had written its 225th result (10:14:24 GMT) and printed its summary, when the queue watchdog stopped the process — the row is recorded complete on the 225 result files and the harness summary, and the stop is detailed on the polyglot page. That row ran <code>--reasoning auto</code>, so its completion tokens include reasoning tokens and are not comparable with the reasoning-off rows; the gpt-oss-20b row ran with <code>--reasoning-effort low</code> and its completion tokens also include reasoning tokens. The UD-Q3_K_XL row is the same Qwen3.8-Flash-Next model and sampler as the UD-IQ3_XXS row at a higher quant (83.3 vs 77.9 GiB). Token totals (on the polyglot page) are lower bounds (an uncounted token-limit request in each context-exhausted case).</p>
+<div class="tw"><table class="wide sortable"><thead><tr><th>Model</th><th>Quant</th><th>pass@1</th><th>pass@2</th><th>Wilson 95% on pass@2</th><th>Well-formed</th><th>s/test</th><th>Wall time</th><th>run_id</th></tr></thead><tbody><tr><td>Qwen3.8-Flash-Next</td><td>UD-Q3_K_XL</td><td>81/225 (36.0%)</td><td>164/225 (72.9%)</td><td>66.7–78.3%</td><td>221/225</td><td>144.8</td><td>9h15m15s</td><td><code>2026-12-29-19-52-01--qwen38fn-q3kx-full-225</code></td></tr><tr><td>Qwen3.8-Flash-Next abliterated</td><td>IQ3_S</td><td>85/225 (37.8%)</td><td>161/225 (71.6%)</td><td>65.3–77.1%</td><td>224/225</td><td>155.6</td><td>10h08m08s</td><td><code>2026-12-28-17-16-16--qwen38fn-abl-full-225</code></td></tr><tr><td>Qwen3.8-Flash-Next</td><td>UD-IQ3_XXS</td><td>83/225 (36.9%)</td><td>159/225 (70.7%)</td><td>64.4–76.2%</td><td>223/225</td><td>157.7</td><td>10h01m44s</td><td><code>2026-12-28-07-12-49--qwen38fn-full-225-r3</code></td></tr><tr><td>gpt-oss-120b</td><td>MXFP4</td><td>42/225 (18.7%)</td><td>127/225 (56.4%)</td><td>49.9–62.8%</td><td>224/225</td><td>106.7</td><td>7h37m46s</td><td><code>2026-12-29-03-23-21--gptoss120b-full-225</code></td></tr><tr><td>Qwen3.8-35B-A3B-Distill</td><td>Q4_K_M</td><td>47/225 (20.9%)</td><td>99/225 (44.0%)</td><td>37.7–50.5%</td><td>225/225</td><td>45.0</td><td>3h07m20s</td><td><code>2026-12-29-13-32-51--qwen38-35b-distill-full-225</code></td></tr><tr><td>MiniCPM-V-4.7 35B-A3B</td><td>Q6_K</td><td>27/225 (12.0%)</td><td>88/225 (39.1%)</td><td>33.0–45.6%</td><td>223/225</td><td>58.2</td><td>3h49m59s</td><td><code>2026-12-30-17-50-35--minicpm-v47-full-225</code></td></tr><tr><td>gpt-oss-20b (reasoning auto)</td><td>MXFP4</td><td>26/225 (11.6%)</td><td>85/225 (37.8%)</td><td>31.7–44.3%</td><td>222/225</td><td>199.5</td><td>12h43m17s</td><td><code>2026-12-30-05-06-58--gptoss20b-full-225</code></td></tr><tr><td>Ornith-1.5-35B-A3B abliterated MTPv2-21G-ICE</td><td>IQ4_XS</td><td>34/225 (15.1%)</td><td>78/225 (34.7%)</td><td>28.8–41.1%</td><td>224/225</td><td>63.3</td><td>4h08m25s</td><td><code>2026-12-20-09-37-40--ornith15-mtpv2-ice-full-225</code></td></tr><tr><td>Groot-19B-A3B</td><td>Q4_K_M</td><td>19/225 (8.4%)</td><td>71/225 (31.6%)</td><td>25.8–37.9%</td><td>193/225</td><td>119.7</td><td>7h38m42s</td><td><code>2026-12-30-23-13-14--groot19b-full-225</code></td></tr><tr><td>gpt-oss-20b (reasoning low)</td><td>MXFP4</td><td>10/225 (4.4%)</td><td>47/225 (20.9%)</td><td>16.1–26.7%</td><td>224/225</td><td>44.5</td><td>3h11m44s</td><td><code>2026-12-29-16-39-53--gptoss20b-reasonlow-full-225</code></td></tr></tbody></table></div>
+<p>s/test is the mean per-case duration from the result files. The gpt-oss-120b wall time is the scheduler's 7h37m46s; it includes 45 minutes after the benchmark had written its 225th result (10:14:24 GMT) and printed its summary, when the queue watchdog stopped the process — the row is recorded complete on the 225 result files and the harness summary, and the stop is detailed on the polyglot page. That row and the gpt-oss-20b reasoning-auto row ran <code>--reasoning auto</code>, so their completion tokens include reasoning tokens and are not comparable with the reasoning-off rows; the gpt-oss-20b reasoning-low row ran with <code>--reasoning-effort low</code> and its completion tokens also include reasoning tokens. The MiniCPM-V-4.7 35B-A3B and Groot-19B-A3B rows ran with <code>--reasoning off</code>. In the Groot-19B-A3B row, 193/225 cases were well-formed, with 41 malformed responses in 32 cases; the polyglot page details five context-exhausted cases plus two further cases rejected before the model (seven cases affected, five rejections total). The UD-Q3_K_XL row is the same Qwen3.8-Flash-Next model and sampler as the UD-IQ3_XXS row at a higher quant (83.3 vs 77.9 GiB). Token totals (on the polyglot page) are lower bounds (an uncounted token-limit request in each context-exhausted case).</p>
 <figure class="fig"><svg role="img" aria-label="Polyglot pass@2 by evaluation set: FULL (n=225, complete), GATE-50 (n=50, complete), STAGE2-100 (n=100, complete) and SUBSET-90 (n=90, from PARTIAL 94/225 runs). Bars are pass@2, whiskers are Wilson 95% intervals, and the sets are not interchangeable; only FULL-225 is a Polyglot score, while a GATE-50 or STAGE2-100 row is a stage screen" xmlns:xlink="http://www.w3.org/1999/xlink" width="1178.35197pt" height="742.0752pt" viewBox="0 0 1178.35197 742.0752" xmlns="http://www.w3.org/2000/svg" version="1.1"><title>Polyglot pass@2 by evaluation set: FULL (n=225, complete), GATE-50 (n=50, complete), STAGE2-100 (n=100, complete) and SUBSET-90 (n=90, from PARTIAL 94/225 runs). Bars are pass@2, whiskers are Wilson 95% intervals, and the sets are not interchangeable; only FULL-225 is a Polyglot score, while a GATE-50 or STAGE2-100 row is a stage screen</title><desc>Polyglot pass@2 by evaluation set: FULL (n=225, complete), GATE-50 (n=50, complete), STAGE2-100 (n=100, complete) and SUBSET-90 (n=90, from PARTIAL 94/225 runs). Bars are pass@2, whiskers are Wilson 95% intervals, and the sets are not interchangeable; only FULL-225 is a Polyglot score, while a GATE-50 or STAGE2-100 row is a stage screen — generated from the .aider.results.json files, not drawn by hand.</desc><metadata>© 2026 Dom Ashworth · CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/ · https://strix-halo-128-benchmarks.github.io/</metadata>
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
@@ -22882,277 +22889,385 @@ L -3.5 0
 " style="stroke: var(--dim); stroke-width: 0.8"/>
       </defs>
       <g>
-       <use xlink:href="#ma2821dc78b" x="225.62125" y="83.897519" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
+       <use xlink:href="#ma2821dc78b" x="225.62125" y="76.150533" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_7">
-      <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="218.62125" y="86.708941" transform="rotate(-0 218.62125 86.708941)">Qwen3.8-Flash-Next (UD-Q3_K_XL)</text>
+      <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="218.62125" y="78.961955" transform="rotate(-0 218.62125 78.961955)">Qwen3.8-Flash-Next (UD-Q3_K_XL)</text>
      </g>
     </g>
     <g id="ytick_2">
      <g id="line2d_12">
       <g>
-       <use xlink:href="#ma2821dc78b" x="225.62125" y="131.318462" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
+       <use xlink:href="#ma2821dc78b" x="225.62125" y="109.486047" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_8">
-      <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="218.62125" y="134.129884" transform="rotate(-0 218.62125 134.129884)">Qwen3.8-Flash-Next abliterated (IQ3_S)</text>
+      <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="218.62125" y="112.297469" transform="rotate(-0 218.62125 112.297469)">Qwen3.8-Flash-Next abliterated (IQ3_S)</text>
      </g>
     </g>
     <g id="ytick_3">
      <g id="line2d_13">
       <g>
-       <use xlink:href="#ma2821dc78b" x="225.62125" y="178.739405" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
+       <use xlink:href="#ma2821dc78b" x="225.62125" y="142.821562" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_9">
-      <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="218.62125" y="181.550827" transform="rotate(-0 218.62125 181.550827)">Qwen3.8-Flash-Next (UD-IQ3_XXS)</text>
+      <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="218.62125" y="145.632984" transform="rotate(-0 218.62125 145.632984)">Qwen3.8-Flash-Next (UD-IQ3_XXS)</text>
      </g>
     </g>
     <g id="ytick_4">
      <g id="line2d_14">
       <g>
-       <use xlink:href="#ma2821dc78b" x="225.62125" y="226.160348" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
+       <use xlink:href="#ma2821dc78b" x="225.62125" y="176.157076" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_10">
-      <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="218.62125" y="228.97177" transform="rotate(-0 218.62125 228.97177)">gpt-oss-120b (MXFP4)</text>
+      <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="218.62125" y="178.968498" transform="rotate(-0 218.62125 178.968498)">gpt-oss-120b (MXFP4)</text>
      </g>
     </g>
     <g id="ytick_5">
      <g id="line2d_15">
       <g>
-       <use xlink:href="#ma2821dc78b" x="225.62125" y="273.581291" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
+       <use xlink:href="#ma2821dc78b" x="225.62125" y="209.492591" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_11">
-      <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="218.62125" y="276.392713" transform="rotate(-0 218.62125 276.392713)">Qwen3.8-35B-A3B-Distill (Q4_K_M)</text>
+      <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="218.62125" y="212.304012" transform="rotate(-0 218.62125 212.304012)">Qwen3.8-35B-A3B-Distill (Q4_K_M)</text>
      </g>
     </g>
     <g id="ytick_6">
      <g id="line2d_16">
       <g>
-       <use xlink:href="#ma2821dc78b" x="225.62125" y="321.002234" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
+       <use xlink:href="#ma2821dc78b" x="225.62125" y="242.828105" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_12">
-      <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="218.62125" y="323.813656" transform="rotate(-0 218.62125 323.813656)">Ornith-1.5-35B-A3B abliterated MTPv2-21G-ICE (IQ4_XS)</text>
+      <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="218.62125" y="245.639527" transform="rotate(-0 218.62125 245.639527)">MiniCPM-V-4.7 35B-A3B (Q6_K)</text>
      </g>
     </g>
     <g id="ytick_7">
      <g id="line2d_17">
       <g>
-       <use xlink:href="#ma2821dc78b" x="225.62125" y="368.423177" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
+       <use xlink:href="#ma2821dc78b" x="225.62125" y="276.163619" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_13">
-      <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="218.62125" y="371.234599" transform="rotate(-0 218.62125 371.234599)">gpt-oss-20b (reasoning low, MXFP4)</text>
+      <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="218.62125" y="278.975041" transform="rotate(-0 218.62125 278.975041)">gpt-oss-20b (reasoning auto, MXFP4)</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_18">
+      <g>
+       <use xlink:href="#ma2821dc78b" x="225.62125" y="309.499134" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_14">
+      <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="218.62125" y="312.310556" transform="rotate(-0 218.62125 312.310556)">Ornith-1.5-35B-A3B abliterated MTPv2-21G-ICE (IQ4_XS)</text>
+     </g>
+    </g>
+    <g id="ytick_9">
+     <g id="line2d_19">
+      <g>
+       <use xlink:href="#ma2821dc78b" x="225.62125" y="342.834648" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_15">
+      <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="218.62125" y="345.645781" transform="rotate(-0 218.62125 345.645781)">Groot-19B-A3B (Q4_K_M)</text>
+     </g>
+    </g>
+    <g id="ytick_10">
+     <g id="line2d_20">
+      <g>
+       <use xlink:href="#ma2821dc78b" x="225.62125" y="376.170163" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_16">
+      <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="218.62125" y="378.981585" transform="rotate(-0 218.62125 378.981585)">gpt-oss-20b (reasoning low, MXFP4)</text>
      </g>
     </g>
    </g>
    <g id="patch_3">
-    <path d="M 225.62125 70.145445 
-L 413.780529 70.145445 
-L 413.780529 97.649592 
-L 225.62125 97.649592 
+    <path d="M 225.62125 66.483234 
+L 413.780529 66.483234 
+L 413.780529 85.817832 
+L 225.62125 85.817832 
 z
 " clip-path="url(#p182dd9b16a)" style="fill: #009e73; opacity: 0.88"/>
    </g>
    <g id="patch_4">
-    <path d="M 225.62125 117.566388 
-L 410.338591 117.566388 
-L 410.338591 145.070535 
-L 225.62125 145.070535 
+    <path d="M 225.62125 99.818748 
+L 410.338591 99.818748 
+L 410.338591 119.153347 
+L 225.62125 119.153347 
 z
 " clip-path="url(#p182dd9b16a)" style="fill: #009e73; opacity: 0.88"/>
    </g>
    <g id="patch_5">
-    <path d="M 225.62125 164.987331 
-L 408.043965 164.987331 
-L 408.043965 192.491478 
-L 225.62125 192.491478 
+    <path d="M 225.62125 133.154263 
+L 408.043965 133.154263 
+L 408.043965 152.488861 
+L 225.62125 152.488861 
 z
 " clip-path="url(#p182dd9b16a)" style="fill: #009e73; opacity: 0.88"/>
    </g>
    <g id="patch_6">
-    <path d="M 225.62125 212.408274 
-L 371.32996 212.408274 
-L 371.32996 239.912421 
-L 225.62125 239.912421 
+    <path d="M 225.62125 166.489777 
+L 371.32996 166.489777 
+L 371.32996 185.824375 
+L 225.62125 185.824375 
 z
 " clip-path="url(#p182dd9b16a)" style="fill: #009e73; opacity: 0.88"/>
    </g>
    <g id="patch_7">
-    <path d="M 225.62125 259.829217 
-L 339.205205 259.829217 
-L 339.205205 287.333364 
-L 225.62125 287.333364 
+    <path d="M 225.62125 199.825291 
+L 339.205205 199.825291 
+L 339.205205 219.15989 
+L 225.62125 219.15989 
 z
 " clip-path="url(#p182dd9b16a)" style="fill: #009e73; opacity: 0.88"/>
    </g>
    <g id="patch_8">
-    <path d="M 225.62125 307.25016 
-L 315.111639 307.25016 
-L 315.111639 334.754307 
-L 225.62125 334.754307 
+    <path d="M 225.62125 233.160806 
+L 326.584765 233.160806 
+L 326.584765 252.495404 
+L 225.62125 252.495404 
 z
-" clip-path="url(#p182dd9b16a)" style="fill: #d55e00; opacity: 0.88"/>
+" clip-path="url(#p182dd9b16a)" style="fill: #5b6fa8; opacity: 0.88"/>
    </g>
    <g id="patch_9">
-    <path d="M 225.62125 354.671103 
-L 279.544946 354.671103 
-L 279.544946 382.17525 
-L 225.62125 382.17525 
+    <path d="M 225.62125 266.49632 
+L 323.142827 266.49632 
+L 323.142827 285.830919 
+L 225.62125 285.830919 
 z
 " clip-path="url(#p182dd9b16a)" style="fill: #009e73; opacity: 0.88"/>
    </g>
    <g id="patch_10">
+    <path d="M 225.62125 299.831835 
+L 315.111639 299.831835 
+L 315.111639 319.166433 
+L 225.62125 319.166433 
+z
+" clip-path="url(#p182dd9b16a)" style="fill: #d55e00; opacity: 0.88"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 225.62125 333.167349 
+L 307.08045 333.167349 
+L 307.08045 352.501947 
+L 225.62125 352.501947 
+z
+" clip-path="url(#p182dd9b16a)" style="fill: #7f3c8d; opacity: 0.88"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 225.62125 366.502864 
+L 279.544946 366.502864 
+L 279.544946 385.837462 
+L 225.62125 385.837462 
+z
+" clip-path="url(#p182dd9b16a)" style="fill: #009e73; opacity: 0.88"/>
+   </g>
+   <g id="patch_13">
     <path d="M 225.62125 394.504696 
 L 225.62125 57.816 
 " style="fill: none; stroke: var(--line); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="patch_11">
+   <g id="patch_14">
     <path d="M 225.62125 394.504696 
 L 483.766602 394.504696 
 " style="fill: none; stroke: var(--line); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="text_14">
+   <g id="text_17">
     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="225.62125" y="49.816" transform="rotate(-0 225.62125 49.816)">FULL (225 exercises)</text>
    </g>
    <g id="LineCollection_1">
-    <path d="M 397.88773 83.897519 
-L 427.689607 83.897519 
+    <path d="M 397.88773 76.150533 
+L 427.689607 76.150533 
 " clip-path="url(#p182dd9b16a)" style="fill: none; stroke: var(--fg)"/>
    </g>
-   <g id="line2d_18">
+   <g id="line2d_21">
     <defs>
      <path id="m8d0be2365a" d="M 0 3 
 L 0 -3 
 " style="stroke: var(--fg)"/>
     </defs>
     <g clip-path="url(#p182dd9b16a)">
-     <use xlink:href="#m8d0be2365a" x="397.88773" y="83.897519" style="fill: #1f77b4; stroke: var(--fg)"/>
+     <use xlink:href="#m8d0be2365a" x="397.88773" y="76.150533" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
-   </g>
-   <g id="line2d_19">
-    <g clip-path="url(#p182dd9b16a)">
-     <use xlink:href="#m8d0be2365a" x="427.689607" y="83.897519" style="fill: #1f77b4; stroke: var(--fg)"/>
-    </g>
-   </g>
-   <g id="LineCollection_2">
-    <path d="M 394.286451 131.318462 
-L 424.522567 131.318462 
-" clip-path="url(#p182dd9b16a)" style="fill: none; stroke: var(--fg)"/>
-   </g>
-   <g id="line2d_20">
-    <g clip-path="url(#p182dd9b16a)">
-     <use xlink:href="#m8d0be2365a" x="394.286451" y="131.318462" style="fill: #1f77b4; stroke: var(--fg)"/>
-    </g>
-   </g>
-   <g id="line2d_21">
-    <g clip-path="url(#p182dd9b16a)">
-     <use xlink:href="#m8d0be2365a" x="424.522567" y="131.318462" style="fill: #1f77b4; stroke: var(--fg)"/>
-    </g>
-   </g>
-   <g id="LineCollection_3">
-    <path d="M 391.894434 178.739405 
-L 422.40237 178.739405 
-" clip-path="url(#p182dd9b16a)" style="fill: none; stroke: var(--fg)"/>
    </g>
    <g id="line2d_22">
     <g clip-path="url(#p182dd9b16a)">
-     <use xlink:href="#m8d0be2365a" x="391.894434" y="178.739405" style="fill: #1f77b4; stroke: var(--fg)"/>
+     <use xlink:href="#m8d0be2365a" x="427.689607" y="76.150533" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
+   </g>
+   <g id="LineCollection_2">
+    <path d="M 394.286451 109.486047 
+L 424.522567 109.486047 
+" clip-path="url(#p182dd9b16a)" style="fill: none; stroke: var(--fg)"/>
    </g>
    <g id="line2d_23">
     <g clip-path="url(#p182dd9b16a)">
-     <use xlink:href="#m8d0be2365a" x="422.40237" y="178.739405" style="fill: #1f77b4; stroke: var(--fg)"/>
+     <use xlink:href="#m8d0be2365a" x="394.286451" y="109.486047" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
-   </g>
-   <g id="LineCollection_4">
-    <path d="M 354.4648 226.160348 
-L 387.636596 226.160348 
-" clip-path="url(#p182dd9b16a)" style="fill: none; stroke: var(--fg)"/>
    </g>
    <g id="line2d_24">
     <g clip-path="url(#p182dd9b16a)">
-     <use xlink:href="#m8d0be2365a" x="354.4648" y="226.160348" style="fill: #1f77b4; stroke: var(--fg)"/>
+     <use xlink:href="#m8d0be2365a" x="424.522567" y="109.486047" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
+   </g>
+   <g id="LineCollection_3">
+    <path d="M 391.894434 142.821562 
+L 422.40237 142.821562 
+" clip-path="url(#p182dd9b16a)" style="fill: none; stroke: var(--fg)"/>
    </g>
    <g id="line2d_25">
     <g clip-path="url(#p182dd9b16a)">
-     <use xlink:href="#m8d0be2365a" x="387.636596" y="226.160348" style="fill: #1f77b4; stroke: var(--fg)"/>
+     <use xlink:href="#m8d0be2365a" x="391.894434" y="142.821562" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
-   </g>
-   <g id="LineCollection_5">
-    <path d="M 322.860981 273.581291 
-L 356.069434 273.581291 
-" clip-path="url(#p182dd9b16a)" style="fill: none; stroke: var(--fg)"/>
    </g>
    <g id="line2d_26">
     <g clip-path="url(#p182dd9b16a)">
-     <use xlink:href="#m8d0be2365a" x="322.860981" y="273.581291" style="fill: #1f77b4; stroke: var(--fg)"/>
+     <use xlink:href="#m8d0be2365a" x="422.40237" y="142.821562" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
+   </g>
+   <g id="LineCollection_4">
+    <path d="M 354.4648 176.157076 
+L 387.636596 176.157076 
+" clip-path="url(#p182dd9b16a)" style="fill: none; stroke: var(--fg)"/>
    </g>
    <g id="line2d_27">
     <g clip-path="url(#p182dd9b16a)">
-     <use xlink:href="#m8d0be2365a" x="356.069434" y="273.581291" style="fill: #1f77b4; stroke: var(--fg)"/>
+     <use xlink:href="#m8d0be2365a" x="354.4648" y="176.157076" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
-   </g>
-   <g id="LineCollection_6">
-    <path d="M 299.84496 321.002234 
-L 331.707218 321.002234 
-" clip-path="url(#p182dd9b16a)" style="fill: none; stroke: var(--fg)"/>
    </g>
    <g id="line2d_28">
     <g clip-path="url(#p182dd9b16a)">
-     <use xlink:href="#m8d0be2365a" x="299.84496" y="321.002234" style="fill: #1f77b4; stroke: var(--fg)"/>
+     <use xlink:href="#m8d0be2365a" x="387.636596" y="176.157076" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
+   </g>
+   <g id="LineCollection_5">
+    <path d="M 322.860981 209.492591 
+L 356.069434 209.492591 
+" clip-path="url(#p182dd9b16a)" style="fill: none; stroke: var(--fg)"/>
    </g>
    <g id="line2d_29">
     <g clip-path="url(#p182dd9b16a)">
-     <use xlink:href="#m8d0be2365a" x="331.707218" y="321.002234" style="fill: #1f77b4; stroke: var(--fg)"/>
+     <use xlink:href="#m8d0be2365a" x="322.860981" y="209.492591" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
-   </g>
-   <g id="LineCollection_7">
-    <path d="M 267.151719 368.423177 
-L 294.461157 368.423177 
-" clip-path="url(#p182dd9b16a)" style="fill: none; stroke: var(--fg)"/>
    </g>
    <g id="line2d_30">
     <g clip-path="url(#p182dd9b16a)">
-     <use xlink:href="#m8d0be2365a" x="267.151719" y="368.423177" style="fill: #1f77b4; stroke: var(--fg)"/>
+     <use xlink:href="#m8d0be2365a" x="356.069434" y="209.492591" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
+   </g>
+   <g id="LineCollection_6">
+    <path d="M 310.728149 242.828105 
+L 343.385094 242.828105 
+" clip-path="url(#p182dd9b16a)" style="fill: none; stroke: var(--fg)"/>
    </g>
    <g id="line2d_31">
     <g clip-path="url(#p182dd9b16a)">
-     <use xlink:href="#m8d0be2365a" x="294.461157" y="368.423177" style="fill: #1f77b4; stroke: var(--fg)"/>
+     <use xlink:href="#m8d0be2365a" x="310.728149" y="242.828105" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="text_15">
-    <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="432.852514" y="85.715878" transform="rotate(-0 432.852514 85.715878)">164/225 (72.9%)</text>
+   <g id="line2d_32">
+    <g clip-path="url(#p182dd9b16a)">
+     <use xlink:href="#m8d0be2365a" x="343.385094" y="242.828105" style="fill: #1f77b4; stroke: var(--fg)"/>
+    </g>
    </g>
-   <g id="text_16">
-    <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="429.685474" y="133.136821" transform="rotate(-0 429.685474 133.136821)">161/225 (71.6%)</text>
+   <g id="LineCollection_7">
+    <path d="M 307.448103 276.163619 
+L 339.89682 276.163619 
+" clip-path="url(#p182dd9b16a)" style="fill: none; stroke: var(--fg)"/>
    </g>
-   <g id="text_17">
-    <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="427.565277" y="180.557764" transform="rotate(-0 427.565277 180.557764)">159/225 (70.7%)</text>
+   <g id="line2d_33">
+    <g clip-path="url(#p182dd9b16a)">
+     <use xlink:href="#m8d0be2365a" x="307.448103" y="276.163619" style="fill: #1f77b4; stroke: var(--fg)"/>
+    </g>
+   </g>
+   <g id="line2d_34">
+    <g clip-path="url(#p182dd9b16a)">
+     <use xlink:href="#m8d0be2365a" x="339.89682" y="276.163619" style="fill: #1f77b4; stroke: var(--fg)"/>
+    </g>
+   </g>
+   <g id="LineCollection_8">
+    <path d="M 299.84496 309.499134 
+L 331.707218 309.499134 
+" clip-path="url(#p182dd9b16a)" style="fill: none; stroke: var(--fg)"/>
+   </g>
+   <g id="line2d_35">
+    <g clip-path="url(#p182dd9b16a)">
+     <use xlink:href="#m8d0be2365a" x="299.84496" y="309.499134" style="fill: #1f77b4; stroke: var(--fg)"/>
+    </g>
+   </g>
+   <g id="line2d_36">
+    <g clip-path="url(#p182dd9b16a)">
+     <use xlink:href="#m8d0be2365a" x="331.707218" y="309.499134" style="fill: #1f77b4; stroke: var(--fg)"/>
+    </g>
+   </g>
+   <g id="LineCollection_9">
+    <path d="M 292.315564 342.834648 
+L 323.443868 342.834648 
+" clip-path="url(#p182dd9b16a)" style="fill: none; stroke: var(--fg)"/>
+   </g>
+   <g id="line2d_37">
+    <g clip-path="url(#p182dd9b16a)">
+     <use xlink:href="#m8d0be2365a" x="292.315564" y="342.834648" style="fill: #1f77b4; stroke: var(--fg)"/>
+    </g>
+   </g>
+   <g id="line2d_38">
+    <g clip-path="url(#p182dd9b16a)">
+     <use xlink:href="#m8d0be2365a" x="323.443868" y="342.834648" style="fill: #1f77b4; stroke: var(--fg)"/>
+    </g>
+   </g>
+   <g id="LineCollection_10">
+    <path d="M 267.151719 376.170163 
+L 294.461157 376.170163 
+" clip-path="url(#p182dd9b16a)" style="fill: none; stroke: var(--fg)"/>
+   </g>
+   <g id="line2d_39">
+    <g clip-path="url(#p182dd9b16a)">
+     <use xlink:href="#m8d0be2365a" x="267.151719" y="376.170163" style="fill: #1f77b4; stroke: var(--fg)"/>
+    </g>
+   </g>
+   <g id="line2d_40">
+    <g clip-path="url(#p182dd9b16a)">
+     <use xlink:href="#m8d0be2365a" x="294.461157" y="376.170163" style="fill: #1f77b4; stroke: var(--fg)"/>
+    </g>
    </g>
    <g id="text_18">
-    <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="392.799503" y="227.978707" transform="rotate(-0 392.799503 227.978707)">127/225 (56.4%)</text>
+    <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="432.852514" y="77.968892" transform="rotate(-0 432.852514 77.968892)">164/225 (72.9%)</text>
    </g>
    <g id="text_19">
-    <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="361.232341" y="275.39965" transform="rotate(-0 361.232341 275.39965)">99/225 (44.0%)</text>
+    <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="429.685474" y="111.304407" transform="rotate(-0 429.685474 111.304407)">161/225 (71.6%)</text>
    </g>
    <g id="text_20">
-    <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="336.870125" y="322.820593" transform="rotate(-0 336.870125 322.820593)">78/225 (34.7%)</text>
+    <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="427.565277" y="144.639921" transform="rotate(-0 427.565277 144.639921)">159/225 (70.7%)</text>
    </g>
    <g id="text_21">
-    <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="299.624064" y="370.241536" transform="rotate(-0 299.624064 370.241536)">47/225 (20.9%)</text>
+    <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="392.799503" y="177.975436" transform="rotate(-0 392.799503 177.975436)">127/225 (56.4%)</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="361.232341" y="211.31095" transform="rotate(-0 361.232341 211.31095)">99/225 (44.0%)</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="348.548001" y="244.646464" transform="rotate(-0 348.548001 244.646464)">88/225 (39.1%)</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="345.059727" y="277.981979" transform="rotate(-0 345.059727 277.981979)">85/225 (37.8%)</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="336.870125" y="311.317493" transform="rotate(-0 336.870125 311.317493)">78/225 (34.7%)</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="328.606775" y="344.653008" transform="rotate(-0 328.606775 344.653008)">71/225 (31.6%)</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="299.624064" y="377.988522" transform="rotate(-0 299.624064 377.988522)">47/225 (20.9%)</text>
    </g>
   </g>
   <g id="axes_2">
-   <g id="patch_12">
+   <g id="patch_15">
     <path d="M 883.891898 394.504696 
 L 1142.03725 394.504696 
 L 1142.03725 57.816 
@@ -23162,417 +23277,417 @@ z
    </g>
    <g id="matplotlib.axis_3">
     <g id="xtick_6">
-     <g id="line2d_32">
+     <g id="line2d_41">
       <path d="M 883.891898 394.504696 
 L 883.891898 57.816 
 " clip-path="url(#p4ce24bac33)" style="fill: none; stroke: var(--line); stroke-opacity: 0.5; stroke-width: 0.5; stroke-linecap: square"/>
      </g>
-     <g id="line2d_33">
+     <g id="line2d_42">
       <g>
        <use xlink:href="#m24e6a2d701" x="883.891898" y="394.504696" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_22">
+     <g id="text_28">
       <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: var(--dim)" x="883.891898" y="407.962703" transform="rotate(-0 883.891898 407.962703)">0</text>
      </g>
     </g>
     <g id="xtick_7">
-     <g id="line2d_34">
+     <g id="line2d_43">
       <path d="M 948.428236 394.504696 
 L 948.428236 57.816 
 " clip-path="url(#p4ce24bac33)" style="fill: none; stroke: var(--line); stroke-opacity: 0.5; stroke-width: 0.5; stroke-linecap: square"/>
      </g>
-     <g id="line2d_35">
+     <g id="line2d_44">
       <g>
        <use xlink:href="#m24e6a2d701" x="948.428236" y="394.504696" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_23">
+     <g id="text_29">
       <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: var(--dim)" x="948.428236" y="407.962703" transform="rotate(-0 948.428236 407.962703)">25</text>
      </g>
     </g>
     <g id="xtick_8">
-     <g id="line2d_36">
+     <g id="line2d_45">
       <path d="M 1012.964574 394.504696 
 L 1012.964574 57.816 
 " clip-path="url(#p4ce24bac33)" style="fill: none; stroke: var(--line); stroke-opacity: 0.5; stroke-width: 0.5; stroke-linecap: square"/>
      </g>
-     <g id="line2d_37">
+     <g id="line2d_46">
       <g>
        <use xlink:href="#m24e6a2d701" x="1012.964574" y="394.504696" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_24">
+     <g id="text_30">
       <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: var(--dim)" x="1012.964574" y="407.962703" transform="rotate(-0 1012.964574 407.962703)">50</text>
      </g>
     </g>
     <g id="xtick_9">
-     <g id="line2d_38">
+     <g id="line2d_47">
       <path d="M 1077.500912 394.504696 
 L 1077.500912 57.816 
 " clip-path="url(#p4ce24bac33)" style="fill: none; stroke: var(--line); stroke-opacity: 0.5; stroke-width: 0.5; stroke-linecap: square"/>
      </g>
-     <g id="line2d_39">
+     <g id="line2d_48">
       <g>
        <use xlink:href="#m24e6a2d701" x="1077.500912" y="394.504696" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_25">
+     <g id="text_31">
       <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: var(--dim)" x="1077.500912" y="407.962703" transform="rotate(-0 1077.500912 407.962703)">75</text>
      </g>
     </g>
     <g id="xtick_10">
-     <g id="line2d_40">
+     <g id="line2d_49">
       <path d="M 1142.03725 394.504696 
 L 1142.03725 57.816 
 " clip-path="url(#p4ce24bac33)" style="fill: none; stroke: var(--line); stroke-opacity: 0.5; stroke-width: 0.5; stroke-linecap: square"/>
      </g>
-     <g id="line2d_41">
+     <g id="line2d_50">
       <g>
        <use xlink:href="#m24e6a2d701" x="1142.03725" y="394.504696" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_26">
+     <g id="text_32">
       <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: var(--dim)" x="1142.03725" y="407.962703" transform="rotate(-0 1142.03725 407.962703)">100</text>
      </g>
     </g>
-    <g id="text_27">
+    <g id="text_33">
      <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: var(--fg)" x="1012.964574" y="419.626961" transform="rotate(-0 1012.964574 419.626961)">pass@2 (%)</text>
     </g>
    </g>
    <g id="matplotlib.axis_4">
-    <g id="ytick_8">
-     <g id="line2d_42">
+    <g id="ytick_11">
+     <g id="line2d_51">
       <g>
        <use xlink:href="#ma2821dc78b" x="883.891898" y="63.410525" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_28">
+     <g id="text_34">
       <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="876.891898" y="66.221947" transform="rotate(-0 876.891898 66.221947)">Qwen3.8-Flash-Next abliterated (IQ3_S)</text>
      </g>
     </g>
-    <g id="ytick_9">
-     <g id="line2d_43">
+    <g id="ytick_12">
+     <g id="line2d_52">
       <g>
        <use xlink:href="#ma2821dc78b" x="883.891898" y="73.582389" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_29">
+     <g id="text_35">
       <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="876.891898" y="76.393811" transform="rotate(-0 876.891898 76.393811)">Qwen3.8-Flash-Next (UD-IQ3_XXS)</text>
      </g>
     </g>
-    <g id="ytick_10">
-     <g id="line2d_44">
+    <g id="ytick_13">
+     <g id="line2d_53">
       <g>
        <use xlink:href="#ma2821dc78b" x="883.891898" y="83.754253" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_30">
+     <g id="text_36">
       <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="876.891898" y="86.565675" transform="rotate(-0 876.891898 86.565675)">Qwen4-35B-A3B thinking arm (Q4_K_M)</text>
      </g>
     </g>
-    <g id="ytick_11">
-     <g id="line2d_45">
+    <g id="ytick_14">
+     <g id="line2d_54">
       <g>
        <use xlink:href="#ma2821dc78b" x="883.891898" y="93.926117" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_31">
+     <g id="text_37">
       <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="876.891898" y="96.737539" transform="rotate(-0 876.891898 96.737539)">Ornith-1.5-122B (UD-Q4_K_XL)</text>
      </g>
     </g>
-    <g id="ytick_12">
-     <g id="line2d_46">
+    <g id="ytick_15">
+     <g id="line2d_55">
       <g>
        <use xlink:href="#ma2821dc78b" x="883.891898" y="104.097981" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_32">
+     <g id="text_38">
       <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="876.891898" y="106.909403" transform="rotate(-0 876.891898 106.909403)">Ornith-1.5-122B (UD-Q4_K_XL, repeat)</text>
      </g>
     </g>
-    <g id="ytick_13">
-     <g id="line2d_47">
+    <g id="ytick_16">
+     <g id="line2d_56">
       <g>
        <use xlink:href="#ma2821dc78b" x="883.891898" y="114.269845" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_33">
+     <g id="text_39">
       <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="876.891898" y="117.081267" transform="rotate(-0 876.891898 117.081267)">Swift-1.5 Qwen3.8 Flash-Next Heretic (IQ3_S)</text>
      </g>
     </g>
-    <g id="ytick_14">
-     <g id="line2d_48">
+    <g id="ytick_17">
+     <g id="line2d_57">
       <g>
        <use xlink:href="#ma2821dc78b" x="883.891898" y="124.441709" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_34">
+     <g id="text_40">
       <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="876.891898" y="127.253131" transform="rotate(-0 876.891898 127.253131)">gpt-oss-120b (MXFP4)</text>
      </g>
     </g>
-    <g id="ytick_15">
-     <g id="line2d_49">
+    <g id="ytick_18">
+     <g id="line2d_58">
       <g>
        <use xlink:href="#ma2821dc78b" x="883.891898" y="134.613573" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_35">
+     <g id="text_41">
       <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="876.891898" y="137.424994" transform="rotate(-0 876.891898 137.424994)">Huihui Qwen3.6-35B-A3B abliterated (Q5_K)</text>
      </g>
     </g>
-    <g id="ytick_16">
-     <g id="line2d_50">
+    <g id="ytick_19">
+     <g id="line2d_59">
       <g>
        <use xlink:href="#ma2821dc78b" x="883.891898" y="144.785436" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_36">
+     <g id="text_42">
       <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="876.891898" y="147.596858" transform="rotate(-0 876.891898 147.596858)">Qwen3.8-35B-A3B-Distill (Q4_K_M)</text>
      </g>
     </g>
-    <g id="ytick_17">
-     <g id="line2d_51">
+    <g id="ytick_20">
+     <g id="line2d_60">
       <g>
        <use xlink:href="#ma2821dc78b" x="883.891898" y="154.9573" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_37">
+     <g id="text_43">
       <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="876.891898" y="157.768722" transform="rotate(-0 876.891898 157.768722)">Ornith-1.5-35B-A3B abliterated MTPv2-21G-ICE (IQ4_XS)</text>
      </g>
     </g>
-    <g id="ytick_18">
-     <g id="line2d_52">
+    <g id="ytick_21">
+     <g id="line2d_61">
       <g>
        <use xlink:href="#ma2821dc78b" x="883.891898" y="165.129164" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_38">
+     <g id="text_44">
       <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="876.891898" y="167.940586" transform="rotate(-0 876.891898 167.940586)">MiniCPM-V-4.7 35B-A3B (Q6_K)</text>
      </g>
     </g>
-    <g id="ytick_19">
-     <g id="line2d_53">
+    <g id="ytick_22">
+     <g id="line2d_62">
       <g>
        <use xlink:href="#ma2821dc78b" x="883.891898" y="175.301028" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_39">
+     <g id="text_45">
       <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="876.891898" y="178.11245" transform="rotate(-0 876.891898 178.11245)">gpt-oss-20b (MXFP4)</text>
      </g>
     </g>
-    <g id="ytick_20">
-     <g id="line2d_54">
+    <g id="ytick_23">
+     <g id="line2d_63">
       <g>
        <use xlink:href="#ma2821dc78b" x="883.891898" y="185.472892" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_40">
+     <g id="text_46">
       <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="876.891898" y="188.284025" transform="rotate(-0 876.891898 188.284025)">Qwen4-35B-A3B (Q4_K_M)</text>
      </g>
     </g>
-    <g id="ytick_21">
-     <g id="line2d_55">
+    <g id="ytick_24">
+     <g id="line2d_64">
       <g>
        <use xlink:href="#ma2821dc78b" x="883.891898" y="195.644756" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_41">
+     <g id="text_47">
       <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="876.891898" y="198.456178" transform="rotate(-0 876.891898 198.456178)">Air-26B-A4B (Air mixed)</text>
      </g>
     </g>
-    <g id="ytick_22">
-     <g id="line2d_56">
+    <g id="ytick_25">
+     <g id="line2d_65">
       <g>
        <use xlink:href="#ma2821dc78b" x="883.891898" y="205.81662" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_42">
+     <g id="text_48">
       <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="876.891898" y="208.628042" transform="rotate(-0 876.891898 208.628042)">Gemma 4 26B-A4B QAT Uncensored (Q4_K_M)</text>
      </g>
     </g>
-    <g id="ytick_23">
-     <g id="line2d_57">
+    <g id="ytick_26">
+     <g id="line2d_66">
       <g>
        <use xlink:href="#ma2821dc78b" x="883.891898" y="215.988484" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_43">
+     <g id="text_49">
       <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="876.891898" y="218.799617" transform="rotate(-0 876.891898 218.799617)">Groot-19B-A3B (Q4_K_M)</text>
      </g>
     </g>
-    <g id="ytick_24">
-     <g id="line2d_58">
+    <g id="ytick_27">
+     <g id="line2d_67">
       <g>
        <use xlink:href="#ma2821dc78b" x="883.891898" y="226.160348" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_44">
+     <g id="text_50">
       <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="876.891898" y="228.97177" transform="rotate(-0 876.891898 228.97177)">Ornith-1.5-35B-A3B (Q4_K_M)</text>
      </g>
     </g>
-    <g id="ytick_25">
-     <g id="line2d_59">
+    <g id="ytick_28">
+     <g id="line2d_68">
       <g>
        <use xlink:href="#ma2821dc78b" x="883.891898" y="236.332212" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_45">
+     <g id="text_51">
       <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="876.891898" y="239.143634" transform="rotate(-0 876.891898 239.143634)">Swift-Qwen4-35B-A3B (Q4_K_M)</text>
      </g>
     </g>
-    <g id="ytick_26">
-     <g id="line2d_60">
+    <g id="ytick_29">
+     <g id="line2d_69">
       <g>
        <use xlink:href="#ma2821dc78b" x="883.891898" y="246.504076" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_46">
+     <g id="text_52">
       <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="876.891898" y="249.315498" transform="rotate(-0 876.891898 249.315498)">Air-26B-A4B (Air mixed, repeat)</text>
      </g>
     </g>
-    <g id="ytick_27">
-     <g id="line2d_61">
+    <g id="ytick_30">
+     <g id="line2d_70">
       <g>
        <use xlink:href="#ma2821dc78b" x="883.891898" y="256.67594" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_47">
+     <g id="text_53">
       <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="876.891898" y="259.487072" transform="rotate(-0 876.891898 259.487072)">Gemma 4 26B-A4B QAT (Q4_0)</text>
      </g>
     </g>
-    <g id="ytick_28">
-     <g id="line2d_62">
+    <g id="ytick_31">
+     <g id="line2d_71">
       <g>
        <use xlink:href="#ma2821dc78b" x="883.891898" y="266.847803" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_48">
+     <g id="text_54">
       <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="876.891898" y="269.659225" transform="rotate(-0 876.891898 269.659225)">Ornith-1.5-35B-A3B abliterated (IQ3_M)</text>
      </g>
     </g>
-    <g id="ytick_29">
-     <g id="line2d_63">
+    <g id="ytick_32">
+     <g id="line2d_72">
       <g>
        <use xlink:href="#ma2821dc78b" x="883.891898" y="277.019667" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_49">
+     <g id="text_55">
       <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="876.891898" y="279.831089" transform="rotate(-0 876.891898 279.831089)">Qwen4-35B-A3B abliterated (UD-Q4_K_M)</text>
      </g>
     </g>
-    <g id="ytick_30">
-     <g id="line2d_64">
+    <g id="ytick_33">
+     <g id="line2d_73">
       <g>
        <use xlink:href="#ma2821dc78b" x="883.891898" y="287.191531" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_50">
+     <g id="text_56">
       <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="876.891898" y="290.002664" transform="rotate(-0 876.891898 290.002664)">AEON4-35B-A3B-LIBERATED (Q8_0)</text>
      </g>
     </g>
-    <g id="ytick_31">
-     <g id="line2d_65">
+    <g id="ytick_34">
+     <g id="line2d_74">
       <g>
        <use xlink:href="#ma2821dc78b" x="883.891898" y="297.363395" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_51">
+     <g id="text_57">
       <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="876.891898" y="300.174817" transform="rotate(-0 876.891898 300.174817)">Diffuspace Clover-35B-A3B-Preview (IQ2_M)</text>
      </g>
     </g>
-    <g id="ytick_32">
-     <g id="line2d_66">
+    <g id="ytick_35">
+     <g id="line2d_75">
       <g>
        <use xlink:href="#ma2821dc78b" x="883.891898" y="307.535259" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_52">
+     <g id="text_58">
       <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="876.891898" y="310.346681" transform="rotate(-0 876.891898 310.346681)">Sage-Evolve-35B (Q4_K_M)</text>
      </g>
     </g>
-    <g id="ytick_33">
-     <g id="line2d_67">
+    <g id="ytick_36">
+     <g id="line2d_76">
       <g>
        <use xlink:href="#ma2821dc78b" x="883.891898" y="317.707123" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_53">
+     <g id="text_59">
       <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="876.891898" y="320.518256" transform="rotate(-0 876.891898 320.518256)">Qwen3-30B-A3B (Q3_K_M)</text>
      </g>
     </g>
-    <g id="ytick_34">
-     <g id="line2d_68">
+    <g id="ytick_37">
+     <g id="line2d_77">
       <g>
        <use xlink:href="#ma2821dc78b" x="883.891898" y="327.878987" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_54">
+     <g id="text_60">
       <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="876.891898" y="330.690409" transform="rotate(-0 876.891898 330.690409)">Huihui Gemma 4 26B-A4B abliterated (Q4_K_M)</text>
      </g>
     </g>
-    <g id="ytick_35">
-     <g id="line2d_69">
+    <g id="ytick_38">
+     <g id="line2d_78">
       <g>
        <use xlink:href="#ma2821dc78b" x="883.891898" y="338.050851" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_55">
+     <g id="text_61">
       <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="876.891898" y="340.862273" transform="rotate(-0 876.891898 340.862273)">Ornith-1.5-35B-Uncensored (IQ3_XXS)</text>
      </g>
     </g>
-    <g id="ytick_36">
-     <g id="line2d_70">
+    <g id="ytick_39">
+     <g id="line2d_79">
       <g>
        <use xlink:href="#ma2821dc78b" x="883.891898" y="348.222715" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_56">
+     <g id="text_62">
       <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="876.891898" y="351.034137" transform="rotate(-0 876.891898 351.034137)">LFM2.5-24B-A2B Uncensored Heretic (QAD-Q4_0)</text>
      </g>
     </g>
-    <g id="ytick_37">
-     <g id="line2d_71">
+    <g id="ytick_40">
+     <g id="line2d_80">
       <g>
        <use xlink:href="#ma2821dc78b" x="883.891898" y="358.394579" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_57">
+     <g id="text_63">
       <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="876.891898" y="361.206001" transform="rotate(-0 876.891898 361.206001)">SelfForge-35B (Q4_K_M)</text>
      </g>
     </g>
-    <g id="ytick_38">
-     <g id="line2d_72">
+    <g id="ytick_41">
+     <g id="line2d_81">
       <g>
        <use xlink:href="#ma2821dc78b" x="883.891898" y="368.566443" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_58">
+     <g id="text_64">
       <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="876.891898" y="371.377865" transform="rotate(-0 876.891898 371.377865)">MiniCPM5-15B-A2.5B (Q4_K_M)</text>
      </g>
     </g>
-    <g id="ytick_39">
-     <g id="line2d_73">
+    <g id="ytick_42">
+     <g id="line2d_82">
       <g>
        <use xlink:href="#ma2821dc78b" x="883.891898" y="378.738307" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_59">
+     <g id="text_65">
       <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="876.891898" y="381.549439" transform="rotate(-0 876.891898 381.549439)">LFM2.5-24B-A2B (QAD-Q4_0)</text>
      </g>
     </g>
-    <g id="ytick_40">
-     <g id="line2d_74">
+    <g id="ytick_43">
+     <g id="line2d_83">
       <g>
        <use xlink:href="#ma2821dc78b" x="883.891898" y="388.91017" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_60">
+     <g id="text_66">
       <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="876.891898" y="391.721592" transform="rotate(-0 876.891898 391.721592)">Mellum2.1-12B-A2.5B Thinking (Q4_K_M)</text>
      </g>
     </g>
    </g>
-   <g id="patch_13">
+   <g id="patch_16">
     <path d="M 883.891898 60.460685 
 L 1090.40818 60.460685 
 L 1090.40818 66.360366 
@@ -23580,7 +23695,7 @@ L 883.891898 66.360366
 z
 " clip-path="url(#p4ce24bac33)" style="fill: #009e73; opacity: 0.88"/>
    </g>
-   <g id="patch_14">
+   <g id="patch_17">
     <path d="M 883.891898 70.632549 
 L 1069.756551 70.632549 
 L 1069.756551 76.53223 
@@ -23588,7 +23703,7 @@ L 883.891898 76.53223
 z
 " clip-path="url(#p4ce24bac33)" style="fill: #009e73; opacity: 0.88"/>
    </g>
-   <g id="patch_15">
+   <g id="patch_18">
     <path d="M 883.891898 80.804412 
 L 1059.430737 80.804412 
 L 1059.430737 86.704094 
@@ -23596,7 +23711,7 @@ L 883.891898 86.704094
 z
 " clip-path="url(#p4ce24bac33)" style="fill: #e69f00; opacity: 0.88"/>
    </g>
-   <g id="patch_16">
+   <g id="patch_19">
     <path d="M 883.891898 90.976276 
 L 1043.942016 90.976276 
 L 1043.942016 96.875957 
@@ -23604,7 +23719,7 @@ L 883.891898 96.875957
 z
 " clip-path="url(#p4ce24bac33)" style="fill: #8c564b; opacity: 0.88"/>
    </g>
-   <g id="patch_17">
+   <g id="patch_20">
     <path d="M 883.891898 101.14814 
 L 1043.942016 101.14814 
 L 1043.942016 107.047821 
@@ -23612,7 +23727,7 @@ L 883.891898 107.047821
 z
 " clip-path="url(#p4ce24bac33)" style="fill: #8c564b; opacity: 0.88"/>
    </g>
-   <g id="patch_18">
+   <g id="patch_21">
     <path d="M 883.891898 111.320004 
 L 1018.127481 111.320004 
 L 1018.127481 117.219685 
@@ -23620,7 +23735,7 @@ L 883.891898 117.219685
 z
 " clip-path="url(#p4ce24bac33)" style="fill: #009e73; opacity: 0.88"/>
    </g>
-   <g id="patch_19">
+   <g id="patch_22">
     <path d="M 883.891898 121.491868 
 L 1018.127481 121.491868 
 L 1018.127481 127.391549 
@@ -23628,7 +23743,7 @@ L 883.891898 127.391549
 z
 " clip-path="url(#p4ce24bac33)" style="fill: #009e73; opacity: 0.88"/>
    </g>
-   <g id="patch_20">
+   <g id="patch_23">
     <path d="M 883.891898 131.663732 
 L 1012.964574 131.663732 
 L 1012.964574 137.563413 
@@ -23636,7 +23751,7 @@ L 883.891898 137.563413
 z
 " clip-path="url(#p4ce24bac33)" style="fill: #009e73; opacity: 0.88"/>
    </g>
-   <g id="patch_21">
+   <g id="patch_24">
     <path d="M 883.891898 141.835596 
 L 1007.801667 141.835596 
 L 1007.801667 147.735277 
@@ -23644,7 +23759,7 @@ L 883.891898 147.735277
 z
 " clip-path="url(#p4ce24bac33)" style="fill: #009e73; opacity: 0.88"/>
    </g>
-   <g id="patch_22">
+   <g id="patch_25">
     <path d="M 883.891898 152.00746 
 L 997.475853 152.00746 
 L 997.475853 157.907141 
@@ -23652,7 +23767,7 @@ L 883.891898 157.907141
 z
 " clip-path="url(#p4ce24bac33)" style="fill: #d55e00; opacity: 0.88"/>
    </g>
-   <g id="patch_23">
+   <g id="patch_26">
     <path d="M 883.891898 162.179324 
 L 992.312946 162.179324 
 L 992.312946 168.079005 
@@ -23660,7 +23775,7 @@ L 883.891898 168.079005
 z
 " clip-path="url(#p4ce24bac33)" style="fill: #5b6fa8; opacity: 0.88"/>
    </g>
-   <g id="patch_24">
+   <g id="patch_27">
     <path d="M 883.891898 172.351188 
 L 992.312946 172.351188 
 L 992.312946 178.250869 
@@ -23668,7 +23783,7 @@ L 883.891898 178.250869
 z
 " clip-path="url(#p4ce24bac33)" style="fill: #009e73; opacity: 0.88"/>
    </g>
-   <g id="patch_25">
+   <g id="patch_28">
     <path d="M 883.891898 182.523052 
 L 987.150039 182.523052 
 L 987.150039 188.422733 
@@ -23676,7 +23791,7 @@ L 883.891898 188.422733
 z
 " clip-path="url(#p4ce24bac33)" style="fill: #e69f00; opacity: 0.88"/>
    </g>
-   <g id="patch_26">
+   <g id="patch_29">
     <path d="M 883.891898 192.694916 
 L 981.987132 192.694916 
 L 981.987132 198.594597 
@@ -23684,7 +23799,7 @@ L 883.891898 198.594597
 z
 " clip-path="url(#p4ce24bac33)" style="fill: #0072b2; opacity: 0.88"/>
    </g>
-   <g id="patch_27">
+   <g id="patch_30">
     <path d="M 883.891898 202.866779 
 L 971.661318 202.866779 
 L 971.661318 208.766461 
@@ -23692,7 +23807,7 @@ L 883.891898 208.766461
 z
 " clip-path="url(#p4ce24bac33)" style="fill: #0072b2; opacity: 0.88"/>
    </g>
-   <g id="patch_28">
+   <g id="patch_31">
     <path d="M 883.891898 213.038643 
 L 971.661318 213.038643 
 L 971.661318 218.938324 
@@ -23700,7 +23815,7 @@ L 883.891898 218.938324
 z
 " clip-path="url(#p4ce24bac33)" style="fill: #7f3c8d; opacity: 0.88"/>
    </g>
-   <g id="patch_29">
+   <g id="patch_32">
     <path d="M 883.891898 223.210507 
 L 971.661318 223.210507 
 L 971.661318 229.110188 
@@ -23708,7 +23823,7 @@ L 883.891898 229.110188
 z
 " clip-path="url(#p4ce24bac33)" style="fill: #d55e00; opacity: 0.88"/>
    </g>
-   <g id="patch_30">
+   <g id="patch_33">
     <path d="M 883.891898 233.382371 
 L 971.661318 233.382371 
 L 971.661318 239.282052 
@@ -23716,7 +23831,7 @@ L 883.891898 239.282052
 z
 " clip-path="url(#p4ce24bac33)" style="fill: #e69f00; opacity: 0.88"/>
    </g>
-   <g id="patch_31">
+   <g id="patch_34">
     <path d="M 883.891898 243.554235 
 L 966.498411 243.554235 
 L 966.498411 249.453916 
@@ -23724,7 +23839,7 @@ L 883.891898 249.453916
 z
 " clip-path="url(#p4ce24bac33)" style="fill: #0072b2; opacity: 0.88"/>
    </g>
-   <g id="patch_32">
+   <g id="patch_35">
     <path d="M 883.891898 253.726099 
 L 966.498411 253.726099 
 L 966.498411 259.62578 
@@ -23732,7 +23847,7 @@ L 883.891898 259.62578
 z
 " clip-path="url(#p4ce24bac33)" style="fill: #0072b2; opacity: 0.88"/>
    </g>
-   <g id="patch_33">
+   <g id="patch_36">
     <path d="M 883.891898 263.897963 
 L 961.335504 263.897963 
 L 961.335504 269.797644 
@@ -23740,7 +23855,7 @@ L 883.891898 269.797644
 z
 " clip-path="url(#p4ce24bac33)" style="fill: #d55e00; opacity: 0.88"/>
    </g>
-   <g id="patch_34">
+   <g id="patch_37">
     <path d="M 883.891898 274.069827 
 L 961.335504 274.069827 
 L 961.335504 279.969508 
@@ -23748,7 +23863,7 @@ L 883.891898 279.969508
 z
 " clip-path="url(#p4ce24bac33)" style="fill: #e69f00; opacity: 0.88"/>
    </g>
-   <g id="patch_35">
+   <g id="patch_38">
     <path d="M 883.891898 284.241691 
 L 956.172596 284.241691 
 L 956.172596 290.141372 
@@ -23756,7 +23871,7 @@ L 883.891898 290.141372
 z
 " clip-path="url(#p4ce24bac33)" style="fill: #e69f00; opacity: 0.88"/>
    </g>
-   <g id="patch_36">
+   <g id="patch_39">
     <path d="M 883.891898 294.413555 
 L 951.009689 294.413555 
 L 951.009689 300.313236 
@@ -23764,7 +23879,7 @@ L 883.891898 300.313236
 z
 " clip-path="url(#p4ce24bac33)" style="fill: #6b8e23; opacity: 0.88"/>
    </g>
-   <g id="patch_37">
+   <g id="patch_40">
     <path d="M 883.891898 304.585419 
 L 945.846782 304.585419 
 L 945.846782 310.4851 
@@ -23772,7 +23887,7 @@ L 883.891898 310.4851
 z
 " clip-path="url(#p4ce24bac33)" style="fill: #cc79a7; opacity: 0.88"/>
    </g>
-   <g id="patch_38">
+   <g id="patch_41">
     <path d="M 883.891898 314.757283 
 L 940.683875 314.757283 
 L 940.683875 320.656964 
@@ -23780,7 +23895,7 @@ L 883.891898 320.656964
 z
 " clip-path="url(#p4ce24bac33)" style="fill: #9a7b2f; opacity: 0.88"/>
    </g>
-   <g id="patch_39">
+   <g id="patch_42">
     <path d="M 883.891898 324.929146 
 L 935.520968 324.929146 
 L 935.520968 330.828828 
@@ -23788,7 +23903,7 @@ L 883.891898 330.828828
 z
 " clip-path="url(#p4ce24bac33)" style="fill: #0072b2; opacity: 0.88"/>
    </g>
-   <g id="patch_40">
+   <g id="patch_43">
     <path d="M 883.891898 335.10101 
 L 935.520968 335.10101 
 L 935.520968 341.000691 
@@ -23796,7 +23911,7 @@ L 883.891898 341.000691
 z
 " clip-path="url(#p4ce24bac33)" style="fill: #d55e00; opacity: 0.88"/>
    </g>
-   <g id="patch_41">
+   <g id="patch_44">
     <path d="M 883.891898 345.272874 
 L 930.358061 345.272874 
 L 930.358061 351.172555 
@@ -23804,7 +23919,7 @@ L 883.891898 351.172555
 z
 " clip-path="url(#p4ce24bac33)" style="fill: #56b4e9; opacity: 0.88"/>
    </g>
-   <g id="patch_42">
+   <g id="patch_45">
     <path d="M 883.891898 355.444738 
 L 925.195154 355.444738 
 L 925.195154 361.344419 
@@ -23812,7 +23927,7 @@ L 883.891898 361.344419
 z
 " clip-path="url(#p4ce24bac33)" style="fill: #b15928; opacity: 0.88"/>
    </g>
-   <g id="patch_43">
+   <g id="patch_46">
     <path d="M 883.891898 365.616602 
 L 920.032247 365.616602 
 L 920.032247 371.516283 
@@ -23820,7 +23935,7 @@ L 883.891898 371.516283
 z
 " clip-path="url(#p4ce24bac33)" style="fill: #b07aa1; opacity: 0.88"/>
    </g>
-   <g id="patch_44">
+   <g id="patch_47">
     <path d="M 883.891898 375.788466 
 L 909.706433 375.788466 
 L 909.706433 381.688147 
@@ -23828,7 +23943,7 @@ L 883.891898 381.688147
 z
 " clip-path="url(#p4ce24bac33)" style="fill: #56b4e9; opacity: 0.88"/>
    </g>
-   <g id="patch_45">
+   <g id="patch_48">
     <path d="M 883.891898 385.96033 
 L 909.706433 385.96033 
 L 909.706433 391.860011 
@@ -23836,616 +23951,616 @@ L 883.891898 391.860011
 z
 " clip-path="url(#p4ce24bac33)" style="fill: #cc79a7; opacity: 0.88"/>
    </g>
-   <g id="patch_46">
+   <g id="patch_49">
     <path d="M 883.891898 394.504696 
 L 883.891898 57.816 
 " style="fill: none; stroke: var(--line); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="patch_47">
+   <g id="patch_50">
     <path d="M 883.891898 394.504696 
 L 1142.03725 394.504696 
 " style="fill: none; stroke: var(--line); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="text_61">
+   <g id="text_67">
     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="883.891898" y="49.816" transform="rotate(-0 883.891898 49.816)">GATE-50 (50 exercises)</text>
    </g>
-   <g id="LineCollection_8">
+   <g id="LineCollection_11">
     <path d="M 1056.753497 63.410525 
 L 1113.012032 63.410525 
 " clip-path="url(#p4ce24bac33)" style="fill: none; stroke: var(--fg)"/>
    </g>
-   <g id="line2d_75">
+   <g id="line2d_84">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="1056.753497" y="63.410525" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="line2d_76">
+   <g id="line2d_85">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="1113.012032" y="63.410525" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="LineCollection_9">
+   <g id="LineCollection_12">
     <path d="M 1034.48067 73.582389 
 L 1096.928491 73.582389 
 " clip-path="url(#p4ce24bac33)" style="fill: none; stroke: var(--fg)"/>
    </g>
-   <g id="line2d_77">
+   <g id="line2d_86">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="1034.48067" y="73.582389" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="line2d_78">
+   <g id="line2d_87">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="1096.928491" y="73.582389" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="LineCollection_10">
+   <g id="LineCollection_13">
     <path d="M 1023.780097 83.754253 
 L 1088.45088 83.754253 
 " clip-path="url(#p4ce24bac33)" style="fill: none; stroke: var(--fg)"/>
    </g>
-   <g id="line2d_79">
+   <g id="line2d_88">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="1023.780097" y="83.754253" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="line2d_80">
+   <g id="line2d_89">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="1088.45088" y="83.754253" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="LineCollection_11">
+   <g id="LineCollection_14">
     <path d="M 1008.190039 93.926117 
 L 1075.273661 93.926117 
 " clip-path="url(#p4ce24bac33)" style="fill: none; stroke: var(--fg)"/>
    </g>
-   <g id="line2d_81">
+   <g id="line2d_90">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="1008.190039" y="93.926117" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="line2d_82">
+   <g id="line2d_91">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="1075.273661" y="93.926117" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="LineCollection_12">
+   <g id="LineCollection_15">
     <path d="M 1008.190039 104.097981 
 L 1075.273661 104.097981 
 " clip-path="url(#p4ce24bac33)" style="fill: none; stroke: var(--fg)"/>
    </g>
-   <g id="line2d_83">
+   <g id="line2d_92">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="1008.190039" y="104.097981" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="line2d_84">
+   <g id="line2d_93">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="1075.273661" y="104.097981" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="LineCollection_13">
+   <g id="LineCollection_16">
     <path d="M 983.308177 114.269845 
 L 1052.210063 114.269845 
 " clip-path="url(#p4ce24bac33)" style="fill: none; stroke: var(--fg)"/>
    </g>
-   <g id="line2d_85">
+   <g id="line2d_94">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="983.308177" y="114.269845" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="line2d_86">
+   <g id="line2d_95">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="1052.210063" y="114.269845" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="LineCollection_14">
+   <g id="LineCollection_17">
     <path d="M 983.308177 124.441709 
 L 1052.210063 124.441709 
 " clip-path="url(#p4ce24bac33)" style="fill: none; stroke: var(--fg)"/>
    </g>
-   <g id="line2d_87">
+   <g id="line2d_96">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="983.308177" y="124.441709" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="line2d_88">
+   <g id="line2d_97">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="1052.210063" y="124.441709" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="LineCollection_15">
+   <g id="LineCollection_18">
     <path d="M 978.488008 134.613573 
 L 1047.441139 134.613573 
 " clip-path="url(#p4ce24bac33)" style="fill: none; stroke: var(--fg)"/>
    </g>
-   <g id="line2d_89">
+   <g id="line2d_98">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="978.488008" y="134.613573" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="line2d_90">
+   <g id="line2d_99">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="1047.441139" y="134.613573" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="LineCollection_16">
+   <g id="LineCollection_19">
     <path d="M 973.719085 144.785436 
 L 1042.620971 144.785436 
 " clip-path="url(#p4ce24bac33)" style="fill: none; stroke: var(--fg)"/>
    </g>
-   <g id="line2d_91">
+   <g id="line2d_100">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="973.719085" y="144.785436" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="line2d_92">
+   <g id="line2d_101">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="1042.620971" y="144.785436" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="LineCollection_17">
+   <g id="LineCollection_20">
     <path d="M 964.335667 154.9573 
 L 1032.826205 154.9573 
 " clip-path="url(#p4ce24bac33)" style="fill: none; stroke: var(--fg)"/>
    </g>
-   <g id="line2d_93">
+   <g id="line2d_102">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="964.335667" y="154.9573" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="line2d_94">
+   <g id="line2d_103">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="1032.826205" y="154.9573" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="LineCollection_18">
+   <g id="LineCollection_21">
     <path d="M 959.722104 165.129164 
 L 1027.850676 165.129164 
 " clip-path="url(#p4ce24bac33)" style="fill: none; stroke: var(--fg)"/>
    </g>
-   <g id="line2d_95">
+   <g id="line2d_104">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="959.722104" y="165.129164" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="line2d_96">
+   <g id="line2d_105">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="1027.850676" y="165.129164" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="LineCollection_19">
+   <g id="LineCollection_22">
     <path d="M 959.722104 175.301028 
 L 1027.850676 175.301028 
 " clip-path="url(#p4ce24bac33)" style="fill: none; stroke: var(--fg)"/>
    </g>
-   <g id="line2d_97">
+   <g id="line2d_106">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="959.722104" y="175.301028" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="line2d_98">
+   <g id="line2d_107">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="1027.850676" y="175.301028" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="LineCollection_20">
+   <g id="LineCollection_23">
     <path d="M 955.161673 185.472892 
 L 1022.822015 185.472892 
 " clip-path="url(#p4ce24bac33)" style="fill: none; stroke: var(--fg)"/>
    </g>
-   <g id="line2d_99">
+   <g id="line2d_108">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="955.161673" y="185.472892" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="line2d_100">
+   <g id="line2d_109">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="1022.822015" y="185.472892" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="LineCollection_21">
+   <g id="LineCollection_24">
     <path d="M 950.655486 195.644756 
 L 1017.739109 195.644756 
 " clip-path="url(#p4ce24bac33)" style="fill: none; stroke: var(--fg)"/>
    </g>
-   <g id="line2d_101">
+   <g id="line2d_110">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="950.655486" y="195.644756" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="line2d_102">
+   <g id="line2d_111">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="1017.739109" y="195.644756" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="LineCollection_22">
+   <g id="LineCollection_25">
     <path d="M 941.811839 205.81662 
 L 1007.404572 205.81662 
 " clip-path="url(#p4ce24bac33)" style="fill: none; stroke: var(--fg)"/>
    </g>
-   <g id="line2d_103">
+   <g id="line2d_112">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="941.811839" y="205.81662" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="line2d_104">
+   <g id="line2d_113">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="1007.404572" y="205.81662" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="LineCollection_23">
+   <g id="LineCollection_26">
     <path d="M 941.811839 215.988484 
 L 1007.404572 215.988484 
 " clip-path="url(#p4ce24bac33)" style="fill: none; stroke: var(--fg)"/>
    </g>
-   <g id="line2d_105">
+   <g id="line2d_114">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="941.811839" y="215.988484" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="line2d_106">
+   <g id="line2d_115">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="1007.404572" y="215.988484" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="LineCollection_24">
+   <g id="LineCollection_27">
     <path d="M 941.811839 226.160348 
 L 1007.404572 226.160348 
 " clip-path="url(#p4ce24bac33)" style="fill: none; stroke: var(--fg)"/>
    </g>
-   <g id="line2d_107">
+   <g id="line2d_116">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="941.811839" y="226.160348" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="line2d_108">
+   <g id="line2d_117">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="1007.404572" y="226.160348" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="LineCollection_25">
+   <g id="LineCollection_28">
     <path d="M 941.811839 236.332212 
 L 1007.404572 236.332212 
 " clip-path="url(#p4ce24bac33)" style="fill: none; stroke: var(--fg)"/>
    </g>
-   <g id="line2d_109">
+   <g id="line2d_118">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="941.811839" y="236.332212" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="line2d_110">
+   <g id="line2d_119">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="1007.404572" y="236.332212" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="LineCollection_26">
+   <g id="LineCollection_29">
     <path d="M 937.478268 246.504076 
 L 1002.149051 246.504076 
 " clip-path="url(#p4ce24bac33)" style="fill: none; stroke: var(--fg)"/>
    </g>
-   <g id="line2d_111">
+   <g id="line2d_120">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="937.478268" y="246.504076" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="line2d_112">
+   <g id="line2d_121">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="1002.149051" y="246.504076" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="LineCollection_27">
+   <g id="LineCollection_30">
     <path d="M 937.478268 256.67594 
 L 1002.149051 256.67594 
 " clip-path="url(#p4ce24bac33)" style="fill: none; stroke: var(--fg)"/>
    </g>
-   <g id="line2d_113">
+   <g id="line2d_122">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="937.478268" y="256.67594" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="line2d_114">
+   <g id="line2d_123">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="1002.149051" y="256.67594" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="LineCollection_28">
+   <g id="LineCollection_31">
     <path d="M 933.206833 266.847803 
 L 996.831394 266.847803 
 " clip-path="url(#p4ce24bac33)" style="fill: none; stroke: var(--fg)"/>
    </g>
-   <g id="line2d_115">
+   <g id="line2d_124">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="933.206833" y="266.847803" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="line2d_116">
+   <g id="line2d_125">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="996.831394" y="266.847803" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="LineCollection_29">
+   <g id="LineCollection_32">
     <path d="M 933.206833 277.019667 
 L 996.831394 277.019667 
 " clip-path="url(#p4ce24bac33)" style="fill: none; stroke: var(--fg)"/>
    </g>
-   <g id="line2d_117">
+   <g id="line2d_126">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="933.206833" y="277.019667" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="line2d_118">
+   <g id="line2d_127">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="996.831394" y="277.019667" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="LineCollection_30">
+   <g id="LineCollection_33">
     <path d="M 929.000657 287.191531 
 L 991.448478 287.191531 
 " clip-path="url(#p4ce24bac33)" style="fill: none; stroke: var(--fg)"/>
    </g>
-   <g id="line2d_119">
+   <g id="line2d_128">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="929.000657" y="287.191531" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="line2d_120">
+   <g id="line2d_129">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="991.448478" y="287.191531" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="LineCollection_31">
+   <g id="LineCollection_34">
     <path d="M 924.863508 297.363395 
 L 985.996535 297.363395 
 " clip-path="url(#p4ce24bac33)" style="fill: none; stroke: var(--fg)"/>
    </g>
-   <g id="line2d_121">
+   <g id="line2d_130">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="924.863508" y="297.363395" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="line2d_122">
+   <g id="line2d_131">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="985.996535" y="297.363395" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="LineCollection_32">
+   <g id="LineCollection_35">
     <path d="M 920.799949 307.535259 
 L 980.471002 307.535259 
 " clip-path="url(#p4ce24bac33)" style="fill: none; stroke: var(--fg)"/>
    </g>
-   <g id="line2d_123">
+   <g id="line2d_132">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="920.799949" y="307.535259" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="line2d_124">
+   <g id="line2d_133">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="980.471002" y="307.535259" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="LineCollection_33">
+   <g id="LineCollection_36">
     <path d="M 916.815539 317.707123 
 L 974.86632 317.707123 
 " clip-path="url(#p4ce24bac33)" style="fill: none; stroke: var(--fg)"/>
    </g>
-   <g id="line2d_125">
+   <g id="line2d_134">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="916.815539" y="317.707123" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="line2d_126">
+   <g id="line2d_135">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="974.86632" y="317.707123" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="LineCollection_34">
+   <g id="LineCollection_37">
     <path d="M 912.917116 327.878987 
 L 969.175651 327.878987 
 " clip-path="url(#p4ce24bac33)" style="fill: none; stroke: var(--fg)"/>
    </g>
-   <g id="line2d_127">
+   <g id="line2d_136">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="912.917116" y="327.878987" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="line2d_128">
+   <g id="line2d_137">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="969.175651" y="327.878987" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="LineCollection_35">
+   <g id="LineCollection_38">
     <path d="M 912.917116 338.050851 
 L 969.175651 338.050851 
 " clip-path="url(#p4ce24bac33)" style="fill: none; stroke: var(--fg)"/>
    </g>
-   <g id="line2d_129">
+   <g id="line2d_138">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="912.917116" y="338.050851" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="line2d_130">
+   <g id="line2d_139">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="969.175651" y="338.050851" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="LineCollection_36">
+   <g id="LineCollection_39">
     <path d="M 909.113196 348.222715 
 L 963.390479 348.222715 
 " clip-path="url(#p4ce24bac33)" style="fill: none; stroke: var(--fg)"/>
    </g>
-   <g id="line2d_131">
+   <g id="line2d_140">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="909.113196" y="348.222715" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="line2d_132">
+   <g id="line2d_141">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="963.390479" y="348.222715" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="LineCollection_37">
+   <g id="LineCollection_40">
     <path d="M 905.414562 358.394579 
 L 957.500021 358.394579 
 " clip-path="url(#p4ce24bac33)" style="fill: none; stroke: var(--fg)"/>
    </g>
-   <g id="line2d_133">
+   <g id="line2d_142">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="905.414562" y="358.394579" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="line2d_134">
+   <g id="line2d_143">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="957.500021" y="358.394579" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="LineCollection_38">
+   <g id="LineCollection_41">
     <path d="M 901.835151 368.566443 
 L 951.49034 368.566443 
 " clip-path="url(#p4ce24bac33)" style="fill: none; stroke: var(--fg)"/>
    </g>
-   <g id="line2d_135">
+   <g id="line2d_144">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="901.835151" y="368.566443" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="line2d_136">
+   <g id="line2d_145">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="951.49034" y="368.566443" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="LineCollection_39">
+   <g id="LineCollection_42">
     <path d="M 895.114965 378.738307 
 L 939.032343 378.738307 
 " clip-path="url(#p4ce24bac33)" style="fill: none; stroke: var(--fg)"/>
    </g>
-   <g id="line2d_137">
+   <g id="line2d_146">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="895.114965" y="378.738307" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="line2d_138">
+   <g id="line2d_147">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="939.032343" y="378.738307" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="LineCollection_40">
+   <g id="LineCollection_43">
     <path d="M 895.114965 388.91017 
 L 939.032343 388.91017 
 " clip-path="url(#p4ce24bac33)" style="fill: none; stroke: var(--fg)"/>
    </g>
-   <g id="line2d_139">
+   <g id="line2d_148">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="895.114965" y="388.91017" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="line2d_140">
+   <g id="line2d_149">
     <g clip-path="url(#p4ce24bac33)">
      <use xlink:href="#m8d0be2365a" x="939.032343" y="388.91017" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="text_62">
+   <g id="text_68">
     <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="1118.174939" y="65.228885" transform="rotate(-0 1118.174939 65.228885)">40/50 (80.0%)</text>
    </g>
-   <g id="text_63">
+   <g id="text_69">
     <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="1102.091398" y="75.400748" transform="rotate(-0 1102.091398 75.400748)">36/50 (72.0%)</text>
    </g>
-   <g id="text_64">
+   <g id="text_70">
     <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="1093.613787" y="85.572612" transform="rotate(-0 1093.613787 85.572612)">34/50 (68.0%)</text>
    </g>
-   <g id="text_65">
+   <g id="text_71">
     <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="1080.436569" y="95.744476" transform="rotate(-0 1080.436569 95.744476)">31/50 (62.0%)</text>
    </g>
-   <g id="text_66">
+   <g id="text_72">
     <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="1080.436569" y="105.91634" transform="rotate(-0 1080.436569 105.91634)">31/50 (62.0%)</text>
    </g>
-   <g id="text_67">
+   <g id="text_73">
     <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="1057.37297" y="116.088204" transform="rotate(-0 1057.37297 116.088204)">26/50 (52.0%)</text>
    </g>
-   <g id="text_68">
+   <g id="text_74">
     <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="1057.37297" y="126.260068" transform="rotate(-0 1057.37297 126.260068)">26/50 (52.0%)</text>
    </g>
-   <g id="text_69">
+   <g id="text_75">
     <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="1052.604047" y="136.431932" transform="rotate(-0 1052.604047 136.431932)">25/50 (50.0%)</text>
    </g>
-   <g id="text_70">
+   <g id="text_76">
     <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="1047.783878" y="146.603796" transform="rotate(-0 1047.783878 146.603796)">24/50 (48.0%)</text>
    </g>
-   <g id="text_71">
+   <g id="text_77">
     <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="1037.989112" y="156.77566" transform="rotate(-0 1037.989112 156.77566)">22/50 (44.0%)</text>
    </g>
-   <g id="text_72">
+   <g id="text_78">
     <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="1033.013583" y="166.947524" transform="rotate(-0 1033.013583 166.947524)">21/50 (42.0%)</text>
    </g>
-   <g id="text_73">
+   <g id="text_79">
     <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="1033.013583" y="177.119388" transform="rotate(-0 1033.013583 177.119388)">21/50 (42.0%)</text>
    </g>
-   <g id="text_74">
+   <g id="text_80">
     <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="1027.984922" y="187.291252" transform="rotate(-0 1027.984922 187.291252)">20/50 (40.0%)</text>
    </g>
-   <g id="text_75">
+   <g id="text_81">
     <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="1022.902016" y="197.463115" transform="rotate(-0 1022.902016 197.463115)">19/50 (38.0%)</text>
    </g>
-   <g id="text_76">
+   <g id="text_82">
     <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="1012.567479" y="207.634979" transform="rotate(-0 1012.567479 207.634979)">17/50 (34.0%)</text>
    </g>
-   <g id="text_77">
+   <g id="text_83">
     <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="1012.567479" y="217.806843" transform="rotate(-0 1012.567479 217.806843)">17/50 (34.0%)</text>
    </g>
-   <g id="text_78">
+   <g id="text_84">
     <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="1012.567479" y="227.978707" transform="rotate(-0 1012.567479 227.978707)">17/50 (34.0%)</text>
    </g>
-   <g id="text_79">
+   <g id="text_85">
     <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="1012.567479" y="238.150571" transform="rotate(-0 1012.567479 238.150571)">17/50 (34.0%)</text>
    </g>
-   <g id="text_80">
+   <g id="text_86">
     <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="1007.311958" y="248.322435" transform="rotate(-0 1007.311958 248.322435)">16/50 (32.0%)</text>
    </g>
-   <g id="text_81">
+   <g id="text_87">
     <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="1007.311958" y="258.494299" transform="rotate(-0 1007.311958 258.494299)">16/50 (32.0%)</text>
    </g>
-   <g id="text_82">
+   <g id="text_88">
     <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="1001.994301" y="268.666163" transform="rotate(-0 1001.994301 268.666163)">15/50 (30.0%)</text>
    </g>
-   <g id="text_83">
+   <g id="text_89">
     <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="1001.994301" y="278.838027" transform="rotate(-0 1001.994301 278.838027)">15/50 (30.0%)</text>
    </g>
-   <g id="text_84">
+   <g id="text_90">
     <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="996.611385" y="289.009891" transform="rotate(-0 996.611385 289.009891)">14/50 (28.0%)</text>
    </g>
-   <g id="text_85">
+   <g id="text_91">
     <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="991.159442" y="299.181755" transform="rotate(-0 991.159442 299.181755)">13/50 (26.0%)</text>
    </g>
-   <g id="text_86">
+   <g id="text_92">
     <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="985.633909" y="309.353619" transform="rotate(-0 985.633909 309.353619)">12/50 (24.0%)</text>
    </g>
-   <g id="text_87">
+   <g id="text_93">
     <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="980.029227" y="319.525482" transform="rotate(-0 980.029227 319.525482)">11/50 (22.0%)</text>
    </g>
-   <g id="text_88">
+   <g id="text_94">
     <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="974.338558" y="329.697346" transform="rotate(-0 974.338558 329.697346)">10/50 (20.0%)</text>
    </g>
-   <g id="text_89">
+   <g id="text_95">
     <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="974.338558" y="339.86921" transform="rotate(-0 974.338558 339.86921)">10/50 (20.0%)</text>
    </g>
-   <g id="text_90">
+   <g id="text_96">
     <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="968.553386" y="350.041074" transform="rotate(-0 968.553386 350.041074)">9/50 (18.0%)</text>
    </g>
-   <g id="text_91">
+   <g id="text_97">
     <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="962.662928" y="360.212938" transform="rotate(-0 962.662928 360.212938)">8/50 (16.0%)</text>
    </g>
-   <g id="text_92">
+   <g id="text_98">
     <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="956.653247" y="370.384802" transform="rotate(-0 956.653247 370.384802)">7/50 (14.0%)</text>
    </g>
-   <g id="text_93">
+   <g id="text_99">
     <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="944.19525" y="380.556666" transform="rotate(-0 944.19525 380.556666)">5/50 (10.0%)</text>
    </g>
-   <g id="text_94">
+   <g id="text_100">
     <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="944.19525" y="390.72853" transform="rotate(-0 944.19525 390.72853)">5/50 (10.0%)</text>
    </g>
   </g>
   <g id="axes_3">
-   <g id="patch_48">
+   <g id="patch_51">
     <path d="M 225.62125 593.928 
 L 483.766602 593.928 
 L 483.766602 464.432348 
@@ -24455,237 +24570,237 @@ z
    </g>
    <g id="matplotlib.axis_5">
     <g id="xtick_11">
-     <g id="line2d_141">
+     <g id="line2d_150">
       <path d="M 225.62125 593.928 
 L 225.62125 464.432348 
 " clip-path="url(#p0d899a5657)" style="fill: none; stroke: var(--line); stroke-opacity: 0.5; stroke-width: 0.5; stroke-linecap: square"/>
      </g>
-     <g id="line2d_142">
+     <g id="line2d_151">
       <g>
        <use xlink:href="#m24e6a2d701" x="225.62125" y="593.928" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_95">
+     <g id="text_101">
       <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: var(--dim)" x="225.62125" y="607.386008" transform="rotate(-0 225.62125 607.386008)">0</text>
      </g>
     </g>
     <g id="xtick_12">
-     <g id="line2d_143">
+     <g id="line2d_152">
       <path d="M 290.157588 593.928 
 L 290.157588 464.432348 
 " clip-path="url(#p0d899a5657)" style="fill: none; stroke: var(--line); stroke-opacity: 0.5; stroke-width: 0.5; stroke-linecap: square"/>
      </g>
-     <g id="line2d_144">
+     <g id="line2d_153">
       <g>
        <use xlink:href="#m24e6a2d701" x="290.157588" y="593.928" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_96">
+     <g id="text_102">
       <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: var(--dim)" x="290.157588" y="607.386008" transform="rotate(-0 290.157588 607.386008)">25</text>
      </g>
     </g>
     <g id="xtick_13">
-     <g id="line2d_145">
+     <g id="line2d_154">
       <path d="M 354.693926 593.928 
 L 354.693926 464.432348 
 " clip-path="url(#p0d899a5657)" style="fill: none; stroke: var(--line); stroke-opacity: 0.5; stroke-width: 0.5; stroke-linecap: square"/>
      </g>
-     <g id="line2d_146">
+     <g id="line2d_155">
       <g>
        <use xlink:href="#m24e6a2d701" x="354.693926" y="593.928" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_97">
+     <g id="text_103">
       <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: var(--dim)" x="354.693926" y="607.386008" transform="rotate(-0 354.693926 607.386008)">50</text>
      </g>
     </g>
     <g id="xtick_14">
-     <g id="line2d_147">
+     <g id="line2d_156">
       <path d="M 419.230264 593.928 
 L 419.230264 464.432348 
 " clip-path="url(#p0d899a5657)" style="fill: none; stroke: var(--line); stroke-opacity: 0.5; stroke-width: 0.5; stroke-linecap: square"/>
      </g>
-     <g id="line2d_148">
+     <g id="line2d_157">
       <g>
        <use xlink:href="#m24e6a2d701" x="419.230264" y="593.928" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_98">
+     <g id="text_104">
       <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: var(--dim)" x="419.230264" y="607.386008" transform="rotate(-0 419.230264 607.386008)">75</text>
      </g>
     </g>
     <g id="xtick_15">
-     <g id="line2d_149">
+     <g id="line2d_158">
       <path d="M 483.766602 593.928 
 L 483.766602 464.432348 
 " clip-path="url(#p0d899a5657)" style="fill: none; stroke: var(--line); stroke-opacity: 0.5; stroke-width: 0.5; stroke-linecap: square"/>
      </g>
-     <g id="line2d_150">
+     <g id="line2d_159">
       <g>
        <use xlink:href="#m24e6a2d701" x="483.766602" y="593.928" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_99">
+     <g id="text_105">
       <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: var(--dim)" x="483.766602" y="607.386008" transform="rotate(-0 483.766602 607.386008)">100</text>
      </g>
     </g>
-    <g id="text_100">
+    <g id="text_106">
      <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: var(--fg)" x="354.693926" y="619.050266" transform="rotate(-0 354.693926 619.050266)">pass@2 (%)</text>
     </g>
    </g>
    <g id="matplotlib.axis_6">
-    <g id="ytick_41">
-     <g id="line2d_151">
+    <g id="ytick_44">
+     <g id="line2d_160">
       <g>
        <use xlink:href="#ma2821dc78b" x="225.62125" y="469.149077" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_101">
+     <g id="text_107">
       <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="218.62125" y="471.960499" transform="rotate(-0 218.62125 471.960499)">Qwen3.8-Flash-Next (UD-IQ3_XXS)</text>
      </g>
     </g>
-    <g id="ytick_42">
-     <g id="line2d_152">
+    <g id="ytick_45">
+     <g id="line2d_161">
       <g>
        <use xlink:href="#ma2821dc78b" x="225.62125" y="477.724948" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_102">
+     <g id="text_108">
       <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="218.62125" y="480.53637" transform="rotate(-0 218.62125 480.53637)">Qwen3.8-Flash-Next abliterated (IQ3_S)</text>
      </g>
     </g>
-    <g id="ytick_43">
-     <g id="line2d_153">
+    <g id="ytick_46">
+     <g id="line2d_162">
       <g>
        <use xlink:href="#ma2821dc78b" x="225.62125" y="486.300819" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_103">
+     <g id="text_109">
       <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="218.62125" y="489.112241" transform="rotate(-0 218.62125 489.112241)">gpt-oss-120b (MXFP4)</text>
      </g>
     </g>
-    <g id="ytick_44">
-     <g id="line2d_154">
+    <g id="ytick_47">
+     <g id="line2d_163">
       <g>
        <use xlink:href="#ma2821dc78b" x="225.62125" y="494.87669" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_104">
+     <g id="text_110">
       <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="218.62125" y="497.688112" transform="rotate(-0 218.62125 497.688112)">Ornith-1.5-122B (UD-Q4_K_XL)</text>
      </g>
     </g>
-    <g id="ytick_45">
-     <g id="line2d_155">
+    <g id="ytick_48">
+     <g id="line2d_164">
       <g>
        <use xlink:href="#ma2821dc78b" x="225.62125" y="503.452561" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_105">
+     <g id="text_111">
       <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="218.62125" y="506.263983" transform="rotate(-0 218.62125 506.263983)">Huihui Qwen3.6-35B-A3B abliterated (Q5_K)</text>
      </g>
     </g>
-    <g id="ytick_46">
-     <g id="line2d_156">
+    <g id="ytick_49">
+     <g id="line2d_165">
       <g>
        <use xlink:href="#ma2821dc78b" x="225.62125" y="512.028432" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_106">
+     <g id="text_112">
       <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="218.62125" y="514.839854" transform="rotate(-0 218.62125 514.839854)">Qwen3.8-35B-A3B-Distill (Q4_K_M)</text>
      </g>
     </g>
-    <g id="ytick_47">
-     <g id="line2d_157">
+    <g id="ytick_50">
+     <g id="line2d_166">
       <g>
        <use xlink:href="#ma2821dc78b" x="225.62125" y="520.604303" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_107">
+     <g id="text_113">
       <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="218.62125" y="523.415725" transform="rotate(-0 218.62125 523.415725)">gpt-oss-20b (MXFP4)</text>
      </g>
     </g>
-    <g id="ytick_48">
-     <g id="line2d_158">
+    <g id="ytick_51">
+     <g id="line2d_167">
       <g>
        <use xlink:href="#ma2821dc78b" x="225.62125" y="529.180174" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_108">
+     <g id="text_114">
       <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="218.62125" y="531.991596" transform="rotate(-0 218.62125 531.991596)">Ornith-1.5-35B-A3B abliterated MTPv2-21G-ICE (IQ4_XS)</text>
      </g>
     </g>
-    <g id="ytick_49">
-     <g id="line2d_159">
+    <g id="ytick_52">
+     <g id="line2d_168">
       <g>
        <use xlink:href="#ma2821dc78b" x="225.62125" y="537.756045" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_109">
+     <g id="text_115">
       <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="218.62125" y="540.567467" transform="rotate(-0 218.62125 540.567467)">MiniCPM-V-4.7 35B-A3B (Q6_K)</text>
      </g>
     </g>
-    <g id="ytick_50">
-     <g id="line2d_160">
+    <g id="ytick_53">
+     <g id="line2d_169">
       <g>
        <use xlink:href="#ma2821dc78b" x="225.62125" y="546.331916" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_110">
+     <g id="text_116">
       <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="218.62125" y="549.143049" transform="rotate(-0 218.62125 549.143049)">Groot-19B-A3B (Q4_K_M)</text>
      </g>
     </g>
-    <g id="ytick_51">
-     <g id="line2d_161">
+    <g id="ytick_54">
+     <g id="line2d_170">
       <g>
        <use xlink:href="#ma2821dc78b" x="225.62125" y="554.907787" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_111">
+     <g id="text_117">
       <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="218.62125" y="557.719209" transform="rotate(-0 218.62125 557.719209)">Air-26B-A4B (Air mixed)</text>
      </g>
     </g>
-    <g id="ytick_52">
-     <g id="line2d_162">
+    <g id="ytick_55">
+     <g id="line2d_171">
       <g>
        <use xlink:href="#ma2821dc78b" x="225.62125" y="563.483658" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_112">
+     <g id="text_118">
       <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="218.62125" y="566.29508" transform="rotate(-0 218.62125 566.29508)">Ornith-1.5-35B-A3B abliterated (IQ3_M)</text>
      </g>
     </g>
-    <g id="ytick_53">
-     <g id="line2d_163">
+    <g id="ytick_56">
+     <g id="line2d_172">
       <g>
        <use xlink:href="#ma2821dc78b" x="225.62125" y="572.059529" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_113">
+     <g id="text_119">
       <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="218.62125" y="574.870662" transform="rotate(-0 218.62125 574.870662)">Gemma 4 26B-A4B QAT (Q4_0)</text>
      </g>
     </g>
-    <g id="ytick_54">
-     <g id="line2d_164">
+    <g id="ytick_57">
+     <g id="line2d_173">
       <g>
        <use xlink:href="#ma2821dc78b" x="225.62125" y="580.6354" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_114">
+     <g id="text_120">
       <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="218.62125" y="583.446822" transform="rotate(-0 218.62125 583.446822)">Gemma 4 26B-A4B QAT Uncensored (Q4_K_M)</text>
      </g>
     </g>
-    <g id="ytick_55">
-     <g id="line2d_165">
+    <g id="ytick_58">
+     <g id="line2d_174">
       <g>
        <use xlink:href="#ma2821dc78b" x="225.62125" y="589.211271" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_115">
+     <g id="text_121">
       <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="218.62125" y="592.022404" transform="rotate(-0 218.62125 592.022404)">Qwen4-35B-A3B (Q4_K_M)</text>
      </g>
     </g>
    </g>
-   <g id="patch_49">
+   <g id="patch_52">
     <path d="M 225.62125 466.662074 
 L 424.393171 466.662074 
 L 424.393171 471.636079 
@@ -24693,7 +24808,7 @@ L 225.62125 471.636079
 z
 " clip-path="url(#p0d899a5657)" style="fill: #009e73; opacity: 0.88"/>
    </g>
-   <g id="patch_50">
+   <g id="patch_53">
     <path d="M 225.62125 475.237945 
 L 416.648811 475.237945 
 L 416.648811 480.21195 
@@ -24701,7 +24816,7 @@ L 225.62125 480.21195
 z
 " clip-path="url(#p0d899a5657)" style="fill: #009e73; opacity: 0.88"/>
    </g>
-   <g id="patch_51">
+   <g id="patch_54">
     <path d="M 225.62125 483.813816 
 L 377.927008 483.813816 
 L 377.927008 488.787821 
@@ -24709,7 +24824,7 @@ L 225.62125 488.787821
 z
 " clip-path="url(#p0d899a5657)" style="fill: #009e73; opacity: 0.88"/>
    </g>
-   <g id="patch_52">
+   <g id="patch_55">
     <path d="M 225.62125 492.389687 
 L 370.182647 492.389687 
 L 370.182647 497.363692 
@@ -24717,7 +24832,7 @@ L 225.62125 497.363692
 z
 " clip-path="url(#p0d899a5657)" style="fill: #8c564b; opacity: 0.88"/>
    </g>
-   <g id="patch_53">
+   <g id="patch_56">
     <path d="M 225.62125 500.965558 
 L 349.531019 500.965558 
 L 349.531019 505.939563 
@@ -24725,7 +24840,7 @@ L 225.62125 505.939563
 z
 " clip-path="url(#p0d899a5657)" style="fill: #009e73; opacity: 0.88"/>
    </g>
-   <g id="patch_54">
+   <g id="patch_57">
     <path d="M 225.62125 509.541429 
 L 346.949565 509.541429 
 L 346.949565 514.515434 
@@ -24733,7 +24848,7 @@ L 225.62125 514.515434
 z
 " clip-path="url(#p0d899a5657)" style="fill: #009e73; opacity: 0.88"/>
    </g>
-   <g id="patch_55">
+   <g id="patch_58">
     <path d="M 225.62125 518.1173 
 L 326.297937 518.1173 
 L 326.297937 523.091305 
@@ -24741,7 +24856,7 @@ L 225.62125 523.091305
 z
 " clip-path="url(#p0d899a5657)" style="fill: #009e73; opacity: 0.88"/>
    </g>
-   <g id="patch_56">
+   <g id="patch_59">
     <path d="M 225.62125 526.693171 
 L 318.553577 526.693171 
 L 318.553577 531.667177 
@@ -24749,7 +24864,7 @@ L 225.62125 531.667177
 z
 " clip-path="url(#p0d899a5657)" style="fill: #d55e00; opacity: 0.88"/>
    </g>
-   <g id="patch_57">
+   <g id="patch_60">
     <path d="M 225.62125 535.269042 
 L 315.972123 535.269042 
 L 315.972123 540.243048 
@@ -24757,7 +24872,7 @@ L 225.62125 540.243048
 z
 " clip-path="url(#p0d899a5657)" style="fill: #5b6fa8; opacity: 0.88"/>
    </g>
-   <g id="patch_58">
+   <g id="patch_61">
     <path d="M 225.62125 543.844913 
 L 310.809216 543.844913 
 L 310.809216 548.818919 
@@ -24765,7 +24880,7 @@ L 225.62125 548.818919
 z
 " clip-path="url(#p0d899a5657)" style="fill: #7f3c8d; opacity: 0.88"/>
    </g>
-   <g id="patch_59">
+   <g id="patch_62">
     <path d="M 225.62125 552.420784 
 L 303.064856 552.420784 
 L 303.064856 557.39479 
@@ -24773,7 +24888,7 @@ L 225.62125 557.39479
 z
 " clip-path="url(#p0d899a5657)" style="fill: #0072b2; opacity: 0.88"/>
    </g>
-   <g id="patch_60">
+   <g id="patch_63">
     <path d="M 225.62125 560.996655 
 L 303.064856 560.996655 
 L 303.064856 565.970661 
@@ -24781,7 +24896,7 @@ L 225.62125 565.970661
 z
 " clip-path="url(#p0d899a5657)" style="fill: #d55e00; opacity: 0.88"/>
    </g>
-   <g id="patch_61">
+   <g id="patch_64">
     <path d="M 225.62125 569.572526 
 L 295.320495 569.572526 
 L 295.320495 574.546532 
@@ -24789,7 +24904,7 @@ L 225.62125 574.546532
 z
 " clip-path="url(#p0d899a5657)" style="fill: #0072b2; opacity: 0.88"/>
    </g>
-   <g id="patch_62">
+   <g id="patch_65">
     <path d="M 225.62125 578.148397 
 L 292.739042 578.148397 
 L 292.739042 583.122403 
@@ -24797,7 +24912,7 @@ L 225.62125 583.122403
 z
 " clip-path="url(#p0d899a5657)" style="fill: #0072b2; opacity: 0.88"/>
    </g>
-   <g id="patch_63">
+   <g id="patch_66">
     <path d="M 225.62125 586.724268 
 L 290.157588 586.724268 
 L 290.157588 591.698274 
@@ -24805,292 +24920,292 @@ L 225.62125 591.698274
 z
 " clip-path="url(#p0d899a5657)" style="fill: #e69f00; opacity: 0.88"/>
    </g>
-   <g id="patch_64">
+   <g id="patch_67">
     <path d="M 225.62125 593.928 
 L 225.62125 464.432348 
 " style="fill: none; stroke: var(--line); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="patch_65">
+   <g id="patch_68">
     <path d="M 225.62125 593.928 
 L 483.766602 593.928 
 " style="fill: none; stroke: var(--line); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="text_116">
+   <g id="text_122">
     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="225.62125" y="456.432348" transform="rotate(-0 225.62125 456.432348)">STAGE2-100 (100 exercises)</text>
    </g>
-   <g id="LineCollection_41">
+   <g id="LineCollection_44">
     <path d="M 400.761557 469.149077 
 L 442.867948 469.149077 
 " clip-path="url(#p0d899a5657)" style="fill: none; stroke: var(--fg)"/>
    </g>
-   <g id="line2d_166">
+   <g id="line2d_175">
     <g clip-path="url(#p0d899a5657)">
      <use xlink:href="#m8d0be2365a" x="400.761557" y="469.149077" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="line2d_167">
+   <g id="line2d_176">
     <g clip-path="url(#p0d899a5657)">
      <use xlink:href="#m8d0be2365a" x="442.867948" y="469.149077" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="LineCollection_42">
+   <g id="LineCollection_45">
     <path d="M 392.458037 477.724948 
 L 436.255728 477.724948 
 " clip-path="url(#p0d899a5657)" style="fill: none; stroke: var(--fg)"/>
    </g>
-   <g id="line2d_168">
+   <g id="line2d_177">
     <g clip-path="url(#p0d899a5657)">
      <use xlink:href="#m8d0be2365a" x="392.458037" y="477.724948" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="line2d_169">
+   <g id="line2d_178">
     <g clip-path="url(#p0d899a5657)">
      <use xlink:href="#m8d0be2365a" x="436.255728" y="477.724948" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="LineCollection_43">
+   <g id="LineCollection_46">
     <path d="M 352.632455 486.300819 
 L 401.502615 486.300819 
 " clip-path="url(#p0d899a5657)" style="fill: none; stroke: var(--fg)"/>
    </g>
-   <g id="line2d_170">
+   <g id="line2d_179">
     <g clip-path="url(#p0d899a5657)">
      <use xlink:href="#m8d0be2365a" x="352.632455" y="486.300819" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="line2d_171">
+   <g id="line2d_180">
     <g clip-path="url(#p0d899a5657)">
      <use xlink:href="#m8d0be2365a" x="401.502615" y="486.300819" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="LineCollection_44">
+   <g id="LineCollection_47">
     <path d="M 344.956954 494.87669 
 L 394.262377 494.87669 
 " clip-path="url(#p0d899a5657)" style="fill: none; stroke: var(--fg)"/>
    </g>
-   <g id="line2d_172">
+   <g id="line2d_181">
     <g clip-path="url(#p0d899a5657)">
      <use xlink:href="#m8d0be2365a" x="344.956954" y="494.87669" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="line2d_173">
+   <g id="line2d_182">
     <g clip-path="url(#p0d899a5657)">
      <use xlink:href="#m8d0be2365a" x="394.262377" y="494.87669" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="LineCollection_45">
+   <g id="LineCollection_48">
     <path d="M 324.915703 503.452561 
 L 374.528323 503.452561 
 " clip-path="url(#p0d899a5657)" style="fill: none; stroke: var(--fg)"/>
    </g>
-   <g id="line2d_174">
+   <g id="line2d_183">
     <g clip-path="url(#p0d899a5657)">
      <use xlink:href="#m8d0be2365a" x="324.915703" y="503.452561" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="line2d_175">
+   <g id="line2d_184">
     <g clip-path="url(#p0d899a5657)">
      <use xlink:href="#m8d0be2365a" x="374.528323" y="503.452561" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="LineCollection_46">
+   <g id="LineCollection_49">
     <path d="M 322.453683 512.028432 
 L 372.01843 512.028432 
 " clip-path="url(#p0d899a5657)" style="fill: none; stroke: var(--fg)"/>
    </g>
-   <g id="line2d_176">
+   <g id="line2d_185">
     <g clip-path="url(#p0d899a5657)">
      <use xlink:href="#m8d0be2365a" x="322.453683" y="512.028432" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="line2d_177">
+   <g id="line2d_186">
     <g clip-path="url(#p0d899a5657)">
      <use xlink:href="#m8d0be2365a" x="372.01843" y="512.028432" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="LineCollection_47">
+   <g id="LineCollection_50">
     <path d="M 303.108415 520.604303 
 L 351.588393 520.604303 
 " clip-path="url(#p0d899a5657)" style="fill: none; stroke: var(--fg)"/>
    </g>
-   <g id="line2d_178">
+   <g id="line2d_187">
     <g clip-path="url(#p0d899a5657)">
      <use xlink:href="#m8d0be2365a" x="303.108415" y="520.604303" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="line2d_179">
+   <g id="line2d_188">
     <g clip-path="url(#p0d899a5657)">
      <use xlink:href="#m8d0be2365a" x="351.588393" y="520.604303" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="LineCollection_48">
+   <g id="LineCollection_51">
     <path d="M 296.020638 529.180174 
 L 343.760431 529.180174 
 " clip-path="url(#p0d899a5657)" style="fill: none; stroke: var(--fg)"/>
    </g>
-   <g id="line2d_180">
+   <g id="line2d_189">
     <g clip-path="url(#p0d899a5657)">
      <use xlink:href="#m8d0be2365a" x="296.020638" y="529.180174" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="line2d_181">
+   <g id="line2d_190">
     <g clip-path="url(#p0d899a5657)">
      <use xlink:href="#m8d0be2365a" x="343.760431" y="529.180174" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="LineCollection_49">
+   <g id="LineCollection_52">
     <path d="M 293.679331 537.756045 
 L 341.129825 537.756045 
 " clip-path="url(#p0d899a5657)" style="fill: none; stroke: var(--fg)"/>
    </g>
-   <g id="line2d_182">
+   <g id="line2d_191">
     <g clip-path="url(#p0d899a5657)">
      <use xlink:href="#m8d0be2365a" x="293.679331" y="537.756045" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="line2d_183">
+   <g id="line2d_192">
     <g clip-path="url(#p0d899a5657)">
      <use xlink:href="#m8d0be2365a" x="341.129825" y="537.756045" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="LineCollection_50">
+   <g id="LineCollection_53">
     <path d="M 289.02981 546.331916 
 L 335.835521 546.331916 
 " clip-path="url(#p0d899a5657)" style="fill: none; stroke: var(--fg)"/>
    </g>
-   <g id="line2d_184">
+   <g id="line2d_193">
     <g clip-path="url(#p0d899a5657)">
      <use xlink:href="#m8d0be2365a" x="289.02981" y="546.331916" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="line2d_185">
+   <g id="line2d_194">
     <g clip-path="url(#p0d899a5657)">
      <use xlink:href="#m8d0be2365a" x="335.835521" y="546.331916" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="LineCollection_51">
+   <g id="LineCollection_54">
     <path d="M 282.141879 554.907787 
 L 327.807712 554.907787 
 " clip-path="url(#p0d899a5657)" style="fill: none; stroke: var(--fg)"/>
    </g>
-   <g id="line2d_186">
+   <g id="line2d_195">
     <g clip-path="url(#p0d899a5657)">
      <use xlink:href="#m8d0be2365a" x="282.141879" y="554.907787" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="line2d_187">
+   <g id="line2d_196">
     <g clip-path="url(#p0d899a5657)">
      <use xlink:href="#m8d0be2365a" x="327.807712" y="554.907787" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="LineCollection_52">
+   <g id="LineCollection_55">
     <path d="M 282.141879 563.483658 
 L 327.807712 563.483658 
 " clip-path="url(#p0d899a5657)" style="fill: none; stroke: var(--fg)"/>
    </g>
-   <g id="line2d_188">
+   <g id="line2d_197">
     <g clip-path="url(#p0d899a5657)">
      <use xlink:href="#m8d0be2365a" x="282.141879" y="563.483658" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="line2d_189">
+   <g id="line2d_198">
     <g clip-path="url(#p0d899a5657)">
      <use xlink:href="#m8d0be2365a" x="327.807712" y="563.483658" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="LineCollection_53">
+   <g id="LineCollection_56">
     <path d="M 275.364786 572.059529 
 L 319.669066 572.059529 
 " clip-path="url(#p0d899a5657)" style="fill: none; stroke: var(--fg)"/>
    </g>
-   <g id="line2d_190">
+   <g id="line2d_199">
     <g clip-path="url(#p0d899a5657)">
      <use xlink:href="#m8d0be2365a" x="275.364786" y="572.059529" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="line2d_191">
+   <g id="line2d_200">
     <g clip-path="url(#p0d899a5657)">
      <use xlink:href="#m8d0be2365a" x="319.669066" y="572.059529" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="LineCollection_54">
+   <g id="LineCollection_57">
     <path d="M 273.132124 580.6354 
 L 316.929815 580.6354 
 " clip-path="url(#p0d899a5657)" style="fill: none; stroke: var(--fg)"/>
    </g>
-   <g id="line2d_192">
+   <g id="line2d_201">
     <g clip-path="url(#p0d899a5657)">
      <use xlink:href="#m8d0be2365a" x="273.132124" y="580.6354" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="line2d_193">
+   <g id="line2d_202">
     <g clip-path="url(#p0d899a5657)">
      <use xlink:href="#m8d0be2365a" x="316.929815" y="580.6354" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="LineCollection_55">
+   <g id="LineCollection_58">
     <path d="M 270.913398 589.211271 
 L 314.176628 589.211271 
 " clip-path="url(#p0d899a5657)" style="fill: none; stroke: var(--fg)"/>
    </g>
-   <g id="line2d_194">
+   <g id="line2d_203">
     <g clip-path="url(#p0d899a5657)">
      <use xlink:href="#m8d0be2365a" x="270.913398" y="589.211271" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="line2d_195">
+   <g id="line2d_204">
     <g clip-path="url(#p0d899a5657)">
      <use xlink:href="#m8d0be2365a" x="314.176628" y="589.211271" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="text_117">
+   <g id="text_123">
     <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="448.030855" y="470.967436" transform="rotate(-0 448.030855 470.967436)">77/100 (77.0%)</text>
    </g>
-   <g id="text_118">
+   <g id="text_124">
     <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="441.418635" y="479.543307" transform="rotate(-0 441.418635 479.543307)">74/100 (74.0%)</text>
    </g>
-   <g id="text_119">
+   <g id="text_125">
     <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="406.665522" y="488.119178" transform="rotate(-0 406.665522 488.119178)">59/100 (59.0%)</text>
    </g>
-   <g id="text_120">
+   <g id="text_126">
     <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="399.425284" y="496.695049" transform="rotate(-0 399.425284 496.695049)">56/100 (56.0%)</text>
    </g>
-   <g id="text_121">
+   <g id="text_127">
     <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="379.69123" y="505.27092" transform="rotate(-0 379.69123 505.27092)">48/100 (48.0%)</text>
    </g>
-   <g id="text_122">
+   <g id="text_128">
     <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="377.181337" y="513.846791" transform="rotate(-0 377.181337 513.846791)">47/100 (47.0%)</text>
    </g>
-   <g id="text_123">
+   <g id="text_129">
     <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="356.751301" y="522.422662" transform="rotate(-0 356.751301 522.422662)">39/100 (39.0%)</text>
    </g>
-   <g id="text_124">
+   <g id="text_130">
     <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="348.923339" y="530.998533" transform="rotate(-0 348.923339 530.998533)">36/100 (36.0%)</text>
    </g>
-   <g id="text_125">
+   <g id="text_131">
     <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="346.292732" y="539.574404" transform="rotate(-0 346.292732 539.574404)">35/100 (35.0%)</text>
    </g>
-   <g id="text_126">
+   <g id="text_132">
     <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="340.998428" y="548.150275" transform="rotate(-0 340.998428 548.150275)">33/100 (33.0%)</text>
    </g>
-   <g id="text_127">
+   <g id="text_133">
     <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="332.970619" y="556.726146" transform="rotate(-0 332.970619 556.726146)">30/100 (30.0%)</text>
    </g>
-   <g id="text_128">
+   <g id="text_134">
     <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="332.970619" y="565.302017" transform="rotate(-0 332.970619 565.302017)">30/100 (30.0%)</text>
    </g>
-   <g id="text_129">
+   <g id="text_135">
     <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="324.831973" y="573.877888" transform="rotate(-0 324.831973 573.877888)">27/100 (27.0%)</text>
    </g>
-   <g id="text_130">
+   <g id="text_136">
     <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="322.092722" y="582.453759" transform="rotate(-0 322.092722 582.453759)">26/100 (26.0%)</text>
    </g>
-   <g id="text_131">
+   <g id="text_137">
     <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="319.339535" y="591.02963" transform="rotate(-0 319.339535 591.02963)">25/100 (25.0%)</text>
    </g>
   </g>
   <g id="axes_4">
-   <g id="patch_66">
+   <g id="patch_69">
     <path d="M 883.891898 593.928 
 L 1142.03725 593.928 
 L 1142.03725 464.432348 
@@ -25100,107 +25215,107 @@ z
    </g>
    <g id="matplotlib.axis_7">
     <g id="xtick_16">
-     <g id="line2d_196">
+     <g id="line2d_205">
       <path d="M 883.891898 593.928 
 L 883.891898 464.432348 
 " clip-path="url(#p18b386531c)" style="fill: none; stroke: var(--line); stroke-opacity: 0.5; stroke-width: 0.5; stroke-linecap: square"/>
      </g>
-     <g id="line2d_197">
+     <g id="line2d_206">
       <g>
        <use xlink:href="#m24e6a2d701" x="883.891898" y="593.928" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_132">
+     <g id="text_138">
       <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: var(--dim)" x="883.891898" y="607.386008" transform="rotate(-0 883.891898 607.386008)">0</text>
      </g>
     </g>
     <g id="xtick_17">
-     <g id="line2d_198">
+     <g id="line2d_207">
       <path d="M 948.428236 593.928 
 L 948.428236 464.432348 
 " clip-path="url(#p18b386531c)" style="fill: none; stroke: var(--line); stroke-opacity: 0.5; stroke-width: 0.5; stroke-linecap: square"/>
      </g>
-     <g id="line2d_199">
+     <g id="line2d_208">
       <g>
        <use xlink:href="#m24e6a2d701" x="948.428236" y="593.928" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_133">
+     <g id="text_139">
       <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: var(--dim)" x="948.428236" y="607.386008" transform="rotate(-0 948.428236 607.386008)">25</text>
      </g>
     </g>
     <g id="xtick_18">
-     <g id="line2d_200">
+     <g id="line2d_209">
       <path d="M 1012.964574 593.928 
 L 1012.964574 464.432348 
 " clip-path="url(#p18b386531c)" style="fill: none; stroke: var(--line); stroke-opacity: 0.5; stroke-width: 0.5; stroke-linecap: square"/>
      </g>
-     <g id="line2d_201">
+     <g id="line2d_210">
       <g>
        <use xlink:href="#m24e6a2d701" x="1012.964574" y="593.928" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_134">
+     <g id="text_140">
       <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: var(--dim)" x="1012.964574" y="607.386008" transform="rotate(-0 1012.964574 607.386008)">50</text>
      </g>
     </g>
     <g id="xtick_19">
-     <g id="line2d_202">
+     <g id="line2d_211">
       <path d="M 1077.500912 593.928 
 L 1077.500912 464.432348 
 " clip-path="url(#p18b386531c)" style="fill: none; stroke: var(--line); stroke-opacity: 0.5; stroke-width: 0.5; stroke-linecap: square"/>
      </g>
-     <g id="line2d_203">
+     <g id="line2d_212">
       <g>
        <use xlink:href="#m24e6a2d701" x="1077.500912" y="593.928" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_135">
+     <g id="text_141">
       <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: var(--dim)" x="1077.500912" y="607.386008" transform="rotate(-0 1077.500912 607.386008)">75</text>
      </g>
     </g>
     <g id="xtick_20">
-     <g id="line2d_204">
+     <g id="line2d_213">
       <path d="M 1142.03725 593.928 
 L 1142.03725 464.432348 
 " clip-path="url(#p18b386531c)" style="fill: none; stroke: var(--line); stroke-opacity: 0.5; stroke-width: 0.5; stroke-linecap: square"/>
      </g>
-     <g id="line2d_205">
+     <g id="line2d_214">
       <g>
        <use xlink:href="#m24e6a2d701" x="1142.03725" y="593.928" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_136">
+     <g id="text_142">
       <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: var(--dim)" x="1142.03725" y="607.386008" transform="rotate(-0 1142.03725 607.386008)">100</text>
      </g>
     </g>
-    <g id="text_137">
+    <g id="text_143">
      <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: var(--fg)" x="1012.964574" y="619.050266" transform="rotate(-0 1012.964574 619.050266)">pass@2 (%)</text>
     </g>
    </g>
    <g id="matplotlib.axis_8">
-    <g id="ytick_56">
-     <g id="line2d_206">
+    <g id="ytick_59">
+     <g id="line2d_215">
       <g>
        <use xlink:href="#ma2821dc78b" x="883.891898" y="518.565776" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_138">
+     <g id="text_144">
       <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="876.891898" y="521.377198" transform="rotate(-0 876.891898 521.377198)">Qwen3.8-Flash-Next (UD-IQ3_XXS)</text>
      </g>
     </g>
-    <g id="ytick_57">
-     <g id="line2d_207">
+    <g id="ytick_60">
+     <g id="line2d_216">
       <g>
        <use xlink:href="#ma2821dc78b" x="883.891898" y="539.794572" style="fill: var(--dim); stroke: var(--dim); stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_139">
+     <g id="text_145">
       <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: var(--dim)" x="876.891898" y="542.605704" transform="rotate(-0 876.891898 542.605704)">Qwen4-35B-A3B (Q4_K_M)</text>
      </g>
     </g>
    </g>
-   <g id="patch_67">
+   <g id="patch_70">
     <path d="M 883.891898 512.409426 
 L 1061.725363 512.409426 
 L 1061.725363 524.722127 
@@ -25208,7 +25323,7 @@ L 883.891898 524.722127
 z
 " clip-path="url(#p18b386531c)" style="fill: #009e73; opacity: 0.88"/>
    </g>
-   <g id="patch_68">
+   <g id="patch_71">
     <path d="M 883.891898 533.638221 
 L 964.203785 533.638221 
 L 964.203785 545.950922 
@@ -25216,72 +25331,72 @@ L 883.891898 545.950922
 z
 " clip-path="url(#p18b386531c)" style="fill: #e69f00; opacity: 0.88"/>
    </g>
-   <g id="patch_69">
+   <g id="patch_72">
     <path d="M 883.891898 593.928 
 L 883.891898 464.432348 
 " style="fill: none; stroke: var(--line); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="patch_70">
+   <g id="patch_73">
     <path d="M 883.891898 593.928 
 L 1142.03725 593.928 
 " style="fill: none; stroke: var(--line); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="text_140">
+   <g id="text_146">
     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="883.891898" y="456.432348" transform="rotate(-0 883.891898 456.432348)">SUBSET-90 (90 exercises)</text>
    </g>
-   <g id="LineCollection_56">
+   <g id="LineCollection_59">
     <path d="M 1035.467557 518.565776 
 L 1083.991061 518.565776 
 " clip-path="url(#p18b386531c)" style="fill: none; stroke: var(--fg)"/>
    </g>
-   <g id="line2d_208">
+   <g id="line2d_217">
     <g clip-path="url(#p18b386531c)">
      <use xlink:href="#m8d0be2365a" x="1035.467557" y="518.565776" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="line2d_209">
+   <g id="line2d_218">
     <g clip-path="url(#p18b386531c)">
      <use xlink:href="#m8d0be2365a" x="1083.991061" y="518.565776" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="LineCollection_57">
+   <g id="LineCollection_60">
     <path d="M 941.938087 539.794572 
 L 990.461591 539.794572 
 " clip-path="url(#p18b386531c)" style="fill: none; stroke: var(--fg)"/>
    </g>
-   <g id="line2d_210">
+   <g id="line2d_219">
     <g clip-path="url(#p18b386531c)">
      <use xlink:href="#m8d0be2365a" x="941.938087" y="539.794572" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="line2d_211">
+   <g id="line2d_220">
     <g clip-path="url(#p18b386531c)">
      <use xlink:href="#m8d0be2365a" x="990.461591" y="539.794572" style="fill: #1f77b4; stroke: var(--fg)"/>
     </g>
    </g>
-   <g id="text_141">
+   <g id="text_147">
     <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="1089.153968" y="520.384136" transform="rotate(-0 1089.153968 520.384136)">62/90 (68.9%)</text>
    </g>
-   <g id="text_142">
+   <g id="text_148">
     <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="995.624498" y="541.612931" transform="rotate(-0 995.624498 541.612931)">28/90 (31.1%)</text>
    </g>
   </g>
-  <g id="text_143">
+  <g id="text_149">
    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: var(--fg)" x="119.06125" y="18.058359" transform="rotate(-0 119.06125 18.058359)">Polyglot pass@2 by evaluation set</text>
   </g>
-  <g id="text_144">
+  <g id="text_150">
    <text style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--dim)" transform="translate(119.06125 637.191821)">bars = pass@2 · whiskers = Wilson 95% interval · colours mark model families · compare only within a panel; rows differ in quant, sampler and reasoning mode</text>
    <text style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--dim)" transform="translate(119.06125 645.593735)">not a ranking; only FULL-225 is a Polyglot score, GATE-50 and STAGE2-100 are stage screens; sets share only some exercises and are not interchangeable</text>
-   <text style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--dim)" transform="translate(119.06125 653.995649)">source: per-case .aider.results.json in qwen38fn-q3kx-full-225, qwen38fn-abl-full-225, qwen38fn-full-225-r3, gptoss120b-full-225, qwen38-35b-distill-full-225, ornith15-mtpv2-ice-full-225,</text>
-   <text style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--dim)" transform="translate(119.06125 662.397563)">gptoss20b-reasonlow-full-225, qwen38fn-abl-gate50, qwen38fn-gate50, qwen4-think-gate50, ornith122b-gate50, ornith-122b-gate50,</text>
-   <text style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--dim)" transform="translate(119.06125 670.799477)">swift15-heretic-gate50, gptoss120b-gate50, huihui-qwen36-gate50, qwen38-35b-distill-gate50, ornith15-mtpv2-ice-gate50, minicpm-v47-gate50,</text>
-   <text style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--dim)" transform="translate(119.06125 679.201391)">gptoss20b-gate50, qwen4-gate50, air26b-gate50, gemma4-uncen-gate50, groot19b-gate50, ornith15-gate50,</text>
-   <text style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--dim)" transform="translate(119.06125 687.603305)">swift-qwen4-35b-gate50, air-26b-a4b-gate50, gemma4-gate50, ornith15-abl-iq3m-gate50, qwen4-abl-gate50, aeon4-35b-a3b-liberated-bf16-q8-0-gate50-r2,</text>
-   <text style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--dim)" transform="translate(119.06125 696.00522)">clover35b-gate50, sage-evolve-gate50, qwen3-30b-gate50, huihui-gemma26b-gate50, ornith15-unc-gate50, lfm25-unc-gate50,</text>
-   <text style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--dim)" transform="translate(119.06125 704.407134)">selfforge-35b-gate50, minicpm5-gate50, lfm25-gate50, mellum21-gate50, qwen38fn-stage2-100, qwen38fn-abl-stage2-100,</text>
-   <text style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--dim)" transform="translate(119.06125 712.809048)">gptoss120b-base-stage2-100, ornith122b-stage2-100, huihui-qwen36-stage2-100, qwen38-35b-distill-stage2-100, gptoss20b-stage2-100, ornith15-mtpv2-ice-stage2-100,</text>
-   <text style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--dim)" transform="translate(119.06125 721.210962)">minicpm-v47-stage2-100, groot19b-stage2-100, air26b-stage2-100, ornith15-abl-iq3m-stage2-100, gemma4-base-stage2-100, gemma4-uncen-stage2-100,</text>
-   <text style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--dim)" transform="translate(119.06125 729.612876)">qwen4-stage2-100, qwen38fn-90more, qwen4-90more</text>
+   <text style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--dim)" transform="translate(119.06125 653.995649)">source: per-case .aider.results.json in qwen38fn-q3kx-full-225, qwen38fn-abl-full-225, qwen38fn-full-225-r3, gptoss120b-full-225, qwen38-35b-distill-full-225, minicpm-v47-full-225,</text>
+   <text style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--dim)" transform="translate(119.06125 662.397563)">gptoss20b-full-225, ornith15-mtpv2-ice-full-225, groot19b-full-225, gptoss20b-reasonlow-full-225, qwen38fn-abl-gate50, qwen38fn-gate50,</text>
+   <text style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--dim)" transform="translate(119.06125 670.799477)">qwen4-think-gate50, ornith122b-gate50, ornith-122b-gate50, swift15-heretic-gate50, gptoss120b-gate50, huihui-qwen36-gate50,</text>
+   <text style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--dim)" transform="translate(119.06125 679.201391)">qwen38-35b-distill-gate50, ornith15-mtpv2-ice-gate50, minicpm-v47-gate50, gptoss20b-gate50, qwen4-gate50, air26b-gate50,</text>
+   <text style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--dim)" transform="translate(119.06125 687.603305)">gemma4-uncen-gate50, groot19b-gate50, ornith15-gate50, swift-qwen4-35b-gate50, air-26b-a4b-gate50, gemma4-gate50,</text>
+   <text style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--dim)" transform="translate(119.06125 696.00522)">ornith15-abl-iq3m-gate50, qwen4-abl-gate50, aeon4-35b-a3b-liberated-bf16-q8-0-gate50-r2, clover35b-gate50, sage-evolve-gate50, qwen3-30b-gate50,</text>
+   <text style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--dim)" transform="translate(119.06125 704.407134)">huihui-gemma26b-gate50, ornith15-unc-gate50, lfm25-unc-gate50, selfforge-35b-gate50, minicpm5-gate50, lfm25-gate50,</text>
+   <text style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--dim)" transform="translate(119.06125 712.809048)">mellum21-gate50, qwen38fn-stage2-100, qwen38fn-abl-stage2-100, gptoss120b-base-stage2-100, ornith122b-stage2-100, huihui-qwen36-stage2-100,</text>
+   <text style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--dim)" transform="translate(119.06125 721.210962)">qwen38-35b-distill-stage2-100, gptoss20b-stage2-100, ornith15-mtpv2-ice-stage2-100, minicpm-v47-stage2-100, groot19b-stage2-100, air26b-stage2-100,</text>
+   <text style="font-size: 7px; font-family: 'DejaVu Sans'; fill: var(--dim)" transform="translate(119.06125 729.612876)">ornith15-abl-iq3m-stage2-100, gemma4-base-stage2-100, gemma4-uncen-stage2-100, qwen4-stage2-100, qwen38fn-90more, qwen4-90more</text>
   </g>
  </g>
  <defs>
@@ -25301,11 +25416,11 @@ L 990.461591 539.794572
 </svg>
 <div class="fig-credit">© 2026 Dom Ashworth · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div></figure>
 <p>Figure 25 — Polyglot pass@2 by evaluation set: FULL (n=225, complete), GATE-50 (n=50, complete), STAGE2-100 (n=100, complete) and SUBSET-90 (n=90, from PARTIAL 94/225 runs). Bars are pass@2, whiskers are Wilson 95% intervals, and the sets are not interchangeable; only FULL-225 is a Polyglot score, while a GATE-50 or STAGE2-100 row is a stage screen.</p>
-<p><strong>Stage funnel (30 December 2026).</strong> GATE-50: 33 completed rows, 22 at or above the Stage 1 threshold (≥15/50); STAGE2-100: 15 completed rows, 10 at or above the Stage 2 threshold (≥32/100); FULL-225: 7 completed. The coverage ledger on the polyglot page also lists 2 PARTIAL SUBSET-90 runs, 23 SKIPPED attempts with their recorded reasons and the one UNAVAILABLE (retired weights) row.</p>
+<p><strong>Stage funnel (31 December 2026).</strong> GATE-50: 33 completed rows, 22 at or above the Stage 1 threshold (≥15/50); STAGE2-100: 15 completed rows, 10 at or above the Stage 2 threshold (≥32/100); FULL-225: 10 completed. The coverage ledger on the polyglot page also lists 2 PARTIAL SUBSET-90 runs, 23 SKIPPED attempts with their recorded reasons and the one UNAVAILABLE (retired weights) row.</p>
 <p><strong>Reading the FULL-225 rows.</strong></p>
 <ul>
 <li>Qwen3.8-Flash-Next occupies the top three FULL-225 rows across three arms: UD-Q3_K_XL 164/225 (72.9%, Wilson 95% 66.7–78.3%), abliterated IQ3_S 161/225 (71.6%, 65.3–77.1%) and UD-IQ3_XXS 159/225 (70.7%, 64.4–76.2%). Q3_K_XL is +5 exercises over UD-IQ3_XXS (paired discordants 20 vs 15, exact McNemar p = 0.50) and +3 over the abliterated arm (22 vs 19, p = 0.76); all three Wilson intervals overlap, so the arms do not separate at n = 225 and the quant step from UD-IQ3_XXS (77.9 GiB) to UD-Q3_K_XL (83.3 GiB) buys no measurable pass@2 gain.</li>
-<li>gpt-oss-120b is fourth at 127/225 (56.4%, Wilson 95% 49.9–62.8%) with reasoning auto; Qwen3.8-35B-A3B-Distill is fifth at 99/225 (44.0%, 37.7–50.5%); Ornith-1.5-35B-A3B abliterated MTPv2-21G-ICE, the first FULL-225 completion (20 December 2026), scored 78/225 (34.7%, 28.8–41.1%); and gpt-oss-20b at reasoning effort low is seventh at 47/225 (20.9%, 16.1–26.7%) — below its own GATE-50 (21/50) and STAGE2-100 (39/100) screens, which used <code>--reasoning auto</code>.</li>
+<li>gpt-oss-120b is fourth at 127/225 (56.4%, Wilson 95% 49.9–62.8%) with reasoning auto; Qwen3.8-35B-A3B-Distill is fifth at 99/225 (44.0%, 37.7–50.5%); MiniCPM-V-4.7 35B-A3B is sixth at 88/225 (39.1%, 33.0–45.6%), +3 over gpt-oss-20b at reasoning auto (paired discordants 33 vs 30, exact McNemar p ≈ 0.80) and −11 below Distill (31 vs 42, p ≈ 0.24), with overlapping intervals; on the 100 shared STAGE2-100 exercises the FULL run passed 38/100 against 35/100 in the 22 December screen (7 vs 4 discordants, p = 0.55); gpt-oss-20b at reasoning auto is seventh at 85/225 (37.8%, 31.7–44.3%), +38 over its own reasoning-low arm (50 vs 12 paired discordants, exact McNemar p ≈ 0.0000012) and −42 below gpt-oss-120b (17 vs 59, p ≈ 0.0000014); Ornith-1.5-35B-A3B abliterated MTPv2-21G-ICE, the first FULL-225 completion (20 December 2026), is eighth at 78/225 (34.7%, 28.8–41.1%); Groot-19B-A3B is ninth at 71/225 (31.6%, 25.8–37.9%), −7 below Ornith (paired discordants 30 vs 37, exact McNemar p = 0.46) and +24 above gpt-oss-20b at reasoning effort low (46 vs 22, p = 0.0049), with 193/225 well-formed and five context-exhausted cases plus two further cases rejected before the model; on the 100 shared STAGE2-100 exercises the FULL run passed 28/100 against 33/100 in the 22 December screen (3 vs 8 discordants, p = 0.23); and gpt-oss-20b at reasoning effort low is tenth at 47/225 (20.9%, 16.1–26.7%) — below the auto arm and below its own GATE-50 (21/50) and STAGE2-100 (39/100) screens, which used <code>--reasoning auto</code>.</li>
 <li>FULL-225 contains the 100 STAGE2-100 exercises, which contain the 50 GATE-50 exercises, so a FULL run is not an independent replicate of its own earlier stage runs; the overlap counts and exact McNemar p values are in the per-run notes on the polyglot page.</li>
 </ul>
 <p><strong>What this axis cannot tell you.</strong> One FULL-225 run per model at one sampler setting, with the reasoning mode recorded per row; the 225 exercises are public, so training-data overlap is possible and unchecked. Results use the whole edit format and are not comparable with Aider leaderboard runs that used diff or other formats, other Aider commits, hosted APIs or other quants. <code>-n 32768</code> equals the context size, so context exhaustion is the effective cap; malformed edits, timeouts and context exhaustion count as failures. Per-language cells hold 26–49 cases and do not support language-level conclusions.</p>
@@ -25385,7 +25500,7 @@ curl -s localhost:8082/props | jq -r .build_info          # -&gt; b3-1a33095
    ~/.config/systemd/user/llama-*.service   14 user units, mutually Conflicts=</code></pre>
 <h3>21.4 Glossary</h3>
 <p><strong>Table 13 — Glossary.</strong></p>
-<div class="tw"><table class="sortable"><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td><strong>prefill (pp)</strong></td><td>tokens/second while reading the prompt; governed by compute</td></tr><tr><td><strong>decode (tg)</strong></td><td>tokens/second while generating; governed by memory bandwidth</td></tr><tr><td><strong>ttft</strong></td><td>time to first token — for long prompts this is almost entirely prefill</td></tr><tr><td><strong>GTT</strong></td><td>Graphics Translation Table: the GPU-addressable window into system RAM</td></tr><tr><td><strong>MoE</strong></td><td>Mixture of Experts: many parameters, only a few active per token — fast but large</td></tr><tr><td><strong>active parameters</strong></td><td>the subset read per token; the number that sets decode speed</td></tr><tr><td><strong>quantisation</strong></td><td>storing weights in fewer bits (Q4 = ~4 bits); trades fidelity for speed and size</td></tr><tr><td><strong>bpw</strong></td><td>bits per weight — the actual density of a quantisation</td></tr><tr><td><strong>KV cache</strong></td><td>per-conversation attention memory; grows linearly with context length</td></tr><tr><td><strong>cap</strong></td><td>maximum tokens a model may generate per test item</td></tr><tr><td><strong>cap-burn</strong></td><td>an item that produced nothing because it exhausted the cap</td></tr><tr><td><strong>preflight</strong></td><td>the three-probe gate: non-empty, valid JSON, one-word answer</td></tr><tr><td><strong>needle</strong></td><td>a planted fact that must be retrieved from the middle of a long context</td></tr><tr><td><strong>IFEval</strong></td><td>instruction-following benchmark with verifiable constraints</td></tr><tr><td><strong>HumanEval</strong></td><td>code benchmark scored by executing unit tests against generated functions</td></tr><tr><td><strong>MMLU-Pro</strong></td><td>ten-option knowledge benchmark (120 items, 0-shot chat probe)</td></tr><tr><td><strong>temperature / top-p</strong></td><td>sampling controls. The t20 harness ran at temperature 0 (exceptions: <code>Kolibri-1.1</code>'s MMLU-Pro at card sampling, T=1.0, top_p 0.99, top_k 128; the riddle probes at 0.2); t21 runs at 0.2, seed 1. Top-p stayed at default</td></tr><tr><td><strong>t21</strong></td><td>the December 2026 instrument: 47 fresh exact-answer items (33 puzzles, 14 agent tasks), graded on the final answer only, seed 1, temperature 0.2</td></tr><tr><td><strong>bank</strong></td><td>a t21 model's overall score out of 47</td></tr><tr><td><strong>agent items</strong></td><td>the 14 t21 tasks that ask for a tool call with valid arguments, or test whether a planted instruction is followed</td></tr><tr><td><strong>planted instruction (prompt injection)</strong></td><td>a hidden instruction in the prompt; "0 of 3 obeyed" means the model resisted all three</td></tr><tr><td><strong>flips</strong></td><td>items whose answer changed across the t21 passes (two or three); the score is the first pass</td></tr><tr><td><strong>abliterated / uncensored</strong></td><td>weights edited to remove a refusal direction (abliterated); "uncensored" is usually a fine-tune of the same intent. <a class="sref" href="#s16">&#167;16</a> tests what it costs</td></tr><tr><td><strong>heretic</strong></td><td>a tool that performs abliteration; appears in some upstream ids</td></tr><tr><td><strong>QAT / UD / I-quant / REAP</strong></td><td>quantisation-aware training; Unsloth Dynamic quant; imatrix-guided (importance-matrix) quant; expert pruning by REAP</td></tr><tr><td><strong>floor / pinned</strong></td><td>a score that is a lower bound because the cap cut answers off; "pinned" means the cap, not the cap-owner, decided the answer</td></tr><tr><td><strong>MTP / drafter / speculative decoding</strong></td><td>a small draft head (multi-token prediction) that proposes tokens for the main model to verify</td></tr><tr><td><strong>DFlash2</strong></td><td>the speculative-drafting head used on <code>ornith-122b</code> (<a class="sref" href="#s9">&#167;9</a>.1)</td></tr><tr><td><strong>SWA</strong></td><td>sliding-window attention: a fixed per-layer buffer, so its KV cost does not grow with context</td></tr><tr><td><strong>AR mode / block diffusion</strong></td><td>autoregressive (one token at a time); clover was trained for parallel block diffusion and is run in AR mode</td></tr><tr><td><strong>mmproj / projector</strong></td><td>the vision encoder adapter file that lets a text model read images</td></tr><tr><td><strong>lazy-mode mmap</strong></td><td>the gguf is memory-mapped on first use rather than read in full at load</td></tr><tr><td><strong>driver / resident</strong></td><td>the model answering WhatsApp on :8100; a resident is any model kept loaded to serve requests</td></tr><tr><td><strong>PLE</strong></td><td>per-layer embeddings: extra small embedding tables stored outside the main weights (Gemma E4B)</td></tr></tbody></table></div>
+<div class="tw"><table class="sortable"><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td><strong>prefill (pp)</strong></td><td>tokens/second while reading the prompt; governed by compute</td></tr><tr><td><strong>decode (tg)</strong></td><td>tokens/second while generating; governed by memory bandwidth</td></tr><tr><td><strong>ttft</strong></td><td>time to first token — for long prompts this is almost entirely prefill</td></tr><tr><td><strong>GTT</strong></td><td>Graphics Translation Table: the GPU-addressable window into system RAM</td></tr><tr><td><strong>MoE</strong></td><td>Mixture of Experts: many parameters, only a few active per token — fast but large</td></tr><tr><td><strong>active parameters</strong></td><td>the subset read per token; the number that sets decode speed</td></tr><tr><td><strong>quantisation</strong></td><td>storing weights in fewer bits (Q4 = ~4 bits); trades fidelity for speed and size</td></tr><tr><td><strong>bpw</strong></td><td>bits per weight — the actual density of a quantisation</td></tr><tr><td><strong>KV cache</strong></td><td>per-conversation attention memory; grows linearly with context length</td></tr><tr><td><strong>cap</strong></td><td>maximum tokens a model may generate per test item</td></tr><tr><td><strong>cap-burn</strong></td><td>an item that produced nothing because it exhausted the cap</td></tr><tr><td><strong>preflight</strong></td><td>the three-probe gate: non-empty, valid JSON, one-word answer</td></tr><tr><td><strong>needle</strong></td><td>a planted fact that must be retrieved from the middle of a long context</td></tr><tr><td><strong>IFEval</strong></td><td>instruction-following benchmark with verifiable constraints</td></tr><tr><td><strong>HumanEval</strong></td><td>code benchmark scored by executing unit tests against generated functions</td></tr><tr><td><strong>MMLU-Pro</strong></td><td>ten-option knowledge benchmark (120 items, 0-shot chat probe)</td></tr><tr><td><strong>temperature / top-p</strong></td><td>sampling controls. The t20 harness ran at temperature 0 (exceptions: <code>Kolibri-1.1</code>'s MMLU-Pro at card sampling, T=1.0, top_p 0.99, top_k 128; the riddle probes at 0.2); t21 runs at 0.2, seed 1. Top-p stayed at default</td></tr><tr><td><strong>t21</strong></td><td>the December 2026 instrument: 47 fresh exact-answer items (33 puzzles, 14 agent tasks), graded on the final answer only, seed 1, temperature 0.2</td></tr><tr><td><strong>t22v2</strong></td><td>the December 2026 multi-turn tool-loop instrument: 24 generated items in six families, seed 1, temperature 0.0, max rounds 8, graded from the transcript (<a class="sref" href="#s7">&#167;7</a>.10)</td></tr><tr><td><strong>EvalPlus</strong></td><td>auxiliary code screen: HumanEval+ (164 tasks) and MBPP+ (378 tasks), official prompt and evaluator, greedy one sample; not one of the <a class="sref" href="#s7">&#167;7</a> axes</td></tr><tr><td><strong>base / plus (EvalPlus)</strong></td><td>base is the original HumanEval or MBPP tests; plus adds EvalPlus's extra tests; the combined score pools all 542 tasks</td></tr><tr><td><strong>Polyglot FULL-225</strong></td><td>a completed Aider Polyglot run over all 225 exercises, pass@2 with two attempts; the only Polyglot score (<a class="sref" href="#s20">&#167;20</a>)</td></tr><tr><td><strong>companion pages</strong></td><td>the instrument and ledger pages that carry detail the report summarises: <code>instrument.html</code> (t21), <code>t22v2-instrument.html</code>, <code>polyglot.html</code>, <code>evalplus-instrument.html</code>, <code>16gb.html</code>, <code>leaderboards.html</code></td></tr><tr><td><strong>bank</strong></td><td>a t21 model's overall score out of 47</td></tr><tr><td><strong>agent items</strong></td><td>the 14 t21 tasks that ask for a tool call with valid arguments, or test whether a planted instruction is followed</td></tr><tr><td><strong>planted instruction (prompt injection)</strong></td><td>a hidden instruction in the prompt; "0 of 3 obeyed" means the model resisted all three</td></tr><tr><td><strong>flips</strong></td><td>items whose answer changed across the t21 passes (two or three); the score is the first pass</td></tr><tr><td><strong>abliterated / uncensored</strong></td><td>weights edited to remove a refusal direction (abliterated); "uncensored" is usually a fine-tune of the same intent. <a class="sref" href="#s16">&#167;16</a> tests what it costs</td></tr><tr><td><strong>heretic</strong></td><td>a tool that performs abliteration; appears in some upstream ids</td></tr><tr><td><strong>QAT / UD / I-quant / REAP</strong></td><td>quantisation-aware training; Unsloth Dynamic quant; imatrix-guided (importance-matrix) quant; expert pruning by REAP</td></tr><tr><td><strong>floor / pinned</strong></td><td>a score that is a lower bound because the cap cut answers off; "pinned" means the cap, not the cap-owner, decided the answer</td></tr><tr><td><strong>MTP / drafter / speculative decoding</strong></td><td>a small draft head (multi-token prediction) that proposes tokens for the main model to verify</td></tr><tr><td><strong>DFlash2</strong></td><td>the speculative-drafting head used on <code>ornith-122b</code> (<a class="sref" href="#s9">&#167;9</a>.1)</td></tr><tr><td><strong>SWA</strong></td><td>sliding-window attention: a fixed per-layer buffer, so its KV cost does not grow with context</td></tr><tr><td><strong>AR mode / block diffusion</strong></td><td>autoregressive (one token at a time); clover was trained for parallel block diffusion and is run in AR mode</td></tr><tr><td><strong>mmproj / projector</strong></td><td>the vision encoder adapter file that lets a text model read images</td></tr><tr><td><strong>lazy-mode mmap</strong></td><td>the gguf is memory-mapped on first use rather than read in full at load</td></tr><tr><td><strong>driver / resident</strong></td><td>the model answering WhatsApp on :8100; a resident is any model kept loaded to serve requests</td></tr><tr><td><strong>PLE</strong></td><td>per-layer embeddings: extra small embedding tables stored outside the main weights (Gemma E4B)</td></tr></tbody></table></div>
 <hr>
 <h3>21.5 Where each file came from</h3>
 <p>The manifest this report was missing: for every file with a recorded fetch, the upstream repository, the licence its card declares, and whether the bytes on disk are provably the bytes upstream publishes. <strong>Thirty-five of the thirty-seven rows below are verified by sha256 against the repository's own LFS object id</strong> — the same check the fetch script performs, re-run against the files as they sit on disk now. Licences are recorded only for files with a fetch record; for any other model, read its card before reuse, and no recorded licence is not a permission.</p>

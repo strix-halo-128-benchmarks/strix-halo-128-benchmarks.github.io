@@ -1,12 +1,16 @@
 # The t21 instrument: what each test is, how it is graded, and what it cannot tell you
 > **© 2026 Dom Ashworth (https://github.com/barmynon) · strix-halo-128-benchmarks.** Text, figures and data: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — reuse and quote with credit, a link to the licence, and a note of any changes. Scripts: [MIT](https://github.com/strix-halo-128-benchmarks/strix-halo-128-benchmarks.github.io/blob/main/LICENSE-MIT). Model weights keep their own licences. **Cite:** Dom Ashworth, *Local LLM benchmarks on AMD Strix Halo (gfx1151), and the 16 GiB VRAM class* (2026), https://strix-halo-128-benchmarks.github.io/ — see `CITATION.cff`.
 
+> **Part of the local LLM report:** [results and the model matrix](index.html) · [leaderboards by axis](leaderboards.html) · [t22v2 instrument](t22v2-instrument.html) · [Aider Polyglot](polyglot.html) · [EvalPlus results](evalplus-instrument.html) · [change log](changelog.html). This page documents the t21 instrument itself — what is asked, how it is graded, and what it cannot measure.
+
 
 **Document version:** 1.0 · **Instrument:** t21 (seed 1, temperature 0.2, three passes) · **Items:** 47
 
 This page is the detailed companion to the testing section of the [main report](index.html). The report
 says *what the models scored*. This says *what was actually asked, how an answer was judged right or
-wrong, and where the measurement stops being trustworthy*.
+wrong, and where the measurement stops being trustworthy*. Companion pages: the [t22v2 instrument](t22v2-instrument.html)
+(multi-turn tool loops), the [Aider Polyglot instrument](polyglot.html) (repository editing) and
+[EvalPlus results](evalplus-instrument.html) (an auxiliary HumanEval+ / MBPP+ code screen).
 
 ---
 

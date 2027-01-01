@@ -15,8 +15,14 @@ NVMe, zram swap), on llama.cpp/Vulkan.
 - **[16 GiB of VRAM: local LLMs](https://strix-halo-128-benchmarks.github.io/16gb.html)** — a second, separate question:
   which models fit a 16 GiB graphics card, what they score there, what the KV cache costs at each context,
   and how the answer changes between a unified APU, a discrete card and Apple Silicon.
+- **[The t21 instrument](https://strix-halo-128-benchmarks.github.io/instrument.html)** — the 47-item
+  reasoning and agent instrument: what each test asks, how it is graded and what it cannot measure.
 - **[The Aider Polyglot instrument](https://strix-halo-128-benchmarks.github.io/polyglot.html)** — the repo-editing
   coding-agent axis: exercise sets, staged gates, scoring and limits.
+- **[The t22v2 instrument](https://strix-halo-128-benchmarks.github.io/t22v2-instrument.html)** — the multi-turn
+  tool-loop screen: 24 generated items in six families, transcript grading and limits.
+- **[EvalPlus results](https://strix-halo-128-benchmarks.github.io/evalplus-instrument.html)** — an auxiliary
+  HumanEval+ / MBPP+ single-turn code screen (2021 prompts) for ten models: base and plus pass rates, method and caveats.
 
 The pages:
 
@@ -28,11 +34,18 @@ The pages:
   comparison |
 | [retired.html](retired.html) | the retirement ledger — every deleted model with the reason, the measured scores that justified it, file sizes, sha256s, upstream repo and the flags that worked, so any deletion can be reversed or re-tested |
 | [polyglot.html](polyglot.html) | the Aider Polyglot repo-editing instrument — harness, exercise sets (GATE-50, STAGE2-100, SUBSET-90, FULL), staged gates, scoring rules and limits; run records in [`data/polyglot.json`](data/polyglot.json) |
+| [instrument.html](instrument.html) | the t21 instrument — what the 47 items ask, how each is graded, and what it cannot measure |
+| [t22v2-instrument.html](t22v2-instrument.html) | the t22v2 instrument — 24 multi-turn tool-loop items in six families, transcript scoring, ten models and the limits of a 24-item screen; run records in [`data/t22v2.json`](data/t22v2.json) |
+| [evalplus-instrument.html](evalplus-instrument.html) | EvalPlus (HumanEval+ 164, MBPP+ 378) — auxiliary 2021 single-turn code screen: ten rows, base versus plus pass rates, method and caveats |
+| [leaderboards.html](leaderboards.html) | per-axis ranked tables generated from the report and the instrument run records; no composite index |
+| [changelog.html](changelog.html) | every report version, what changed and which measurement forced it |
 
 Every number in the report comes from a run recorded in [`data/catalogue.json`](data/catalogue.json):
 312 rows across 136 model aliases, 2026-10-07 → 2026-12-26. Retired models keep their rows there too;
 the retirement dates, sizes and hashes are in the [retirement ledger](retired.html). The Aider Polyglot
-repo-editing axis (§20) keeps its run records separately in [`data/polyglot.json`](data/polyglot.json).
+repo-editing axis (§20) keeps its run records separately in [`data/polyglot.json`](data/polyglot.json), and the
+t22v2 instrument keeps its run records in [`data/t22v2.json`](data/t22v2.json). EvalPlus is an auxiliary
+screen and has no site data file.
 
 ## Why this exists
 
